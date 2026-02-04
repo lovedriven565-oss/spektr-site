@@ -1,0 +1,99 @@
+import Link from 'next/link'
+import { Phone, Mail, MapPin } from 'lucide-react'
+import { contacts, navigation } from '@/content/site'
+
+export default function Footer() {
+  return (
+    <footer className="bg-slate-900 text-white pt-16 pb-8">
+      <div className="container-custom">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* О компании */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4 text-white">SPEKTR</h3>
+            <p className="text-slate-300 mb-4">
+              Профессиональный клининг коммерческой недвижимости с ответственностью и контролем качества.
+            </p>
+            <div className="flex items-center text-slate-300 mb-2">
+              <Phone size={18} className="mr-2" />
+              <a href={`tel:${contacts.phone}`} className="hover:text-white transition">
+                {contacts.phone}
+              </a>
+            </div>
+            <div className="flex items-center text-slate-300 mb-2">
+              <Mail size={18} className="mr-2" />
+              <a href={`mailto:${contacts.email}`} className="hover:text-white transition">
+                {contacts.email}
+              </a>
+            </div>
+            <div className="flex items-center text-slate-300">
+              <MapPin size={18} className="mr-2 flex-shrink-0" />
+              <span>{contacts.location}</span>
+            </div>
+          </div>
+
+          {/* Быстрые ссылки */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4 text-white">Услуги</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/services" className="text-slate-300 hover:text-white transition">
+                  Все услуги
+                </Link>
+              </li>
+              <li>
+                <Link href="/prices" className="text-slate-300 hover:text-white transition">
+                  Цены
+                </Link>
+              </li>
+              <li>
+                <Link href="/specialization" className="text-slate-300 hover:text-white transition">
+                  Отраслевые решения
+                </Link>
+              </li>
+              <li>
+                <Link href="/procurement" className="text-slate-300 hover:text-white transition">
+                  Тендерный кит
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Информация */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4 text-white">Информация</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/how" className="text-slate-300 hover:text-white transition">
+                  Как мы работаем
+                </Link>
+              </li>
+              <li>
+                <Link href="/private" className="text-slate-300 hover:text-white transition">
+                  Для физических лиц
+                </Link>
+              </li>
+              <li>
+                <Link href="/quote" className="text-slate-300 hover:text-white transition">
+                  Запросить КП
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-slate-800 mt-12 pt-8">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <p className="text-slate-400 text-sm mb-4 md:mb-0">
+              &copy; {new Date().getFullYear()} SPEKTR. Все права защищены.
+            </p>
+            <div className="flex space-x-4">
+              <Link href="/quote" className="text-slate-300 hover:text-white transition">
+                Запросить аудит объекта
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
