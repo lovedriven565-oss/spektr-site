@@ -9,11 +9,11 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 bg-white shadow-sm z-50">
+    <header className="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-200/60 z-50">
       <div className="container-custom mx-auto">
         <div className="flex items-center justify-between py-4">
           {/* Логотип */}
-          <Link href="/" className="text-2xl font-bold text-primary">
+          <Link href="/" className="text-2xl font-bold gradient-text">
             SPEKTR
           </Link>
 
@@ -52,7 +52,7 @@ export default function Header() {
 
       {/* Мобильная навигация */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-200">
+        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/60">
           <div className="container-custom mx-auto py-4">
             <nav className="flex flex-col space-y-4">
               {navigation.map((item) => (

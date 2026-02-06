@@ -59,19 +59,19 @@ export const homeBlocks = {
 export const specializations = [
   {
     id: 'food',
-    title: 'Food Industry',
+    title: 'Пищевые цеха',
     description: 'HACCP-подход, цветовая кодировка, медкнижки (если требует режим объекта).',
     icon: 'Utensils',
   },
   {
     id: 'server',
-    title: 'Server Room',
+    title: 'Серверные помещения',
     description: 'ПИЛОТ, HEPA H14 (при необходимости), сухие методы, без отключения стоек/серверов (граница работ).',
     icon: 'Server',
   },
   {
     id: 'parking',
-    title: 'Parking',
+    title: 'Паркинги',
     description: 'Райдерные машины, Salt Reset (соли), удаление ГСМ, обеспыливание инженерки. Снижаем износ систем вентиляции за счет полного обеспыливания площади.',
     icon: 'Car',
   },

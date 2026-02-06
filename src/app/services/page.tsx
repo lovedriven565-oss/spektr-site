@@ -1,33 +1,43 @@
 import Link from 'next/link'
 import { services } from '@/content/site'
+import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa } from 'lucide-react'
 
 export default function ServicesPage() {
   return (
     <div className="bg-white">
       {/* Заголовок */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-slate-50 to-white">
+      <section className="hero-gradient py-16 md:py-24">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Услуги клининга</h1>
-            <p className="text-lg text-slate-700">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Услуги клининга</h1>
+            <p className="text-lg text-slate-300">
               Полный спектр клининговых услуг для бизнеса: от контрактного обслуживания до специализированных решений
             </p>
           </div>
         </div>
       </section>
 
+      <div className="section-divider" />
+
       {/* Карточки услуг */}
-      <section className="py-16">
+      <section className="py-16 md:py-20">
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service) => (
-              <div key={service.id} className="card hover:-translate-y-1">
-                <div className="mb-4">
-                  <h3 className="text-xl font-semibold">{service.title}</h3>
+            {services.map((service, index) => {
+              const icons = [Building2, Sparkles, Hammer, Blinds, Layers, Sofa];
+              const IconComp = icons[index] || Building2;
+              return (
+                <div key={service.id} className="group card">
+                  <div className="mb-4 flex items-center">
+                    <div className="icon-box mr-4 group-hover:scale-110">
+                      <IconComp className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl font-semibold">{service.title}</h3>
+                  </div>
+                  <p className="text-slate-600">{service.description}</p>
                 </div>
-                <p className="text-slate-700 mb-6">{service.description}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <div className="mt-12 text-center">
             <Link href="/prices" className="btn btn-primary">
@@ -37,15 +47,18 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <div className="section-divider" />
+
       {/* Блок CTA */}
-      <section className="py-16 bg-slate-50">
-        <div className="container-custom">
+      <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
+        <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-6">Нужна консультация?</h2>
-            <p className="text-lg text-slate-700 mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Нужна консультация?</h2>
+            <p className="text-lg text-white/80 mb-8">
               Наши менеджеры помогут подобрать оптимальное решение для вашего объекта
             </p>
-            <Link href="/quote" className="btn btn-primary">
+            <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
               Запросить коммерческое предложение
             </Link>
           </div>

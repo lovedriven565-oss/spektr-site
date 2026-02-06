@@ -21,26 +21,28 @@ export default function HowPage() {
   return (
     <div className="bg-white">
       {/* Заголовок */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-slate-50 to-white">
+      <section className="hero-gradient py-16 md:py-24">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Как мы работаем</h1>
-            <p className="text-lg text-slate-700">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Как мы работаем</h1>
+            <p className="text-lg text-slate-300">
               Наш процесс организации клининга объектов построен на аудите, технологических картах и фото-контроле
             </p>
           </div>
         </div>
       </section>
 
+      <div className="section-divider" />
+
       {/* Шаги процесса */}
-      <section className="py-16 bg-white">
+      <section className="py-16 md:py-20 bg-white">
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {workProcess.steps.map((step, index) => (
               <div key={index} className="relative">
                 {/* Номер шага */}
                 <div className="flex items-center">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 flex items-center justify-center mr-4">
+                  <div className="icon-box rounded-full mr-4">
                     <span className="text-white text-xl font-semibold">{index + 1}</span>
                   </div>
                   <h3 className="text-xl font-semibold">{step.title}</h3>
@@ -61,12 +63,14 @@ export default function HowPage() {
         </div>
       </section>
 
+      <div className="section-divider" />
+
       {/* Пример технологической карты */}
-      <section className="py-16 bg-slate-50">
+      <section className="py-16 md:py-20 bg-slate-50/50">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center">{workProcess.techCardExample.title}</h2>
-            <div className="bg-white rounded-lg shadow-sm p-6 border-l-4 border-indigo-600">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">{workProcess.techCardExample.title}</h2>
+            <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-8 shadow-lg shadow-indigo-500/5">
               <div className="space-y-3">
                 {workProcess.techCardExample.lines.map((line, index) => (
                   <div key={index} className="flex">
@@ -82,40 +86,42 @@ export default function HowPage() {
         </div>
       </section>
 
+      <div className="section-divider" />
+
       {/* Преимущества процесса */}
-      <section className="py-16 bg-white">
+      <section className="py-16 md:py-20 bg-white">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center">Преимущества нашего подхода</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Преимущества нашего подхода</h2>
             
             <div className="space-y-6">
               <div className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                  <CheckCircle className="w-6 h-6 text-indigo-600" />
+                <div className="icon-box flex-shrink-0">
+                  <CheckCircle className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold mb-2">Управляемое качество</h3>
-                  <p className="text-slate-700">Каждый объект имеет свою технологическую карту с четкими критериями приемки работ</p>
+                  <p className="text-slate-600">Каждый объект имеет свою технологическую карту с четкими критериями приемки работ</p>
                 </div>
               </div>
               
               <div className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                  <CheckCircle className="w-6 h-6 text-indigo-600" />
+                <div className="icon-box flex-shrink-0">
+                  <CheckCircle className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold mb-2">Фото-отчетность</h3>
-                  <p className="text-slate-700">Регулярные фото-отчеты и чек-листы позволяют контролировать качество без вашего присутствия</p>
+                  <p className="text-slate-600">Регулярные фото-отчеты и чек-листы позволяют контролировать качество без вашего присутствия</p>
                 </div>
               </div>
               
               <div className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                  <CheckCircle className="w-6 h-6 text-indigo-600" />
+                <div className="icon-box flex-shrink-0">
+                  <CheckCircle className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold mb-2">Снижение рисков</h3>
-                  <p className="text-slate-700">Тестирование химии на покрытиях и подбор методов уборки исключают риск порчи имущества</p>
+                  <p className="text-slate-600">Тестирование химии на покрытиях и подбор методов уборки исключают риск порчи имущества</p>
                 </div>
               </div>
             </div>
@@ -124,16 +130,17 @@ export default function HowPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">
-        <div className="container-custom">
+      <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
+        <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-6">Начните работать с нами сегодня</h2>
-            <p className="text-lg mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Начните работать с нами сегодня</h2>
+            <p className="text-lg text-white/80 mb-8">
               Запросите аудит объекта и получите подробную технологическую карту и коммерческое предложение
             </p>
             <a 
               href="/quote" 
-              className="btn bg-white text-indigo-600 hover:bg-indigo-50"
+              className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10"
             >
               Запросить аудит объекта
             </a>
