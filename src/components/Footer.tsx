@@ -1,11 +1,27 @@
 import Link from 'next/link'
 import { Phone, Mail, MapPin } from 'lucide-react'
-import { contacts, navigation } from '@/content/site'
+import { contacts, navigation, siteConfig } from '@/content/site'
 
 export default function Footer() {
   return (
     <footer className="bg-slate-900 text-white pt-16 pb-8">
       <div className="container-custom">
+        {/* Social proof */}
+        <div className="grid grid-cols-3 gap-6 mb-12 pb-12 border-b border-slate-800">
+          <div className="text-center">
+            <p className="text-3xl font-bold gradient-text">{siteConfig.stats.area}</p>
+            <p className="text-sm text-slate-400 mt-1">обслуженных площадей</p>
+          </div>
+          <div className="text-center">
+            <p className="text-3xl font-bold gradient-text">{siteConfig.stats.experience}</p>
+            <p className="text-sm text-slate-400 mt-1">лет опыта</p>
+          </div>
+          <div className="text-center">
+            <p className="text-3xl font-bold gradient-text">{siteConfig.stats.clients}</p>
+            <p className="text-sm text-slate-400 mt-1">довольных клиентов</p>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* О компании */}
           <div>
@@ -48,6 +64,11 @@ export default function Footer() {
               <li>
                 <Link href="/specialization" className="text-slate-300 hover:text-white transition">
                   Отраслевые решения
+                </Link>
+              </li>
+              <li>
+                <Link href="/portfolio" className="text-slate-300 hover:text-white transition">
+                  Примеры работ
                 </Link>
               </li>
               <li>

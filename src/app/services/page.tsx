@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { services } from '@/content/site'
-import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa } from 'lucide-react'
+import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, Check } from 'lucide-react'
 
 export default function ServicesPage() {
   return (
@@ -22,9 +22,9 @@ export default function ServicesPage() {
       {/* Карточки услуг */}
       <section className="py-16 md:py-20">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {services.map((service, index) => {
-              const icons = [Building2, Sparkles, Hammer, Blinds, Layers, Sofa];
+              const icons = [Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves];
               const IconComp = icons[index] || Building2;
               return (
                 <div key={service.id} className="group card">
@@ -34,7 +34,20 @@ export default function ServicesPage() {
                     </div>
                     <h3 className="text-xl font-semibold">{service.title}</h3>
                   </div>
-                  <p className="text-slate-600">{service.description}</p>
+                  <p className="text-slate-600 mb-2">{service.description}</p>
+                  {service.detailedDescription && (
+                    <p className="text-sm text-slate-500 mb-4">{service.detailedDescription}</p>
+                  )}
+                  {service.includes && (
+                    <ul className="space-y-1.5 mt-auto">
+                      {service.includes.map((item, i) => (
+                        <li key={i} className="flex items-center text-sm text-slate-600">
+                          <Check className="w-4 h-4 text-indigo-500 mr-2 flex-shrink-0" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               );
             })}

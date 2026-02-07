@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { ArrowRight, Shield, CalendarRange, ClipboardCheck, Home } from 'lucide-react'
-import { hero, homeBlocks, specializations } from '@/content/site'
+import { hero, homeBlocks, specializations, portfolio } from '@/content/site'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
+import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 
 export default function HomePage() {
   return (
@@ -116,6 +117,33 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Блок "Примеры работ" */}
+      <section className="py-16 md:py-20 bg-slate-50/50">
+        <div className="container-custom">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Примеры работ</h2>
+          <p className="text-slate-500 text-center mb-12 max-w-2xl mx-auto">Перетяните ползунок, чтобы увидеть разницу «до» и «после»</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {portfolio.slice(0, 3).map((item) => (
+              <AnimateOnScroll key={item.id}>
+                <BeforeAfterSlider
+                  before={item.before}
+                  after={item.after}
+                  title={item.title}
+                  description={item.description}
+                />
+              </AnimateOnScroll>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link href="/portfolio" className="btn btn-outline">
+              Все примеры работ <ArrowRight className="ml-2 w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
 
       {/* Блок "Частным клиентам" */}
       <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white relative overflow-hidden">

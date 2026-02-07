@@ -20,6 +20,17 @@ export default function PricesPage() {
       {/* Таблица цен */}
       <section className="py-16 md:py-20">
         <div className="container-custom">
+          <div className="flex flex-wrap gap-4 justify-center mb-10">
+            <span className="inline-flex items-center px-4 py-2 rounded-full bg-indigo-50 text-indigo-700 text-sm font-medium border border-indigo-100">
+              ✓ Без скрытых платежей
+            </span>
+            <span className="inline-flex items-center px-4 py-2 rounded-full bg-indigo-50 text-indigo-700 text-sm font-medium border border-indigo-100">
+              ✓ Бесплатный аудит объекта
+            </span>
+            <span className="inline-flex items-center px-4 py-2 rounded-full bg-indigo-50 text-indigo-700 text-sm font-medium border border-indigo-100">
+              ✓ Договор с мат. ответственностью
+            </span>
+          </div>
           <div className="overflow-x-auto rounded-2xl border border-slate-200/60 shadow-lg shadow-indigo-500/5">
             <table className="w-full border-collapse">
               <thead>

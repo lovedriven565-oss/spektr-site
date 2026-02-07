@@ -1,5 +1,6 @@
 import { quoteForm, contacts } from '@/content/site'
 import { Mail, Phone, MapPin } from 'lucide-react'
+import CostCalculator from '@/components/CostCalculator'
 
 export default function QuotePage() {
   // Формируем ссылку mailto с шаблоном письма
@@ -22,34 +23,21 @@ export default function QuotePage() {
 
       <div className="section-divider" />
 
-      {/* Основной контент */}
+      {/* Калькулятор */}
       <section className="py-16 md:py-20">
         <div className="container-custom">
-          <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Левая колонка - mailto форма */}
+          <div className="max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Левая колонка - калькулятор */}
+              <CostCalculator />
+              
+              {/* Правая колонка - контакты и email */}
+              <div className="space-y-8">
               <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-8 shadow-lg shadow-indigo-500/5">
-                <h2 className="text-2xl font-bold mb-6">Отправить запрос по email</h2>
-                <p className="text-slate-700 mb-8">
-                  Нажмите кнопку ниже, чтобы создать письмо с шаблоном запроса. 
-                  Заполните информацию о вашем объекте для более точного расчета.
+                <h2 className="text-2xl font-bold mb-4">Отправить запрос по email</h2>
+                <p className="text-slate-600 mb-6">
+                  Отправьте письмо с шаблоном запроса — заполните данные объекта для точного расчёта.
                 </p>
-                
-                <div className="bg-slate-50/80 p-4 rounded-xl mb-6">
-                  <div className="text-sm text-slate-600">
-                    <p className="font-medium mb-2">В письмо будет включено:</p>
-                    <ul className="list-disc pl-5 space-y-1">
-                      <li>Тип объекта</li>
-                      <li>Адрес/район</li>
-                      <li>Площадь (м²)</li>
-                      <li>График работ</li>
-                      <li>Услуги/специализации</li>
-                      <li>Дополнительные требования</li>
-                      <li>Ваши контактные данные</li>
-                    </ul>
-                  </div>
-                </div>
-                
                 <a 
                   href={mailtoLink}
                   className="btn btn-primary w-full flex items-center justify-center"
@@ -58,10 +46,9 @@ export default function QuotePage() {
                   Отправить запрос
                 </a>
               </div>
-              
-              {/* Правая колонка - контакты */}
+
               <div>
-                <h2 className="text-2xl font-bold mb-6">{quoteForm.contactsTitle}</h2>
+                <h3 className="text-xl font-bold mb-6">{quoteForm.contactsTitle}</h3>
                 
                 <div className="space-y-6">
                   <div className="flex items-start">
@@ -104,6 +91,7 @@ export default function QuotePage() {
                     </div>
                   </div>
                 </div>
+              </div>
               </div>
             </div>
           </div>
