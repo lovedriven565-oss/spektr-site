@@ -437,6 +437,17 @@ export const calculatorConfig = {
   ],
 }
 
+export const clients = [
+  { name: 'Мегатоп', industry: 'Ритейл обуви' },
+  { name: 'Белгосстрах', industry: 'Страхование' },
+  { name: 'Евроопт', industry: 'Продуктовый ритейл' },
+  { name: 'Остров Чистоты', industry: 'Бытовой ритейл' },
+  { name: 'Белтелеком', industry: 'Телекоммуникации' },
+  { name: 'ОМА', industry: 'DIY-ритейл' },
+  { name: 'Марко', industry: 'Производство обуви' },
+  { name: 'Санта Бремор', industry: 'Пищевое производство' },
+]
+
 export const quoteForm = {
   title: 'Запрос коммерческого предложения',
   emailSubject: 'Запрос КП - SPEKTR Cleaning',
