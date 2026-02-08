@@ -438,14 +438,14 @@ export const calculatorConfig = {
 }
 
 export const clients = [
-  { name: 'Мегатоп', industry: 'Ритейл обуви' },
-  { name: 'Белгосстрах', industry: 'Страхование' },
-  { name: 'Евроопт', industry: 'Продуктовый ритейл' },
-  { name: 'Остров Чистоты', industry: 'Бытовой ритейл' },
-  { name: 'Белтелеком', industry: 'Телекоммуникации' },
-  { name: 'ОМА', industry: 'DIY-ритейл' },
-  { name: 'Марко', industry: 'Производство обуви' },
-  { name: 'Санта Бремор', industry: 'Пищевое производство' },
+  { name: 'Мегатоп', industry: 'Ритейл обуви', logo: '/images/clients/megatop.svg' },
+  { name: 'Белгосстрах', industry: 'Страхование', logo: '/images/clients/belgosstrakh.svg' },
+  { name: 'Евроопт', industry: 'Продуктовый ритейл', logo: '/images/clients/euroopt.svg' },
+  { name: 'Остров Чистоты', industry: 'Бытовой ритейл', logo: '/images/clients/ostrov-chistoty.svg' },
+  { name: 'Белтелеком', industry: 'Телекоммуникации', logo: '/images/clients/beltelecom.svg' },
+  { name: 'ОМА', industry: 'DIY-ритейл', logo: '/images/clients/oma.svg' },
+  { name: 'Марко', industry: 'Производство обуви', logo: '/images/clients/marko.svg' },
+  { name: 'Санта Бремор', industry: 'Пищевое производство', logo: '/images/clients/santa-bremor.svg' },
 ]
 
 export const quoteForm = {

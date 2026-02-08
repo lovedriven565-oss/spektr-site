@@ -126,9 +126,12 @@ export default function HomePage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
             {clients.map((client, i) => (
               <AnimateOnScroll key={client.name} delay={i * 0.05}>
-                <div className="flex flex-col items-center justify-center p-6 rounded-2xl border border-slate-200/60 bg-slate-50/50 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/5 transition-all duration-300 group">
-                  <span className="text-lg md:text-xl font-bold text-slate-800 group-hover:text-indigo-600 transition-colors text-center">{client.name}</span>
-                  <span className="text-xs text-slate-400 mt-1.5">{client.industry}</span>
+                <div className="flex items-center justify-center p-6 h-24 rounded-2xl border border-slate-200/60 bg-slate-50/50 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/5 transition-all duration-300 group">
+                  <img
+                    src={client.logo}
+                    alt={client.name}
+                    className="max-h-10 w-auto opacity-70 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0"
+                  />
                 </div>
               </AnimateOnScroll>
             ))}
