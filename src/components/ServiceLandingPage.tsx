@@ -1,0 +1,204 @@
+'use client'
+
+import { useState } from 'react'
+import Link from 'next/link'
+import { Check, ChevronDown, ChevronUp, Phone, Mail, ArrowRight, Shield, Clock, FileText, Camera } from 'lucide-react'
+import { contacts } from '@/content/site'
+import type { ServiceLanding } from '@/content/serviceLandings'
+
+export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
+  const [openFaq, setOpenFaq] = useState<number | null>(null)
+
+  const mailtoLink = `mailto:${contacts.email}?subject=${encodeURIComponent(`Запрос КП — ${data.h1}`)}&body=${encodeURIComponent(`Добрый день!\n\nИнтересует услуга: ${data.h1}\n\nТип объекта: \nАдрес/район: \nПлощадь (м²): \nДополнительная информация: \n\nКонтактные данные:\nИмя: \nТелефон: \n\nС уважением,`)}`
+
+  return (
+    <div className="bg-white">
+      {/* Hero */}
+      <section className="hero-gradient py-16 md:py-24">
+        <div className="container-custom">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">{data.h1}</h1>
+            <p className="text-lg text-slate-300 mb-8">{data.offer}</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/quote" className="btn btn-primary">
+                Получить расчёт бесплатно
+              </Link>
+              <a href={`tel:${contacts.phone}`} className="btn bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 border border-white/20">
+                <Phone className="w-4 h-4 mr-2" /> {contacts.phone}
+              </a>
+            </div>
+            <p className="mt-6 text-2xl font-bold gradient-text">{data.priceFrom}</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Преимущества */}
+      <section className="py-16 md:py-20">
+        <div className="container-custom">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Почему выбирают SPEKTR</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {data.benefits.map((b, i) => {
+                const icons = [Shield, Clock, FileText, Camera, Check]
+                const Icon = icons[i % icons.length]
+                return (
+                  <div key={i} className="card flex items-start gap-4">
+                    <div className="icon-box flex-shrink-0">
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <p className="text-slate-700 text-sm">{b}</p>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Что входит */}
+      <section className="py-16 md:py-20 bg-slate-50/50">
+        <div className="container-custom">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Что входит в услугу</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {data.includes.map((item, i) => (
+                <div key={i} className="flex items-center bg-white rounded-xl p-4 border border-slate-200/60 shadow-sm">
+                  <Check className="w-5 h-5 text-indigo-500 mr-3 flex-shrink-0" />
+                  <span className="text-slate-700">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Что влияет на цену */}
+      <section className="py-16 md:py-20">
+        <div className="container-custom">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Что влияет на стоимость</h2>
+            <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-8 shadow-lg shadow-indigo-500/5">
+              <ul className="space-y-4">
+                {data.priceFactors.map((f, i) => (
+                  <li key={i} className="flex items-start">
+                    <span className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-600 to-cyan-500 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mr-4 mt-0.5">
+                      {i + 1}
+                    </span>
+                    <span className="text-slate-700">{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 p-4 rounded-xl bg-indigo-50 border border-indigo-100">
+                <p className="text-sm text-indigo-700">
+                  Точная стоимость формируется после бесплатного аудита объекта. Менеджер выезжает в течение 24 часов.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Кейсы */}
+      <section className="py-16 md:py-20 bg-slate-50/50">
+        <div className="container-custom">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Примеры выполненных работ</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {data.cases.map((c, i) => (
+                <div key={i} className="card">
+                  <div className="text-xs font-medium text-indigo-500 mb-3">Кейс #{i + 1}</div>
+                  <div className="space-y-3">
+                    <div>
+                      <span className="text-xs text-slate-500 uppercase tracking-wider">Объект</span>
+                      <p className="font-semibold text-slate-800">{c.area}</p>
+                    </div>
+                    <div>
+                      <span className="text-xs text-slate-500 uppercase tracking-wider">Сроки</span>
+                      <p className="text-slate-700">{c.time}</p>
+                    </div>
+                    <div>
+                      <span className="text-xs text-slate-500 uppercase tracking-wider">Бригада</span>
+                      <p className="text-slate-700">{c.team}</p>
+                    </div>
+                    <div className="pt-2 border-t border-slate-100">
+                      <span className="text-xs text-slate-500 uppercase tracking-wider">Результат</span>
+                      <p className="text-indigo-700 font-medium">{c.result}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* FAQ */}
+      <section className="py-16 md:py-20">
+        <div className="container-custom">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Часто задаваемые вопросы</h2>
+            <div className="space-y-3">
+              {data.faq.map((item, i) => (
+                <div key={i} className="bg-white rounded-xl border border-slate-200/60 overflow-hidden shadow-sm">
+                  <button
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                    className="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50/50 transition"
+                  >
+                    <span className="font-medium text-slate-800 pr-4">{item.q}</span>
+                    {openFaq === i
+                      ? <ChevronUp className="w-5 h-5 text-indigo-500 flex-shrink-0" />
+                      : <ChevronDown className="w-5 h-5 text-slate-400 flex-shrink-0" />
+                    }
+                  </button>
+                  {openFaq === i && (
+                    <div className="px-5 pb-5 text-slate-600 border-t border-slate-100 pt-4">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* CTA */}
+      <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
+        <div className="container-custom relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Закажите бесплатный аудит объекта</h2>
+            <p className="text-lg text-white/80 mb-8">
+              Менеджер выедет на объект в течение 24 часов, оценит объём работ и подготовит точный расчёт
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
+                Получить расчёт бесплатно <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
+              <a href={mailtoLink} className="btn bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 border border-white/20">
+                <Mail className="w-4 h-4 mr-2" /> Написать на email
+              </a>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-4 justify-center text-sm text-white/70">
+              <span>✓ Аудит бесплатно</span>
+              <span>✓ Расчёт за 24 часа</span>
+              <span>✓ Договор с мат. ответственностью</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}

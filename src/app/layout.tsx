@@ -13,6 +13,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://spektrclean.by'),
   title: 'SPEKTR — Профессиональный клининг в Минске',
   description: siteConfig.description,
   keywords: 'клининг Минск, уборка офисов, контрактный клининг, послестроительная уборка, генеральная уборка, клининг коммерческой недвижимости, SPEKTR',
@@ -32,6 +33,44 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru" className={inter.className}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'LocalBusiness',
+              name: 'SPEKTR Cleaning',
+              description: siteConfig.description,
+              telephone: '+375291869888',
+              email: 'info@spectrclean.by',
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Минск',
+                addressRegion: 'Минская область',
+                addressCountry: 'BY',
+              },
+              areaServed: {
+                '@type': 'GeoCircle',
+                geoMidpoint: { '@type': 'GeoCoordinates', latitude: 53.9, longitude: 27.5667 },
+                geoRadius: '50000',
+              },
+              priceRange: 'от 1.10 BYN/м²',
+              openingHours: 'Mo-Su 00:00-24:00',
+              serviceType: [
+                'Контрактная уборка офисов',
+                'Генеральная уборка',
+                'Послестроительная уборка',
+                'Мойка окон и витрин',
+                'Механизированная уборка полов',
+                'Уборка складов и паркингов',
+                'Мойка магазинов',
+                'Чистка бассейнов',
+              ],
+            }),
+          }}
+        />
+      </head>
       <body className="flex flex-col min-h-screen">
         <Header />
         <main className="flex-grow">

@@ -1,12 +1,31 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { contacts, navigation } from '@/content/site'
+import { serviceLandings } from '@/content/serviceLandings'
+
+const serviceDropdown = serviceLandings.map(s => ({
+  name: s.h1.replace(' в Минске и Минской области', ''),
+  path: `/services/${s.slug}`,
+}))
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isServicesOpen, setIsServicesOpen] = useState(false)
+  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsServicesOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   return (
     <header className="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-200/60 z-50">
@@ -18,20 +37,56 @@ export default function Header() {
           </Link>
 
           {/* Навигация - Десктоп */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                className="text-slate-700 hover:text-primary transition duration-300"
-              >
-                {item.name}
-              </Link>
-            ))}
+          <nav className="hidden lg:flex items-center space-x-6">
+            {navigation.map((item) => {
+              if (item.path === '/services') {
+                return (
+                  <div key={item.path} className="relative" ref={dropdownRef}>
+                    <button
+                      onClick={() => setIsServicesOpen(!isServicesOpen)}
+                      className="flex items-center text-slate-700 hover:text-primary transition duration-300"
+                    >
+                      {item.name} <ChevronDown className={`w-4 h-4 ml-1 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {isServicesOpen && (
+                      <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl border border-slate-200/60 shadow-xl shadow-slate-200/50 py-2 z-50">
+                        <Link
+                          href="/services"
+                          className="block px-4 py-2.5 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 transition"
+                          onClick={() => setIsServicesOpen(false)}
+                        >
+                          Все услуги
+                        </Link>
+                        <div className="border-t border-slate-100 my-1" />
+                        {serviceDropdown.map((s) => (
+                          <Link
+                            key={s.path}
+                            href={s.path}
+                            className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition"
+                            onClick={() => setIsServicesOpen(false)}
+                          >
+                            {s.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              }
+              return (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className="text-slate-700 hover:text-primary transition duration-300"
+                >
+                  {item.name}
+                </Link>
+              )
+            })}
           </nav>
 
           {/* Кнопка запросить аудит */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Link
               href="/quote"
               className="btn btn-primary"
@@ -42,7 +97,7 @@ export default function Header() {
 
           {/* Мобильное меню кнопка */}
           <button 
-            className="md:hidden p-2 text-slate-800"
+            className="lg:hidden p-2 text-slate-800"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -52,19 +107,55 @@ export default function Header() {
 
       {/* Мобильная навигация */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/60">
+        <div className="lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/60 max-h-[80vh] overflow-y-auto">
           <div className="container-custom mx-auto py-4">
-            <nav className="flex flex-col space-y-4">
-              {navigation.map((item) => (
-                <Link
-                  key={item.path}
-                  href={item.path}
-                  className="text-slate-700 hover:text-primary py-2 transition duration-300"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
+            <nav className="flex flex-col space-y-2">
+              {navigation.map((item) => {
+                if (item.path === '/services') {
+                  return (
+                    <div key={item.path}>
+                      <button
+                        onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
+                        className="flex items-center justify-between w-full text-slate-700 hover:text-primary py-2 transition"
+                      >
+                        {item.name}
+                        <ChevronDown className={`w-4 h-4 transition-transform ${isMobileServicesOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                      {isMobileServicesOpen && (
+                        <div className="pl-4 space-y-1 pb-2">
+                          <Link
+                            href="/services"
+                            className="block py-2 text-sm font-semibold text-indigo-600"
+                            onClick={() => setIsMenuOpen(false)}
+                          >
+                            Все услуги
+                          </Link>
+                          {serviceDropdown.map((s) => (
+                            <Link
+                              key={s.path}
+                              href={s.path}
+                              className="block py-2 text-sm text-slate-600 hover:text-indigo-600 transition"
+                              onClick={() => setIsMenuOpen(false)}
+                            >
+                              {s.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )
+                }
+                return (
+                  <Link
+                    key={item.path}
+                    href={item.path}
+                    className="text-slate-700 hover:text-primary py-2 transition duration-300"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                )
+              })}
               <Link
                 href="/quote"
                 className="btn btn-primary w-full text-center"

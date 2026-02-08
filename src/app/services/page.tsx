@@ -1,6 +1,18 @@
 import Link from 'next/link'
 import { services } from '@/content/site'
-import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, Check } from 'lucide-react'
+import { serviceLandings } from '@/content/serviceLandings'
+import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, Check, ArrowRight } from 'lucide-react'
+
+const slugMap: Record<string, string> = {
+  'contract': 'uborka-ofisov-na-kontrakte',
+  'general': 'generalnaya-uborka',
+  'post-construction': 'uborka-posle-stroitelstva',
+  'windows': 'myte-okon-i-vitrin',
+  'floors': 'mehanizirovannaya-uborka-polov',
+  'furniture': '',
+  'shops': 'moyka-magazinov',
+  'pool': 'chistka-basseinov',
+}
 
 export default function ServicesPage() {
   return (
@@ -26,8 +38,10 @@ export default function ServicesPage() {
             {services.map((service, index) => {
               const icons = [Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves];
               const IconComp = icons[index] || Building2;
+              const slug = slugMap[service.id]
+              const landing = slug ? serviceLandings.find(s => s.slug === slug) : null
               return (
-                <div key={service.id} className="group card">
+                <div key={service.id} className="group card flex flex-col">
                   <div className="mb-4 flex items-center">
                     <div className="icon-box mr-4 group-hover:scale-110">
                       <IconComp className="w-6 h-6 text-white" />
@@ -39,7 +53,7 @@ export default function ServicesPage() {
                     <p className="text-sm text-slate-500 mb-4">{service.detailedDescription}</p>
                   )}
                   {service.includes && (
-                    <ul className="space-y-1.5 mt-auto">
+                    <ul className="space-y-1.5">
                       {service.includes.map((item, i) => (
                         <li key={i} className="flex items-center text-sm text-slate-600">
                           <Check className="w-4 h-4 text-indigo-500 mr-2 flex-shrink-0" />
@@ -47,6 +61,17 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
+                  )}
+                  {landing && (
+                    <div className="mt-auto pt-5">
+                      <Link
+                        href={`/services/${slug}`}
+                        className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800 transition"
+                      >
+                        Подробнее об услуге <ArrowRight className="w-4 h-4 ml-1" />
+                      </Link>
+                      <span className="ml-3 text-sm font-semibold text-slate-800">{landing.priceFrom}</span>
+                    </div>
                   )}
                 </div>
               );
