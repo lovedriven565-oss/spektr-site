@@ -4,6 +4,9 @@ import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import FloatingTelegram from '@/components/FloatingTelegram'
+import MobileStickyBar from '@/components/MobileStickyBar'
+import PageTransition from '@/components/PageTransition'
+import ScrollProgress from '@/components/ScrollProgress'
 import { siteConfig } from '@/content/site'
 
 const inter = Inter({ 
@@ -72,12 +75,14 @@ export default function RootLayout({
         />
       </head>
       <body className="flex flex-col min-h-screen">
+        <ScrollProgress />
         <Header />
         <main className="flex-grow">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
         <FloatingTelegram />
+        <MobileStickyBar />
       </body>
     </html>
   )

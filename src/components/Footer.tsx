@@ -72,8 +72,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/procurement" className="text-slate-300 hover:text-white transition">
-                  Тендерный кит
+                <Link href="/documents" className="text-slate-300 hover:text-white transition">
+                  Документы для бизнеса
                 </Link>
               </li>
             </ul>

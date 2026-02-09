@@ -2,9 +2,10 @@
 
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
-import { Menu, X, ChevronDown } from 'lucide-react'
+import { Menu, X, ChevronDown, Phone } from 'lucide-react'
 import { contacts, navigation } from '@/content/site'
 import { serviceLandings } from '@/content/serviceLandings'
+import CallbackModal from '@/components/CallbackModal'
 
 const serviceDropdown = serviceLandings.map(s => ({
   name: s.h1.replace(' в Минске и Минской области', ''),
@@ -15,6 +16,7 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isServicesOpen, setIsServicesOpen] = useState(false)
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false)
+  const [isCallbackOpen, setIsCallbackOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -85,13 +87,19 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Кнопка запросить аудит */}
-          <div className="hidden lg:block">
+          {/* Кнопки */}
+          <div className="hidden lg:flex items-center gap-3">
+            <button
+              onClick={() => setIsCallbackOpen(true)}
+              className="btn btn-outline text-sm py-2"
+            >
+              <Phone className="w-4 h-4 mr-1.5" /> Перезвоним
+            </button>
             <Link
               href="/quote"
-              className="btn btn-primary"
+              className="btn btn-primary text-sm py-2"
             >
-              Запросить аудит объекта
+              Запросить аудит
             </Link>
           </div>
 
@@ -167,6 +175,7 @@ export default function Header() {
           </div>
         </div>
       )}
+      <CallbackModal isOpen={isCallbackOpen} onClose={() => setIsCallbackOpen(false)} />
     </header>
   )
 }

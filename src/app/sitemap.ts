@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/specialization',
     '/how',
     '/portfolio',
-    '/procurement',
+    '/documents',
     '/private',
     '/quote',
   ]

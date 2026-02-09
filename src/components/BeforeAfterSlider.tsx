@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useCallback } from 'react'
+import Image from 'next/image'
 
 interface BeforeAfterSliderProps {
   before: string
@@ -42,10 +43,10 @@ export default function BeforeAfterSlider({ before, after, title, description }:
         onTouchMove={handleTouchMove}
       >
         {/* After image (full) */}
-        <img src={after} alt={`${title} — после`} className="absolute inset-0 w-full h-full object-cover" />
+        <Image src={after} alt={`${title} — после`} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
         {/* Before image (clipped) */}
         <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}>
-          <img src={before} alt={`${title} — до`} className="absolute inset-0 w-full h-full object-cover" />
+          <Image src={before} alt={`${title} — до`} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
         </div>
 
         {/* Slider line */}

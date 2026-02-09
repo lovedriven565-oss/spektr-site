@@ -5,14 +5,33 @@ import Link from 'next/link'
 import { Check, ChevronDown, ChevronUp, Phone, Mail, ArrowRight, Shield, Clock, FileText, Camera } from 'lucide-react'
 import { contacts } from '@/content/site'
 import type { ServiceLanding } from '@/content/serviceLandings'
+import Breadcrumbs from '@/components/Breadcrumbs'
 
 export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   const mailtoLink = `mailto:${contacts.email}?subject=${encodeURIComponent(`Запрос КП — ${data.h1}`)}&body=${encodeURIComponent(`Добрый день!\n\nИнтересует услуга: ${data.h1}\n\nТип объекта: \nАдрес/район: \nПлощадь (м²): \nДополнительная информация: \n\nКонтактные данные:\nИмя: \nТелефон: \n\nС уважением,`)}`
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: data.faq.map(item => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  }
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <Breadcrumbs items={[
+        { label: 'Услуги', href: '/services' },
+        { label: data.h1.replace(' в Минске и Минской области', '') },
+      ]} />
       {/* Hero */}
       <section className="hero-gradient py-16 md:py-24">
         <div className="container-custom">
