@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { serviceLandings } from '@/content/serviceLandings'
 import ServiceLandingPage from '@/components/ServiceLandingPage'
 
-const data = serviceLandings.find(s => s.slug === 'uborka-skladov-i-parkingov')!
+const data = serviceLandings.find(s => s.slug === 'himchistka-mebeli-i-kovrov')!
 
 export const metadata: Metadata = {
   title: data.title,

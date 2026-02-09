@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { services } from '@/content/site'
 import { serviceLandings } from '@/content/serviceLandings'
-import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, Check, ArrowRight } from 'lucide-react'
+import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, ShieldCheck, Car, Warehouse, Check, ArrowRight } from 'lucide-react'
 
 const slugMap: Record<string, string> = {
   'contract': 'uborka-ofisov-na-kontrakte',
@@ -9,9 +9,12 @@ const slugMap: Record<string, string> = {
   'post-construction': 'uborka-posle-stroitelstva',
   'windows': 'myte-okon-i-vitrin',
   'floors': 'mehanizirovannaya-uborka-polov',
-  'furniture': '',
+  'furniture': 'himchistka-mebeli-i-kovrov',
   'shops': 'moyka-magazinov',
   'pool': 'chistka-basseinov',
+  'food': 'klining-pischevogo-proizvodstva',
+  'parking': 'uborka-parkingov',
+  'warehouse': 'uborka-skladov',
 }
 
 export default function ServicesPage() {
@@ -36,7 +39,7 @@ export default function ServicesPage() {
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {services.map((service, index) => {
-              const icons = [Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves];
+              const icons = [Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, ShieldCheck, Car, Warehouse];
               const IconComp = icons[index] || Building2;
               const slug = slugMap[service.id]
               const landing = slug ? serviceLandings.find(s => s.slug === slug) : null
