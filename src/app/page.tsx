@@ -92,6 +92,11 @@ export default function HomePage() {
               </div>
               <h3 className="text-lg font-semibold mb-2">{homeBlocks.projects.title}</h3>
               <p className="text-sm text-slate-600">{homeBlocks.projects.description}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {homeBlocks.projects.tags.map((tag) => (
+                  <span key={tag} className="text-xs bg-indigo-50 text-indigo-600 px-2.5 py-1 rounded-full">{tag}</span>
+                ))}
+              </div>
             </div>
             </AnimateOnScroll>
 

@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { serviceLandings } from '@/content/serviceLandings'
 import { contacts } from '@/content/site'
-import { Check, Factory, Warehouse, Cpu, FlaskConical, Truck, Zap, Shield, Clock, ChevronDown, ArrowRight } from 'lucide-react'
+import { Check, Factory, Cpu, FlaskConical, Truck, Zap, Shield, Clock, ChevronDown, ArrowRight, Pill } from 'lucide-react'
 
 const data = serviceLandings.find(s => s.slug === 'promyshlennyj-klining')!
 
@@ -22,19 +22,12 @@ export const metadata: Metadata = {
 const industries = [
   { icon: Factory, name: 'Заводы и цеха', desc: 'Машиностроение, металлообработка, сборочные линии' },
   { icon: FlaskConical, name: 'Пищевое производство', desc: 'HACCP, сертифицированная химия, цветовая кодировка' },
-  { icon: Warehouse, name: 'Склады и терминалы', desc: 'Стеллажи до 12 м, доки, погрузочные зоны' },
-  { icon: Cpu, name: 'Серверные и дата-центры', desc: 'Антистатическая уборка, обеспыливание оборудования' },
+  { icon: Pill, name: 'Фармацевтика', desc: 'Чистые помещения, GMP-стандарты, валидация уборки' },
+  { icon: Cpu, name: 'Серверные и дата-центры', desc: 'Антистатическая уборка, HEPA-фильтрация' },
   { icon: Truck, name: 'Автопарки и паркинги', desc: 'Salt Reset, удаление ГСМ, мойка райдерами' },
   { icon: Zap, name: 'Энергетика и инженерия', desc: 'Подстанции, распределительные узлы, трансформаторные' },
 ]
 
-const competitors = [
-  { name: 'BestCleaning', regular: 'от 1.00', general: 'от 5.00', dedusting: 'н/д', night: '×1.5' },
-  { name: 'CleanOff', regular: 'от 2.00', general: 'от 5.50', dedusting: 'от 1.50', night: '×1.5' },
-  { name: 'MegastartService', regular: 'от 2.50', general: 'от 5.00', dedusting: 'н/д', night: '×1.5' },
-  { name: 'GreenCleaning', regular: 'от 2.00', general: 'от 6.00', dedusting: 'от 2.00', night: '×1.5' },
-  { name: 'Problesk', regular: 'от 2.50', general: 'от 5.00', dedusting: 'н/д', night: '×2.0' },
-]
 
 export default function IndustrialCleaningPage() {
   return (
@@ -150,56 +143,6 @@ export default function IndustrialCleaningPage() {
                 Полный прайс-лист
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="section-divider" />
-
-      {/* Сравнение с конкурентами */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Сравнение цен на рынке Минска</h2>
-            <p className="text-slate-500 text-center mb-12 max-w-2xl mx-auto">
-              Мы проанализировали 5 клининговых компаний, чтобы предложить конкурентные условия
-            </p>
-            <div className="bg-white rounded-2xl border border-slate-200/60 shadow-lg shadow-indigo-500/5 overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200">
-                      <th className="text-left py-4 px-5 font-semibold text-slate-700">Компания</th>
-                      <th className="text-center py-4 px-5 font-semibold text-slate-700">Регулярная<br/><span className="text-xs font-normal text-slate-400">BYN/м²</span></th>
-                      <th className="text-center py-4 px-5 font-semibold text-slate-700">Генеральная<br/><span className="text-xs font-normal text-slate-400">BYN/м²</span></th>
-                      <th className="text-center py-4 px-5 font-semibold text-slate-700 hidden sm:table-cell">Обеспыливание<br/><span className="text-xs font-normal text-slate-400">BYN/м²</span></th>
-                      <th className="text-center py-4 px-5 font-semibold text-slate-700">Ночные<br/><span className="text-xs font-normal text-slate-400">коэф.</span></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {competitors.map((c, i) => (
-                      <tr key={i} className="border-b border-slate-100 hover:bg-slate-50/50 transition">
-                        <td className="py-3.5 px-5 text-slate-600">{c.name}</td>
-                        <td className="py-3.5 px-5 text-center text-slate-600">{c.regular}</td>
-                        <td className="py-3.5 px-5 text-center text-slate-600">{c.general}</td>
-                        <td className="py-3.5 px-5 text-center text-slate-600 hidden sm:table-cell">{c.dedusting}</td>
-                        <td className="py-3.5 px-5 text-center text-slate-600">{c.night}</td>
-                      </tr>
-                    ))}
-                    <tr className="bg-gradient-to-r from-indigo-50 to-cyan-50 border-t-2 border-indigo-200">
-                      <td className="py-4 px-5 font-bold text-indigo-700">SPEKTR</td>
-                      <td className="py-4 px-5 text-center font-bold text-indigo-700">от 1.80</td>
-                      <td className="py-4 px-5 text-center font-bold text-indigo-700">от 4.50</td>
-                      <td className="py-4 px-5 text-center font-bold text-indigo-700 hidden sm:table-cell">от 1.00</td>
-                      <td className="py-4 px-5 text-center font-bold text-indigo-700">×1.3</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <p className="text-xs text-slate-400 text-center mt-4">
-              * Данные получены из открытых источников (сайты компаний) на февраль 2025 г. Цены могут отличаться в зависимости от объёма и условий.
-            </p>
           </div>
         </div>
       </section>
