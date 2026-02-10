@@ -114,8 +114,33 @@ export default function PrivatePage() {
 
       <div className="section-divider" />
 
-      {/* Отличия */}
+      {/* Дополнительно */}
       <section className="py-16 md:py-20 bg-white">
+        <div className="container-custom">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Дополнительные услуги</h2>
+            <p className="text-slate-500 text-center mb-10 max-w-2xl mx-auto">
+              Можно заказать отдельно или добавить к основной уборке
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {privateClient.extras.map((extra, i) => (
+                <div key={i} className="flex items-center justify-between py-3 px-4 rounded-xl bg-slate-50/80 border border-slate-200/60 hover:border-indigo-200 transition">
+                  <span className="text-sm text-slate-700">{extra.service}</span>
+                  <span className="text-sm font-semibold text-indigo-600 whitespace-nowrap ml-4">{extra.price}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-slate-400 text-center mt-6">
+              * Точная стоимость зависит от объёма и сложности работ. Рассчитывается после осмотра.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Отличия */}
+      <section className="py-16 md:py-20 bg-slate-50/50">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Чем премиальный клининг отличается от обычного</h2>
