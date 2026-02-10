@@ -90,7 +90,10 @@ export default function CallbackModal({ isOpen, onClose }: CallbackModalProps) {
             </form>
 
             <p className="text-xs text-slate-400 text-center mt-4">
-              Нажимая кнопку, вы соглашаетесь на обработку персональных данных
+              Нажимая кнопку, вы соглашаетесь на обработку{' '}
+              <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-indigo-500 hover:underline">
+                персональных данных
+              </a>
             </p>
           </>
         )}

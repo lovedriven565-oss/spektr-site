@@ -708,7 +708,6 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Химчистка ковролина', unit: 'м²', price: 'от 4.00' },
       { service: 'Химчистка ковра', unit: 'м²', price: 'от 5.00' },
       { service: 'Химчистка матраса', unit: 'шт.', price: 'от 35' },
-      { service: 'Химчистка штор', unit: 'м²', price: 'от 6.00' },
     ],
   },
 
