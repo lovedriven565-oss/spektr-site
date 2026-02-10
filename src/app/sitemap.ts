@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/documents',
     '/private',
     '/quote',
+    '/privacy',
+    '/terms',
   ]
 
   const servicePages = serviceLandings.map(s => `/services/${s.slug}`)

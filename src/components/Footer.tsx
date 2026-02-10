@@ -107,7 +107,13 @@ export default function Footer() {
             <p className="text-slate-400 text-sm mb-4 md:mb-0">
               &copy; {new Date().getFullYear()} SPEKTR. Все права защищены.
             </p>
-            <div className="flex space-x-4">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <Link href="/privacy" className="text-slate-400 hover:text-white transition">
+                Конфиденциальность
+              </Link>
+              <Link href="/terms" className="text-slate-400 hover:text-white transition">
+                Оферта
+              </Link>
               <Link href="/quote" className="text-slate-300 hover:text-white transition">
                 Запросить аудит объекта
               </Link>
