@@ -39,7 +39,7 @@ export default function VysotnyjKliningPage() {
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6">
               <Mountain className="w-3.5 h-3.5" />
-              Промышленный альпинизм
+              Промышленный альпинизм + автовышка
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
               Высотный клининг<br />
@@ -63,8 +63,8 @@ export default function VysotnyjKliningPage() {
                 <p className="text-sm text-slate-400 mt-1">высота работ</p>
               </div>
               <div>
-                <p className="text-2xl md:text-3xl font-bold gradient-text">−40%</p>
-                <p className="text-sm text-slate-400 mt-1">дешевле автовышки</p>
+                <p className="text-2xl md:text-3xl font-bold gradient-text">2 метода</p>
+                <p className="text-sm text-slate-400 mt-1">альпинизм + автовышка</p>
               </div>
               <div>
                 <p className="text-2xl md:text-3xl font-bold gradient-text">24 ч</p>
