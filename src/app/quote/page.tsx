@@ -1,6 +1,13 @@
+import { Metadata } from 'next'
 import { quoteForm, contacts } from '@/content/site'
 import { Mail, Phone, MapPin } from 'lucide-react'
 import CostCalculator from '@/components/CostCalculator'
+
+export const metadata: Metadata = {
+  title: 'Запросить КП — расчёт стоимости клининга',
+  description: 'Бесплатный расчёт стоимости клининга для вашего объекта. Калькулятор цен, шаблон запроса и контакты менеджера. Ответ в течение 24 часов.',
+  alternates: { canonical: '/quote' },
+}
 
 export default function QuotePage() {
   // Формируем ссылку mailto с шаблоном письма

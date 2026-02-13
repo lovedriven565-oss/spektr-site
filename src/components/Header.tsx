@@ -70,6 +70,21 @@ export default function Header() {
                             {s.name}
                           </Link>
                         ))}
+                        <div className="border-t border-slate-100 my-1" />
+                        <Link
+                          href="/specialization"
+                          className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition"
+                          onClick={() => setIsServicesOpen(false)}
+                        >
+                          Отраслевые решения
+                        </Link>
+                        <Link
+                          href="/documents"
+                          className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition"
+                          onClick={() => setIsServicesOpen(false)}
+                        >
+                          Документы для бизнеса
+                        </Link>
                       </div>
                     )}
                   </div>
@@ -148,6 +163,21 @@ export default function Header() {
                               {s.name}
                             </Link>
                           ))}
+                          <div className="border-t border-slate-100 my-1" />
+                          <Link
+                            href="/specialization"
+                            className="block py-2 text-sm text-slate-600 hover:text-indigo-600 transition"
+                            onClick={() => setIsMenuOpen(false)}
+                          >
+                            Отраслевые решения
+                          </Link>
+                          <Link
+                            href="/documents"
+                            className="block py-2 text-sm text-slate-600 hover:text-indigo-600 transition"
+                            onClick={() => setIsMenuOpen(false)}
+                          >
+                            Документы для бизнеса
+                          </Link>
                         </div>
                       )}
                     </div>

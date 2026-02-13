@@ -273,6 +273,8 @@ export const serviceLandings: ServiceLanding[] = [
     priceFrom: 'от 3.00 BYN/м²',
     prices: [
       { service: 'Мойка окон (сезонная)', unit: 'м²', price: 'от 3.00', note: 'С двух сторон' },
+      { service: 'Обычная створка (сезонная, квартиры)', unit: 'створка', price: 'от 10.00', note: 'С двух сторон' },
+      { service: 'Французская створка (сезонная, квартиры)', unit: 'створка', price: 'от 12.00', note: 'Окно/дверь пол-потолок' },
       { service: 'Мойка окон после строительства', unit: 'м²', price: 'от 6.00' },
       { service: 'Мойка витрин', unit: 'м²', price: 'от 3.50' },
       { service: 'Мойка вывесок и рекламы', unit: 'шт.', price: 'от 85' },

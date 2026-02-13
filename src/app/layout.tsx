@@ -17,7 +17,10 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://spektrclean.by'),
-  title: 'SPEKTR — Профессиональный клининг в Минске',
+  title: {
+    default: 'SPEKTR — Профессиональный клининг в Минске',
+    template: '%s | SPEKTR Cleaning',
+  },
   description: siteConfig.description,
   keywords: 'клининг Минск, уборка офисов, контрактный клининг, послестроительная уборка, генеральная уборка, клининг коммерческой недвижимости, SPEKTR',
   openGraph: {

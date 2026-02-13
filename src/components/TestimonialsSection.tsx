@@ -57,10 +57,13 @@ export default function TestimonialsSection() {
         </p>
 
         {/* Desktop: 3 cards */}
-        <div className="hidden md:grid grid-cols-3 gap-6">
+        <div className="hidden md:grid grid-cols-3 gap-6" aria-live="polite" aria-roledescription="carousel" role="region" aria-label="Отзывы клиентов">
           {getVisible().map((t, i) => (
             <div
-              key={`${t.name}-${i}`}
+              key={`${t.name}-${active}-${i}`}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`Отзыв ${active + i + 1} из ${testimonials.length}: ${t.name}`}
               className="relative bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-6 transition-all duration-500 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 hover:border-indigo-300/50"
             >
               <Quote className="absolute top-4 right-4 w-8 h-8 text-indigo-100" />
@@ -78,8 +81,8 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Mobile: single card with swipe */}
-        <div className="md:hidden">
-          <div className="relative bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-6">
+        <div className="md:hidden" aria-live="polite" aria-roledescription="carousel" role="region" aria-label="Отзывы клиентов">
+          <div role="group" aria-roledescription="slide" aria-label={`Отзыв ${active + 1} из ${testimonials.length}: ${testimonials[active].name}`} className="relative bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-6">
             <Quote className="absolute top-4 right-4 w-8 h-8 text-indigo-100" />
             <div className="flex items-center gap-3 mb-4">
               <Initials name={testimonials[active].name} />

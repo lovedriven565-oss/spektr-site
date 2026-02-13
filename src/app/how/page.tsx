@@ -1,5 +1,12 @@
+import { Metadata } from 'next'
 import { workProcess } from '@/content/site'
 import { FileText, ClipboardCheck, FileStack, CheckCircle } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Как мы работаем — процесс клининга SPEKTR',
+  description: 'Аудит объекта за 24 часа, технологическая карта, подбор химии под покрытия, фото-отчёты и чек-листы. Прозрачный процесс клининга от заявки до контроля.',
+  alternates: { canonical: '/how' },
+}
 
 export default function HowPage() {
   // Функция для получения иконки по названию

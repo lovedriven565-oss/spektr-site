@@ -1,6 +1,13 @@
+import { Metadata } from 'next'
 import { privateClient, contacts } from '@/content/site'
 import { Sparkles, Check, ArrowRight, Phone, Shield, Users, Leaf } from 'lucide-react'
 import Link from 'next/link'
+
+export const metadata: Metadata = {
+  title: 'Клининг для частных клиентов — премиальная уборка дома',
+  description: 'Генеральная уборка, послестроительная, химчистка мебели и мойка окон для частных клиентов в Минске. Эко-средства, постоянная бригада, от 200 BYN.',
+  alternates: { canonical: '/private' },
+}
 
 export default function PrivatePage() {
   return (

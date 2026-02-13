@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/documents',
     '/private',
     '/quote',
+    '/contacts',
     '/privacy',
     '/terms',
   ]

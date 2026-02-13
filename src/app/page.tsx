@@ -1,11 +1,10 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Shield, CalendarRange, ClipboardCheck, Home } from 'lucide-react'
+import { ArrowRight, Shield, CalendarRange, ClipboardCheck, Home, ShieldCheck, Server, Car } from 'lucide-react'
 import { hero, homeBlocks, specializations, portfolio, clients } from '@/content/site'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 import TestimonialsSection from '@/components/TestimonialsSection'
-import AnimatedCounter from '@/components/AnimatedCounter'
 import FloatingOrbs from '@/components/FloatingOrbs'
 
 export default function HomePage() {
@@ -35,27 +34,6 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* Animated stats */}
-            <div className="mt-12 grid grid-cols-3 gap-6 max-w-lg mx-auto">
-              <div className="text-center">
-                <p className="text-2xl md:text-3xl font-bold text-white">
-                  <AnimatedCounter target={150000} suffix="+" className="gradient-text" />
-                </p>
-                <p className="text-xs text-slate-400 mt-1">м² убрано</p>
-              </div>
-              <div className="text-center">
-                <p className="text-2xl md:text-3xl font-bold text-white">
-                  <AnimatedCounter target={7} suffix="+" className="gradient-text" />
-                </p>
-                <p className="text-xs text-slate-400 mt-1">лет опыта</p>
-              </div>
-              <div className="text-center">
-                <p className="text-2xl md:text-3xl font-bold text-white">
-                  <AnimatedCounter target={350} suffix="+" className="gradient-text" />
-                </p>
-                <p className="text-xs text-slate-400 mt-1">клиентов</p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -147,7 +125,9 @@ export default function HomePage() {
               <div className="group card">
                 <div className="mb-4 flex items-center">
                   <div className="icon-box mr-4 group-hover:scale-110">
-                    <span className="text-white text-xl font-bold">{spec.title.charAt(0)}</span>
+                    {spec.id === 'food' && <ShieldCheck className="w-6 h-6 text-white" />}
+                    {spec.id === 'server' && <Server className="w-6 h-6 text-white" />}
+                    {spec.id === 'parking' && <Car className="w-6 h-6 text-white" />}
                   </div>
                   <h3 className="text-xl font-semibold">{spec.title}</h3>
                 </div>

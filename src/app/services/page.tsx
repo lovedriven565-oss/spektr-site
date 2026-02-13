@@ -1,7 +1,14 @@
+import { Metadata } from 'next'
 import Link from 'next/link'
 import { services } from '@/content/site'
 import { serviceLandings } from '@/content/serviceLandings'
 import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, ShieldCheck, Car, Warehouse, Check, ArrowRight } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Услуги клининга в Минске — полный каталог SPEKTR',
+  description: 'Контрактная уборка, генеральная, послестроительная, мойка окон, химчистка мебели, промышленный клининг, высотные работы. Все услуги с ценами.',
+  alternates: { canonical: '/services' },
+}
 
 const slugMap: Record<string, string> = {
   'contract': 'uborka-ofisov-na-kontrakte',
