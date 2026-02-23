@@ -5,8 +5,8 @@ import { serviceLandings } from '@/content/serviceLandings'
 import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, ShieldCheck, Car, Warehouse, Check, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Услуги клининга в Минске — полный каталог SPEKTR',
-  description: 'Контрактная уборка, генеральная, послестроительная, мойка окон, химчистка мебели, промышленный клининг, высотные работы. Все услуги с ценами.',
+  title: 'Услуги клининга в Минске — SLA и проектные уборки | SPEKTR',
+  description: 'Контрактное обслуживание по SLA и разовые проектные уборки для бизнеса: генеральная, послестроительная и периодика. Специализации вынесены в отдельный раздел.',
   alternates: { canonical: '/services' },
 }
 
@@ -33,7 +33,7 @@ export default function ServicesPage() {
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Услуги клининга</h1>
             <p className="text-lg text-slate-300">
-              Полный спектр клининговых услуг для бизнеса: от контрактного обслуживания до специализированных решений
+              То, что приносит максимум пользы бизнесу: контрактное обслуживание и проектные уборки. Специализации вынесены отдельно.
             </p>
           </div>
         </div>

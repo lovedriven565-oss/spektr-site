@@ -4,7 +4,7 @@ import { ShieldCheck, Server, Car, TrendingUp } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Отраслевые решения — специализированный клининг',
-  description: 'Клининг пищевых производств (HACCP), серверных помещений (HEPA H14, антистатик), паркингов (Salt Reset, ГСМ). Протоколы и кейсы для каждой отрасли.',
+  description: 'Нишевые направления с повышенными требованиями: Food Industry Care, Server Room Care (пилот), Industrial Heavy. Работаем по аудиту и технологической карте.',
   alternates: { canonical: '/specialization' },
 }
 
@@ -15,7 +15,7 @@ export default function SpecializationPage() {
         return <ShieldCheck className="w-12 h-12 text-white" />;
       case 'server':
         return <Server className="w-12 h-12 text-white" />;
-      case 'parking':
+      case 'industrial':
         return <Car className="w-12 h-12 text-white" />;
       default:
         return <ShieldCheck className="w-12 h-12 text-white" />;
@@ -30,7 +30,7 @@ export default function SpecializationPage() {
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Отраслевые решения</h1>
             <p className="text-lg text-slate-300">
-              Специализированный клининг для объектов со строгими требованиями и особенностями эксплуатации
+              Нишевые направления с повышенными требованиями к безопасности, регламентам и контролю
             </p>
           </div>
         </div>
@@ -55,19 +55,20 @@ export default function SpecializationPage() {
                     <p className="text-lg mb-4">{spec.description}</p>
                     {spec.id === 'food' && (
                       <>
-                        <h3 className="text-xl font-semibold mb-3">HACCP-подход</h3>
+                        <h3 className="text-xl font-semibold mb-3">Food Industry Care</h3>
                         <ul className="space-y-2 mb-6">
-                          <li>Цветовая кодировка инвентаря для разных зон</li>
-                          <li>Сертифицированные моющие средства для пищевых производств</li>
-                          <li>Медицинские книжки у всего персонала (при необходимости)</li>
-                          <li>Соблюдение протоколов безопасности пищевого производства</li>
+                          <li>Санитарные разрывы и раздельные зоны</li>
+                          <li>Контроль перекрёстного загрязнения (цветовая кодировка инвентаря)</li>
+                          <li>Химия с пищевым допуском / по согласованию регламента</li>
+                          <li>Персонал — по требованиям заказчика (в т.ч. медкнижки, если требуется)</li>
+                          <li>Техкарта + чек-лист + фото-отчёт</li>
                         </ul>
                         <div className="bg-emerald-50 p-5 rounded-xl border border-emerald-200/50">
                           <div className="flex items-start gap-3">
                             <TrendingUp className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
                             <div>
-                              <p className="font-semibold text-slate-800 mb-1">Кейс: Пищевое производство, 1 800 м²</p>
-                              <p className="text-sm text-slate-600">Мойка и дезинфекция цеха за 1 технологическое окно (6 ч). 4 специалиста + HACCP-химия. Результат — успешное прохождение проверки без замечаний.</p>
+                              <p className="font-semibold text-slate-800 mb-1">Принцип работы</p>
+                              <p className="text-sm text-slate-600">Работаем строго по санитарным регламентам объекта и технологическим картам. Ответственность за HACCP-систему предприятия и внутренние процедуры остаётся у заказчика.</p>
                             </div>
                           </div>
                         </div>
@@ -76,44 +77,42 @@ export default function SpecializationPage() {
                     
                     {spec.id === 'server' && (
                       <>
-                        <h3 className="text-xl font-semibold mb-3">Протокол ПИЛОТ</h3>
-                        <p className="text-sm text-slate-500 mb-3">
-                          <strong>П</strong>одготовка — <strong>И</strong>нвентаризация — <strong>Л</strong>окализация — <strong>О</strong>чистка — <strong>Т</strong>естирование
-                        </p>
+                        <h3 className="text-xl font-semibold mb-3">Server Room Care (пилот)</h3>
                         <ul className="space-y-2 mb-6">
-                          <li><strong>Подготовка:</strong> согласование границ работ с IT-отделом</li>
-                          <li><strong>Инвентаризация:</strong> HEPA-фильтрация класса H14 (при необходимости), антистатический инвентарь</li>
-                          <li><strong>Локализация:</strong> зонирование — работаем только в согласованных зонах, без отключения стоек</li>
-                          <li><strong>Очистка:</strong> сухие методы для электронного оборудования, антистатические средства</li>
-                          <li><strong>Тестирование:</strong> замер уровня пыли после уборки, фото-отчёт</li>
+                          <li>Сухая чистка и HEPA-вакуумирование (H14 при необходимости)</li>
+                          <li>Антистатический подход (в т.ч. обработка пола по согласованию)</li>
+                          <li>Без влаги рядом с оборудованием (исключения — только по регламенту клиента)</li>
+                          <li>Инструктаж персонала для работы в IT-зонах</li>
+                          <li>Чек-лист + фото-отчёт</li>
                         </ul>
                         <div className="bg-blue-50 p-5 rounded-xl border border-blue-200/50">
                           <div className="flex items-start gap-3">
                             <TrendingUp className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
                             <div>
-                              <p className="font-semibold text-slate-800 mb-1">Кейс: Серверная дата-центра, 320 м²</p>
-                              <p className="text-sm text-slate-600">Обеспыливание 48 стоек и фальшпола за 2 ночные смены. Антистатическая обработка всех поверхностей. Уровень пыли снижен на 94% — подтверждено замерами.</p>
+                              <p className="font-semibold text-slate-800 mb-1">Границы работ</p>
+                              <p className="text-sm text-slate-600">Не выполняем вмешательство внутрь оборудования и любые операции, требующие отключения стоек/серверов.</p>
                             </div>
                           </div>
                         </div>
                       </>
                     )}
                     
-                    {spec.id === 'parking' && (
+                    {spec.id === 'industrial' && (
                       <>
-                        <h3 className="text-xl font-semibold mb-3">Комплексное обслуживание</h3>
+                        <h3 className="text-xl font-semibold mb-3">Industrial Heavy</h3>
                         <ul className="space-y-2 mb-6">
-                          <li>Райдерные машины для эффективной очистки больших площадей</li>
-                          <li>Salt Reset — удаление солевых отложений в зимний период</li>
-                          <li>Специализированные средства для удаления ГСМ</li>
-                          <li>Обеспыливание инженерных коммуникаций для снижения износа систем вентиляции</li>
+                          <li>Аудит загрязнений и зон риска</li>
+                          <li>Подбор методов под покрытие и тип загрязнений</li>
+                          <li>План работ и критерии приёмки</li>
+                          <li>Привлечение спецтехники/промальпа при необходимости</li>
+                          <li>Контроль качества и отчётность</li>
                         </ul>
                         <div className="bg-amber-50 p-5 rounded-xl border border-amber-200/50">
                           <div className="flex items-start gap-3">
                             <TrendingUp className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
                             <div>
-                              <p className="font-semibold text-slate-800 mb-1">Кейс: Подземный паркинг ТЦ, 4 500 м²</p>
-                              <p className="text-sm text-slate-600">Ночная мойка райдером + Salt Reset после зимнего сезона. 3 специалиста, 1 ночная смена. Удалены солевые отложения на 100% площади, обеспылены коммуникации — снижен износ вентиляции.</p>
+                              <p className="font-semibold text-slate-800 mb-1">Условия выполнения</p>
+                              <p className="text-sm text-slate-600">Если объект требует специальных допусков и режимов, работаем строго по требованиям заказчика и правилам ТБ.</p>
                             </div>
                           </div>
                         </div>

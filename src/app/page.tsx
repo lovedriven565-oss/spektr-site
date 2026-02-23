@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Shield, CalendarRange, ClipboardCheck, Home, ShieldCheck, Server, Car } from 'lucide-react'
+import { ArrowRight, Shield, CalendarRange, ClipboardCheck, Home, ShieldCheck, Server, Car, Building2, ShoppingBag } from 'lucide-react'
 import { hero, homeBlocks, specializations, portfolio, clients } from '@/content/site'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
@@ -55,9 +55,9 @@ export default function HomePage() {
               </div>
               <p className="text-slate-300 leading-relaxed">{homeBlocks.contract.description}</p>
               <div className="mt-5 flex gap-3">
-                <span className="text-xs bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full">SLA</span>
-                <span className="text-xs bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-full">Фото-отчёты</span>
-                <span className="text-xs bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full">24/7</span>
+                <span className="text-xs bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full">Контракт (SLA)</span>
+                <span className="text-xs bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-full">Разовые проекты</span>
+                <span className="text-xs bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full">Контроль качества</span>
               </div>
             </div>
             </AnimateOnScroll>
@@ -114,6 +114,58 @@ export default function HomePage() {
 
       <div className="section-divider" />
 
+      {/* B2B / B2C навигационный блок */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Чем мы можем помочь?</h2>
+            <p className="text-slate-500 max-w-2xl mx-auto">Выберите ваш профиль — мы покажем решения, которые подходят именно вам</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <AnimateOnScroll>
+              <Link href="/b2b" className="card group bg-gradient-to-br from-slate-900 to-slate-800 border-slate-700/50 hover:border-indigo-500/50 hover:shadow-indigo-500/20 flex flex-col h-full">
+                <div className="icon-box mb-4 group-hover:scale-110">
+                  <Building2 className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">Для бизнеса</h3>
+                <p className="text-sm text-slate-300 mb-4">Контрактная уборка, генеральные, профхимия оптом. Документы, SLA, фото-отчёты.</p>
+                <span className="mt-auto inline-flex items-center text-sm text-indigo-400 font-medium group-hover:text-indigo-300">
+                  Подробнее <ArrowRight className="w-4 h-4 ml-1" />
+                </span>
+              </Link>
+            </AnimateOnScroll>
+
+            <AnimateOnScroll delay={0.1}>
+              <Link href="/private" className="card group flex flex-col h-full hover:border-indigo-200">
+                <div className="icon-box mb-4 group-hover:scale-110">
+                  <Home className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">Для дома</h3>
+                <p className="text-sm text-slate-600 mb-4">Генеральная уборка квартир, мойка окон, химчистка мебели и ковров.</p>
+                <span className="mt-auto inline-flex items-center text-sm text-indigo-600 font-medium group-hover:text-indigo-800">
+                  Подробнее <ArrowRight className="w-4 h-4 ml-1" />
+                </span>
+              </Link>
+            </AnimateOnScroll>
+
+            <AnimateOnScroll delay={0.2}>
+              <Link href="/shop" className="card group flex flex-col h-full bg-gradient-to-r from-indigo-600 to-cyan-500 border-transparent hover:shadow-indigo-500/30">
+                <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <ShoppingBag className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">Магазин средств</h3>
+                <p className="text-sm text-white/80 mb-4">Профессиональная химия и инвентарь. Скоро откроется!</p>
+                <span className="mt-auto inline-flex items-center text-sm text-white font-medium">
+                  Узнать больше <ArrowRight className="w-4 h-4 ml-1" />
+                </span>
+              </Link>
+            </AnimateOnScroll>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
       {/* Блок "Специализации" */}
       <section className="py-16 md:py-20 bg-slate-50/50">
         <div className="container-custom">
@@ -127,7 +179,7 @@ export default function HomePage() {
                   <div className="icon-box mr-4 group-hover:scale-110">
                     {spec.id === 'food' && <ShieldCheck className="w-6 h-6 text-white" />}
                     {spec.id === 'server' && <Server className="w-6 h-6 text-white" />}
-                    {spec.id === 'parking' && <Car className="w-6 h-6 text-white" />}
+                    {spec.id === 'industrial' && <Car className="w-6 h-6 text-white" />}
                   </div>
                   <h3 className="text-xl font-semibold">{spec.title}</h3>
                 </div>

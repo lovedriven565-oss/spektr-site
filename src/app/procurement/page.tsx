@@ -24,9 +24,9 @@ export default function ProcurementPage() {
       <section className="hero-gradient py-16 md:py-24">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Тендерный кит</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Документация для закупок</h1>
             <p className="text-lg text-slate-300">
-              Информационные материалы для подготовки тендерной документации
+              Пакет документов для тендерных комитетов и закупок. По запросу предоставляем актуальные версии и дополнительные сведения по объекту.
             </p>
           </div>
         </div>

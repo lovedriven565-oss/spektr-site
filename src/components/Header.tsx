@@ -6,6 +6,7 @@ import { Menu, X, ChevronDown, Phone } from 'lucide-react'
 import { contacts, navigation } from '@/content/site'
 import { serviceLandings } from '@/content/serviceLandings'
 import CallbackModal from '@/components/CallbackModal'
+// import CartBadge from '@/components/CartBadge' // магазин временно отключён
 
 const serviceDropdown = serviceLandings.map(s => ({
   name: s.h1.replace(' в Минске и Минской области', ''),
@@ -40,10 +41,11 @@ export default function Header() {
 
           {/* Навигация - Десктоп */}
           <nav className="hidden lg:flex items-center space-x-6">
-            {navigation.map((item) => {
-              if (item.path === '/services') {
+            {navigation.map((item: any) => {
+              const href = item.path || item.href || '/'
+              if (item.path === '/services' || item.href === '/services') {
                 return (
-                  <div key={item.path} className="relative" ref={dropdownRef}>
+                  <div key={href} className="relative" ref={dropdownRef}>
                     <button
                       onClick={() => setIsServicesOpen(!isServicesOpen)}
                       className="flex items-center text-slate-700 hover:text-primary transition duration-300"
@@ -92,8 +94,8 @@ export default function Header() {
               }
               return (
                 <Link
-                  key={item.path}
-                  href={item.path}
+                  key={href}
+                  href={href}
                   className="text-slate-700 hover:text-primary transition duration-300"
                 >
                   {item.name}
@@ -119,12 +121,14 @@ export default function Header() {
           </div>
 
           {/* Мобильное меню кнопка */}
-          <button 
-            className="lg:hidden p-2 text-slate-800"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="lg:hidden flex items-center gap-2">
+            <button 
+              className="p-2 text-slate-800"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -133,10 +137,11 @@ export default function Header() {
         <div className="lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/60 max-h-[80vh] overflow-y-auto">
           <div className="container-custom mx-auto py-4">
             <nav className="flex flex-col space-y-2">
-              {navigation.map((item) => {
-                if (item.path === '/services') {
+              {navigation.map((item: any) => {
+                const href = item.path || item.href || '/'
+                if (item.path === '/services' || item.href === '/services') {
                   return (
-                    <div key={item.path}>
+                    <div key={href}>
                       <button
                         onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
                         className="flex items-center justify-between w-full text-slate-700 hover:text-primary py-2 transition"
@@ -185,8 +190,8 @@ export default function Header() {
                 }
                 return (
                   <Link
-                    key={item.path}
-                    href={item.path}
+                    key={href}
+                    href={href}
                     className="text-slate-700 hover:text-primary py-2 transition duration-300"
                     onClick={() => setIsMenuOpen(false)}
                   >

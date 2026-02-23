@@ -18,13 +18,13 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://spektrclean.by'),
   title: {
-    default: 'SPEKTR — Профессиональный клининг в Минске',
+    default: 'SPEKTR — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
     template: '%s | SPEKTR Cleaning',
   },
   description: siteConfig.description,
   keywords: 'клининг Минск, уборка офисов, контрактный клининг, послестроительная уборка, генеральная уборка, клининг коммерческой недвижимости, SPEKTR',
   openGraph: {
-    title: 'SPEKTR — Профессиональный клининг в Минске',
+    title: 'SPEKTR — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
     description: siteConfig.description,
     type: 'website',
     locale: 'ru_BY',
@@ -64,14 +64,15 @@ export default function RootLayout({
               priceRange: 'от 1.10 BYN/м²',
               openingHours: 'Mo-Su 00:00-24:00',
               serviceType: [
-                'Контрактная уборка офисов',
+                'Контрактное обслуживание (SLA)',
                 'Генеральная уборка',
                 'Послестроительная уборка',
                 'Мойка окон и витрин',
                 'Механизированная уборка полов',
-                'Уборка складов и паркингов',
-                'Мойка магазинов',
-                'Чистка бассейнов',
+                'Химчистка мебели и ковролина',
+                'Food Industry Care',
+                'Server Room Care (пилот)',
+                'Industrial Heavy',
               ],
             }),
           }}

@@ -27,7 +27,9 @@ export default function Footer() {
           <div>
             <h3 className="text-xl font-semibold mb-4 text-white">SPEKTR</h3>
             <p className="text-slate-300 mb-4">
-              Профессиональный клининг коммерческой недвижимости с ответственностью и контролем качества.
+              SPEKTR — экосистема профессионального клининга и единая точка ответственности для клиента.
+              Мы проектируем технологическую карту, обеспечиваем химию и оборудование и управляем
+              верифицированными мобильными командами по строгому SLA.
             </p>
             <div className="flex items-center text-slate-300 mb-2">
               <Phone size={18} className="mr-2" />
@@ -86,6 +88,11 @@ export default function Footer() {
               <li>
                 <Link href="/how" className="text-slate-300 hover:text-white transition">
                   Как мы работаем
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="text-slate-300 hover:text-white transition">
+                  Блог
                 </Link>
               </li>
               <li>

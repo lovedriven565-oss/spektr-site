@@ -31,9 +31,9 @@ export default function HowPage() {
       <section className="hero-gradient py-16 md:py-24">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Как мы работаем</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">{workProcess.title}</h1>
             <p className="text-lg text-slate-300">
-              Наш процесс организации клининга объектов построен на аудите, технологических картах и фото-контроле
+              {workProcess.intro}
             </p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function HowPage() {
       <section className="py-16 md:py-20 bg-white">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Преимущества нашего подхода</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Наша модель: Service Operator</h2>
             
             <div className="space-y-6">
               <div className="flex gap-4">
@@ -107,8 +107,8 @@ export default function HowPage() {
                   <CheckCircle className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold mb-2">Управляемое качество</h3>
-                  <p className="text-slate-600">Каждый объект имеет свою технологическую карту с четкими критериями приемки работ</p>
+                  <h3 className="text-xl font-semibold mb-2">Единая точка ответственности</h3>
+                  <p className="text-slate-600">SPEKTR — экосистема профессионального клининга: мы не просто предоставляем исполнителей, а полностью управляем результатом на объекте по SLA.</p>
                 </div>
               </div>
               
@@ -117,8 +117,8 @@ export default function HowPage() {
                   <CheckCircle className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold mb-2">Фото-отчетность</h3>
-                  <p className="text-slate-600">Регулярные фото-отчеты и чек-листы позволяют контролировать качество без вашего присутствия</p>
+                  <h3 className="text-xl font-semibold mb-2">Технологическая архитектура сервиса</h3>
+                  <p className="text-slate-600">Мы проектируем технологическую карту, подбираем химию и оборудование под покрытие и управляем выделенными мобильными командами под задачи вашего объекта.</p>
                 </div>
               </div>
               
@@ -127,8 +127,8 @@ export default function HowPage() {
                   <CheckCircle className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold mb-2">Снижение рисков</h3>
-                  <p className="text-slate-600">Тестирование химии на покрытиях и подбор методов уборки исключают риск порчи имущества</p>
+                  <h3 className="text-xl font-semibold mb-2">Масштаб с качеством boutique-сервиса</h3>
+                  <p className="text-slate-600">Благодаря CRM, цифровым чек-листам и фото-отчётам в реальном времени мы масштабируемся на объекты любого размера, сохраняя премиальный контроль качества.</p>
                 </div>
               </div>
             </div>
