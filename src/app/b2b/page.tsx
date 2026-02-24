@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 
 const advantages = [
   { icon: ShieldCheck, title: 'Материальная ответственность', desc: 'Компенсация ущерба по договору.' },
-  { icon: FileText, title: 'Полный документооборот', desc: 'Акты, счета, счёт-фактуры, ЭСЧФ. Работаем с НДС.' },
+  { icon: FileText, title: 'Полный документооборот', desc: 'Договор, акты выполненных работ. Работаем без НДС.' },
   { icon: BarChart3, title: 'Фото-отчёты и KPI', desc: 'Контроль качества через чек-листы, фото и ежемесячные отчёты.' },
   { icon: Users, title: 'Выделенная бригада', desc: 'Закреплённый персонал, знающий ваш объект. Замена за 2 часа.' },
-  { icon: Package, title: 'Профессиональная химия', desc: 'Поставка средств Kärcher, Prosept, Grass по оптовым ценам.' },
-  { icon: Truck, title: 'Доставка по Минску', desc: 'Доставка химии и инвентаря на объект в течение 1-2 рабочих дней.' },
+  { icon: Package, title: 'Профессиональная химия', desc: 'Используем сертифицированные средства Kärcher, Prosept, Grass.' },
+  { icon: Check, title: 'Гибкий график', desc: 'Подстраиваемся под ваш режим работы: утро, вечер, ночь.' },
 ]
 
 const topServices = serviceLandings.slice(0, 6)
@@ -32,10 +32,10 @@ export default function B2BPage() {
           <div className="max-w-3xl mx-auto text-center">
             <span className="inline-block text-sm font-semibold text-cyan-400 uppercase tracking-wider mb-4">Для бизнеса</span>
             <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">
-              Клининг и профхимия для вашего объекта
+              Клининг для вашего объекта
             </h1>
             <p className="text-lg text-slate-300 mb-8">
-              Контрактное обслуживание, генеральные уборки, поставка профессиональных средств.
+              Контрактное обслуживание, генеральные уборки, профессиональная химия.
               Аудит объекта за 24 часа — бесплатно.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -131,10 +131,8 @@ export default function B2BPage() {
               {[
                 'Договор на оказание клининговых услуг',
                 'Акты выполненных работ (ежемесячно)',
-                'Счета и счёт-фактуры, ЭСЧФ',
                 'Сертификаты на используемые средства',
                 'Инструкции по охране труда персонала',
-                'Страховой полис гражданской ответственности',
               ].map((doc, i) => (
                 <div key={i} className="flex items-center gap-3 bg-white rounded-xl p-4 border border-slate-200/60">
                   <Check className="w-5 h-5 text-green-500 flex-shrink-0" />

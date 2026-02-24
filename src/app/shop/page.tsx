@@ -5,7 +5,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
   title: 'Магазин профессиональных средств — скоро открытие | SPEKTR',
-  description: 'Магазин профессиональной химии и инвентаря для клининга скоро откроется. Kärcher, Prosept, Grass, Vermop — доставка по Минску.',
+  description: 'Магазин профессиональной химии и инвентаря для клининга скоро откроется. Kärcher, Prosept, Grass, Vermop.',
   alternates: { canonical: '/shop' },
 }
 
