@@ -48,7 +48,7 @@ export default function BlogIndexPage() {
                   <div className="flex items-center gap-4 text-sm text-slate-500 mb-4">
                     <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('ru-RU')}</time>
                     <span>•</span>
-                    <span>{post.readingTime}</span>
+                    <span>{post.readTime}</span>
                   </div>
                   <h2 className="text-2xl font-bold mb-3 text-slate-900 group-hover:text-indigo-600 transition-colors">
                     <Link href={`/blog/${post.slug}`} className="focus:outline-none">

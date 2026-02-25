@@ -60,7 +60,7 @@ export default function BlogPostPage({ params }: Props) {
             <div className="flex items-center justify-center gap-4 text-sm text-slate-500 mb-6">
               <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('ru-RU')}</time>
               <span>•</span>
-              <span>{post.readingTime}</span>
+              <span>{post.readTime}</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text text-left md:text-center leading-tight">
               {post.title}
