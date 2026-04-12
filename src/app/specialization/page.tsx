@@ -1,125 +1,160 @@
-import { Metadata } from 'next'
-import { specializations } from '@/content/site'
-import { ShieldCheck, Server, Car, TrendingUp } from 'lucide-react'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ArrowRight, CheckCircle } from 'lucide-react'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import AnimateOnScroll from '@/components/AnimateOnScroll'
 
 export const metadata: Metadata = {
-  title: 'Отраслевые решения — специализированный клининг',
-  description: 'Нишевые направления с повышенными требованиями: Food Industry Care, Server Room Care (пилот), Industrial Heavy. Работаем по аудиту и технологической карте.',
-  alternates: { canonical: '/specialization' },
+  title: 'Отраслевые решения — специализированный клининг для бизнеса | SPEKTR',
+  description: 'Клининг для пищевых производств, серверных комнат и промышленных объектов в Беларуси. Сертифицированные методики, специальная химия, соблюдение отраслевых требований.',
+  alternates: { canonical: 'https://spektrclean.by/specialization' },
+  openGraph: {
+    title: 'Отраслевые решения SPEKTR — специализированный клининг',
+    description: 'Food Industry Care, Server Room Care, Industrial Heavy — клининг по отраслевым стандартам.',
+    type: 'website',
+    locale: 'ru_BY',
+  },
 }
 
-export default function SpecializationPage() {
-  const getIconComponent = (id: string) => {
-    switch (id) {
-      case 'food':
-        return <ShieldCheck className="w-12 h-12 text-white" />;
-      case 'server':
-        return <Server className="w-12 h-12 text-white" />;
-      case 'industrial':
-        return <Car className="w-12 h-12 text-white" />;
-      default:
-        return <ShieldCheck className="w-12 h-12 text-white" />;
-    }
-  };
+const specDetails = [
+  {
+    id: 'food',
+    title: 'Food Industry Care',
+    badge: 'Пищевая промышленность',
+    forWho: 'Кондитерские цеха, молочные заводы, мясопереработка, пекарни, кафе и рестораны Минска',
+    description: 'Производственные зоны, линии, холодильные камеры. Контроль перекрёстного загрязнения, раздельный инвентарь, техкарта и отчёт.',
+    features: [
+      'Химия с пищевым допуском и паспортами безопасности',
+      'Цветовая кодировка инвентаря по зонам',
+      'Работа по HACCP-протоколу',
+      'Акты дезинфекции для проверяющих органов',
+      'Персонал с допуском к работе на пищевых объектах',
+    ],
+    gradient: 'from-green-600 to-emerald-500',
+    serviceSlug: 'klining-pischevogo-proizvodstva',
+    emoji: '🍽️',
+  },
+  {
+    id: 'server',
+    title: 'Server Room Care',
+    badge: 'ИТ-инфраструктура (пилот)',
+    forWho: 'ЦОД, серверные комнаты, ИТ-помещения офисов и банков Минска',
+    description: 'Обеспыливание IT-помещений: сухая чистка, HEPA (H14 при необходимости), антистатический подход. По регламенту клиента.',
+    features: [
+      'Антистатическое оборудование и средства',
+      'HEPA-фильтрация до H14 при необходимости',
+      'Работа без прерывания работы оборудования',
+      'Документирование по протоколу клиента',
+      'Персонал с NDA и допуском на объект',
+    ],
+    gradient: 'from-indigo-600 to-blue-500',
+    serviceSlug: null,
+    emoji: '🖥️',
+  },
+  {
+    id: 'industrial',
+    title: 'Industrial Heavy',
+    badge: 'Промышленные объекты',
+    forWho: 'Склады, логистические центры, производственные цеха, ангары в Минске и Беларуси',
+    description: 'Склады, логистика, производство. Комплексный аудит загрязнений. Спецтехника/промальп — при необходимости и с допусками.',
+    features: [
+      'Комплексный аудит загрязнений перед стартом',
+      'Промышленное оборудование и спецхимия',
+      'Промышленный альпинизм для высотных зон',
+      'Мойка полов поломоечными машинами',
+      'Работа в ночные смены и технологические окна',
+    ],
+    gradient: 'from-slate-700 to-slate-500',
+    serviceSlug: 'promyshlennyj-klining',
+    emoji: '🏭',
+  },
+]
 
+export default function SpecializationPage() {
   return (
     <div className="bg-white">
-      {/* Заголовок */}
+      <Breadcrumbs items={[{ label: 'Отраслевые решения' }]} />
+
       <section className="hero-gradient py-16 md:py-24">
+        <div className="container-custom text-center max-w-3xl mx-auto">
+          <p className="text-indigo-300 text-sm font-medium uppercase tracking-widest mb-4">Специализации</p>
+          <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">
+            Отраслевые решения SPEKTR
+          </h1>
+          <p className="text-lg text-slate-300 mb-8">
+            Узкоспециализированный клининг для объектов с особыми требованиями: пищевые производства, серверные комнаты, промышленные цеха. Методики разработаны под конкретные отраслевые стандарты.
+          </p>
+          <Link href="/quote" className="btn btn-primary">
+            Запросить консультацию
+          </Link>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      <section className="py-16 md:py-20">
         <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Отраслевые решения</h1>
-            <p className="text-lg text-slate-300">
-              Нишевые направления с повышенными требованиями к безопасности, регламентам и контролю
-            </p>
+          <div className="space-y-16 max-w-5xl mx-auto">
+            {specDetails.map((spec, i) => (
+              <AnimateOnScroll key={spec.id} delay={0.1}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                  <div>
+                    <span className="inline-block mb-3 text-xs font-semibold text-indigo-500 uppercase tracking-widest border border-indigo-200 rounded-full px-3 py-1">
+                      {spec.badge}
+                    </span>
+                    <h2 className="text-2xl md:text-3xl font-bold mb-4 text-slate-900">{spec.title}</h2>
+                    <p className="text-slate-600 mb-6">{spec.description}</p>
+                    <ul className="space-y-2 mb-6">
+                      {spec.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2 text-sm text-slate-700">
+                          <CheckCircle className="w-4 h-4 text-indigo-500 flex-shrink-0 mt-0.5" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex gap-3">
+                      <Link href="/quote" className="btn btn-primary text-sm">
+                        Запросить КП <ArrowRight className="ml-1.5 w-4 h-4" />
+                      </Link>
+                      {spec.serviceSlug && (
+                        <Link href={`/services/${spec.serviceSlug}`} className="btn btn-outline text-sm">
+                          Подробнее
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                  <div className={`rounded-2xl bg-gradient-to-br ${spec.gradient} p-8 text-white`}>
+                    <div className="text-4xl mb-4">{spec.emoji}</div>
+                    <p className="text-lg font-semibold mb-2">{spec.title}</p>
+                    <p className="text-white/80 text-sm mb-4">{spec.description}</p>
+                    <div className="border-t border-white/20 pt-4">
+                      <p className="text-xs text-white/60 uppercase tracking-wider mb-2">Для кого</p>
+                      <p className="text-sm text-white/90">{spec.forWho}</p>
+                    </div>
+                  </div>
+                </div>
+                {i < specDetails.length - 1 && <div className="border-b border-slate-100 mt-16" />}
+              </AnimateOnScroll>
+            ))}
           </div>
         </div>
       </section>
 
       <div className="section-divider" />
 
-      {/* Детальное описание специализаций */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="space-y-16">
-            {specializations.map((spec) => (
-              <div key={spec.id} className="flex flex-col md:flex-row md:items-start gap-8">
-                <div className="flex-shrink-0">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
-                    {getIconComponent(spec.id)}
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <h2 className="text-2xl font-bold mb-4">{spec.title}</h2>
-                  <div className="prose prose-slate max-w-none">
-                    <p className="text-lg mb-4">{spec.description}</p>
-                    {spec.id === 'food' && (
-                      <>
-                        <h3 className="text-xl font-semibold mb-3">Food Industry Care</h3>
-                        <ul className="space-y-2 mb-6">
-                          <li>Санитарные разрывы и раздельные зоны</li>
-                          <li>Контроль перекрёстного загрязнения (цветовая кодировка инвентаря)</li>
-                          <li>Химия с пищевым допуском / по согласованию регламента</li>
-                          <li>Персонал — по требованиям заказчика (в т.ч. медкнижки, если требуется)</li>
-                          <li>Техкарта + чек-лист + фото-отчёт</li>
-                        </ul>
-                        <div className="bg-emerald-50 p-5 rounded-xl border border-emerald-200/50">
-                          <div className="flex items-start gap-3">
-                            <TrendingUp className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
-                            <div>
-                              <p className="font-semibold text-slate-800 mb-1">Принцип работы</p>
-                              <p className="text-sm text-slate-600">Работаем строго по санитарным регламентам объекта и технологическим картам. Ответственность за HACCP-систему предприятия и внутренние процедуры остаётся у заказчика.</p>
-                            </div>
-                          </div>
-                        </div>
-                      </>
-                    )}
-                    
-                    {spec.id === 'server' && (
-                      <>
-                        <h3 className="text-xl font-semibold mb-3">Server Room Care (пилот)</h3>
-                        <ul className="space-y-2 mb-6">
-                          <li>Сухая чистка и HEPA-вакуумирование (H14 при необходимости)</li>
-                          <li>Антистатический подход (в т.ч. обработка пола по согласованию)</li>
-                          <li>Без влаги рядом с оборудованием (исключения — только по регламенту клиента)</li>
-                          <li>Инструктаж персонала для работы в IT-зонах</li>
-                          <li>Чек-лист + фото-отчёт</li>
-                        </ul>
-                        <div className="bg-blue-50 p-5 rounded-xl border border-blue-200/50">
-                          <div className="flex items-start gap-3">
-                            <TrendingUp className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                            <div>
-                              <p className="font-semibold text-slate-800 mb-1">Границы работ</p>
-                              <p className="text-sm text-slate-600">Не выполняем вмешательство внутрь оборудования и любые операции, требующие отключения стоек/серверов.</p>
-                            </div>
-                          </div>
-                        </div>
-                      </>
-                    )}
-                    
-                    {spec.id === 'industrial' && (
-                      <>
-                        <h3 className="text-xl font-semibold mb-3">Industrial Heavy</h3>
-                        <ul className="space-y-2 mb-6">
-                          <li>Аудит загрязнений и зон риска</li>
-                          <li>Подбор методов под покрытие и тип загрязнений</li>
-                          <li>План работ и критерии приёмки</li>
-                          <li>Привлечение спецтехники/промальпа при необходимости</li>
-                          <li>Контроль качества и отчётность</li>
-                        </ul>
-                        <div className="bg-amber-50 p-5 rounded-xl border border-amber-200/50">
-                          <div className="flex items-start gap-3">
-                            <TrendingUp className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                            <div>
-                              <p className="font-semibold text-slate-800 mb-1">Условия выполнения</p>
-                              <p className="text-sm text-slate-600">Если объект требует специальных допусков и режимов, работаем строго по требованиям заказчика и правилам ТБ.</p>
-                            </div>
-                          </div>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
+      <section className="py-16 md:py-20 bg-slate-50/50">
+        <div className="container-custom max-w-4xl mx-auto text-center">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">Почему отраслевой клининг — не то же самое, что обычный</h2>
+          <p className="text-slate-500 mb-10 max-w-2xl mx-auto">Стандартная уборка не удовлетворяет требованиям регуляторов и не устраняет отраслевые риски</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            {[
+              { title: 'Специализированная химия', text: 'Отдельные составы для пищевых поверхностей, антистатические для электроники, промышленные деграссеры для оборудования. Паспорта безопасности и сертификаты в комплекте.' },
+              { title: 'Обученный персонал', text: 'Каждая специализация требует отдельного обучения: HACCP для пищевого производства, ESD-методики для серверных, работа в СИЗОД для промышленных объектов.' },
+              { title: 'Регуляторная документация', text: 'Карты HACCP, акты дезинфекции, журналы уборки, допуски персонала — всё, что требует СЭС, Госстандарт или внутренние регламенты клиента.' },
+            ].map((item) => (
+              <div key={item.title} className="card">
+                <h3 className="font-semibold text-slate-900 mb-2">{item.title}</h3>
+                <p className="text-sm text-slate-600">{item.text}</p>
               </div>
             ))}
           </div>
@@ -128,21 +163,17 @@ export default function SpecializationPage() {
 
       <div className="section-divider" />
 
-      {/* CTA */}
-      <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
-        <div className="container-custom relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Нужна консультация специалиста?</h2>
-            <p className="text-lg text-white/80 mb-8">
-              Наши эксперты помогут подобрать оптимальное решение для вашей отрасли
-            </p>
-            <a 
-              href="/quote" 
-              className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10"
-            >
-              Запросить аудит объекта
-            </a>
+      <section className="py-14 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">
+        <div className="container-custom text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold mb-4 text-white">Нужна специализированная уборка?</h2>
+          <p className="text-white/80 mb-8">Опишите ваш объект — подготовим техническое решение с учётом отраслевых требований.</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
+              Получить консультацию <ArrowRight className="ml-2 w-4 h-4" />
+            </Link>
+            <Link href="/services" className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20">
+              Все услуги
+            </Link>
           </div>
         </div>
       </section>

@@ -1,149 +1,134 @@
-import { Metadata } from 'next'
-import { quoteForm, contacts } from '@/content/site'
-import { Mail, Phone, MapPin } from 'lucide-react'
-import CostCalculator from '@/components/CostCalculator'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Phone, Mail, MessageCircle, CheckCircle } from 'lucide-react'
+import { contacts, quoteForm, siteConfig } from '@/content/site'
+import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Запросить КП — расчёт стоимости клининга',
-  description: 'Бесплатный расчёт стоимости клининга для вашего объекта. Калькулятор цен, шаблон запроса и контакты менеджера. Ответ в течение 24 часов.',
-  alternates: { canonical: '/quote' },
+  title: 'Запросить расчёт стоимости клининга — SPEKTR',
+  description: 'Запросите бесплатный расчёт стоимости клининга в Минске. Аудит объекта за 24 ч, коммерческое предложение — бесплатно. Звоните: +375 29 186-98-88.',
+  alternates: { canonical: 'https://spektrclean.by/quote' },
+  openGraph: {
+    title: 'Запросить расчёт клининга — SPEKTR',
+    description: 'Бесплатный аудит объекта за 24 часа и точный расчёт стоимости.',
+    type: 'website',
+    locale: 'ru_BY',
+  },
 }
 
 export default function QuotePage() {
-  // Формируем ссылку mailto с шаблоном письма
-  const mailtoLink = `mailto:${contacts.email}?subject=${encodeURIComponent(quoteForm.emailSubject)}&body=${encodeURIComponent(quoteForm.emailBody)}`
+  const mailHref = `mailto:${contacts.email}?subject=${encodeURIComponent(quoteForm.emailSubject)}&body=${encodeURIComponent(quoteForm.emailBody)}`
 
   return (
     <div className="bg-white">
-      {/* Заголовок */}
+      <Breadcrumbs items={[{ label: 'Запросить расчёт' }]} />
+
       <section className="hero-gradient py-16 md:py-24">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">{quoteForm.title}</h1>
-            <p className="text-lg text-slate-300">
-              Оставьте заявку на расчет стоимости клининговых услуг. 
-              Наш менеджер свяжется с вами в течение 24 часов.
-            </p>
-          </div>
+        <div className="container-custom text-center max-w-3xl mx-auto">
+          <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">
+            Запросить расчёт стоимости
+          </h1>
+          <p className="text-lg text-slate-300 mb-4">
+            Бесплатный аудит объекта — менеджер выедет в течение 24 часов, оценит объём работ и подготовит точное коммерческое предложение.
+          </p>
         </div>
       </section>
 
       <div className="section-divider" />
 
-      {/* Калькулятор */}
       <section className="py-16 md:py-20">
         <div className="container-custom">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* Левая колонка - калькулятор */}
-              <CostCalculator />
-              
-              {/* Правая колонка - контакты и email */}
-              <div className="space-y-8">
-              <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-8 shadow-lg shadow-indigo-500/5">
-                <h2 className="text-2xl font-bold mb-4">Отправить запрос по email</h2>
-                <p className="text-slate-600 mb-6">
-                  Отправьте письмо с шаблоном запроса — заполните данные объекта для точного расчёта.
-                </p>
-                <a 
-                  href={mailtoLink}
-                  className="btn btn-primary w-full flex items-center justify-center"
-                >
-                  <Mail className="mr-2 h-5 w-5" /> 
-                  Отправить запрос
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900 mb-6">Как связаться</h2>
+              <div className="space-y-4">
+                <a href={`tel:${contacts.phone.replace(/\s|-/g, '')}`}
+                  className="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
+                  <div className="icon-box flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <Phone className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-500 mb-0.5">Позвонить</p>
+                    <p className="font-semibold text-slate-900 group-hover:text-indigo-600 transition">{contacts.phone}</p>
+                    <p className="text-xs text-slate-400">Пн–Вс, круглосуточно</p>
+                  </div>
+                </a>
+
+                <a href={siteConfig.telegram} target="_blank" rel="noopener noreferrer"
+                  className="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
+                  <div className="icon-box flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <MessageCircle className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-500 mb-0.5">Telegram</p>
+                    <p className="font-semibold text-slate-900 group-hover:text-indigo-600 transition">@spektr_clean</p>
+                    <p className="text-xs text-slate-400">Быстрый ответ в мессенджере</p>
+                  </div>
+                </a>
+
+                <a href={mailHref}
+                  className="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
+                  <div className="icon-box flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <Mail className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-500 mb-0.5">Написать на email</p>
+                    <p className="font-semibold text-slate-900 group-hover:text-indigo-600 transition">{contacts.email}</p>
+                    <p className="text-xs text-slate-400">Письмо с заполненным шаблоном</p>
+                  </div>
                 </a>
               </div>
 
-              <div>
-                <h3 className="text-xl font-bold mb-6">{quoteForm.contactsTitle}</h3>
-                
-                <div className="space-y-6">
-                  <div className="flex items-start">
-                    <div className="icon-box rounded-full mr-4">
-                      <Phone className="h-5 w-5 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-lg">Телефон</h3>
-                      <a href={`tel:${contacts.phone}`} className="text-slate-700 hover:text-indigo-600 transition">
-                        {contacts.phone}
-                      </a>
-                      <p className="text-sm text-slate-500 mt-1">
-                        Пн-Пт, 9:00 - 18:00
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start">
-                    <div className="icon-box rounded-full mr-4">
-                      <Mail className="h-5 w-5 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-lg">Email</h3>
-                      <a href={`mailto:${contacts.email}`} className="text-slate-700 hover:text-indigo-600 transition">
-                        {contacts.email}
-                      </a>
-                      <p className="text-sm text-slate-500 mt-1">
-                        Ответ в течение 24 часов
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start">
-                    <div className="icon-box rounded-full mr-4">
-                      <MapPin className="h-5 w-5 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-lg">Локация</h3>
-                      <p className="text-slate-700">{contacts.location}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <div className="mt-8 p-5 rounded-2xl bg-indigo-50 border border-indigo-100">
+                <p className="font-semibold text-indigo-900 mb-3">Что нужно сообщить:</p>
+                <ul className="space-y-2">
+                  {['Тип и адрес объекта', 'Площадь (м²)', 'Нужная услуга', 'Удобный график', 'Контактный телефон'].map(item => (
+                    <li key={item} className="flex items-center gap-2 text-sm text-indigo-800">
+                      <CheckCircle className="w-4 h-4 text-indigo-500 flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <div className="section-divider" />
-
-      {/* FAQ */}
-      <section className="py-16 md:py-20 bg-slate-50/50">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center">Часто задаваемые вопросы</h2>
-            
-            <div className="space-y-6">
-              <div className="card">
-                <h3 className="text-xl font-semibold mb-2">Как формируется стоимость?</h3>
-                <p className="text-slate-700">
-                  Стоимость услуг зависит от площади, типа помещения, состояния объекта и требуемой периодичности.
-                  Для точного расчета необходим аудит объекта, который мы проводим бесплатно.
-                </p>
-              </div>
-              
-              <div className="card">
-                <h3 className="text-xl font-semibold mb-2">Какое оборудование вы используете?</h3>
-                <p className="text-slate-700">
-                  Мы используем профессиональное оборудование ведущих брендов и химические средства, 
-                  подобранные индивидуально под тип поверхностей на вашем объекте.
-                </p>
-              </div>
-              
-              <div className="card">
-                <h3 className="text-xl font-semibold mb-2">Возможна ли уборка в нерабочее время?</h3>
-                <p className="text-slate-700">
-                  Да, мы можем организовать клининг в нерабочие часы, включая выходные и праздничные дни.
-                  Ночные работы рассчитываются с коэффициентом 1.5.
-                </p>
-              </div>
-              
-              <div className="card">
-                <h3 className="text-xl font-semibold mb-2">Какие гарантии вы предоставляете?</h3>
-                <p className="text-slate-700">
-                  Мы несём материальную ответственность согласно договору. Все риски минимизируются 
-                  благодаря тестированию химических средств, профессиональному персоналу и системе контроля качества.
-                </p>
+            <div className="bg-slate-50/50 rounded-3xl p-8 border border-slate-200/60">
+              <h2 className="text-2xl font-bold text-slate-900 mb-2">{quoteForm.title}</h2>
+              <p className="text-slate-500 text-sm mb-6">Заполните форму — ответим в течение часа в рабочее время.</p>
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">Имя</label>
+                    <input type="text" placeholder="Иван" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">Телефон</label>
+                    <input type="tel" placeholder="+375 29..." className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Тип объекта</label>
+                  <input type="text" placeholder="Офис, склад, квартира..." className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">Площадь (м²)</label>
+                    <input type="text" placeholder="500" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">Услуга</label>
+                    <input type="text" placeholder="Контракт, генеральная..." className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Комментарий</label>
+                  <textarea rows={3} placeholder="Адрес, пожелания к срокам, доп. требования..." className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white resize-none" />
+                </div>
+                <a href={mailHref} className="btn btn-primary w-full text-center block">
+                  Отправить запрос
+                </a>
+                <p className="text-xs text-slate-400 text-center">Нажимая кнопку, вы соглашаетесь с <Link href="/privacy" className="underline">политикой конфиденциальности</Link></p>
               </div>
             </div>
           </div>

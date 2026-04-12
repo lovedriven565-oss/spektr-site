@@ -1,70 +1,56 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ArrowRight, CheckCircle } from 'lucide-react'
 import { workProcess } from '@/content/site'
-import { FileText, ClipboardCheck, FileStack, CheckCircle } from 'lucide-react'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import AnimateOnScroll from '@/components/AnimateOnScroll'
 
 export const metadata: Metadata = {
-  title: 'Как мы работаем — процесс клининга SPEKTR',
-  description: 'Аудит объекта за 24 часа, технологическая карта, подбор химии под покрытия, фото-отчёты и чек-листы. Прозрачный процесс клининга от заявки до контроля.',
-  alternates: { canonical: '/how' },
+  title: 'Как мы работаем — процесс клининга в SPEKTR',
+  description: 'Прозрачный процесс: аудит объекта за 24 ч, технологическая карта, контроль качества по SLA и фото-отчётность. Узнайте, как устроен профессиональный клининг.',
+  alternates: { canonical: 'https://spektrclean.by/how' },
+  openGraph: {
+    title: 'Как мы работаем — SPEKTR Cleaning',
+    description: 'От заявки до фото-отчёта: прозрачный процесс профессионального клининга.',
+    type: 'website',
+    locale: 'ru_BY',
+  },
 }
 
 export default function HowPage() {
-  // Функция для получения иконки по названию
-  const getStepIcon = (step: number) => {
-    switch (step) {
-      case 0:
-        return <FileText className="w-6 h-6 text-white" />;
-      case 1:
-        return <ClipboardCheck className="w-6 h-6 text-white" />;
-      case 2:
-        return <FileStack className="w-6 h-6 text-white" />;
-      case 3:
-        return <CheckCircle className="w-6 h-6 text-white" />;
-      default:
-        return <FileText className="w-6 h-6 text-white" />;
-    }
-  };
-
   return (
     <div className="bg-white">
-      {/* Заголовок */}
+      <Breadcrumbs items={[{ label: 'Как мы работаем' }]} />
+
       <section className="hero-gradient py-16 md:py-24">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">{workProcess.title}</h1>
-            <p className="text-lg text-slate-300">
-              {workProcess.intro}
-            </p>
-          </div>
+        <div className="container-custom text-center max-w-3xl mx-auto">
+          <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">
+            Как мы работаем
+          </h1>
+          <p className="text-lg text-slate-300 mb-4">
+            {workProcess.intro}
+          </p>
         </div>
       </section>
 
       <div className="section-divider" />
 
-      {/* Шаги процесса */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {workProcess.steps.map((step, index) => (
-              <div key={index} className="relative">
-                {/* Номер шага */}
-                <div className="flex items-center">
-                  <div className="icon-box rounded-full mr-4">
-                    <span className="text-white text-xl font-semibold">{index + 1}</span>
+      <section className="py-16 md:py-20">
+        <div className="container-custom max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Этапы работы</h2>
+          <div className="space-y-6">
+            {workProcess.steps.map((step, i) => (
+              <AnimateOnScroll key={i} delay={i * 0.1}>
+                <div className="flex gap-6 p-6 rounded-2xl border border-slate-200/60 bg-white shadow-sm hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-bold text-lg flex items-center justify-center flex-shrink-0">
+                    {i + 1}
                   </div>
-                  <h3 className="text-xl font-semibold">{step.title}</h3>
+                  <div>
+                    <p className="font-semibold text-slate-900 mb-2">{step.title}</p>
+                    <p className="text-slate-600 text-sm">{step.description}</p>
+                  </div>
                 </div>
-                
-                {/* Описание */}
-                <div className="mt-4 pl-16">
-                  <p className="text-slate-700">{step.description}</p>
-                </div>
-                
-                {/* Линия соединения (кроме последнего элемента) */}
-                {index < workProcess.steps.length - 1 && (
-                  <div className="hidden md:block absolute left-6 top-12 bottom-0 w-px bg-slate-200"></div>
-                )}
-              </div>
+              </AnimateOnScroll>
             ))}
           </div>
         </div>
@@ -72,85 +58,61 @@ export default function HowPage() {
 
       <div className="section-divider" />
 
-      {/* Пример технологической карты */}
       <section className="py-16 md:py-20 bg-slate-50/50">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">{workProcess.techCardExample.title}</h2>
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-8 shadow-lg shadow-indigo-500/5">
-              <div className="space-y-3">
-                {workProcess.techCardExample.lines.map((line, index) => (
-                  <div key={index} className="flex">
-                    <div className="w-4 h-4 rounded-full bg-indigo-100 flex-shrink-0 mt-1 mr-3">
-                      <div className="w-2 h-2 rounded-full bg-indigo-600 m-1"></div>
-                    </div>
-                    <p className="text-slate-700">{line}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+        <div className="container-custom max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">{workProcess.techCardExample.title}</h2>
+          <p className="text-slate-500 text-center mb-8">Пример того, как мы документируем работу на каждом объекте</p>
+          <div className="bg-white rounded-2xl border border-slate-200/60 p-6 shadow-sm">
+            <ul className="space-y-3">
+              {workProcess.techCardExample.lines.map((line, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-indigo-500 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700 text-sm">{line}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       <div className="section-divider" />
 
-      {/* Преимущества процесса */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">Наша модель: Service Operator</h2>
-            
-            <div className="space-y-6">
-              <div className="flex gap-4">
-                <div className="icon-box flex-shrink-0">
-                  <CheckCircle className="w-6 h-6 text-white" />
+      <section className="py-16 md:py-20">
+        <div className="container-custom max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Инструменты контроля качества</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { title: 'Цифровые чек-листы', text: 'Каждый сотрудник проверяет зоны по стандартизированному чек-листу. Результат фиксируется в CRM-системе.' },
+              { title: 'Фото-отчётность', text: 'После каждого выезда вы получаете фотографии ключевых зон — до и после уборки.' },
+              { title: 'SLA реакции', text: 'Если обнаружен дефект — мы реагируем в оговорённое SLA-время. Контакт менеджера объекта доступен 24/7.' },
+            ].map((item, i) => (
+              <AnimateOnScroll key={item.title} delay={i * 0.1}>
+                <div className="card text-center">
+                  <div className="icon-box mx-auto mb-4">
+                    <CheckCircle className="w-5 h-5 text-white" />
+                  </div>
+                  <h3 className="font-semibold text-slate-900 mb-2">{item.title}</h3>
+                  <p className="text-sm text-slate-600">{item.text}</p>
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Единая точка ответственности</h3>
-                  <p className="text-slate-600">SPEKTR — экосистема профессионального клининга: мы не просто предоставляем исполнителей, а полностью управляем результатом на объекте по SLA.</p>
-                </div>
-              </div>
-              
-              <div className="flex gap-4">
-                <div className="icon-box flex-shrink-0">
-                  <CheckCircle className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Технологическая архитектура сервиса</h3>
-                  <p className="text-slate-600">Мы проектируем технологическую карту, подбираем химию и оборудование под покрытие и управляем выделенными мобильными командами под задачи вашего объекта.</p>
-                </div>
-              </div>
-              
-              <div className="flex gap-4">
-                <div className="icon-box flex-shrink-0">
-                  <CheckCircle className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Масштаб с качеством boutique-сервиса</h3>
-                  <p className="text-slate-600">Благодаря CRM, цифровым чек-листам и фото-отчётам в реальном времени мы масштабируемся на объекты любого размера, сохраняя премиальный контроль качества.</p>
-                </div>
-              </div>
-            </div>
+              </AnimateOnScroll>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
-        <div className="container-custom relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Начните работать с нами сегодня</h2>
-            <p className="text-lg text-white/80 mb-8">
-              Запросите аудит объекта и получите подробную технологическую карту и коммерческое предложение
-            </p>
-            <a 
-              href="/quote" 
-              className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10"
-            >
-              Запросить аудит объекта
-            </a>
+      <div className="section-divider" />
+
+      <section className="py-14 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">
+        <div className="container-custom text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold mb-4 text-white">Хотите так же?</h2>
+          <p className="text-white/80 mb-8">Запросите бесплатный аудит — выедем к вам в течение 24 часов и составим технологическую карту.</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
+              Запросить аудит бесплатно <ArrowRight className="ml-2 w-4 h-4" />
+            </Link>
+            <Link href="/services" className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20">
+              Наши услуги
+            </Link>
           </div>
         </div>
       </section>

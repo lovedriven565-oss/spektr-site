@@ -22,14 +22,25 @@ export const metadata: Metadata = {
     template: '%s | SPEKTR Cleaning',
   },
   description: siteConfig.description,
-  keywords: 'клининг Минск, уборка офисов, контрактный клининг, послестроительная уборка, генеральная уборка, клининг коммерческой недвижимости, SPEKTR',
+  keywords: [
+    'клининг Минск', 'клининговая компания Минск', 'уборка офисов Минск',
+    'контрактный клининг', 'контрактная уборка', 'послестроительная уборка Минск',
+    'генеральная уборка офиса', 'клининг коммерческой недвижимости',
+    'уборка складов', 'уборка торговых центров', 'клининг пищевого производства',
+    'промышленный клининг', 'мойка окон Минск', 'химчистка мебели Минск',
+    'SPEKTR клининг', 'клининг SLA Беларусь',
+  ],
+  robots: { index: true, follow: true },
   openGraph: {
     title: 'SPEKTR — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
     description: siteConfig.description,
     type: 'website',
     locale: 'ru_BY',
     siteName: 'SPEKTR Cleaning',
+    url: 'https://spektrclean.by',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'SPEKTR Cleaning — профессиональный клининг в Минске' }],
   },
+  alternates: { canonical: 'https://spektrclean.by' },
 }
 
 export default function RootLayout({
@@ -47,20 +58,23 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'LocalBusiness',
               name: 'SPEKTR Cleaning',
+              url: 'https://spektrclean.by',
               description: siteConfig.description,
               telephone: '+375291869888',
               email: 'info@spectrclean.by',
+              sameAs: [
+                'https://t.me/spektr_clean',
+              ],
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Минск',
                 addressRegion: 'Минская область',
                 addressCountry: 'BY',
               },
-              areaServed: {
-                '@type': 'GeoCircle',
-                geoMidpoint: { '@type': 'GeoCoordinates', latitude: 53.9, longitude: 27.5667 },
-                geoRadius: '50000',
-              },
+              areaServed: [
+                { '@type': 'City', name: 'Минск' },
+                { '@type': 'AdministrativeArea', name: 'Минская область' },
+              ],
               priceRange: 'от 1.10 BYN/м²',
               openingHours: 'Mo-Su 00:00-24:00',
               serviceType: [

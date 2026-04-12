@@ -1,113 +1,134 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { services } from '@/content/site'
+import { ArrowRight, CheckCircle } from 'lucide-react'
 import { serviceLandings } from '@/content/serviceLandings'
-import { Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, ShieldCheck, Car, Warehouse, Check, ArrowRight } from 'lucide-react'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import AnimateOnScroll from '@/components/AnimateOnScroll'
 
 export const metadata: Metadata = {
-  title: 'Услуги клининга в Минске — SLA и проектные уборки | SPEKTR',
-  description: 'Контрактное обслуживание по SLA и разовые проектные уборки для бизнеса: генеральная, послестроительная и периодика. Специализации вынесены в отдельный раздел.',
-  alternates: { canonical: '/services' },
+  title: 'Услуги профессионального клининга в Минске — SPEKTR',
+  description: 'Полный каталог клининговых услуг в Минске и Беларуси: контрактное обслуживание, генеральная и послестроительная уборка, мойка окон, химчистка, уборка складов и паркингов.',
+  alternates: { canonical: 'https://spektrclean.by/services' },
+  openGraph: {
+    title: 'Услуги профессионального клининга в Минске — SPEKTR',
+    description: 'Полный каталог клининговых услуг в Минске и Беларуси.',
+    type: 'website',
+    locale: 'ru_BY',
+  },
 }
 
-const slugMap: Record<string, string> = {
-  'contract': 'uborka-ofisov-na-kontrakte',
-  'general': 'generalnaya-uborka',
-  'post-construction': 'uborka-posle-stroitelstva',
-  'windows': 'myte-okon-i-vitrin',
-  'floors': 'mehanizirovannaya-uborka-polov',
-  'furniture': 'himchistka-mebeli-i-kovrov',
-  'shops': 'moyka-magazinov',
-  'pool': 'chistka-basseinov',
-  'food': 'klining-pischevogo-proizvodstva',
-  'parking': 'uborka-parkingov',
-  'warehouse': 'uborka-skladov',
-}
+const serviceGroups = [
+  {
+    label: 'Регулярное обслуживание',
+    slugs: ['uborka-ofisov-na-kontrakte', 'moyka-magazinov'],
+  },
+  {
+    label: 'Разовые проекты',
+    slugs: ['uborka-posle-stroitelstva', 'generalnaya-uborka', 'myte-okon-i-vitrin', 'himchistka-mebeli-i-kovrov'],
+  },
+  {
+    label: 'Промышленные и спец. объекты',
+    slugs: ['promyshlennyj-klining', 'uborka-parkingov', 'uborka-skladov', 'vysotnyj-klining', 'mehanizirovannaya-uborka-polov'],
+  },
+  {
+    label: 'Специализированный клининг',
+    slugs: ['klining-pischevogo-proizvodstva', 'chistka-basseinov'],
+  },
+]
 
 export default function ServicesPage() {
   return (
     <div className="bg-white">
-      {/* Заголовок */}
+      <Breadcrumbs items={[{ label: 'Услуги' }]} />
+
       <section className="hero-gradient py-16 md:py-24">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">Услуги клининга</h1>
-            <p className="text-lg text-slate-300">
-              То, что приносит максимум пользы бизнесу: контрактное обслуживание и проектные уборки. Специализации вынесены отдельно.
-            </p>
+        <div className="container-custom text-center">
+          <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">
+            Профессиональный клининг в Минске
+          </h1>
+          <p className="text-lg text-slate-300 max-w-2xl mx-auto mb-8">
+            13 направлений клининга для коммерческой и жилой недвижимости. Работаем по всей Беларуси — Минск, Минская область, регионы по согласованию.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/quote" className="btn btn-primary">Получить расчёт бесплатно</Link>
+            <Link href="/prices" className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20">Смотреть цены</Link>
           </div>
         </div>
       </section>
 
       <div className="section-divider" />
 
-      {/* Карточки услуг */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {services.map((service, index) => {
-              const icons = [Building2, Sparkles, Hammer, Blinds, Layers, Sofa, Store, Waves, ShieldCheck, Car, Warehouse];
-              const IconComp = icons[index] || Building2;
-              const slug = slugMap[service.id]
-              const landing = slug ? serviceLandings.find(s => s.slug === slug) : null
-              return (
-                <div key={service.id} className="group card flex flex-col">
-                  <div className="mb-4 flex items-center">
-                    <div className="icon-box mr-4 group-hover:scale-110">
-                      <IconComp className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-xl font-semibold">{service.title}</h3>
-                  </div>
-                  <p className="text-slate-600 mb-2">{service.description}</p>
-                  {service.detailedDescription && (
-                    <p className="text-sm text-slate-500 mb-4">{service.detailedDescription}</p>
-                  )}
-                  {service.includes && (
-                    <ul className="space-y-1.5">
-                      {service.includes.map((item, i) => (
-                        <li key={i} className="flex items-center text-sm text-slate-600">
-                          <Check className="w-4 h-4 text-indigo-500 mr-2 flex-shrink-0" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {landing && (
-                    <div className="mt-auto pt-5">
-                      <Link
-                        href={`/services/${slug}`}
-                        className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800 transition"
-                      >
-                        Подробнее об услуге <ArrowRight className="w-4 h-4 ml-1" />
-                      </Link>
-                      <span className="ml-3 text-sm font-semibold text-slate-800">{landing.priceFrom}</span>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <div className="mt-12 text-center">
-            <Link href="/prices" className="btn btn-primary">
-              Смотреть цены
-            </Link>
+      {serviceGroups.map((group) => {
+        const items = group.slugs
+          .map(slug => serviceLandings.find(s => s.slug === slug))
+          .filter(Boolean) as typeof serviceLandings
+
+        return (
+          <section key={group.label} className="py-12 md:py-16">
+            <div className="container-custom">
+              <h2 className="text-2xl md:text-3xl font-bold mb-8 text-slate-900">{group.label}</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {items.map((service, i) => (
+                  <AnimateOnScroll key={service.slug} delay={i * 0.05}>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="group card flex flex-col h-full hover:border-indigo-200 hover:shadow-indigo-500/10"
+                    >
+                      <h3 className="text-lg font-semibold mb-2 text-slate-900 group-hover:text-indigo-600 transition">
+                        {service.h1.replace(' в Минске и Минской области', '')}
+                      </h3>
+                      <p className="text-sm text-slate-600 mb-4 flex-grow">{service.offer}</p>
+                      <div className="flex items-center justify-between mt-auto pt-3 border-t border-slate-100">
+                        <span className="text-indigo-600 font-semibold text-sm">{service.priceFrom}</span>
+                        <span className="inline-flex items-center text-sm text-indigo-500 font-medium group-hover:gap-2 transition-all">
+                          Подробнее <ArrowRight className="w-4 h-4 ml-1" />
+                        </span>
+                      </div>
+                    </Link>
+                  </AnimateOnScroll>
+                ))}
+              </div>
+            </div>
+            <div className="section-divider mt-12" />
+          </section>
+        )
+      })}
+
+      <section className="py-16 bg-slate-50/50">
+        <div className="container-custom max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">Почему SPEKTR</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              'Аудит объекта за 24 часа — бесплатно',
+              'Договор с материальной ответственностью',
+              'Фото-отчёт и чек-лист по каждому выезду',
+              'SLA реакции на замечания по договору',
+              'Профессиональная химия и оборудование Kärcher',
+              'Работаем ночью и в выходные без доплат',
+              'Цветовая кодировка инвентаря по зонам',
+              'Опыт 7+ лет, 350+ довольных клиентов',
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-3 bg-white rounded-xl p-4 border border-slate-200/60 shadow-sm">
+                <CheckCircle className="w-5 h-5 text-indigo-500 flex-shrink-0" />
+                <span className="text-slate-700 text-sm">{item}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       <div className="section-divider" />
 
-      {/* Блок CTA */}
-      <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
-        <div className="container-custom relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Нужна консультация?</h2>
-            <p className="text-lg text-white/80 mb-8">
-              Наши менеджеры помогут подобрать оптимальное решение для вашего объекта
-            </p>
+      <section className="py-16 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">
+        <div className="container-custom text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold mb-4 text-white">Нужна консультация?</h2>
+          <p className="text-white/80 mb-8">Расскажите о вашем объекте — рассчитаем стоимость и ответим на все вопросы в течение часа.</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
-              Запросить коммерческое предложение
+              Запросить аудит объекта <ArrowRight className="ml-2 w-4 h-4" />
+            </Link>
+            <Link href="/contacts" className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20">
+              Контакты
             </Link>
           </div>
         </div>
