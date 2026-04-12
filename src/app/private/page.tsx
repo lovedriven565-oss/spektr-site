@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import { privateClient } from '@/content/site'
@@ -22,8 +23,17 @@ export default function PrivatePage() {
     <div className="bg-white">
       <Breadcrumbs items={[{ label: 'Для дома' }]} />
 
-      <section className="hero-gradient py-16 md:py-24">
-        <div className="container-custom text-center max-w-3xl mx-auto">
+      <section className="relative py-16 md:py-24 text-white overflow-hidden bg-slate-900">
+        <Image
+          src="/images/covers/private-header.webp"
+          alt="Клининг для дома в Минске"
+          fill
+          priority
+          className="object-cover object-center opacity-40 mix-blend-overlay"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/60 to-slate-900/90" />
+        <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
           <p className="text-indigo-300 text-sm font-medium uppercase tracking-widest mb-4">Для частных клиентов</p>
           <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">
             Клининг для дома в Минске

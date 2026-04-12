@@ -12,7 +12,16 @@ export default function HomePage() {
   return (
     <>
       {/* Hero секция */}
-      <section className="hero-gradient py-20 md:py-32 text-white relative overflow-hidden">
+      <section className="relative py-20 md:py-32 text-white overflow-hidden bg-slate-900">
+        <Image
+          src="/images/covers/hero-main.webp"
+          alt="Коммерческий клининг в Минске — бизнес-центры и офисы"
+          fill
+          priority
+          className="object-cover object-center opacity-40 mix-blend-overlay"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/60 to-slate-900/90" />
         <FloatingOrbs />
         <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
