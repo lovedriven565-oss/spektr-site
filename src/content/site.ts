@@ -19,7 +19,7 @@ export const navigation = [
   { name: 'Для бизнеса', path: '/b2b' },
   { name: 'Для дома', path: '/private' },
   { name: 'Услуги', path: '/services' },
-  { name: 'Магазин (скоро)', path: '/shop' },
+  { name: 'Специализации', path: '/specialization' },
   { name: 'Цены', path: '/prices' },
   { name: 'Как мы работаем', path: '/how' },
   { name: 'Контакты', path: '/contacts' },
