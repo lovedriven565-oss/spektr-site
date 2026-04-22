@@ -5,11 +5,11 @@ import { contacts, siteConfig } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Контакты — SPEKTR Cleaning Минск',
-  description: 'Контакты клининговой компании SPEKTR в Минске: телефон +375 29 186-98-88, email info@spectrclean.by. Работаем круглосуточно. Аудит объекта за 24 часа.',
+  title: 'Контакты — Спектр Клининг Минск',
+  description: 'Контакты клининговой компании Спектр в Минске: телефон +375 29 186-98-88, email info@spectrclean.by. Работаем круглосуточно. Аудит объекта за 24 часа.',
   alternates: { canonical: 'https://spektrclean.by/contacts' },
   openGraph: {
-    title: 'Контакты SPEKTR Cleaning — Минск, Беларусь',
+    title: 'Контакты Спектр Клининг — Минск, Беларусь',
     description: 'Свяжитесь с нами для расчёта стоимости клининга вашего объекта.',
     type: 'website',
     locale: 'ru_BY',
@@ -20,7 +20,7 @@ export default function ContactsPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: 'SPEKTR Cleaning',
+    name: 'Спектр Клининг',
     url: 'https://spektrclean.by',
     telephone: '+375291869888',
     email: 'info@spectrclean.by',

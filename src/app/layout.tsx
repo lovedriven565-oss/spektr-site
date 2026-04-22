@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://spektrclean.by'),
   title: {
     default: 'SPEKTR — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
-    template: '%s | SPEKTR Cleaning',
+    template: '%s | Спектр Клининг',
   },
   description: siteConfig.description,
   keywords: [
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     type: 'website',
     locale: 'ru_BY',
-    siteName: 'SPEKTR Cleaning',
+    siteName: 'Спектр Клининг',
     url: 'https://spektrclean.by',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'SPEKTR Cleaning — профессиональный клининг в Минске' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Спектр Клининг — профессиональный клининг в Минске' }],
   },
   alternates: { canonical: 'https://spektrclean.by' },
 }
@@ -57,7 +57,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'LocalBusiness',
-              name: 'SPEKTR Cleaning',
+              name: 'Спектр Клининг',
               url: 'https://spektrclean.by',
               description: siteConfig.description,
               telephone: '+375291869888',

@@ -1,76 +1,203 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
-import { privateClient } from '@/content/site'
+import { ArrowRight, Check, Shield, Clock, Star, Phone, Sparkles, Home } from 'lucide-react'
+import { privateClient, contacts } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
+import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 
 export const metadata: Metadata = {
-  title: 'Клининг для дома в Минске — уборка квартир и домов | SPEKTR',
-  description: 'Профессиональная уборка квартир и домов в Минске: генеральная уборка, послестроительная, химчистка мебели и ковров. Цены от 6 BYN/м². Звоните: +375 29 186-98-88.',
+  title: 'Уборка квартир в Минске — генеральная, после ремонта, химчистка | Спектр',
+  description: 'Профессиональная уборка квартир и домов в Минске от 6 BYN/м². Генеральная, послестроительная, химчистка мебели. Гарантия качества, договор, фото-отчёт. Звоните: +375 29 186-98-88.',
   alternates: { canonical: 'https://spektrclean.by/private' },
   openGraph: {
-    title: 'Клининг для дома в Минске — SPEKTR',
-    description: 'Профессиональная уборка квартир и домов в Минске. Генеральная, послестрой, химчистка.',
+    title: 'Уборка квартир в Минске — закажите профессиональный клининг',
+    description: 'Генеральная уборка, послестрой, химчистка мебели и ковров. Работаем по договору с гарантией.',
     type: 'website',
     locale: 'ru_BY',
   },
 }
+
+// Residential testimonials
+const privateTestimonials = [
+  {
+    name: 'Анна М.',
+    role: 'Владелица 3-комнатной квартиры',
+    text: 'Заказывала генеральную уборку после ремонта. Бригада приехала в 9:00, к 18:00 всё было идеально чисто. Даже окна помыли с двух сторон. Рекомендую!',
+    rating: 5,
+  },
+  {
+    name: 'Дмитрий К.',
+    role: 'Владелец загородного дома',
+    text: 'Регулярно пользуемся услугами для поддержания чистоты в доме 180 м². Качество стабильное, персонал вежливый. Химчистка дивана — отдельный восторг.',
+    rating: 5,
+  },
+  {
+    name: 'Елена В.',
+    role: 'Мама двоих детей',
+    text: 'Очень переживала за безопасность химии, но мне показали все сертификаты. После уборки не было никакого запаха, только чистота. Теперь заказываю раз в месяц.',
+    rating: 5,
+  },
+]
+
+// Trust badges
+const trustBadges = [
+  { icon: Shield, text: 'Гарантия качества' },
+  { icon: Clock, text: 'Приезд в течение 24 часов' },
+  { icon: Sparkles, text: 'Профессиональная химия' },
+  { icon: Home, text: 'Безопасно для детей и животных' },
+]
+
+// Price examples
+const priceExamples = [
+  { type: 'Студия 30-40 м²', price: 'от 180 BYN', service: 'Генеральная' },
+  { type: '2-комнатная 50-60 м²', price: 'от 300 BYN', service: 'Генеральная' },
+  { type: '3-комнатная 70-80 м²', price: 'от 420 BYN', service: 'Генеральная' },
+  { type: 'После ремонта', price: 'от 7 BYN/м²', service: 'Послестрой' },
+]
+
+// Before/after examples for residential
+const residentialBeforeAfter = [
+  {
+    id: 'kitchen-1',
+    title: 'Кухня после генеральной уборки',
+    before: '/images/uborka-posle-remonta-before.webp',
+    after: '/images/uborka-posle-remonta-after.webp',
+    description: 'Удаление жира, чистка фартука, мытьё техники',
+  },
+  {
+    id: 'bathroom-1',
+    title: 'Санузел до и после',
+    before: '/images/Uborka-generalnaya-before.webp',
+    after: '/images/Uborka-generalnaya-after.webp',
+    description: 'Чистка кафеля, сантехники, зеркал',
+  },
+  {
+    id: 'living-1',
+    title: 'Гостиная после химчистки',
+    before: '/images/uborka- posle-remonta-before.webp',
+    after: '/images/uborka-posle-remonta-foto-after.webp',
+    description: 'Химчистка дивана и ковра',
+  },
+]
 
 export default function PrivatePage() {
   return (
     <div className="bg-white">
       <Breadcrumbs items={[{ label: 'Для дома' }]} />
 
-      <section className="relative py-16 md:py-24 text-white overflow-hidden bg-slate-900">
+      {/* Hero with urgency */}
+      <section className="relative py-16 md:py-28 text-white overflow-hidden bg-slate-900">
         <Image
           src="/images/covers/private-header.webp"
-          alt="Клининг для дома в Минске"
+          alt="Уборка квартир в Минске"
           fill
           priority
           className="object-cover object-center opacity-40 mix-blend-overlay"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/60 to-slate-900/90" />
-        <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
-          <p className="text-indigo-300 text-sm font-medium uppercase tracking-widest mb-4">Для частных клиентов</p>
-          <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">
-            Клининг для дома в Минске
-          </h1>
-          <p className="text-lg text-slate-300 mb-8">
-            Профессиональная уборка квартир и домов по стандартам коммерческого клининга. Работаем аккуратно, приходим вовремя, отчитываемся по чек-листу.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/quote" className="btn btn-primary">Рассчитать стоимость</Link>
-            <Link href="/services/himchistka-mebeli-i-kovrov" className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20">
-              Химчистка мебели
-            </Link>
+        <div className="container-custom relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            {/* Urgency badge */}
+            <div className="inline-flex items-center gap-2 bg-red-500/20 border border-red-400/30 rounded-full px-4 py-2 mb-6 text-sm">
+              <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
+              <span>Осталось 2 свободных слота на этой неделе</span>
+            </div>
+            
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 gradient-text">
+              Уборка квартир в Минске<br />с гарантией результата
+            </h1>
+            <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
+              Генеральная уборка, послестроительная, химчистка мебели и ковров. 
+              Профессиональное оборудование, безопасная химия, договор с гарантией.
+            </p>
+            
+            {/* Trust badges */}
+            <div className="flex flex-wrap justify-center gap-4 mb-10">
+              {trustBadges.map((badge) => (
+                <div key={badge.text} className="flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 text-sm">
+                  <badge.icon className="w-4 h-4 text-indigo-400" />
+                  <span>{badge.text}</span>
+                </div>
+              ))}
+            </div>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/quote" className="btn btn-primary text-lg px-8 py-4 shadow-xl shadow-indigo-500/30">
+                Рассчитать стоимость <ArrowRight className="ml-2 w-5 h-5" />
+              </Link>
+              <a 
+                href={`tel:${contacts.phone.replace(/\s|-/g, '')}`}
+                className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20 text-lg px-8 py-4 flex items-center justify-center gap-2"
+              >
+                <Phone className="w-5 h-5" />
+                {contacts.phone}
+              </a>
+            </div>
+            
+            <p className="text-sm text-slate-400 mt-4">Ответим за 15 минут • Бесплатный выезд на оценку</p>
           </div>
         </div>
       </section>
 
       <div className="section-divider" />
 
+      {/* Quick price examples */}
+      <section className="py-12 md:py-16 bg-slate-50/50">
+        <div className="container-custom">
+          <h2 className="text-xl md:text-2xl font-bold mb-8 text-center">Примеры стоимости уборки</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+            {priceExamples.map((example) => (
+              <AnimateOnScroll key={example.type}>
+                <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm text-center hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
+                  <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">{example.service}</p>
+                  <p className="font-semibold text-slate-900 mb-1">{example.type}</p>
+                  <p className="text-indigo-600 font-bold">{example.price}</p>
+                </div>
+              </AnimateOnScroll>
+            ))}
+          </div>
+          <p className="text-center text-sm text-slate-500 mt-6">Точная цена после осмотра — выезд менеджера бесплатно</p>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Services grid */}
       <section className="py-16 md:py-20">
         <div className="container-custom">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">Услуги для дома</h2>
-          <p className="text-slate-500 text-center mb-10 max-w-2xl mx-auto">Выезжаем по Минску и Минской области. Бригада — 2–3 человека, профессиональная химия и оборудование.</p>
+          <div className="text-center mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">Услуги для вашего дома</h2>
+            <p className="text-slate-500 max-w-2xl mx-auto">Выезжаем по Минску и Минской области. Бригада 2–3 человека, профессиональная техника и химия.</p>
+          </div>
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {privateClient.services.map((svc, i) => (
               <AnimateOnScroll key={svc.name} delay={i * 0.1}>
-                <div className="card flex flex-col h-full">
-                  <h3 className="text-lg font-semibold mb-2 text-slate-900">{svc.name}</h3>
-                  <p className="text-sm text-slate-600 mb-4">{svc.description}</p>
-                  <ul className="space-y-2 mb-4 flex-grow">
-                    {svc.includes.map((item) => (
+                <div className="card flex flex-col h-full hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center">
+                      <Sparkles className="w-5 h-5 text-indigo-600" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-slate-900">{svc.name}</h3>
+                  </div>
+                  <p className="text-sm text-slate-600 mb-4 flex-grow">{svc.description}</p>
+                  <ul className="space-y-2 mb-4">
+                    {svc.includes.slice(0, 3).map((item) => (
                       <li key={item} className="flex items-center gap-2 text-sm text-slate-700">
                         <Check className="w-4 h-4 text-indigo-500 flex-shrink-0" />
                         {item}
                       </li>
                     ))}
                   </ul>
-                  <p className="text-indigo-600 font-semibold mt-auto pt-3 border-t border-slate-100">{svc.price}</p>
+                  <div className="mt-auto pt-4 border-t border-slate-100">
+                    <p className="text-indigo-600 font-bold text-lg">{svc.price}</p>
+                    <Link href="/quote" className="text-sm text-indigo-500 hover:text-indigo-700 flex items-center gap-1 mt-2">
+                      Заказать <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </div>
               </AnimateOnScroll>
             ))}
@@ -80,13 +207,65 @@ export default function PrivatePage() {
 
       <div className="section-divider" />
 
+      {/* Before/After Section */}
+      <section className="py-16 md:py-20 bg-slate-50/50">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">Результаты нашей работы</h2>
+            <p className="text-slate-500">Перетащите ползунок, чтобы увидеть разницу</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {residentialBeforeAfter.map((item) => (
+              <AnimateOnScroll key={item.id}>
+                <BeforeAfterSlider
+                  before={item.before}
+                  after={item.after}
+                  title={item.title}
+                  description={item.description}
+                />
+              </AnimateOnScroll>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Testimonials */}
+      <section className="py-16 md:py-20">
+        <div className="container-custom max-w-5xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-12 text-center">Отзывы наших клиентов</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {privateTestimonials.map((t, i) => (
+              <AnimateOnScroll key={t.name} delay={i * 0.1}>
+                <div className="card h-full">
+                  <div className="flex items-center gap-1 mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className={`w-4 h-4 ${i < t.rating ? 'text-yellow-400 fill-yellow-400' : 'text-slate-300'}`} />
+                    ))}
+                  </div>
+                  <p className="text-slate-700 text-sm mb-4 leading-relaxed">"{t.text}"</p>
+                  <div className="mt-auto pt-3 border-t border-slate-100">
+                    <p className="font-semibold text-slate-900 text-sm">{t.name}</p>
+                    <p className="text-xs text-slate-500">{t.role}</p>
+                  </div>
+                </div>
+              </AnimateOnScroll>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Extras with quick add */}
       <section className="py-16 md:py-20 bg-slate-50/50">
         <div className="container-custom max-w-4xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">Дополнительные услуги</h2>
-          <p className="text-slate-500 text-center mb-8">Можно добавить к основной уборке или заказать отдельно</p>
+          <p className="text-slate-500 text-center mb-8">Можно добавить к любой уборке или заказать отдельно</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {privateClient.extras.map((item) => (
-              <div key={item.service} className="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200/60 shadow-sm">
+              <div key={item.service} className="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200/60 shadow-sm hover:border-indigo-200 transition-colors">
                 <span className="text-sm text-slate-700">{item.service}</span>
                 <span className="text-sm font-semibold text-indigo-600 ml-4 flex-shrink-0">{item.price}</span>
               </div>
@@ -97,20 +276,22 @@ export default function PrivatePage() {
 
       <div className="section-divider" />
 
+      {/* FAQ */}
       <section className="py-16 md:py-20">
         <div className="container-custom max-w-3xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Частые вопросы</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Часто задаваемые вопросы</h2>
           <div className="space-y-4">
             {[
-              { q: 'За сколько нужно бронировать?', a: 'Рекомендуем за 1–2 дня. Для срочных заказов — звоните напрямую, постараемся найти окно.' },
-              { q: 'Нужно ли быть дома во время уборки?', a: 'Не обязательно. Мы работаем аккуратно, несём материальную ответственность по договору.' },
-              { q: 'Какую химию вы используете?', a: 'Профессиональную — безопасную для людей, детей и домашних животных. Состав средств по запросу.' },
-              { q: 'Берётесь ли за квартиры после ремонта?', a: 'Да, это наша специализация. Послестроительная уборка — от 7 BYN/м². Включает мойку окон и удаление цемента.' },
-              { q: 'Работаете ли с загородными домами?', a: 'Да, выезжаем в Минский район и пригороды. Стоимость — по согласованию с учётом расстояния.' },
+              { q: 'Сколько времени занимает уборка квартиры?', a: 'Студия — 3-4 часа, 2-комнатная — 5-6 часов, 3-комнатная — 6-8 часов. Послестроительная уборка может занять больше времени в зависимости от степени загрязнения.' },
+              { q: 'Нужно ли мне быть дома во время уборки?', a: 'Не обязательно. Многие клиенты оставляют ключи concierge или передают их нашему менеджеру. Мы работаем аккуратно, несём полную материальную ответственность по договору.' },
+              { q: 'Какие средства вы используете? Безопасно ли для детей?', a: 'Только профессиональную химию с паспортами безопасности. Используем гипоаллергенные средства без агрессивных запахов. После уборки поверхности безопасны для детей и животных сразу после высыхания.' },
+              { q: 'Что входит в генеральную уборку?', a: 'Обеспыливание всех поверхностей, мойка окон и подоконников, очистка сантехники и кафеля, обезжиривание кухни, чистка плинтусов и дверей, влажная уборка полов, вынос мусора.' },
+              { q: 'Как оплатить услугу?', a: 'Наличными после приёмки работы, переводом на карту, или по безналичному расчёту для юрлиц. Даём чек и акт выполненных работ.' },
+              { q: 'Выезжаете ли в пригород Минска?', a: 'Да, работаем в Минском районе (поселки, дачи, коттеджи). Стоимость рассчитывается индивидуально с учётом расстояния.' },
             ].map((item, i) => (
               <div key={i} className="p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm">
-                <p className="font-medium text-slate-900 mb-2">{item.q}</p>
-                <p className="text-sm text-slate-600">{item.a}</p>
+                <p className="font-semibold text-slate-900 mb-2">{item.q}</p>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.a}</p>
               </div>
             ))}
           </div>
@@ -119,13 +300,44 @@ export default function PrivatePage() {
 
       <div className="section-divider" />
 
-      <section className="py-14 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">
-        <div className="container-custom text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl font-bold mb-4 text-white">Рассчитайте стоимость уборки</h2>
-          <p className="text-white/80 mb-8">Укажите площадь и тип услуги — менеджер свяжется в течение 30 минут.</p>
-          <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
-            Рассчитать бесплатно <ArrowRight className="ml-2 w-4 h-4" />
-          </Link>
+      {/* Final CTA with urgency */}
+      <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">
+        <div className="container-custom max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Закажите уборку сегодня</h2>
+              <p className="text-white/80 mb-6 text-lg">Бесплатный выезд менеджера для оценки. Работаем по договору с гарантией качества.</p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10 text-lg px-6 py-3">
+                  Рассчитать стоимость <ArrowRight className="ml-2 w-5 h-5" />
+                </Link>
+                <a 
+                  href={`tel:${contacts.phone.replace(/\s|-/g, '')}`}
+                  className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20 text-lg px-6 py-3 flex items-center justify-center gap-2"
+                >
+                  <Phone className="w-5 h-5" />
+                  Позвонить
+                </a>
+              </div>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+              <p className="font-semibold mb-4 text-white">Почему выбирают нас:</p>
+              <ul className="space-y-3">
+                {[
+                  'Гарантия качества по договору',
+                  'Профессиональное оборудование',
+                  'Безопасная химия с сертификатами',
+                  'Фото-отчёт после работы',
+                  'Приезд в течение 24 часов',
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2 text-sm text-white/90">
+                    <Check className="w-4 h-4 text-green-400 flex-shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
     </div>

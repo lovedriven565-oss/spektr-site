@@ -5,12 +5,12 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 
 export const metadata: Metadata = {
-  title: 'Отраслевые решения — специализированный клининг для бизнеса | SPEKTR',
+  title: 'Отраслевые решения — специализированный клининг для бизнеса | Спектр',
   description: 'Клининг для пищевых производств, серверных комнат и промышленных объектов в Беларуси. Сертифицированные методики, специальная химия, соблюдение отраслевых требований.',
   alternates: { canonical: 'https://spektrclean.by/specialization' },
   openGraph: {
-    title: 'Отраслевые решения SPEKTR — специализированный клининг',
-    description: 'Food Industry Care, Server Room Care, Industrial Heavy — клининг по отраслевым стандартам.',
+    title: 'Отраслевые решения Спектр — специализированный клининг',
+    description: 'Клининг пищевого производства, клининг серверных и IT-помещений, промышленный клининг — работаем по отраслевым стандартам.',
     type: 'website',
     locale: 'ru_BY',
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const specDetails = [
   {
     id: 'food',
-    title: 'Food Industry Care',
+    title: 'Клининг пищевого производства',
     badge: 'Пищевая промышленность',
     forWho: 'Кондитерские цеха, молочные заводы, мясопереработка, пекарни, кафе и рестораны Минска',
     description: 'Производственные зоны, линии, холодильные камеры. Контроль перекрёстного загрязнения, раздельный инвентарь, техкарта и отчёт.',
@@ -36,7 +36,7 @@ const specDetails = [
   },
   {
     id: 'server',
-    title: 'Server Room Care',
+    title: 'Клининг серверных и IT-помещений',
     badge: 'ИТ-инфраструктура (пилот)',
     forWho: 'ЦОД, серверные комнаты, ИТ-помещения офисов и банков Минска',
     description: 'Обеспыливание IT-помещений: сухая чистка, HEPA (H14 при необходимости), антистатический подход. По регламенту клиента.',
@@ -53,7 +53,7 @@ const specDetails = [
   },
   {
     id: 'industrial',
-    title: 'Industrial Heavy',
+    title: 'Промышленный клининг',
     badge: 'Промышленные объекты',
     forWho: 'Склады, логистические центры, производственные цеха, ангары в Минске и Беларуси',
     description: 'Склады, логистика, производство. Комплексный аудит загрязнений. Спецтехника/промальп — при необходимости и с допусками.',
@@ -79,7 +79,7 @@ export default function SpecializationPage() {
         <div className="container-custom text-center max-w-3xl mx-auto">
           <p className="text-indigo-300 text-sm font-medium uppercase tracking-widest mb-4">Специализации</p>
           <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">
-            Отраслевые решения SPEKTR
+            Отраслевые решения Спектр
           </h1>
           <p className="text-lg text-slate-300 mb-8">
             Узкоспециализированный клининг для объектов с особыми требованиями: пищевые производства, серверные комнаты, промышленные цеха. Методики разработаны под конкретные отраслевые стандарты.

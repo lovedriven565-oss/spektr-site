@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: 'SPEKTR',
-  description: 'Профессиональный клининг коммерческой недвижимости: контракт по SLA, разовая генеральная и послестроительная уборка. Специализации: Food Industry Care, Server Room Care (пилот), Industrial Heavy.',
+  name: 'Спектр Клининг',
+  description: 'Профессиональный клининг коммерческой недвижимости: контракт по SLA, разовая генеральная и послестроительная уборка. Специализации: клининг пищевого производства, клининг серверных и IT-помещений, промышленный клининг.',
   stats: {
     area: '150 000+ м²',
     experience: '7+',
@@ -66,19 +66,19 @@ export const homeBlocks = {
 export const specializations = [
   {
     id: 'food',
-    title: 'Food Industry Care',
+    title: 'Клининг пищевого производства',
     description: 'Производственные зоны, линии, холодильные камеры. Контроль перекрёстного загрязнения, раздельный инвентарь, техкарта и отчёт.',
     icon: 'Utensils',
   },
   {
     id: 'server',
-    title: 'Server Room Care (пилот)',
+    title: 'Клининг серверных и IT-помещений',
     description: 'Обеспыливание IT-помещений: сухая чистка, HEPA (H14 при необходимости), антистатический подход. По регламенту клиента.',
     icon: 'Server',
   },
   {
     id: 'industrial',
-    title: 'Industrial Heavy',
+    title: 'Промышленный клининг',
     description: 'Склады, логистика, производство. Комплексный аудит загрязнений. Спецтехника/промальп — при необходимости и с допусками.',
     icon: 'Car',
   },
@@ -597,7 +597,7 @@ export const testimonials = [
 
 export const quoteForm = {
   title: 'Запрос коммерческого предложения',
-  emailSubject: 'Запрос КП - SPEKTR Cleaning',
+  emailSubject: 'Запрос КП - Спектр Клининг',
   emailBody: `Добрый день!
 
 Прошу рассчитать стоимость клининговых услуг для:
