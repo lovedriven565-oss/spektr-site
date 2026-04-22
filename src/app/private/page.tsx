@@ -300,6 +300,102 @@ export default function PrivatePage() {
 
       <div className="section-divider" />
 
+      {/* Price Table for Home Services */}
+      <section className="py-16 md:py-20 bg-slate-50/50">
+        <div className="container-custom max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">Прайс-лист на услуги для дома</h2>
+          <p className="text-slate-500 text-center mb-8">Минимальная стоимость выезда — 200 BYN. Ночные работы — с коэффициентом 1.5</p>
+          
+          <div className="overflow-x-auto">
+            <table className="w-full bg-white rounded-2xl shadow-sm border border-slate-200/60">
+              <thead>
+                <tr className="bg-indigo-50/50 text-left">
+                  <th className="py-4 px-6 font-semibold text-slate-900 rounded-tl-2xl">Услуга</th>
+                  <th className="py-4 px-6 font-semibold text-slate-900">Единица</th>
+                  <th className="py-4 px-6 font-semibold text-slate-900 text-right rounded-tr-2xl">Цена</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Генеральная уборка</td>
+                  <td className="py-4 px-6 text-slate-500">м²</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 6 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Послестроительная уборка</td>
+                  <td className="py-4 px-6 text-slate-500">м²</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 7 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Химчистка мягкой мебели</td>
+                  <td className="py-4 px-6 text-slate-500">шт</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 8 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Мойка окон (обычная створка)</td>
+                  <td className="py-4 px-6 text-slate-500">створка</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 10 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Мойка окон (французская/панорамная)</td>
+                  <td className="py-4 px-6 text-slate-500">створка</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 12 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Химчистка матраса (односпальный)</td>
+                  <td className="py-4 px-6 text-slate-500">шт</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 35 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Химчистка матраса (двуспальный)</td>
+                  <td className="py-4 px-6 text-slate-500">шт</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 50 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Химчистка дивана (2-местный)</td>
+                  <td className="py-4 px-6 text-slate-500">шт</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 50 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Химчистка дивана (угловой)</td>
+                  <td className="py-4 px-6 text-slate-500">шт</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 80 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Мойка балкона / лоджии</td>
+                  <td className="py-4 px-6 text-slate-500">услуга</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 60 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Мойка внутри холодильника</td>
+                  <td className="py-4 px-6 text-slate-500">услуга</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 25 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Мойка внутри духовки / плиты</td>
+                  <td className="py-4 px-6 text-slate-500">услуга</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 30 BYN</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-4 px-6 text-slate-700">Уборка после праздника / мероприятия</td>
+                  <td className="py-4 px-6 text-slate-500">выезд</td>
+                  <td className="py-4 px-6 text-indigo-600 font-bold text-right">от 250 BYN</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div className="mt-6 text-center">
+            <p className="text-sm text-slate-500 mb-4">* Точная стоимость рассчитывается после осмотра объекта</p>
+            <Link href="/quote" className="btn btn-primary inline-flex items-center">
+              Получить точный расчёт <ArrowRight className="ml-2 w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
       {/* Final CTA with urgency */}
       <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">
         <div className="container-custom max-w-4xl mx-auto">
