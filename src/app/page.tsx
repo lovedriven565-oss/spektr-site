@@ -27,7 +27,7 @@ export default function HomePage() {
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6 text-sm text-slate-300">
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              Принимаем новые объекты в Минске
+              Принимаем заявки на уборку жилых и офисных помещений
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 gradient-text">{hero.title}</h1>
             <p className="text-lg md:text-xl text-slate-300 mb-10">
