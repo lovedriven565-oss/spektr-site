@@ -103,7 +103,7 @@ export default function PrivatePage() {
             {/* Urgency badge */}
             <div className="inline-flex items-center gap-2 bg-red-500/20 border border-red-400/30 rounded-full px-4 py-2 mb-6 text-sm">
               <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
-              <span>Осталось 2 свободных слота на этой неделе</span>
+              <span>Высокая загрузка — успейте забронировать</span>
             </div>
             
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 gradient-text">
