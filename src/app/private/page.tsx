@@ -60,25 +60,25 @@ const priceExamples = [
 // Before/after examples for residential
 const residentialBeforeAfter = [
   {
-    id: 'kitchen-1',
-    title: 'Кухня после генеральной уборки',
-    before: '/images/uborka-posle-remonta-before.webp',
-    after: '/images/uborka-posle-remonta-after.webp',
-    description: 'Удаление жира, чистка фартука, мытьё техники',
-  },
-  {
-    id: 'bathroom-1',
-    title: 'Санузел до и после',
+    id: 'general-1',
+    title: 'Генеральная уборка квартиры',
     before: '/images/Uborka-generalnaya-before.webp',
     after: '/images/Uborka-generalnaya-after.webp',
-    description: 'Чистка кафеля, сантехники, зеркал',
+    description: 'Полная уборка всех помещений: комнаты, кухня, санузел',
   },
   {
-    id: 'living-1',
-    title: 'Гостиная после химчистки',
-    before: '/images/uborka- posle-remonta-before.webp',
+    id: 'post-construction-1',
+    title: 'Уборка после ремонта',
+    before: '/images/uborka-posle-remonta-before.webp',
+    after: '/images/uborka-posle-remonta-after.webp',
+    description: 'Удаление строительной пыли, цемента, краски. Мойка окон',
+  },
+  {
+    id: 'post-construction-2',
+    title: 'Уборка после ремонта — результат',
+    before: '/images/uborka-posle-remonta-before.webp',
     after: '/images/uborka-posle-remonta-foto-after.webp',
-    description: 'Химчистка дивана и ковра',
+    description: 'Чистые полы, стены, потолки — готовность к заселению',
   },
 ]
 
