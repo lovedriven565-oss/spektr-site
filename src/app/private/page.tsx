@@ -274,24 +274,6 @@ export default function PrivatePage() {
 
       <div className="section-divider" />
 
-      {/* Extras with quick add - Moved here */}
-      <section className="py-16 md:py-20 bg-slate-50/50">
-        <div className="container-custom max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">Дополнительные услуги</h2>
-          <p className="text-slate-500 text-center mb-8">Можно добавить к любой уборке или заказать отдельно</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {privateClient.extras.map((item) => (
-              <div key={item.service} className="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200/60 shadow-sm hover:border-indigo-200 transition-colors">
-                <span className="text-sm text-slate-700">{item.service}</span>
-                <span className="text-sm font-semibold text-indigo-600 ml-4 flex-shrink-0">{item.price}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="section-divider" />
-
       {/* FAQ */}
       <section className="py-16 md:py-20">
         <div className="container-custom max-w-3xl mx-auto">
@@ -406,6 +388,24 @@ export default function PrivatePage() {
             <Link href="/quote" className="btn btn-primary inline-flex items-center">
               Получить точный расчёт <ArrowRight className="ml-2 w-4 h-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Extras with quick add - After Price Table */}
+      <section className="py-16 md:py-20 bg-slate-50/50">
+        <div className="container-custom max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">Дополнительные услуги</h2>
+          <p className="text-slate-500 text-center mb-8">Можно добавить к любой уборке или заказать отдельно</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {privateClient.extras.map((item) => (
+              <div key={item.service} className="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200/60 shadow-sm hover:border-indigo-200 transition-colors">
+                <span className="text-sm text-slate-700">{item.service}</span>
+                <span className="text-sm font-semibold text-indigo-600 ml-4 flex-shrink-0">{item.price}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
