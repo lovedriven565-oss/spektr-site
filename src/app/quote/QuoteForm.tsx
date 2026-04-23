@@ -1,0 +1,139 @@
+'use client'
+
+import { useState } from 'react'
+import { Mail, Send } from 'lucide-react'
+import Link from 'next/link'
+import { contacts, quoteForm, siteConfig } from '@/content/site'
+
+export default function QuoteForm() {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    objectType: '',
+    area: '',
+    service: '',
+    comment: ''
+  })
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData(prev => ({ ...prev, [name]: value }))
+  }
+
+  const generateTelegramMessage = () => {
+    const message = `📋 Новый запрос на расчёт стоимости:
+
+👤 Имя: ${formData.name || 'Не указано'}
+📞 Телефон: ${formData.phone || 'Не указано'}
+🏢 Тип объекта: ${formData.objectType || 'Не указано'}
+📐 Площадь: ${formData.area || 'Не указано'} м²
+🧹 Услуга: ${formData.service || 'Не указано'}
+💬 Комментарий: ${formData.comment || 'Нет'}
+
+Отправлено со страницы: spektrclean.by/quote`
+    return encodeURIComponent(message)
+  }
+
+  const telegramHref = `${siteConfig.Telegram}?text=${generateTelegramMessage()}`
+  const mailHref = `mailto:${contacts.email}?subject=${encodeURIComponent(quoteForm.emailSubject)}&body=${encodeURIComponent(quoteForm.emailBody)}`
+
+  return (
+    <div className="bg-slate-50/50 rounded-3xl p-8 border border-slate-200/60">
+      <h2 className="text-2xl font-bold text-slate-900 mb-2">{quoteForm.title}</h2>
+      <p className="text-slate-500 text-sm mb-6">Заполните форму — ответим в течение часа в рабочее время.</p>
+      <div className="space-y-4">
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">Имя</label>
+            <input 
+              type="text" 
+              name="name"
+              value={formData.name}
+              onChange={handleInputChange}
+              placeholder="Иван" 
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" 
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">Телефон</label>
+            <input 
+              type="tel" 
+              name="phone"
+              value={formData.phone}
+              onChange={handleInputChange}
+              placeholder="+375 29..." 
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" 
+            />
+          </div>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">Тип объекта</label>
+          <input 
+            type="text" 
+            name="objectType"
+            value={formData.objectType}
+            onChange={handleInputChange}
+            placeholder="Офис, склад, квартира..." 
+            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" 
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">Площадь (м²)</label>
+            <input 
+              type="text" 
+              name="area"
+              value={formData.area}
+              onChange={handleInputChange}
+              placeholder="500" 
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" 
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">Услуга</label>
+            <input 
+              type="text" 
+              name="service"
+              value={formData.service}
+              onChange={handleInputChange}
+              placeholder="Контракт, генеральная..." 
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white" 
+            />
+          </div>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">Комментарий</label>
+          <textarea 
+            rows={3} 
+            name="comment"
+            value={formData.comment}
+            onChange={handleInputChange}
+            placeholder="Адрес, пожелания к срокам, доп. требования..." 
+            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm bg-white resize-none" 
+          />
+        </div>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <a 
+            href={telegramHref} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-3.5 px-6 rounded-xl font-semibold hover:shadow-lg hover:shadow-blue-500/25 hover:scale-[1.02] transition-all"
+          >
+            <Send className="w-5 h-5" />
+            Отправить в Telegram
+          </a>
+          <a 
+            href={mailHref} 
+            className="inline-flex items-center justify-center gap-2 bg-indigo-600 text-white py-3.5 px-6 rounded-xl font-semibold hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/25 hover:scale-[1.02] transition-all"
+          >
+            <Mail className="w-5 h-5" />
+            Отправить на email
+          </a>
+        </div>
+        
+        <p className="text-xs text-slate-400 text-center">Нажимая кнопку, вы соглашаетесь с <Link href="/privacy" className="underline hover:text-indigo-600 transition-colors">политикой конфиденциальности</Link></p>
+      </div>
+    </div>
+  )
+}
