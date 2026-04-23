@@ -75,7 +75,7 @@ export default function ContactsPage() {
                 </div>
                 <div>
                   <p className="text-xs text-slate-500 mb-0.5">Telegram</p>
-                  <p className="font-semibold text-slate-900 group-hover:text-indigo-600 transition">@spektr_clean</p>
+                  <p className="font-semibold text-slate-900 group-hover:text-indigo-600 transition">@Spektr_clean</p>
                   <p className="text-xs text-slate-400">Быстрые ответы в мессенджере</p>
                 </div>
               </a>

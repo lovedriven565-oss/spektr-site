@@ -63,7 +63,7 @@ export default function RootLayout({
               telephone: '+375291869888',
               email: 'info@spectrclean.by',
               sameAs: [
-                'https://t.me/spektr_clean',
+                'https://t.me/Spektr_clean',
               ],
               address: {
                 '@type': 'PostalAddress',

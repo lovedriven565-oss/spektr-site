@@ -94,7 +94,7 @@ export default function QuotePage() {
                   </div>
                   <div>
                     <p className="text-xs text-slate-500 mb-0.5 font-medium">Написать в Telegram</p>
-                    <p className="font-bold text-slate-900 group-hover:text-blue-600 transition">@spektr_clean</p>
+                    <p className="font-bold text-slate-900 group-hover:text-blue-600 transition">@Spektr_clean</p>
                     <p className="text-xs text-slate-400">Ответ за 15 минут</p>
                   </div>
                 </a>
