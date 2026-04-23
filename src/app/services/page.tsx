@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle } from 'lucide-react'
+import { ArrowRight, CheckCircle, Sparkles, Tag } from 'lucide-react'
 import { serviceLandings } from '@/content/serviceLandings'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
@@ -72,17 +72,25 @@ export default function ServicesPage() {
                   <AnimateOnScroll key={service.slug} delay={i * 0.05}>
                     <Link
                       href={`/services/${service.slug}`}
-                      className="group card flex flex-col h-full hover:border-indigo-200 hover:shadow-indigo-500/10"
+                      className="group flex flex-col h-full bg-white rounded-2xl border border-slate-200/60 p-5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-300"
                     >
-                      <h3 className="text-lg font-semibold mb-2 text-slate-900 group-hover:text-indigo-600 transition">
-                        {service.h1.replace(' в Минске и Минской области', '')}
-                      </h3>
-                      <p className="text-sm text-slate-600 mb-4 flex-grow">{service.offer}</p>
-                      <div className="flex items-center justify-between mt-auto pt-3 border-t border-slate-100">
-                        <span className="text-indigo-600 font-semibold text-sm">{service.priceFrom}</span>
-                        <span className="inline-flex items-center text-sm text-indigo-500 font-medium group-hover:gap-2 transition-all">
-                          Подробнее <ArrowRight className="w-4 h-4 ml-1" />
-                        </span>
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <h3 className="text-lg font-semibold text-slate-900 group-hover:text-indigo-600 transition leading-tight">
+                          {service.h1.replace(' в Минске и Минской области', '')}
+                        </h3>
+                      </div>
+                      <p className="text-sm text-slate-600 mb-4 flex-grow leading-relaxed">{service.offer}</p>
+                      <div className="mt-auto pt-4 border-t border-slate-100">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1.5">
+                            <Tag className="w-4 h-4 text-indigo-500" />
+                            <span className="text-indigo-600 font-bold text-lg">{service.priceFrom.replace('от ', '')}</span>
+                          </div>
+                          <span className="inline-flex items-center gap-1 text-sm font-medium text-indigo-500 group-hover:text-indigo-700 transition-colors">
+                            Подробнее
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          </span>
+                        </div>
                       </div>
                     </Link>
                   </AnimateOnScroll>

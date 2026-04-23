@@ -67,12 +67,12 @@ const trustBadges = [
   { icon: Home, text: 'Безопасно для детей и животных' },
 ]
 
-// Price examples
+// Price examples with modern styling
 const priceExamples = [
-  { type: 'Студия 30-40 м²', price: 'от 180 BYN', service: 'Генеральная' },
-  { type: '2-комнатная 50-60 м²', price: 'от 300 BYN', service: 'Генеральная' },
-  { type: '3-комнатная 70-80 м²', price: 'от 420 BYN', service: 'Генеральная' },
-  { type: 'После ремонта', price: 'от 7 BYN/м²', service: 'Послестрой' },
+  { type: 'Студия 30-40 м²', price: 180, unit: 'BYN', service: 'Генеральная', color: 'indigo' },
+  { type: '2-комнатная 50-60 м²', price: 300, unit: 'BYN', service: 'Генеральная', color: 'emerald' },
+  { type: '3-комнатная 70-80 м²', price: 420, unit: 'BYN', service: 'Генеральная', color: 'amber' },
+  { type: 'После ремонта', price: 7, unit: 'BYN/м²', service: 'Послестрой', color: 'rose' },
 ]
 
 // Before/after examples for residential
@@ -162,22 +162,37 @@ export default function PrivatePage() {
 
       <div className="section-divider" />
 
-      {/* Quick price examples */}
+      {/* Quick price examples - Modern Style */}
       <section className="py-12 md:py-16 bg-slate-50/50">
-        <div className="container-custom">
-          <h2 className="text-xl md:text-2xl font-bold mb-8 text-center">Примеры стоимости уборки</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div className="container-custom max-w-5xl">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-slate-900">Примеры стоимости уборки</h2>
+            <p className="text-slate-500">Ориентировочные цены на типовые объёмы работ</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {priceExamples.map((example) => (
               <AnimateOnScroll key={example.type}>
-                <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm text-center hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
-                  <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">{example.service}</p>
-                  <p className="font-semibold text-slate-900 mb-1">{example.type}</p>
-                  <p className="text-indigo-600 font-bold">{example.price}</p>
+                <div className={`group bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm hover:shadow-lg hover:shadow-${example.color}-500/10 hover:border-${example.color}-200 transition-all duration-300`}>
+                  <div className={`inline-flex items-center gap-1.5 bg-${example.color}-100 text-${example.color}-700 text-xs font-medium px-2.5 py-1 rounded-full mb-3`}>
+                    <Sparkles className="w-3 h-3" />
+                    {example.service}
+                  </div>
+                  <p className="font-semibold text-slate-900 mb-2 text-sm leading-tight">{example.type}</p>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-xs text-slate-400">от</span>
+                    <span className={`text-2xl font-bold text-${example.color}-600`}>{example.price}</span>
+                    <span className="text-sm font-medium text-slate-500">{example.unit}</span>
+                  </div>
                 </div>
               </AnimateOnScroll>
             ))}
           </div>
-          <p className="text-center text-sm text-slate-500 mt-6">Точная цена после осмотра — выезд менеджера бесплатно</p>
+          <div className="mt-8 text-center">
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white px-5 py-3 rounded-xl shadow-lg shadow-indigo-500/20">
+              <Info className="w-4 h-4" />
+              <span className="text-sm font-medium">Точная цена после бесплатного осмотра — выезд менеджера без обязательств</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -211,10 +226,18 @@ export default function PrivatePage() {
                     ))}
                   </ul>
                   <div className="mt-auto pt-4 border-t border-slate-100">
-                    <p className="text-indigo-600 font-bold text-lg">{svc.price}</p>
-                    <Link href="/quote" className="text-sm text-indigo-500 hover:text-indigo-700 flex items-center gap-1 mt-2">
-                      Заказать <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <div className="flex items-baseline justify-between">
+                      <div>
+                        <span className="text-xs text-slate-400">Цена</span>
+                        <p className="text-indigo-600 font-bold text-xl">{svc.price}</p>
+                      </div>
+                      <Link 
+                        href="/quote" 
+                        className="inline-flex items-center gap-1 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors shadow-sm hover:shadow-md"
+                      >
+                        Заказать <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </AnimateOnScroll>
