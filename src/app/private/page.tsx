@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Check, Shield, Clock, Star, Phone, Sparkles, Home } from 'lucide-react'
+import { ArrowRight, Check, Shield, Clock, Star, Phone, Sparkles, Home, Info } from 'lucide-react'
 import { privateClient, contacts } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
