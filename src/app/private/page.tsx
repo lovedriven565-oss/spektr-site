@@ -274,34 +274,7 @@ export default function PrivatePage() {
 
       <div className="section-divider" />
 
-      {/* Testimonials */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom max-w-5xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-12 text-center">Отзывы наших клиентов</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {privateTestimonials.map((t, i) => (
-              <AnimateOnScroll key={t.name} delay={i * 0.1}>
-                <div className="card h-full">
-                  <div className="flex items-center gap-1 mb-3">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className={`w-4 h-4 ${i < t.rating ? 'text-yellow-400 fill-yellow-400' : 'text-slate-300'}`} />
-                    ))}
-                  </div>
-                  <p className="text-slate-700 text-sm mb-4 leading-relaxed">"{t.text}"</p>
-                  <div className="mt-auto pt-3 border-t border-slate-100">
-                    <p className="font-semibold text-slate-900 text-sm">{t.name}</p>
-                    <p className="text-xs text-slate-500">{t.role}</p>
-                  </div>
-                </div>
-              </AnimateOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="section-divider" />
-
-      {/* Extras with quick add */}
+      {/* Extras with quick add - Moved here */}
       <section className="py-16 md:py-20 bg-slate-50/50">
         <div className="container-custom max-w-4xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">Дополнительные услуги</h2>
@@ -433,6 +406,33 @@ export default function PrivatePage() {
             <Link href="/quote" className="btn btn-primary inline-flex items-center">
               Получить точный расчёт <ArrowRight className="ml-2 w-4 h-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Testimonials - Moved to end */}
+      <section className="py-16 md:py-20">
+        <div className="container-custom max-w-5xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-12 text-center">Отзывы наших клиентов</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {privateTestimonials.map((t, i) => (
+              <AnimateOnScroll key={t.name} delay={i * 0.1}>
+                <div className="card h-full">
+                  <div className="flex items-center gap-1 mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className={`w-4 h-4 ${i < t.rating ? 'text-yellow-400 fill-yellow-400' : 'text-slate-300'}`} />
+                    ))}
+                  </div>
+                  <p className="text-slate-700 text-sm mb-4 leading-relaxed">"{t.text}"</p>
+                  <div className="mt-auto pt-3 border-t border-slate-100">
+                    <p className="font-semibold text-slate-900 text-sm">{t.name}</p>
+                    <p className="text-xs text-slate-500">{t.role}</p>
+                  </div>
+                </div>
+              </AnimateOnScroll>
+            ))}
           </div>
         </div>
       </section>
