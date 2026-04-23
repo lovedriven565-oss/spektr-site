@@ -5,11 +5,11 @@ import { prices, calculatorConfig } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Цены на клининг в Минске — прайс-лист SPEKTR 2025',
+  title: 'Цены на клининг в Минске — прайс-лист Спектр 2025',
   description: 'Актуальные цены на все виды клининговых услуг в Минске: контрактная уборка от 3.80 BYN/м², генеральная от 6 BYN/м², послестрой от 7 BYN/м². Онлайн-калькулятор.',
   alternates: { canonical: 'https://spektrclean.by/prices' },
   openGraph: {
-    title: 'Цены на клининг в Минске — прайс-лист SPEKTR 2025',
+    title: 'Цены на клининг в Минске — прайс-лист Спектр 2025',
     description: 'Прайс-лист на клининговые услуги. Контракт, разовые работы, специализации.',
     type: 'website',
     locale: 'ru_BY',

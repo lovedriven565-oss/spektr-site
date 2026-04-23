@@ -7,11 +7,11 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 
 export const metadata: Metadata = {
-  title: 'Портфолио — примеры работ клининговой компании SPEKTR',
-  description: 'Реальные примеры работ SPEKTR в Минске: офисы, ТЦ, склады, паркинги, послестрой. Фото до и после уборки. 350+ объектов, 150 000 м² в обслуживании.',
+  title: 'Портфолио — примеры работ клининговой компании Спектр',
+  description: 'Реальные примеры работ Спектр в Минске: офисы, ТЦ, склады, паркинги, послестрой. Фото до и после уборки. 350+ объектов, 150 000 м² в обслуживании.',
   alternates: { canonical: 'https://spektrclean.by/portfolio' },
   openGraph: {
-    title: 'Портфолио SPEKTR — примеры клининга в Минске',
+    title: 'Портфолио Спектр — примеры клининга в Минске',
     description: 'Фото работ: офисы, торговые центры, склады, квартиры. Результаты говорят сами за себя.',
     type: 'website',
     locale: 'ru_BY',

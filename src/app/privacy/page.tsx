@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Политика конфиденциальности — SPEKTR Cleaning',
-  description: 'Политика конфиденциальности SPEKTR Cleaning. Обработка персональных данных в соответствии с законодательством Республики Беларусь.',
+  title: 'Политика конфиденциальности — Спектр Клининг',
+  description: 'Политика конфиденциальности Спектр Клининг. Обработка персональных данных в соответствии с законодательством Республики Беларусь.',
   alternates: { canonical: 'https://spektrclean.by/privacy' },
   robots: { index: false },
 }

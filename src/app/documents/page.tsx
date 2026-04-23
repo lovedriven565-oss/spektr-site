@@ -5,11 +5,11 @@ import { procurement } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Документы для бизнеса — договоры, реквизиты, SLA | SPEKTR',
-  description: 'Документы SPEKTR для закупочных процедур: реквизиты, типовой договор с SLA, технологические карты, политика контроля качества. Скачайте для тендера.',
+  title: 'Документы для бизнеса — договоры, реквизиты, SLA | Спектр',
+  description: 'Документы Спектр для закупочных процедур: реквизиты, типовой договор с SLA, технологические карты, политика контроля качества. Скачайте для тендера.',
   alternates: { canonical: 'https://spektrclean.by/documents' },
   openGraph: {
-    title: 'Документы для закупки клининга — SPEKTR',
+    title: 'Документы для закупки клининга — Спектр',
     description: 'Реквизиты, договор с SLA, техкарты — все для вашего тендера.',
     type: 'website',
     locale: 'ru_BY',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const docItems = [
   {
     title: 'Реквизиты компании (PDF)',
-    description: 'Актуальные реквизиты SPEKTR для договорного и платёжного контура.',
+    description: 'Актуальные реквизиты Спектр для договорного и платёжного контура.',
     icon: FileText,
     badge: 'Документ',
   },

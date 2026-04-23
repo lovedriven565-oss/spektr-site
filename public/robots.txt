@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://spektrclean.by/sitemap.xml
+
+# Disallow private pages
+Disallow: /privacy
+Disallow: /terms

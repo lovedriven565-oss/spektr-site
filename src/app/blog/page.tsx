@@ -6,11 +6,11 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 
 export const metadata: Metadata = {
-  title: 'Блог о клининге — советы, технологии, кейсы | SPEKTR',
+  title: 'Блог о клининге — советы, технологии, кейсы | Спектр',
   description: 'Профессиональный блог о клининге в Беларуси: технологии уборки, разбор кейсов, советы для управляющих объектами и владельцев бизнеса.',
   alternates: { canonical: 'https://spektrclean.by/blog' },
   openGraph: {
-    title: 'Блог SPEKTR — о клининге в Беларуси',
+    title: 'Блог Спектр — о клининге в Беларуси',
     description: 'Технологии уборки, кейсы, советы для бизнеса.',
     type: 'website',
     locale: 'ru_BY',

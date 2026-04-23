@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Пользовательское соглашение — SPEKTR Cleaning',
+  title: 'Пользовательское соглашение — Спектр Клининг',
   description: 'Условия использования сайта spektrclean.by. Правила и ограничения при работе с ресурсом.',
   alternates: { canonical: 'https://spektrclean.by/terms' },
   robots: { index: false },

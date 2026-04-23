@@ -4,6 +4,55 @@ import { useState } from 'react'
 import { testimonials } from '@/content/site'
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 
+// Schema.org JSON-LD for reviews
+function ReviewsSchema() {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'Спектр Клининг',
+    image: 'https://spektrclean.by/og-image.png',
+    '@id': 'https://spektrclean.by',
+    url: 'https://spektrclean.by',
+    telephone: '+375291869888',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Минск',
+      addressCountry: 'BY',
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.0',
+      reviewCount: testimonials.length.toString(),
+      bestRating: '5',
+      worstRating: '1',
+    },
+    review: testimonials.map((t) => ({
+      '@type': 'Review',
+      author: {
+        '@type': 'Person',
+        name: t.name,
+      },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: t.rating.toString(),
+        bestRating: '5',
+      },
+      reviewBody: t.text,
+      publisher: {
+        '@type': 'Organization',
+        name: 'Спектр Клининг',
+      },
+    })),
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  )
+}
+
 function StarRating({ rating }: { rating: number }) {
   return (
     <div className="flex gap-0.5">
@@ -50,6 +99,7 @@ export default function TestimonialsSection() {
 
   return (
     <section className="py-16 md:py-20 bg-white">
+      <ReviewsSchema />
       <div className="container-custom">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Отзывы клиентов</h2>
         <p className="text-slate-500 text-center mb-12 max-w-2xl mx-auto">

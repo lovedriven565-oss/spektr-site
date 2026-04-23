@@ -6,11 +6,11 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 
 export const metadata: Metadata = {
-  title: 'Услуги профессионального клининга в Минске — SPEKTR',
+  title: 'Услуги профессионального клининга в Минске — Спектр',
   description: 'Полный каталог клининговых услуг в Минске и Беларуси: контрактное обслуживание, генеральная и послестроительная уборка, мойка окон, химчистка, уборка складов и паркингов.',
   alternates: { canonical: 'https://spektrclean.by/services' },
   openGraph: {
-    title: 'Услуги профессионального клининга в Минске — SPEKTR',
+    title: 'Услуги профессионального клининга в Минске — Спектр',
     description: 'Полный каталог клининговых услуг в Минске и Беларуси.',
     type: 'website',
     locale: 'ru_BY',
