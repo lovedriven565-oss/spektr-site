@@ -188,13 +188,9 @@ export default function PrivatePage() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <div className="inline-flex flex-col sm:flex-row items-center gap-3 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white px-6 py-4 rounded-2xl shadow-xl shadow-indigo-500/20">
-              <div className="flex items-center gap-2">
-                <Info className="w-5 h-5 flex-shrink-0" />
-                <span className="text-base font-semibold">Бесплатный выезд на оценку</span>
-              </div>
-              <span className="hidden sm:block w-px h-5 bg-white/30" />
-              <span className="text-sm text-white/90">Без обязательств и предоплаты</span>
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white px-5 py-3 rounded-xl shadow-lg shadow-indigo-500/20">
+              <Info className="w-5 h-5 flex-shrink-0" />
+              <span className="text-base font-semibold">Бесплатный выезд на оценку</span>
             </div>
           </div>
         </div>
