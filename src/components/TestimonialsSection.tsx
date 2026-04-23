@@ -21,7 +21,7 @@ function ReviewsSchema() {
     },
     aggregateRating: {
       '@type': 'AggregateRating',
-      ratingValue: '4.0',
+      ratingValue: '5.0',
       reviewCount: testimonials.length.toString(),
       bestRating: '5',
       worstRating: '1',
