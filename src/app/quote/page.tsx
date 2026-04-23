@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Phone, Mail, MessageCircle, CheckCircle } from 'lucide-react'
-import { contacts, siteConfig } from '@/content/site'
+import { contacts, quoteForm, siteConfig } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import QuoteForm from './QuoteForm'
 
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 }
 
 export default function QuotePage() {
+  const mailHref = `mailto:${contacts.email}?subject=${encodeURIComponent(quoteForm.emailSubject)}&body=${encodeURIComponent(quoteForm.emailBody)}`
 
   return (
     <div className="bg-white">
