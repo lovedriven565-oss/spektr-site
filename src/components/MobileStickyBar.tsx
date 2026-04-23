@@ -23,7 +23,7 @@ export default function MobileStickyBar() {
     >
       <div className="bg-white/95 backdrop-blur-md border-t border-slate-200/60 px-4 py-3 flex gap-3 pb-safe">
         <a
-          href={siteConfig.telegram}
+          href={siteConfig.Telegram}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 btn btn-primary py-3 text-sm font-semibold"

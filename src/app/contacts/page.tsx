@@ -68,7 +68,7 @@ export default function ContactsPage() {
                 </div>
               </a>
 
-              <a href={siteConfig.telegram} target="_blank" rel="noopener noreferrer"
+              <a href={siteConfig.Telegram} target="_blank" rel="noopener noreferrer"
                 className="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
                 <div className="icon-box flex-shrink-0 group-hover:scale-110 transition-transform">
                   <MessageCircle className="w-5 h-5 text-white" />

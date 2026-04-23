@@ -6,7 +6,7 @@ export const siteConfig = {
     experience: '7+',
     clients: '350+',
   },
-  telegram: 'https://t.me/spektr_clean',
+  Telegram: 'https://t.me/spektr_clean',
 }
 
 export const contacts = {

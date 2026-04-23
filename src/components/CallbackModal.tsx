@@ -12,7 +12,7 @@ export default function CallbackModal({ isOpen, onClose }: CallbackModalProps) {
   if (!isOpen) return null
 
   const handleTelegram = () => {
-    window.open(siteConfig.telegram, '_blank', 'noopener,noreferrer')
+    window.open(siteConfig.Telegram, '_blank', 'noopener,noreferrer')
     onClose()
   }
 
