@@ -92,6 +92,7 @@ export default function RootLayout({
             }),
           }}
         />
+        <meta name="google-site-verification" content="T_kZf3QxLCOtyQC8OsSQ0WIH5Qhljo3nbTnGNik2zpg" />
       </head>
       <body className="flex flex-col min-h-screen">
         <ScrollProgress />
