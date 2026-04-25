@@ -5,6 +5,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import FloatingTelegram from '@/components/FloatingTelegram'
 import MobileStickyBar from '@/components/MobileStickyBar'
+import AIChatWidget from '@/components/AIChatWidget'
 import PageTransition from '@/components/PageTransition'
 import ScrollProgress from '@/components/ScrollProgress'
 import { siteConfig } from '@/content/site'
@@ -101,6 +102,7 @@ export default function RootLayout({
         <Footer />
         <FloatingTelegram />
         <MobileStickyBar />
+        <AIChatWidget />
       </body>
     </html>
   )
