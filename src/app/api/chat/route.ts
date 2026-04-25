@@ -1,20 +1,63 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { GoogleAuth } from 'google-auth-library'
+
+// Get access token using Service Account credentials
+async function getAccessToken(): Promise<string> {
+  const credentialsJson = process.env.GOOGLE_CREDENTIALS
+  
+  if (!credentialsJson) {
+    throw new Error('GOOGLE_CREDENTIALS environment variable is not set')
+  }
+
+  try {
+    // Parse the service account JSON
+    const credentials = JSON.parse(credentialsJson)
+    
+    // Create auth client from credentials
+    const auth = new GoogleAuth({
+      credentials,
+      scopes: ['https://www.googleapis.com/auth/cloud-platform']
+    })
+    
+    // Get access token
+    const client = await auth.getClient()
+    const accessToken = await client.getAccessToken()
+    
+    if (!accessToken.token) {
+      throw new Error('Failed to get access token')
+    }
+    
+    return accessToken.token
+  } catch (error) {
+    console.error('Error getting access token:', error)
+    throw new Error('Failed to authenticate with Google Cloud')
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
     const { text, imageBase64, sessionId } = await req.json()
 
-    const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID
+    const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectr-site'
     const location = process.env.GOOGLE_CLOUD_LOCATION || 'us'
-    const appId = process.env.VERTEX_AI_APP_ID
-    const apiKey = process.env.GOOGLE_CLOUD_API_KEY
-    const appVersion = process.env.VERTEX_AI_APP_VERSION || ''
-    const deployment = process.env.VERTEX_AI_DEPLOYMENT || ''
+    const appId = process.env.VERTEX_AI_APP_ID || 'eee91622-f412-4106-970e-8dee5c2f681b'
 
-    if (!projectId || !appId || !apiKey) {
-      console.error('Missing env vars:', { projectId, appId, apiKey: apiKey ? 'exists' : 'missing' })
+    if (!projectId || !appId) {
+      console.error('Missing env vars:', { projectId, appId })
       return NextResponse.json(
         { error: 'Server configuration error' },
+        { status: 500 }
+      )
+    }
+
+    // Get access token from Service Account
+    let accessToken: string
+    try {
+      accessToken = await getAccessToken()
+    } catch (authError) {
+      console.error('Authentication error:', authError)
+      return NextResponse.json(
+        { error: 'Authentication failed', details: (authError as Error).message },
         { status: 500 }
       )
     }
@@ -39,31 +82,12 @@ export async function POST(req: NextRequest) {
       inputs.push({ text: 'Привет' })
     }
 
-    // Build config with session info
-    const config: any = {}
-    
-    if (sessionId) {
-      config.session = `projects/${projectId}/locations/${location}/apps/${appId}/sessions/${sessionId}`
-    }
-    
-    if (appVersion) {
-      config.appVersion = appVersion
-    }
-    
-    if (deployment) {
-      config.deployment = deployment
-    }
-
     const requestBody: any = {
       inputs: inputs
     }
-    
-    // Only add config if it has properties
-    if (Object.keys(config).length > 0) {
-      requestBody.config = config
-    }
 
-    const url = `https://ces.googleapis.com/v1beta/projects/${projectId}/locations/${location}/apps/${appId}/sessions/${sessionId || 'new-session-' + Date.now()}:runSession`
+    const sessionName = sessionId || `new-session-${Date.now()}`
+    const url = `https://ces.googleapis.com/v1beta/projects/${projectId}/locations/${location}/apps/${appId}/sessions/${sessionName}:runSession`
     
     console.log('Sending request to:', url)
     console.log('Request body:', JSON.stringify(requestBody, null, 2))
@@ -71,7 +95,7 @@ export async function POST(req: NextRequest) {
     const response = await fetch(url, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${apiKey}`,
+        'Authorization': `Bearer ${accessToken}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(requestBody),
@@ -79,7 +103,7 @@ export async function POST(req: NextRequest) {
 
     const responseText = await response.text()
     console.log('Response status:', response.status)
-    console.log('Response body:', responseText)
+    console.log('Response body:', responseText.substring(0, 500))
 
     if (!response.ok) {
       return NextResponse.json(
@@ -90,7 +114,7 @@ export async function POST(req: NextRequest) {
 
     const data = JSON.parse(responseText)
     
-    // Extract text response from Vertex AI - handle different response formats
+    // Extract text response from Vertex AI
     let botResponse = 'Извините, не удалось обработать запрос.'
     
     if (data.outputs && data.outputs.length > 0) {
@@ -106,13 +130,13 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       response: botResponse,
-      sessionId: sessionId || data.session?.split('/').pop() || 'unknown'
+      sessionId: sessionName
     })
 
   } catch (error) {
     console.error('Chat API error:', error)
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: 'Internal server error', details: (error as Error).message },
       { status: 500 }
     )
   }
