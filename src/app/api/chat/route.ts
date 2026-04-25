@@ -34,6 +34,15 @@ async function getAccessToken(): Promise<string> {
   }
 }
 
+// Health check for Netlify
+export async function GET() {
+  return NextResponse.json({ 
+    status: 'ok', 
+    service: 'Vertex AI Chat API',
+    timestamp: new Date().toISOString()
+  })
+}
+
 export async function POST(req: NextRequest) {
   try {
     const { text, imageBase64, sessionId } = await req.json()
@@ -45,10 +54,19 @@ export async function POST(req: NextRequest) {
     if (!projectId || !appId) {
       console.error('Missing env vars:', { projectId, appId })
       return NextResponse.json(
-        { error: 'Server configuration error' },
+        { error: 'Server configuration error', missing: ['GOOGLE_CLOUD_PROJECT_ID or VERTEX_AI_APP_ID'] },
         { status: 500 }
       )
     }
+    
+    // Log environment status (without exposing secrets)
+    console.log('Environment check:', {
+      hasCredentials: !!process.env.GOOGLE_CREDENTIALS,
+      credentialsLength: process.env.GOOGLE_CREDENTIALS?.length || 0,
+      projectId,
+      location,
+      appId: appId.substring(0, 8) + '...'
+    })
 
     // Get access token from Service Account
     let accessToken: string
