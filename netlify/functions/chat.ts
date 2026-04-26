@@ -10,8 +10,28 @@ async function getAccessToken(): Promise<string> {
   }
 
   try {
-    console.log('Credentials raw start:', credentialsJson.substring(0, 20));
-    const credentials = JSON.parse(credentialsJson);
+    const raw = credentialsJson.trim();
+    console.log('Credentials length:', raw.length);
+    console.log('Credentials first 10 chars:', JSON.stringify(raw.substring(0, 10)));
+    console.log('Credentials last 10 chars:', JSON.stringify(raw.substring(raw.length - 10)));
+    
+    // Attempt to handle double-escaped or stringified JSON
+    let parsedJson;
+    try {
+      parsedJson = JSON.parse(raw);
+      // If the result is still a string, parse it again (double stringified)
+      if (typeof parsedJson === 'string') {
+        console.log('Credentials were double stringified, parsing again...');
+        parsedJson = JSON.parse(parsedJson);
+      }
+    } catch (e) {
+      console.error('First JSON.parse failed, attempting to fix common issues...');
+      // Fix literal \n if they were not correctly handled
+      const fixed = raw.replace(/\\n/g, '\n');
+      parsedJson = JSON.parse(fixed);
+    }
+
+    const credentials = parsedJson;
     const auth = new GoogleAuth({
       credentials,
       scopes: ['https://www.googleapis.com/auth/cloud-platform']
