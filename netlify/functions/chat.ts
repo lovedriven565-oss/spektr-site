@@ -1,6 +1,54 @@
 import { Handler } from '@netlify/functions';
 import { GoogleAuth } from 'google-auth-library';
 
+function robustParse(input: string, context: string): any {
+  console.log(`RobustParse [${context}] - input length: ${input.length}`);
+  let raw = input.trim();
+  
+  if (!raw) return {};
+
+  // Log first 30 chars for debugging
+  console.log(`RobustParse [${context}] - start: ${JSON.stringify(raw.substring(0, 30))}`);
+
+  try {
+    // 1. Direct parse
+    return JSON.parse(raw);
+  } catch (e) {
+    console.log(`RobustParse [${context}] - direct parse failed, attempting cleanup...`);
+    
+    try {
+      // 2. Handle double-stringified (wrapped in quotes and escaped)
+      if (raw.startsWith('"') || raw.startsWith('\\"')) {
+        let unescaped = raw;
+        try {
+          unescaped = JSON.parse(raw);
+        } catch (inner) {
+          // Manual unescape if JSON.parse fails
+          unescaped = raw.replace(/^\\?"|\\?"$/g, '').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+        }
+        if (typeof unescaped === 'string') {
+          return JSON.parse(unescaped);
+        }
+      }
+
+      // 3. Handle escaped quotes but NOT wrapped in outer quotes (e.g. {\"type\":...})
+      let cleaned = raw.replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\\\/g, '\\');
+      
+      // Find actual JSON bounds
+      const start = cleaned.indexOf('{');
+      const end = cleaned.lastIndexOf('}');
+      if (start !== -1 && end !== -1) {
+        cleaned = cleaned.substring(start, end + 1);
+      }
+      
+      return JSON.parse(cleaned);
+    } catch (finalError) {
+      console.error(`RobustParse [${context}] - ALL parsing attempts failed:`, (finalError as Error).message);
+      throw finalError;
+    }
+  }
+}
+
 // Get access token using Service Account credentials
 async function getAccessToken(): Promise<string> {
   const credentialsJson = process.env.GOOGLE_CREDENTIALS;
@@ -10,33 +58,7 @@ async function getAccessToken(): Promise<string> {
   }
 
   try {
-    let raw = credentialsJson.trim();
-    console.log('Credentials length:', raw.length);
-    console.log('Credentials first 20 chars:', JSON.stringify(raw.substring(0, 20)));
-    
-    // If it starts with backslash-quote or just quote, it might be double-escaped
-    if (raw.startsWith('\\"') || raw.startsWith('"')) {
-      console.log('Detected potential escaped string, attempting to clean...');
-      try {
-        // Try to parse it as a string first to unescape it
-        const unescaped = JSON.parse(raw);
-        if (typeof unescaped === 'string') {
-          raw = unescaped;
-        }
-      } catch (e) {
-        // If that fails, manually strip surrounding quotes and unescape
-        raw = raw.replace(/^\\?"|\\?"$/g, '').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
-      }
-    }
-
-    // Find the first '{' and last '}' to strip any stray characters
-    const start = raw.indexOf('{');
-    const end = raw.lastIndexOf('}');
-    if (start !== -1 && end !== -1) {
-      raw = raw.substring(start, end + 1);
-    }
-
-    const credentials = JSON.parse(raw);
+    const credentials = robustParse(credentialsJson, 'GOOGLE_CREDENTIALS');
     const auth = new GoogleAuth({
       credentials,
       scopes: ['https://www.googleapis.com/auth/cloud-platform']
@@ -52,7 +74,7 @@ async function getAccessToken(): Promise<string> {
     return accessToken.token;
   } catch (error) {
     console.error('Error getting access token:', error);
-    throw new Error('Failed to authenticate with Google Cloud');
+    throw new Error(`Auth failed: ${(error as Error).message}`);
   }
 }
 
@@ -78,7 +100,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v4-debug',
+        version: 'v5-robust',
         timestamp: new Date().toISOString()
       })
     };
@@ -93,26 +115,7 @@ export const handler: Handler = async (event, context) => {
   }
 
   try {
-    let body = event.body || '{}';
-    console.log('Raw body length:', body.length);
-    
-    // Extremely robust JSON parsing for the body
-    let payload;
-    try {
-      // First attempt
-      payload = JSON.parse(body);
-      // Handle double-stringified body
-      if (typeof payload === 'string') {
-        console.log('Body was double-stringified, parsing again...');
-        payload = JSON.parse(payload);
-      }
-    } catch (e) {
-      console.log('Initial body parse failed, attempting cleanup...');
-      // Remove potential leading/trailing quotes and unescape
-      const cleaned = body.trim().replace(/^"|"$/g, '').replace(/\\"/g, '"');
-      payload = JSON.parse(cleaned);
-    }
-    
+    const payload = robustParse(event.body || '{}', 'REQUEST_BODY');
     const { text, imageBase64, sessionId } = payload;
 
     const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectr-site';
@@ -234,7 +237,7 @@ export const handler: Handler = async (event, context) => {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Internal server error (v3)',
+        error: 'Internal server error (v5-robust)',
         details: (error as Error).message,
         timestamp: new Date().toISOString()
       })
