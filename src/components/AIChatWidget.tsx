@@ -87,7 +87,8 @@ export default function AIChatWidget() {
       })
 
       if (!response.ok) {
-        throw new Error('Failed to get response')
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.details || errorData.error || `Server returned ${response.status}`);
       }
 
       const data = await response.json()
@@ -105,7 +106,7 @@ export default function AIChatWidget() {
       const errorMessage: Message = {
         id: `error_${Date.now()}`,
         role: 'assistant',
-        content: 'Извините, произошла ошибка. Попробуйте позже или позвоните нам: +375 29 186-98-88',
+        content: `Ошибка: ${(error as Error).message}. Попробуйте позже или позвоните нам: +375 29 186-98-88`,
         timestamp: new Date()
       }
       setMessages(prev => [...prev, errorMessage])

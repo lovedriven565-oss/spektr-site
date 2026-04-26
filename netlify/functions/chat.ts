@@ -102,6 +102,15 @@ export const handler: Handler = async (event, context) => {
 
   // Health check
   if (event.httpMethod === 'GET') {
+    let testResult = 'not-run';
+    try {
+      const testJson = '{\\"test\\": \\"success\\"}';
+      const parsed = robustParse(testJson, 'DIAGNOSTIC');
+      testResult = parsed.test === 'success' ? 'pass' : 'fail-logic';
+    } catch (e) {
+      testResult = `fail-parse: ${(e as Error).message}`;
+    }
+
     return {
       statusCode: 200,
       headers,
@@ -109,6 +118,7 @@ export const handler: Handler = async (event, context) => {
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
         version: 'v9-nuclear-parse',
+        diagnostic: testResult,
         timestamp: new Date().toISOString()
       })
     };
