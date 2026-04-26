@@ -92,7 +92,18 @@ export const handler: Handler = async (event, context) => {
   }
 
   try {
-    const { text, imageBase64, sessionId } = JSON.parse(event.body || '{}');
+    let body = event.body || '{}';
+    // If the body is double-quoted and escaped, unescape it
+    if (body.startsWith('\\"') || (body.startsWith('"') && body.includes('\\"'))) {
+      try {
+        const unescaped = JSON.parse(body);
+        if (typeof unescaped === 'string') {
+          body = unescaped;
+        }
+      } catch (e) {}
+    }
+    
+    const { text, imageBase64, sessionId } = JSON.parse(body);
 
     const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectr-site';
     const location = process.env.GOOGLE_CLOUD_LOCATION || 'us';
