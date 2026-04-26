@@ -7,52 +7,37 @@ function robustParse(input: string, context: string): any {
   
   if (!raw) return {};
 
-  // Log first 50 chars for debugging
-  console.log(`RobustParse [${context}] - start: ${JSON.stringify(raw.substring(0, 50))}`);
-
   try {
-    // 1. Direct parse
+    // 1. Direct parse (ideal case)
     return JSON.parse(raw);
   } catch (e) {
-    console.log(`RobustParse [${context}] - direct parse failed: ${(e as Error).message}`);
+    console.log(`RobustParse [${context}] - direct parse failed, attempting smart cleanup...`);
     
     try {
-      // 2. Handle double-stringified or escaped strings
-      let cleaned = raw;
-      
-      // If it's wrapped in quotes, it's definitely a stringified JSON
-      if (cleaned.startsWith('"') && cleaned.endsWith('"')) {
-        console.log('RobustParse - detected quoted string, parsing once...');
-        cleaned = JSON.parse(cleaned);
-        if (typeof cleaned === 'object') return cleaned;
+      // 2. Handle double-stringified (wrapped in extra quotes)
+      if (raw.startsWith('"') && raw.endsWith('"')) {
+        const unwrapped = JSON.parse(raw);
+        if (typeof unwrapped === 'object') return unwrapped;
+        if (typeof unwrapped === 'string') return JSON.parse(unwrapped);
       }
 
-      // 3. Nuclear unescape
-      // We unescape common sequences that might be double-escaped by environments
-      console.log('RobustParse - performing nuclear unescape...');
-      const unescaped = cleaned
-        .replace(/\\\\/g, '___BACKSLASH___') // Protect double backslashes
-        .replace(/\\"/g, '"')               // Unescape quotes
-        .replace(/\\n/g, '\n')              // Unescape newlines
-        .replace(/___BACKSLASH___/g, '\\'); // Restore backslashes
+      // 3. Handle escaped quotes but NOT wrapped in outer quotes (e.g. {\"key\":...})
+      // We ONLY replace \" with " to avoid breaking \n in keys
+      let cleaned = raw.replace(/\\"/g, '"');
       
-      // Find actual JSON bounds in the unescaped string
-      const start = unescaped.indexOf('{');
-      const end = unescaped.lastIndexOf('}');
-      
+      // Find actual JSON bounds
+      const start = cleaned.indexOf('{');
+      const end = cleaned.lastIndexOf('}');
       if (start !== -1 && end !== -1) {
-        const jsonPart = unescaped.substring(start, end + 1);
-        console.log(`RobustParse [${context}] - attempting to parse extracted JSON part...`);
-        return JSON.parse(jsonPart);
+        cleaned = cleaned.substring(start, end + 1);
+        return JSON.parse(cleaned);
       }
       
-      throw new Error('No JSON object found in cleaned string');
+      throw new Error('No JSON object structure found');
     } catch (finalError) {
       const errorMsg = (finalError as Error).message;
-      console.error(`RobustParse [${context}] - ALL attempts failed:`, errorMsg);
-      // Return full URI-encoded raw for debugging if small enough, otherwise a large chunk
-      const fullSnippet = encodeURIComponent(raw.substring(0, 500));
-      throw new Error(`Parse failed [${context}]: ${errorMsg}. Raw(URI): ${fullSnippet}`);
+      console.error(`RobustParse [${context}] - FAILED:`, errorMsg);
+      throw new Error(`[${context}] Parse error: ${errorMsg}`);
     }
   }
 }
@@ -117,7 +102,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v9-nuclear-parse',
+        version: 'v10-stable',
         diagnostic: testResult,
         timestamp: new Date().toISOString()
       })
