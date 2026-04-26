@@ -14,26 +14,33 @@ function robustParse(input: string, context: string): any {
     // 1. Direct parse
     return JSON.parse(raw);
   } catch (e) {
-    console.log(`RobustParse [${context}] - direct parse failed, attempting cleanup...`);
+    console.log(`RobustParse [${context}] - direct parse failed: ${(e as Error).message}`);
     
     try {
       // 2. Handle double-stringified (wrapped in quotes and escaped)
       if (raw.startsWith('"') || raw.startsWith('\\"')) {
-        let unescaped = raw;
+        console.log('RobustParse - detected wrapped string, attempting unwrap...');
+        let unwrapped = raw;
         try {
-          unescaped = JSON.parse(raw);
+          unwrapped = JSON.parse(raw);
         } catch (inner) {
-          // Manual unescape if JSON.parse fails
-          unescaped = raw.replace(/^\\?"|\\?"$/g, '').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+          unwrapped = raw.replace(/^\\?"|\\?"$/g, '').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
         }
-        if (typeof unescaped === 'string') {
-          return JSON.parse(unescaped);
+        if (typeof unwrapped === 'string') {
+          return JSON.parse(unwrapped);
         }
       }
 
-      // 3. Handle escaped quotes but NOT wrapped in outer quotes (e.g. {\"type\":...})
-      let cleaned = raw.replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\\\/g, '\\');
+      // 3. Aggressive cleanup of escaped characters
+      // Order is important: handle double backslashes first
+      let cleaned = raw
+        .replace(/\\\\/g, '\\')
+        .replace(/\\"/g, '"')
+        .replace(/\\n/g, '\n')
+        .replace(/\\t/g, '\t');
       
+      console.log(`RobustParse [${context}] - cleaned start: ${JSON.stringify(cleaned.substring(0, 30))}`);
+
       // Find actual JSON bounds
       const start = cleaned.indexOf('{');
       const end = cleaned.lastIndexOf('}');
@@ -44,9 +51,8 @@ function robustParse(input: string, context: string): any {
       return JSON.parse(cleaned);
     } catch (finalError) {
       const errorMsg = (finalError as Error).message;
-      console.error(`RobustParse [${context}] - ALL parsing attempts failed:`, errorMsg);
-      // Return a safe snippet of what we were trying to parse
-      const snippet = raw.substring(0, 50).replace(/[^\x20-\x7E]/g, '?');
+      console.error(`RobustParse [${context}] - ALL attempts failed:`, errorMsg);
+      const snippet = raw.substring(0, 100).replace(/[^\x20-\x7E]/g, '?');
       throw new Error(`Parse failed [${context}]: ${errorMsg}. Snippet: ${snippet}`);
     }
   }
@@ -103,7 +109,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v6-diagnostic',
+        version: 'v7-final-check',
         timestamp: new Date().toISOString()
       })
     };
