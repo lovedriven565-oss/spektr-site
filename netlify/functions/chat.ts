@@ -10,28 +10,33 @@ async function getAccessToken(): Promise<string> {
   }
 
   try {
-    const raw = credentialsJson.trim();
+    let raw = credentialsJson.trim();
     console.log('Credentials length:', raw.length);
-    console.log('Credentials first 10 chars:', JSON.stringify(raw.substring(0, 10)));
-    console.log('Credentials last 10 chars:', JSON.stringify(raw.substring(raw.length - 10)));
+    console.log('Credentials first 20 chars:', JSON.stringify(raw.substring(0, 20)));
     
-    // Attempt to handle double-escaped or stringified JSON
-    let parsedJson;
-    try {
-      parsedJson = JSON.parse(raw);
-      // If the result is still a string, parse it again (double stringified)
-      if (typeof parsedJson === 'string') {
-        console.log('Credentials were double stringified, parsing again...');
-        parsedJson = JSON.parse(parsedJson);
+    // If it starts with backslash-quote or just quote, it might be double-escaped
+    if (raw.startsWith('\\"') || raw.startsWith('"')) {
+      console.log('Detected potential escaped string, attempting to clean...');
+      try {
+        // Try to parse it as a string first to unescape it
+        const unescaped = JSON.parse(raw);
+        if (typeof unescaped === 'string') {
+          raw = unescaped;
+        }
+      } catch (e) {
+        // If that fails, manually strip surrounding quotes and unescape
+        raw = raw.replace(/^\\?"|\\?"$/g, '').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
       }
-    } catch (e) {
-      console.error('First JSON.parse failed, attempting to fix common issues...');
-      // Fix literal \n if they were not correctly handled
-      const fixed = raw.replace(/\\n/g, '\n');
-      parsedJson = JSON.parse(fixed);
     }
 
-    const credentials = parsedJson;
+    // Find the first '{' and last '}' to strip any stray characters
+    const start = raw.indexOf('{');
+    const end = raw.lastIndexOf('}');
+    if (start !== -1 && end !== -1) {
+      raw = raw.substring(start, end + 1);
+    }
+
+    const credentials = JSON.parse(raw);
     const auth = new GoogleAuth({
       credentials,
       scopes: ['https://www.googleapis.com/auth/cloud-platform']
