@@ -10,43 +10,37 @@ function robustParse(input: string, context: string): any {
   const tryParse = (str: string, depth: number = 0): any => {
     if (depth > 10) throw new Error('Max parse depth reached');
     
-    // Clean whitespace and potential surrounding quotes
     let current = str.trim();
     
     try {
-      // 1. Try standard parse
       const parsed = JSON.parse(current);
-      
-      // If we got an object/array, we're done!
-      if (typeof parsed === 'object' && parsed !== null) {
-        return parsed;
-      }
-      
-      // If we got a string, it might be stringified JSON, so recurse
-      if (typeof parsed === 'string') {
-        console.log(`RobustParse [${context}] - found string at depth ${depth}, recursing...`);
-        return tryParse(parsed, depth + 1);
-      }
-      
+      if (typeof parsed === 'object' && parsed !== null) return parsed;
+      if (typeof parsed === 'string') return tryParse(parsed, depth + 1);
       return parsed;
     } catch (e) {
       console.log(`RobustParse [${context}] - parse failed at depth ${depth}: ${(e as Error).message}`);
       
-      // 2. If it's not a valid JSON but contains escaped quotes, unescape and try again
-      if (current.includes('\\"')) {
-        console.log(`RobustParse [${context}] - attempting to unescape quotes...`);
-        // Handle both \" and \\"
-        const unescaped = current.replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+      // Agressive cleanup: remove escaping slashes that precede JSON-significant characters
+      // but only if it's not a valid JSON yet.
+      const cleaned = current
+        .replace(/\\"/g, '"')  // \" -> "
+        .replace(/\\{/g, '{')  // \{ -> {
+        .replace(/\\}/g, '}')  // \} -> }
+        .replace(/\\\[/g, '[') // \[ -> [
+        .replace(/\\\]/g, ']') // \] -> ]
+        .replace(/\\\\/g, '\\'); // \\ -> \
+      
+      if (cleaned !== current) {
+        console.log(`RobustParse [${context}] - cleanup performed, retrying...`);
         try {
-          return tryParse(unescaped, depth + 1);
+          return tryParse(cleaned, depth + 1);
         } catch (inner) {}
       }
-      
-      // 3. Try to find the first '{' and last '}'
+
+      // Final attempt: extract anything that looks like a JSON object
       const start = current.indexOf('{');
       const end = current.lastIndexOf('}');
       if (start !== -1 && end !== -1 && (start > 0 || end < current.length - 1)) {
-        console.log(`RobustParse [${context}] - attempting to extract JSON from bounds...`);
         try {
           return tryParse(current.substring(start, end + 1), depth + 1);
         } catch (inner) {}
@@ -61,9 +55,7 @@ function robustParse(input: string, context: string): any {
   } catch (finalError) {
     const errorMsg = (finalError as Error).message;
     console.error(`RobustParse [${context}] - ALL attempts failed:`, errorMsg);
-    // Safe snippet for error reporting
-    const snippet = raw.substring(0, 100).replace(/[^\x20-\x7E]/g, '?');
-    throw new Error(`[${context}] Parse error: ${errorMsg}. Snippet: ${snippet}`);
+    throw new Error(`[${context}] Parse error: ${errorMsg}. Raw: ${raw.substring(0, 200)}`);
   }
 }
 
@@ -127,7 +119,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v14-ultra-robust',
+        version: 'v15-nuclear',
         diagnostic: testResult,
         timestamp: new Date().toISOString()
       })
@@ -285,7 +277,7 @@ export const handler: Handler = async (event, context) => {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Internal server error (v14)',
+        error: 'Internal server error (v15)',
         details: (error as Error).message,
         rawBodySnippet: (event.body || '').substring(0, 100),
         isBase64: event.isBase64Encoded,
