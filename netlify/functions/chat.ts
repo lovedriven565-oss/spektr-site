@@ -78,6 +78,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
+        version: 'v4-debug',
         timestamp: new Date().toISOString()
       })
     };
@@ -93,17 +94,26 @@ export const handler: Handler = async (event, context) => {
 
   try {
     let body = event.body || '{}';
-    // If the body is double-quoted and escaped, unescape it
-    if (body.startsWith('\\"') || (body.startsWith('"') && body.includes('\\"'))) {
-      try {
-        const unescaped = JSON.parse(body);
-        if (typeof unescaped === 'string') {
-          body = unescaped;
-        }
-      } catch (e) {}
+    console.log('Raw body length:', body.length);
+    
+    // Extremely robust JSON parsing for the body
+    let payload;
+    try {
+      // First attempt
+      payload = JSON.parse(body);
+      // Handle double-stringified body
+      if (typeof payload === 'string') {
+        console.log('Body was double-stringified, parsing again...');
+        payload = JSON.parse(payload);
+      }
+    } catch (e) {
+      console.log('Initial body parse failed, attempting cleanup...');
+      // Remove potential leading/trailing quotes and unescape
+      const cleaned = body.trim().replace(/^"|"$/g, '').replace(/\\"/g, '"');
+      payload = JSON.parse(cleaned);
     }
     
-    const { text, imageBase64, sessionId } = JSON.parse(body);
+    const { text, imageBase64, sessionId } = payload;
 
     const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectr-site';
     const location = process.env.GOOGLE_CLOUD_LOCATION || 'us';
