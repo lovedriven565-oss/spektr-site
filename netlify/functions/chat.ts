@@ -43,8 +43,11 @@ function robustParse(input: string, context: string): any {
       
       return JSON.parse(cleaned);
     } catch (finalError) {
-      console.error(`RobustParse [${context}] - ALL parsing attempts failed:`, (finalError as Error).message);
-      throw finalError;
+      const errorMsg = (finalError as Error).message;
+      console.error(`RobustParse [${context}] - ALL parsing attempts failed:`, errorMsg);
+      // Return a safe snippet of what we were trying to parse
+      const snippet = raw.substring(0, 50).replace(/[^\x20-\x7E]/g, '?');
+      throw new Error(`Parse failed [${context}]: ${errorMsg}. Snippet: ${snippet}`);
     }
   }
 }
@@ -100,7 +103,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v5-robust',
+        version: 'v6-diagnostic',
         timestamp: new Date().toISOString()
       })
     };
