@@ -102,7 +102,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v11-base64',
+        version: 'v12-debug-body',
         diagnostic: testResult,
         timestamp: new Date().toISOString()
       })
@@ -118,10 +118,24 @@ export const handler: Handler = async (event, context) => {
   }
 
   try {
-    let rawBody = event.body || '{}';
-    if (event.isBase64Encoded) {
+    let rawBody = event.body || '';
+    console.log('Event raw body:', JSON.stringify(rawBody));
+    console.log('Event isBase64Encoded:', event.isBase64Encoded);
+    console.log('Event contentType:', event.headers['content-type']);
+    
+    if (event.isBase64Encoded && rawBody) {
       console.log('Decoding base64 body...');
-      rawBody = Buffer.from(rawBody, 'base64').toString('utf8');
+      try {
+        rawBody = Buffer.from(rawBody, 'base64').toString('utf8');
+        console.log('Decoded body:', JSON.stringify(rawBody));
+      } catch (e) {
+        console.error('Base64 decode failed:', (e as Error).message);
+      }
+    }
+    
+    if (!rawBody || rawBody === '{}') {
+      console.log('Body is empty or default, using empty object');
+      rawBody = '{}';
     }
     
     const payload = robustParse(rawBody, 'REQUEST_BODY');
@@ -246,8 +260,10 @@ export const handler: Handler = async (event, context) => {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Internal server error (v11)',
+        error: 'Internal server error (v12)',
         details: (error as Error).message,
+        rawBodySnippet: (event.body || '').substring(0, 100),
+        isBase64: event.isBase64Encoded,
         timestamp: new Date().toISOString()
       })
     };
