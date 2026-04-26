@@ -10,6 +10,7 @@ async function getAccessToken(): Promise<string> {
   }
 
   try {
+    console.log('Credentials raw start:', credentialsJson.substring(0, 20));
     const credentials = JSON.parse(credentialsJson);
     const auth = new GoogleAuth({
       credentials,
@@ -140,14 +141,22 @@ export const handler: Handler = async (event, context) => {
 
     const responseText = await response.text();
     console.log('Vertex AI response status:', response.status);
+    console.log('Vertex AI full response:', responseText);
 
     if (!response.ok) {
+      let errorMessage = responseText;
+      try {
+        const errorData = JSON.parse(responseText);
+        errorMessage = errorData.error?.message || responseText;
+      } catch (e) {}
+
       return {
         statusCode: response.status,
         headers,
         body: JSON.stringify({
           error: 'AI service error',
-          details: responseText
+          details: errorMessage,
+          googleRawResponse: responseText
         })
       };
     }
