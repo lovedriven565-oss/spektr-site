@@ -102,7 +102,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v10-stable',
+        version: 'v11-base64',
         diagnostic: testResult,
         timestamp: new Date().toISOString()
       })
@@ -118,7 +118,13 @@ export const handler: Handler = async (event, context) => {
   }
 
   try {
-    const payload = robustParse(event.body || '{}', 'REQUEST_BODY');
+    let rawBody = event.body || '{}';
+    if (event.isBase64Encoded) {
+      console.log('Decoding base64 body...');
+      rawBody = Buffer.from(rawBody, 'base64').toString('utf8');
+    }
+    
+    const payload = robustParse(rawBody, 'REQUEST_BODY');
     const { text, imageBase64, sessionId } = payload;
 
     const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectr-site';
@@ -240,7 +246,7 @@ export const handler: Handler = async (event, context) => {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Internal server error (v9)',
+        error: 'Internal server error (v11)',
         details: (error as Error).message,
         timestamp: new Date().toISOString()
       })
