@@ -224,8 +224,9 @@ export const handler: Handler = async (event, context) => {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Internal server error (v2)',
-        details: (error as Error).message
+        error: 'Internal server error (v3)',
+        details: (error as Error).message,
+        timestamp: new Date().toISOString()
       })
     };
   }
