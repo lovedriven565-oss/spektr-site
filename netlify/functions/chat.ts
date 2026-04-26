@@ -7,38 +7,44 @@ function robustParse(input: string, context: string): any {
   
   if (!raw) return {};
 
-  try {
-    // 1. Direct parse (ideal case)
-    return JSON.parse(raw);
-  } catch (e) {
-    console.log(`RobustParse [${context}] - direct parse failed, attempting smart cleanup...`);
+  // Recursive unescaping function
+  const tryParse = (str: string, depth: number = 0): any => {
+    if (depth > 5) throw new Error('Max parse depth reached');
     
     try {
-      // 2. Handle double-stringified (wrapped in extra quotes)
-      if (raw.startsWith('"') && raw.endsWith('"')) {
-        const unwrapped = JSON.parse(raw);
-        if (typeof unwrapped === 'object') return unwrapped;
-        if (typeof unwrapped === 'string') return JSON.parse(unwrapped);
-      }
-
-      // 3. Handle escaped quotes but NOT wrapped in outer quotes (e.g. {\"key\":...})
-      // We ONLY replace \" with " to avoid breaking \n in keys
-      let cleaned = raw.replace(/\\"/g, '"');
-      
-      // Find actual JSON bounds
-      const start = cleaned.indexOf('{');
-      const end = cleaned.lastIndexOf('}');
-      if (start !== -1 && end !== -1) {
-        cleaned = cleaned.substring(start, end + 1);
-        return JSON.parse(cleaned);
+      const parsed = JSON.parse(str);
+      if (typeof parsed === 'object' && parsed !== null) return parsed;
+      if (typeof parsed === 'string') return tryParse(parsed, depth + 1);
+      return parsed;
+    } catch (e) {
+      // If direct parse fails, try to unescape quotes manually and try again
+      if (str.includes('\\"')) {
+        const unescaped = str.replace(/\\"/g, '"');
+        try {
+          const parsed = JSON.parse(unescaped);
+          if (typeof parsed === 'object' && parsed !== null) return parsed;
+        } catch (inner) {}
       }
       
-      throw new Error('No JSON object structure found');
-    } catch (finalError) {
-      const errorMsg = (finalError as Error).message;
-      console.error(`RobustParse [${context}] - FAILED:`, errorMsg);
-      throw new Error(`[${context}] Parse error: ${errorMsg}`);
+      // If still failing, try to find JSON bounds
+      const start = str.indexOf('{');
+      const end = str.lastIndexOf('}');
+      if (start !== -1 && end !== -1 && (start > 0 || end < str.length - 1)) {
+        return tryParse(str.substring(start, end + 1), depth + 1);
+      }
+      
+      throw e;
     }
+  };
+
+  try {
+    return tryParse(raw);
+  } catch (finalError) {
+    const errorMsg = (finalError as Error).message;
+    console.error(`RobustParse [${context}] - FAILED:`, errorMsg);
+    // Safe snippet for error reporting
+    const snippet = raw.substring(0, 100).replace(/[^\x20-\x7E]/g, '?');
+    throw new Error(`[${context}] Parse error: ${errorMsg}. Snippet: ${snippet}`);
   }
 }
 
@@ -102,7 +108,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v12-debug-body',
+        version: 'v13-recursive-robust',
         diagnostic: testResult,
         timestamp: new Date().toISOString()
       })
@@ -260,7 +266,7 @@ export const handler: Handler = async (event, context) => {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Internal server error (v12)',
+        error: 'Internal server error (v13)',
         details: (error as Error).message,
         rawBodySnippet: (event.body || '').substring(0, 100),
         isBase64: event.isBase64Encoded,
