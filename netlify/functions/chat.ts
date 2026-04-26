@@ -52,8 +52,8 @@ function robustParse(input: string, context: string): any {
     } catch (finalError) {
       const errorMsg = (finalError as Error).message;
       console.error(`RobustParse [${context}] - ALL attempts failed:`, errorMsg);
-      const snippet = raw.substring(0, 100).replace(/[^\x20-\x7E]/g, '?');
-      throw new Error(`Parse failed [${context}]: ${errorMsg}. Snippet: ${snippet}`);
+      const snippet = encodeURIComponent(raw.substring(0, 100));
+      throw new Error(`Parse failed [${context}]: ${errorMsg}. Snippet(URI): ${snippet}`);
     }
   }
 }
@@ -109,7 +109,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v7-final-check',
+        version: 'v8-uri-debug',
         timestamp: new Date().toISOString()
       })
     };
@@ -246,7 +246,7 @@ export const handler: Handler = async (event, context) => {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Internal server error (v5-robust)',
+        error: 'Internal server error (v8)',
         details: (error as Error).message,
         timestamp: new Date().toISOString()
       })
