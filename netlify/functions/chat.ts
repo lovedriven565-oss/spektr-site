@@ -7,8 +7,8 @@ function robustParse(input: string, context: string): any {
   
   if (!raw) return {};
 
-  // Log first 30 chars for debugging
-  console.log(`RobustParse [${context}] - start: ${JSON.stringify(raw.substring(0, 30))}`);
+  // Log first 50 chars for debugging
+  console.log(`RobustParse [${context}] - start: ${JSON.stringify(raw.substring(0, 50))}`);
 
   try {
     // 1. Direct parse
@@ -17,43 +17,42 @@ function robustParse(input: string, context: string): any {
     console.log(`RobustParse [${context}] - direct parse failed: ${(e as Error).message}`);
     
     try {
-      // 2. Handle double-stringified (wrapped in quotes and escaped)
-      if (raw.startsWith('"') || raw.startsWith('\\"')) {
-        console.log('RobustParse - detected wrapped string, attempting unwrap...');
-        let unwrapped = raw;
-        try {
-          unwrapped = JSON.parse(raw);
-        } catch (inner) {
-          unwrapped = raw.replace(/^\\?"|\\?"$/g, '').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
-        }
-        if (typeof unwrapped === 'string') {
-          return JSON.parse(unwrapped);
-        }
+      // 2. Handle double-stringified or escaped strings
+      let cleaned = raw;
+      
+      // If it's wrapped in quotes, it's definitely a stringified JSON
+      if (cleaned.startsWith('"') && cleaned.endsWith('"')) {
+        console.log('RobustParse - detected quoted string, parsing once...');
+        cleaned = JSON.parse(cleaned);
+        if (typeof cleaned === 'object') return cleaned;
       }
 
-      // 3. Aggressive cleanup of escaped characters
-      // Order is important: handle double backslashes first
-      let cleaned = raw
-        .replace(/\\\\/g, '\\')
-        .replace(/\\"/g, '"')
-        .replace(/\\n/g, '\n')
-        .replace(/\\t/g, '\t');
+      // 3. Nuclear unescape
+      // We unescape common sequences that might be double-escaped by environments
+      console.log('RobustParse - performing nuclear unescape...');
+      const unescaped = cleaned
+        .replace(/\\\\/g, '___BACKSLASH___') // Protect double backslashes
+        .replace(/\\"/g, '"')               // Unescape quotes
+        .replace(/\\n/g, '\n')              // Unescape newlines
+        .replace(/___BACKSLASH___/g, '\\'); // Restore backslashes
       
-      console.log(`RobustParse [${context}] - cleaned start: ${JSON.stringify(cleaned.substring(0, 30))}`);
-
-      // Find actual JSON bounds
-      const start = cleaned.indexOf('{');
-      const end = cleaned.lastIndexOf('}');
+      // Find actual JSON bounds in the unescaped string
+      const start = unescaped.indexOf('{');
+      const end = unescaped.lastIndexOf('}');
+      
       if (start !== -1 && end !== -1) {
-        cleaned = cleaned.substring(start, end + 1);
+        const jsonPart = unescaped.substring(start, end + 1);
+        console.log(`RobustParse [${context}] - attempting to parse extracted JSON part...`);
+        return JSON.parse(jsonPart);
       }
       
-      return JSON.parse(cleaned);
+      throw new Error('No JSON object found in cleaned string');
     } catch (finalError) {
       const errorMsg = (finalError as Error).message;
       console.error(`RobustParse [${context}] - ALL attempts failed:`, errorMsg);
-      const snippet = encodeURIComponent(raw.substring(0, 100));
-      throw new Error(`Parse failed [${context}]: ${errorMsg}. Snippet(URI): ${snippet}`);
+      // Return full URI-encoded raw for debugging if small enough, otherwise a large chunk
+      const fullSnippet = encodeURIComponent(raw.substring(0, 500));
+      throw new Error(`Parse failed [${context}]: ${errorMsg}. Raw(URI): ${fullSnippet}`);
     }
   }
 }
@@ -109,7 +108,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v8-uri-debug',
+        version: 'v9-nuclear-parse',
         timestamp: new Date().toISOString()
       })
     };
@@ -246,7 +245,7 @@ export const handler: Handler = async (event, context) => {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Internal server error (v8)',
+        error: 'Internal server error (v9)',
         details: (error as Error).message,
         timestamp: new Date().toISOString()
       })
