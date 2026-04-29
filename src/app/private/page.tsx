@@ -10,7 +10,7 @@ import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 export const metadata: Metadata = {
   title: 'Уборка квартир в Минске — генеральная, после ремонта, химчистка | Спектр',
   description: 'Профессиональная уборка квартир и домов в Минске от 6 BYN/м². Генеральная, послестроительная, химчистка мебели. Гарантия качества, договор, фото-отчёт. Звоните: +375 29 186-98-88.',
-  alternates: { canonical: 'https://spektrclean.by/private' },
+  alternates: { canonical: 'https://spectrclean.by/private' },
   openGraph: {
     title: 'Уборка квартир в Минске — закажите профессиональный клининг',
     description: 'Генеральная уборка, послестрой, химчистка мебели и ковров. Работаем по договору с гарантией.',

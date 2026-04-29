@@ -7,7 +7,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 export const metadata: Metadata = {
   title: 'Документы для бизнеса — договоры, реквизиты, SLA | Спектр',
   description: 'Документы Спектр для закупочных процедур: реквизиты, типовой договор с SLA, технологические карты, политика контроля качества. Скачайте для тендера.',
-  alternates: { canonical: 'https://spektrclean.by/documents' },
+  alternates: { canonical: 'https://spectrclean.by/documents' },
   openGraph: {
     title: 'Документы для закупки клининга — Спектр',
     description: 'Реквизиты, договор с SLA, техкарты — все для вашего тендера.',

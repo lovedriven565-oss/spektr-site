@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.metaTitle,
     description: post.metaDescription,
-    alternates: { canonical: `https://spektrclean.by/blog/${post.slug}` },
+    alternates: { canonical: `https://spectrclean.by/blog/${post.slug}` },
     openGraph: {
       title: post.metaTitle,
       description: post.metaDescription,
@@ -47,7 +47,7 @@ export default function BlogPostPage({ params }: Props) {
     publisher: {
       '@type': 'Organization',
       name: 'SPEKTR Cleaning',
-      url: 'https://spektrclean.by',
+      url: 'https://spectrclean.by',
     },
   }
 

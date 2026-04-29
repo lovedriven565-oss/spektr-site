@@ -17,7 +17,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://spektrclean.by'),
+  metadataBase: new URL('https://spectrclean.by'),
   title: {
     default: 'Спектр — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
     template: '%s | Спектр Клининг',
@@ -38,10 +38,10 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'be_BY',
     siteName: 'Спектр Клининг',
-    url: 'https://spektrclean.by',
+    url: 'https://spectrclean.by',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Спектр Клининг — профессиональный клининг в Минске' }],
   },
-  alternates: { canonical: 'https://spektrclean.by' },
+  alternates: { canonical: 'https://spectrclean.by' },
   twitter: {
     card: 'summary_large_image',
     title: 'Спектр — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
@@ -65,7 +65,7 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'LocalBusiness',
               name: 'Спектр Клининг',
-              url: 'https://spektrclean.by',
+              url: 'https://spectrclean.by',
               description: siteConfig.description,
               telephone: '+375291869888',
               email: 'info@spectrclean.by',

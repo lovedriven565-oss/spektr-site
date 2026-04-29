@@ -10,9 +10,9 @@ function ReviewsSchema() {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'Спектр Клининг',
-    image: 'https://spektrclean.by/og-image.png',
-    '@id': 'https://spektrclean.by',
-    url: 'https://spektrclean.by',
+    image: 'https://spectrclean.by/og-image.png',
+    '@id': 'https://spectrclean.by',
+    url: 'https://spectrclean.by',
     telephone: '+375291869888',
     address: {
       '@type': 'PostalAddress',

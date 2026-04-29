@@ -30,7 +30,7 @@ export default function QuoteForm() {
 🧹 Услуга: ${formData.service || 'Не указано'}
 💬 Комментарий: ${formData.comment || 'Нет'}
 
-Отправлено со страницы: spektrclean.by/quote`
+Отправлено со страницы: spectrclean.by/quote`
     return encodeURIComponent(message)
   }
 
@@ -46,7 +46,7 @@ export default function QuoteForm() {
 🧹 Услуга: ${formData.service || 'Не указано'}
 💬 Комментарий: ${formData.comment || 'Нет'}
 
-Отправлено со страницы: spektrclean.by/quote`
+Отправлено со страницы: spectrclean.by/quote`
   }
 
   const handleTelegramClick = () => {

@@ -7,7 +7,7 @@ import AnimateOnScroll from '@/components/AnimateOnScroll'
 export const metadata: Metadata = {
   title: 'Отраслевые решения — специализированный клининг для бизнеса | Спектр',
   description: 'Клининг для пищевых производств, серверных комнат и промышленных объектов в Беларуси. Сертифицированные методики, специальная химия, соблюдение отраслевых требований.',
-  alternates: { canonical: 'https://spektrclean.by/specialization' },
+  alternates: { canonical: 'https://spectrclean.by/specialization' },
   openGraph: {
     title: 'Отраслевые решения Спектр — специализированный клининг',
     description: 'Клининг пищевого производства, клининг серверных и IT-помещений, промышленный клининг — работаем по отраслевым стандартам.',

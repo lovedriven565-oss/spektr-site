@@ -9,7 +9,7 @@ import AnimateOnScroll from '@/components/AnimateOnScroll'
 export const metadata: Metadata = {
   title: 'Клининг для бизнеса в Минске — контрактное обслуживание по SLA | Спектр',
   description: 'Контрактный клининг для офисов, ТЦ, складов и производств Беларуси. SLA, фото-отчёты, чек-листы, договор с материальной ответственностью. Аудит объекта за 24 ч.',
-  alternates: { canonical: 'https://spektrclean.by/b2b' },
+  alternates: { canonical: 'https://spectrclean.by/b2b' },
   openGraph: {
     title: 'Клининг для бизнеса в Минске — Спектр',
     description: 'Контрактный клининг по SLA для коммерческой недвижимости Беларуси.',

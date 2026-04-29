@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: service.title,
     description: service.metaDescription,
-    alternates: { canonical: `https://spektrclean.by/services/${service.slug}` },
+    alternates: { canonical: `https://spectrclean.by/services/${service.slug}` },
     openGraph: {
       title: service.title,
       description: service.metaDescription,

@@ -8,7 +8,7 @@ import AnimateOnScroll from '@/components/AnimateOnScroll'
 export const metadata: Metadata = {
   title: 'Блог о клининге — советы, технологии, кейсы | Спектр',
   description: 'Профессиональный блог о клининге в Беларуси: технологии уборки, разбор кейсов, советы для управляющих объектами и владельцев бизнеса.',
-  alternates: { canonical: 'https://spektrclean.by/blog' },
+  alternates: { canonical: 'https://spectrclean.by/blog' },
   openGraph: {
     title: 'Блог Спектр — о клининге в Беларуси',
     description: 'Технологии уборки, кейсы, советы для бизнеса.',
