@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.metaTitle,
       description: post.metaDescription,
       type: 'article',
-      locale: 'ru_BY',
+      locale: 'be_BY',
       publishedTime: post.date,
       authors: [post.author],
     },

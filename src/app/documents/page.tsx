@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Документы для закупки клининга — Спектр',
     description: 'Реквизиты, договор с SLA, техкарты — все для вашего тендера.',
     type: 'website',
-    locale: 'ru_BY',
+    locale: 'be_BY',
   },
 }
 

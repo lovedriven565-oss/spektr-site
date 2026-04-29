@@ -20,18 +20,12 @@ function robustParse(input: string, context: string): any {
     } catch (e) {
       console.log(`RobustParse [${context}] - parse failed at depth ${depth}: ${(e as Error).message}`);
       
-      // Agressive cleanup: remove escaping slashes that precede JSON-significant characters
-      // but only if it's not a valid JSON yet.
-      const cleaned = current
-        .replace(/\\"/g, '"')  // \" -> "
-        .replace(/\\{/g, '{')  // \{ -> {
-        .replace(/\\}/g, '}')  // \} -> }
-        .replace(/\\\[/g, '[') // \[ -> [
-        .replace(/\\\]/g, ']') // \] -> ]
-        .replace(/\\\\/g, '\\'); // \\ -> \
+      // Universal unescape: replace any backslash followed by any character with just that character
+      // This handles \", \\", \{, etc.
+      const cleaned = current.replace(/\\(.)/g, '$1');
       
       if (cleaned !== current) {
-        console.log(`RobustParse [${context}] - cleanup performed, retrying...`);
+        console.log(`RobustParse [${context}] - universal unescape performed, retrying...`);
         try {
           return tryParse(cleaned, depth + 1);
         } catch (inner) {}
@@ -55,7 +49,14 @@ function robustParse(input: string, context: string): any {
   } catch (finalError) {
     const errorMsg = (finalError as Error).message;
     console.error(`RobustParse [${context}] - ALL attempts failed:`, errorMsg);
-    throw new Error(`[${context}] Parse error: ${errorMsg}. Raw: ${raw.substring(0, 200)}`);
+    
+    // Character code diagnostics
+    const codes = [];
+    for (let i = 0; i < Math.min(20, raw.length); i++) {
+      codes.push(raw.charCodeAt(i));
+    }
+    
+    throw new Error(`[${context}] Parse error: ${errorMsg}. Codes: ${codes.join(',')}. Raw: ${raw.substring(0, 100)}`);
   }
 }
 
@@ -119,7 +120,7 @@ export const handler: Handler = async (event, context) => {
       body: JSON.stringify({
         status: 'ok',
         service: 'Vertex AI Chat API (Native Netlify Function)',
-        version: 'v15-nuclear',
+        version: 'v16-char-debug',
         diagnostic: testResult,
         timestamp: new Date().toISOString()
       })
@@ -277,7 +278,7 @@ export const handler: Handler = async (event, context) => {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Internal server error (v15)',
+        error: 'Internal server error (v16)',
         details: (error as Error).message,
         rawBodySnippet: (event.body || '').substring(0, 100),
         isBase64: event.isBase64Encoded,

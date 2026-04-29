@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'Услуги профессионального клининга в Минске — Спектр',
     description: 'Полный каталог клининговых услуг в Минске и Беларуси.',
     type: 'website',
-    locale: 'ru_BY',
+    locale: 'be_BY',
   },
 }
 

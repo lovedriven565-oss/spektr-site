@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'Цены на клининг в Минске — прайс-лист Спектр 2025',
     description: 'Прайс-лист на клининговые услуги. Контракт, разовые работы, специализации.',
     type: 'website',
-    locale: 'ru_BY',
+    locale: 'be_BY',
   },
 }
 

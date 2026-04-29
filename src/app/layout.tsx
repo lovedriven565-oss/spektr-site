@@ -36,12 +36,18 @@ export const metadata: Metadata = {
     title: 'Спектр — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
     description: siteConfig.description,
     type: 'website',
-    locale: 'ru_BY',
+    locale: 'be_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spektrclean.by',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Спектр Клининг — профессиональный клининг в Минске' }],
   },
   alternates: { canonical: 'https://spektrclean.by' },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Спектр — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
+    description: siteConfig.description,
+    images: ['/og-image.png'],
+  },
 }
 
 export default function RootLayout({

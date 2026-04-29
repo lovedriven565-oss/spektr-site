@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Запросить расчёт клининга — Спектр',
     description: 'Бесплатный аудит объекта за 24 часа и точный расчёт стоимости.',
     type: 'website',
-    locale: 'ru_BY',
+    locale: 'be_BY',
   },
 }
 

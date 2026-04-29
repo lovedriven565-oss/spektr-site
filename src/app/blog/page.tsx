@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'Блог Спектр — о клининге в Беларуси',
     description: 'Технологии уборки, кейсы, советы для бизнеса.',
     type: 'website',
-    locale: 'ru_BY',
+    locale: 'be_BY',
   },
 }
 

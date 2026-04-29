@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Клининг для бизнеса в Минске — Спектр',
     description: 'Контрактный клининг по SLA для коммерческой недвижимости Беларуси.',
     type: 'website',
-    locale: 'ru_BY',
+    locale: 'be_BY',
   },
 }
 
