@@ -519,6 +519,42 @@ export const portfolio = [
     after: '/images/uborka-posle-remonta-foto-after.webp',
     description: 'Удаление строительной пыли и следов ремонта',
   },
+  {
+    id: 'parking-1',
+    title: 'Уборка подземного паркинга ТЦ',
+    category: 'parking',
+    tags: ['Паркинг', 'Механизированная'],
+    before: '/images/parking-before.webp',
+    after: '/images/parking-after.webp',
+    description: 'Salt Reset — удаление солей, ГСМ и мойка разметки',
+  },
+  {
+    id: 'parking-2',
+    title: 'Механизированная мойка паркинга',
+    category: 'parking',
+    tags: ['Паркинг', 'Райдерная машина'],
+    before: '/images/uborka-parkinga-do.webp',
+    after: '/images/uborka-parkinga-posle.webp',
+    description: 'Ночная смена, мойка пола райдерной машиной',
+  },
+  {
+    id: 'construction-3',
+    title: 'Послестроительная уборка офиса',
+    category: 'post-construction',
+    tags: ['Послестроительная', 'Офис'],
+    before: '/images/posle-stroyki-before.webp',
+    after: '/images/posle-stroyki-after.webp',
+    description: 'Офисное помещение после капитального ремонта',
+  },
+  {
+    id: 'construction-4',
+    title: 'Уборка квартиры под ключ после ремонта',
+    category: 'post-construction',
+    tags: ['Послестроительная', 'Квартира'],
+    before: '/images/posle-stroyki-do.webp',
+    after: '/images/posle-stroyki-2-after.webp',
+    description: 'Полная очистка квартиры после отделочных работ',
+  },
 ]
 
 export const calculatorConfig = {
