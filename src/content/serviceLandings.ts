@@ -17,6 +17,17 @@ export interface ServicePrice {
   note?: string
 }
 
+export interface BeforeAfterPair {
+  before: string
+  after: string
+  alt: string
+}
+
+export interface GalleryImage {
+  src: string
+  alt: string
+}
+
 export interface ServiceLanding {
   slug: string
   title: string
@@ -30,6 +41,8 @@ export interface ServiceLanding {
   faq: ServiceFAQ[]
   priceFrom: string
   prices?: ServicePrice[]
+  beforeAfter?: BeforeAfterPair[]
+  gallery?: GalleryImage[]
 }
 
 export const serviceLandings: ServiceLanding[] = [
@@ -154,6 +167,18 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'После капитального ремонта', unit: 'м²', price: 'от 9.00', note: 'Цемент, штукатурка, пена' },
       { service: 'Мойка окон после строительства', unit: 'м²', price: 'от 6.00', note: 'Снятие плёнок, очистка рам' },
       { service: 'Квартира до 100 м²', unit: 'объект', price: 'от 700', note: 'Под ключ' },
+    ],
+    beforeAfter: [
+      {
+        before: '/images/posle-stroyki-before.webp',
+        after: '/images/posle-stroyki-after.webp',
+        alt: 'Уборка после ремонта — офисное помещение',
+      },
+      {
+        before: '/images/posle-stroyki-do.webp',
+        after: '/images/posle-stroyki-2-after.webp',
+        alt: 'Уборка после ремонта — квартира под ключ',
+      },
     ],
   },
 
@@ -401,6 +426,21 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Salt Reset (удаление солей)', unit: 'м²', price: 'от 1.50', note: 'Зимний период' },
       { service: 'Обеспыливание коммуникаций', unit: 'м²', price: 'от 0.80' },
       { service: 'Ночная смена', unit: '', price: 'коэф. ×1.5' },
+    ],
+    beforeAfter: [
+      {
+        before: '/images/parking-before.webp',
+        after: '/images/parking-after.webp',
+        alt: 'Уборка подземного паркинга ТЦ — Salt Reset',
+      },
+      {
+        before: '/images/uborka-parkinga-do.webp',
+        after: '/images/uborka-parkinga-posle.webp',
+        alt: 'Механизированная мойка паркинга бизнес-центра',
+      },
+    ],
+    gallery: [
+      { src: '/images/uborka-parkinga.webp', alt: 'Райдерная машина для уборки паркинга' },
     ],
   },
 

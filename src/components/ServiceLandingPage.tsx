@@ -6,6 +6,7 @@ import { Check, ChevronDown, ChevronUp, Phone, Mail, ArrowRight, Shield, Clock, 
 import { contacts } from '@/content/site'
 import type { ServiceLanding } from '@/content/serviceLandings'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 
 export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
@@ -205,6 +206,51 @@ export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
       </section>
 
       <div className="section-divider" />
+
+      {/* Before / After */}
+      {data.beforeAfter && data.beforeAfter.length > 0 && (
+        <>
+          <section className="py-16 md:py-20 bg-slate-50/50">
+            <div className="container-custom">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Результаты работ</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {data.beforeAfter.map((item, i) => (
+                    <BeforeAfterSlider
+                      key={i}
+                      before={item.before}
+                      after={item.after}
+                      title={item.alt}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+          <div className="section-divider" />
+        </>
+      )}
+
+      {/* Gallery */}
+      {data.gallery && data.gallery.length > 0 && (
+        <>
+          <section className="py-16 md:py-20">
+            <div className="container-custom">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Галерея</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {data.gallery.map((img, i) => (
+                    <div key={i} className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-md">
+                      <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+          <div className="section-divider" />
+        </>
+      )}
 
       {/* FAQ */}
       <section className="py-16 md:py-20">
