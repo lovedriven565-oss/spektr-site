@@ -59,46 +59,6 @@ export default function RootLayout({
   return (
     <html lang="ru" className={inter.className}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'LocalBusiness',
-              name: 'Спектр Клининг',
-              url: 'https://spectrclean.by',
-              description: siteConfig.description,
-              telephone: '+375291869888',
-              email: 'info@spectrclean.by',
-              sameAs: [
-                'https://t.me/Spektr_clean',
-              ],
-              address: {
-                '@type': 'PostalAddress',
-                addressLocality: 'Минск',
-                addressRegion: 'Минская область',
-                addressCountry: 'BY',
-              },
-              areaServed: [
-                { '@type': 'City', name: 'Минск' },
-                { '@type': 'AdministrativeArea', name: 'Минская область' },
-              ],
-              priceRange: 'от 1.10 BYN/м²',
-              openingHours: 'Mo-Su 00:00-24:00',
-              serviceType: [
-                'Контрактное обслуживание (SLA)',
-                'Генеральная уборка',
-                'Послестроительная уборка',
-                'Мойка окон и витрин',
-                'Механизированная уборка полов',
-                'Химчистка мебели и ковролина',
-                'Food Industry Care',
-                'Server Room Care (пилот)',
-                'Industrial Heavy',
-              ],
-            }),
-          }}
-        />
         <meta name="google-site-verification" content="T_kZf3QxLCOtyQC8OsSQ0WIH5Qhljo3nbTnGNik2zpg" />
       </head>
       <body className="flex flex-col min-h-screen">

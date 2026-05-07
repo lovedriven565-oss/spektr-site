@@ -145,47 +145,43 @@ export default function PricesPage() {
                       </div>
                     </div>
                     
-                    {/* Services Grid */}
-                    <div className="p-6">
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {items.map((item, i) => (
-                          <div 
-                            key={i} 
-                            className="group bg-slate-50 rounded-xl p-4 border border-slate-100 hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-500/5 transition-all duration-300"
-                          >
-                            <div className="flex items-start justify-between gap-3 mb-3">
-                              <h4 className="font-semibold text-slate-800 text-sm leading-snug flex-1 group-hover:text-indigo-700 transition-colors">
-                                {item.service}
-                              </h4>
-                            </div>
-                            
-                            <div className="flex items-end justify-between">
-                              <div>
-                                <div className="text-xs text-slate-400 mb-1">Единица</div>
-                                <div className="text-sm font-medium text-slate-600 bg-white px-2 py-1 rounded-lg border border-slate-200">
+                    {/* Services Table */}
+                    <div className="p-6 overflow-x-auto">
+                      <table className="w-full text-left border-collapse min-w-[500px]">
+                        <thead>
+                          <tr className="border-b border-slate-200 text-sm text-slate-500">
+                            <th className="pb-3 font-medium">Услуга</th>
+                            <th className="pb-3 font-medium">Единица</th>
+                            <th className="pb-3 font-medium text-right">Цена (BYN)</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {items.map((item, i) => (
+                            <tr key={i} className="group hover:bg-slate-50 transition-colors">
+                              <td className="py-4 pr-4">
+                                <div className="font-semibold text-slate-800 text-sm group-hover:text-indigo-700 transition-colors">
+                                  {item.service}
+                                </div>
+                                {item.note && (
+                                  <div className="mt-1 text-xs text-slate-500 leading-relaxed">
+                                    {item.note}
+                                  </div>
+                                )}
+                              </td>
+                              <td className="py-4 pr-4 align-top pt-5">
+                                <div className="text-sm font-medium text-slate-600 bg-white inline-block px-2 py-1 rounded-lg border border-slate-200">
                                   {item.unit}
                                 </div>
-                              </div>
-                              
-                              <div className="text-right">
-                                <div className="text-xs text-slate-400 mb-1">Цена</div>
-                                <div className="text-xl font-bold text-indigo-600">
+                              </td>
+                              <td className="py-4 text-right align-top pt-5">
+                                <div className="text-xl font-bold text-indigo-600 whitespace-nowrap">
                                   {item.price < 10 ? item.price.toFixed(2) : item.price}
-                                  <span className="text-sm font-normal text-slate-500 ml-1">BYN</span>
                                 </div>
-                              </div>
-                            </div>
-                            
-                            {item.note && (
-                              <div className="mt-3 pt-3 border-t border-slate-200">
-                                <p className="text-xs text-slate-500 leading-relaxed">
-                                  {item.note}
-                                </p>
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
                   </div>
                 </AnimateOnScroll>

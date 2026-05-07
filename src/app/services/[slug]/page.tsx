@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { serviceLandings } from '@/content/serviceLandings'
 import ServiceLandingPage from '@/components/ServiceLandingPage'
+import { generateServiceSchema } from '@/lib/seo'
 
 interface Props {
   params: { slug: string }
@@ -31,5 +32,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function ServicePage({ params }: Props) {
   const service = serviceLandings.find(s => s.slug === params.slug)
   if (!service) notFound()
-  return <ServiceLandingPage data={service} />
+    
+  const jsonLd = generateServiceSchema(service)
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ServiceLandingPage data={service} />
+    </>
+  )
 }

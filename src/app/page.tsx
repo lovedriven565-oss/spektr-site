@@ -8,9 +8,17 @@ import TestimonialsSection from '@/components/TestimonialsSection'
 import FloatingOrbs from '@/components/FloatingOrbs'
 import CostCalculator from '@/components/CostCalculator'
 
+import { generateLocalBusinessSchema } from '@/lib/seo'
+
 export default function HomePage() {
+  const jsonLd = generateLocalBusinessSchema()
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Hero секция */}
       <section className="relative py-20 md:py-32 text-white overflow-hidden bg-slate-900">
         <Image
