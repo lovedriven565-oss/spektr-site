@@ -175,7 +175,7 @@ export default function PricesPage() {
                               </td>
                               <td className="py-4 text-right align-top pt-5">
                                 <div className="text-xl font-bold text-indigo-600 whitespace-nowrap">
-                                  {item.price < 10 ? item.price.toFixed(2) : item.price}
+                                  {item.price}
                                 </div>
                               </td>
                             </tr>
