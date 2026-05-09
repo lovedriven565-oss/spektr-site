@@ -304,7 +304,7 @@ export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
             <div className="mt-8 flex flex-wrap gap-4 justify-center text-sm text-white/70">
               <span>✓ Аудит бесплатно</span>
               <span>✓ Расчёт за 24 часа</span>
-              <span>✓ Договор с мат. ответственностью</span>
+              <span>✓ {data.slug.includes('private') || data.slug.includes('general') || data.slug.includes('remont') ? 'Гарантия 24 часа' : 'Договор с мат. ответственностью'}</span>
             </div>
           </div>
         </div>

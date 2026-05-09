@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Check, Shield, Clock, Star, Phone, Sparkles, Home, Info, Users, FileText, ShieldCheck } from 'lucide-react'
-import { privateClient, contacts, trustBadges } from '@/content/site'
+import { privateClient, contacts, privateTrustBadges } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
@@ -68,7 +68,7 @@ const priceExamples = [
   { type: 'Студия 30-40 м²', price: 180, unit: 'BYN', service: 'Генеральная', color: 'indigo' },
   { type: '2-комнатная 50-60 м²', price: 300, unit: 'BYN', service: 'Генеральная', color: 'emerald' },
   { type: '3-комнатная 70-80 м²', price: 420, unit: 'BYN', service: 'Генеральная', color: 'amber' },
-  { type: 'После ремонта', price: 7, unit: 'BYN/м²', service: 'Послестрой', color: 'rose' },
+  { type: 'После ремонта', price: 7, unit: 'BYN/м²', service: 'После ремонта', color: 'rose' },
 ]
 
 // Before/after examples for residential
@@ -130,7 +130,7 @@ export default function PrivatePage() {
             
             {/* Trust badges */}
             <div className="flex flex-wrap justify-center gap-4 mb-10">
-              {trustBadges.map((badge) => {
+              {privateTrustBadges.map((badge) => {
                 const IconComponent = iconMap[badge.icon] || Shield
                 return (
                   <div key={badge.text} className="flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 text-sm">
@@ -143,7 +143,7 @@ export default function PrivatePage() {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href={privateClient.cta.path} className="btn btn-primary text-lg px-8 py-4 shadow-xl shadow-indigo-500/30">
-                {privateClient.cta.text} <ArrowRight className="ml-2 w-5 h-5" />
+                Узнать стоимость уборки <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
               <a 
                 href={`tel:${contacts.phone.replace(/\s|-/g, '')}`}
@@ -280,9 +280,9 @@ export default function PrivatePage() {
           <div className="space-y-4">
             {[
               { q: 'Сколько времени занимает уборка квартиры?', a: 'Студия — 3-4 часа, 2-комнатная — 5-6 часов, 3-комнатная — 6-8 часов. Послестроительная уборка может занять больше времени в зависимости от степени загрязнения.' },
-              { q: 'Нужно ли мне быть дома во время уборки?', a: 'Не обязательно. Многие клиенты оставляют ключи concierge или передают их нашему менеджеру. Мы работаем аккуратно, несём полную материальную ответственность по договору.' },
-              { q: 'Какие средства вы используете? Безопасно ли для детей?', a: 'Только профессиональную химию с паспортами безопасности. Используем гипоаллергенные средства без агрессивных запахов. После уборки поверхности безопасны для детей и животных сразу после высыхания.' },
-              { q: 'Что входит в генеральную уборку?', a: 'Обеспыливание всех поверхностей, мойка окон и подоконников, очистка сантехники и кафеля, обезжиривание кухни, чистка плинтусов и дверей, влажная уборка полов, вынос мусора.' },
+              { q: 'Нужно ли мне быть дома во время уборки?', a: 'Не обязательно. Многие клиенты оставляют ключи concierge или передают их нашему менеджеру. Мы работаем аккуратно, несём полную материальную ответственность по официальному договору.' },
+              { q: 'Какие средства вы используете? Безопасно ли для детей?', a: 'Только профессиональную химию с паспортами безопасности. Используем гипоаллергенные средства без агрессивных запахов. После уборки поверхности абсолютно безопасны для детей и домашних животных.' },
+              { q: 'Что входит в генеральную уборку?', a: 'Обеспыливание всех поверхностей, мойка окон и подоконников, очистка сантехники и кафеля, обезжиривание кухни, чистка плинтусов и дверей, влажная уборка полов, вынос мусора. Работаем по строгим правилам уборки.' },
               { q: 'Как оплатить услугу?', a: 'Наличными после приёмки работы, переводом на карту, или по безналичному расчёту для юрлиц. Даём чек и акт выполненных работ.' },
               { q: 'Выезжаете ли в пригород Минска?', a: 'Да, работаем в Минском районе (поселки, дачи, коттеджи). Стоимость рассчитывается индивидуально с учётом расстояния.' },
             ].map((item, i) => (
@@ -447,7 +447,7 @@ export default function PrivatePage() {
               <p className="text-white/80 mb-6 text-lg">Бесплатный выезд менеджера для оценки. Работаем по договору с гарантией качества.</p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href={privateClient.cta.path} className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10 text-lg px-6 py-3">
-                  {privateClient.cta.text} <ArrowRight className="ml-2 w-5 h-5" />
+                  Вызвать клинера <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
                 <a 
                   href={`tel:${contacts.phone.replace(/\s|-/g, '')}`}
@@ -462,10 +462,10 @@ export default function PrivatePage() {
               <p className="font-semibold mb-4 text-white">Почему выбирают нас:</p>
               <ul className="space-y-3">
                 {[
-                  'Гарантия качества по договору',
+                  'Даем гарантию на уборку 24 часа',
                   'Профессиональное оборудование',
-                  'Безопасная химия с сертификатами',
-                  'Фото-отчёт после работы',
+                  'Безопасная химия для детей и животных',
+                  'Привезем всё своё — от вас ничего не нужно',
                   'Приезд в течение 24 часов',
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm text-white/90">

@@ -200,7 +200,7 @@ export default function HomePage() {
                 <h3 className="text-xl font-semibold text-white mb-2">Получить расчёт</h3>
                 <p className="text-sm text-white/80 mb-4">Пришлём примерный расчет за 15 минут. Без долгих звонков.</p>
                 <ul className="space-y-1 mb-4">
-                  {['Прозрачная цена до старта', 'Работаем по договору с НДС', 'Сдача по чек-листу'].map(f => (
+                  {['Прозрачная цена до старта', 'Официальный договор', 'Сдача по чек-листу'].map(f => (
                     <li key={f} className="flex items-center gap-1.5 text-xs text-white/90">
                       <CheckCircle className="w-3.5 h-3.5 flex-shrink-0" /> {f}
                     </li>

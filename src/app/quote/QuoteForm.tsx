@@ -1,19 +1,30 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { Mail, Send } from 'lucide-react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { contacts, quoteForm, siteConfig } from '@/content/site'
 
-export default function QuoteForm() {
+function QuoteFormInner() {
+  const searchParams = useSearchParams()
+  const initialService = searchParams.get('service') || ''
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     objectType: '',
     area: '',
-    service: '',
+    service: initialService,
     comment: ''
   })
+
+  // Update service if query param changes
+  useEffect(() => {
+    if (initialService) {
+      setFormData(prev => ({ ...prev, service: initialService }))
+    }
+  }, [initialService])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -155,5 +166,13 @@ export default function QuoteForm() {
         <p className="text-xs text-slate-400 text-center">Нажимая кнопку, вы соглашаетесь с <Link href="/privacy" className="underline hover:text-indigo-600 transition-colors">политикой конфиденциальности</Link></p>
       </div>
     </div>
+  )
+}
+
+export default function QuoteForm() {
+  return (
+    <Suspense fallback={<div className="bg-slate-50/50 rounded-3xl p-8 border border-slate-200/60 animate-pulse h-[500px]" />}>
+      <QuoteFormInner />
+    </Suspense>
   )
 }
