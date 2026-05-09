@@ -144,7 +144,7 @@ export default function Header() {
                     <div key={href}>
                       <button
                         onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
-                        className="flex items-center justify-between w-full text-slate-700 hover:text-primary py-2 transition"
+                        className="flex items-center justify-between w-full text-slate-700 hover:text-primary py-3 transition min-h-[44px]"
                       >
                         {item.name}
                         <ChevronDown className={`w-4 h-4 transition-transform ${isMobileServicesOpen ? 'rotate-180' : ''}`} />
@@ -153,7 +153,7 @@ export default function Header() {
                         <div className="pl-4 space-y-1 pb-2">
                           <Link
                             href="/services"
-                            className="block py-2 text-sm font-semibold text-indigo-600"
+                            className="block py-3 text-sm font-semibold text-indigo-600 min-h-[44px] flex items-center"
                             onClick={() => setIsMenuOpen(false)}
                           >
                             Все услуги
@@ -162,7 +162,7 @@ export default function Header() {
                             <Link
                               key={s.path}
                               href={s.path}
-                              className="block py-2 text-sm text-slate-600 hover:text-indigo-600 transition"
+                              className="block py-3 text-sm text-slate-600 hover:text-indigo-600 transition min-h-[44px] flex items-center"
                               onClick={() => setIsMenuOpen(false)}
                             >
                               {s.name}
@@ -171,14 +171,14 @@ export default function Header() {
                           <div className="border-t border-slate-100 my-1" />
                           <Link
                             href="/specialization"
-                            className="block py-2 text-sm text-slate-600 hover:text-indigo-600 transition"
+                            className="block py-3 text-sm text-slate-600 hover:text-indigo-600 transition min-h-[44px] flex items-center"
                             onClick={() => setIsMenuOpen(false)}
                           >
                             Отраслевые решения
                           </Link>
                           <Link
                             href="/documents"
-                            className="block py-2 text-sm text-slate-600 hover:text-indigo-600 transition"
+                            className="block py-3 text-sm text-slate-600 hover:text-indigo-600 transition min-h-[44px] flex items-center"
                             onClick={() => setIsMenuOpen(false)}
                           >
                             Документы для бизнеса
@@ -192,7 +192,7 @@ export default function Header() {
                   <Link
                     key={href}
                     href={href}
-                    className="text-slate-700 hover:text-primary py-2 transition duration-300"
+                    className="text-slate-700 hover:text-primary py-3 transition duration-300 min-h-[44px] flex items-center"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {item.name}
@@ -201,7 +201,7 @@ export default function Header() {
               })}
               <Link
                 href="/quote"
-                className="btn btn-primary w-full text-center"
+                className="btn btn-primary w-full text-center min-h-[44px] flex items-center justify-center mt-2"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Запросить аудит объекта

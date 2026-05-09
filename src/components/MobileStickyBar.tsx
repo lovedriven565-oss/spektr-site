@@ -26,13 +26,13 @@ export default function MobileStickyBar() {
           href={siteConfig.Telegram}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 btn btn-primary py-3 text-sm font-semibold"
+          className="flex-1 btn btn-primary py-3 text-sm font-semibold min-h-[44px] flex items-center justify-center"
         >
           <Send className="w-4 h-4 mr-1.5" /> Написать в Telegram
         </a>
         <a
           href={`tel:${contacts.phone}`}
-          className="flex-[0_0_auto] btn border border-slate-200 text-slate-700 hover:bg-slate-50 py-3 px-4"
+          className="flex-[0_0_auto] btn border border-slate-200 text-slate-700 hover:bg-slate-50 py-3 px-4 min-h-[44px] flex items-center justify-center"
           aria-label="Позвонить"
         >
           <Phone className="w-5 h-5" />

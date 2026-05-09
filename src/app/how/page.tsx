@@ -104,14 +104,14 @@ export default function HowPage() {
 
       <section className="py-14 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">
         <div className="container-custom text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl font-bold mb-4 text-white">Хотите так же?</h2>
-          <p className="text-white/80 mb-8">Запросите бесплатный аудит — выедем к вам в течение 24 часов и составим технологическую карту.</p>
+          <h2 className="text-3xl font-bold mb-4 text-white">Готовы навести порядок?</h2>
+          <p className="text-white/80 mb-8">Оставьте заявку, и мы рассчитаем стоимость уборки без долгих звонков.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
-              Запросить аудит бесплатно <ArrowRight className="ml-2 w-4 h-4" />
+            <Link href={workProcess.cta.path} className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
+              {workProcess.cta.text} <ArrowRight className="ml-2 w-4 h-4" />
             </Link>
             <Link href="/services" className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20">
-              Наши услуги
+              Посмотреть услуги
             </Link>
           </div>
         </div>

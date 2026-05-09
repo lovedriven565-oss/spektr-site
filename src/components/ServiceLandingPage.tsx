@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Check, ChevronDown, ChevronUp, Phone, Mail, ArrowRight, Shield, Clock, FileText, Camera } from 'lucide-react'
-import { contacts } from '@/content/site'
+import { contacts, hero, workProcess } from '@/content/site'
 import type { ServiceLanding } from '@/content/serviceLandings'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
@@ -40,8 +40,8 @@ export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
             <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">{data.h1}</h1>
             <p className="text-lg text-slate-300 mb-8">{data.offer}</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/quote" className="btn btn-primary">
-                Получить расчёт бесплатно
+              <Link href={hero.cta1.path} className="btn btn-primary">
+                {hero.cta1.text}
               </Link>
               <a href={`tel:${contacts.phone}`} className="btn bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 border border-white/20">
                 <Phone className="w-4 h-4 mr-2" /> {contacts.phone}
@@ -157,8 +157,8 @@ export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
                   </table>
                 </div>
                 <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
-                  <Link href="/quote" className="btn btn-primary text-sm">
-                    Получить точный расчёт
+                  <Link href={hero.cta1.path} className="btn btn-primary text-sm">
+                    {hero.cta1.text}
                   </Link>
                   <Link href="/prices" className="btn btn-outline text-sm">
                     Все цены
@@ -289,13 +289,13 @@ export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
         <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Закажите бесплатный аудит объекта</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Готовы навести порядок?</h2>
             <p className="text-lg text-white/80 mb-8">
-              Менеджер выедет на объект в течение 24 часов, оценит объём работ и подготовит точный расчёт
+              Оставьте заявку, и мы рассчитаем стоимость уборки без долгих звонков
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
-                Получить расчёт бесплатно <ArrowRight className="ml-2 w-4 h-4" />
+              <Link href={hero.cta1.path} className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
+                {hero.cta1.text} <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
               <a href={mailtoLink} className="btn bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 border border-white/20">
                 <Mail className="w-4 h-4 mr-2" /> Написать на email

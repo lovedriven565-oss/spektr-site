@@ -40,8 +40,8 @@ export default function CostCalculator() {
           <Calculator className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold">Калькулятор стоимости</h2>
-          <p className="text-sm text-slate-500">Мгновенный ориентировочный расчёт</p>
+          <h2 className="text-2xl font-bold">Примерный расчет цены</h2>
+          <p className="text-sm text-slate-500">Узнайте стоимость за пару кликов</p>
         </div>
       </div>
 
@@ -105,14 +105,14 @@ export default function CostCalculator() {
             <p className="text-xs text-slate-500 mt-1">Минимальная стоимость выезда — {minOrder} BYN</p>
           )}
           <p className="text-xs text-slate-500 mt-2">
-            Точная стоимость формируется после бесплатного аудита объекта
+            Точная стоимость фиксируется после бесплатного выезда нашего менеджера.
           </p>
 
           <button
             onClick={handleRequest}
             className="btn btn-primary w-full mt-4 flex items-center justify-center"
           >
-            Получить точный расчёт <ArrowRight className="ml-2 w-4 h-4" />
+            Узнать точную стоимость <ArrowRight className="ml-2 w-4 h-4" />
           </button>
         </div>
       )}

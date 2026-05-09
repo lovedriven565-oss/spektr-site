@@ -26,10 +26,10 @@ export default function QuotePage() {
       <section className="hero-gradient py-16 md:py-24">
         <div className="container-custom text-center max-w-3xl mx-auto">
           <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">
-            Запросить расчёт стоимости
+            {quoteForm.title}
           </h1>
           <p className="text-lg text-slate-300 mb-4">
-            Бесплатный аудит объекта — менеджер выедет в течение 24 часов, оценит объём работ и подготовит точное коммерческое предложение.
+            Бесплатный выезд менеджера: оценим объем работ и назовем фиксированную цену за 15 минут.
           </p>
         </div>
       </section>
@@ -41,7 +41,7 @@ export default function QuotePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
 
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-6">Как связаться</h2>
+              <h2 className="text-2xl font-bold text-slate-900 mb-6">{quoteForm.contactsTitle}</h2>
               <div className="space-y-4">
                 <a href={`tel:${contacts.phone.replace(/\s|-/g, '')}`}
                   className="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">

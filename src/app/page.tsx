@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Shield, CalendarRange, ClipboardCheck, Home, ShieldCheck, Server, Car, Building2, MessageCircle, CheckCircle } from 'lucide-react'
-import { hero, homeBlocks, specializations, portfolio, clients, siteConfig } from '@/content/site'
+import { hero, homeBlocks, specializations, portfolio, clients, siteConfig, trustBadges } from '@/content/site'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 import TestimonialsSection from '@/components/TestimonialsSection'
@@ -115,12 +115,21 @@ export default function HomePage() {
 
             {/* Small card — Trust */}
             <AnimateOnScroll delay={0.15}>
-            <div className="group card h-full">
-              <div className="icon-box mb-4 group-hover:scale-110">
-                <Shield className="w-6 h-6 text-white" />
+            <div className="group card h-full flex flex-col">
+              <div className="flex items-center mb-4">
+                <div className="icon-box mr-3 group-hover:scale-110">
+                  <Shield className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-lg font-semibold">{homeBlocks.trust.title}</h3>
               </div>
-              <h3 className="text-lg font-semibold mb-2">{homeBlocks.trust.title}</h3>
-              <p className="text-sm text-slate-600">{homeBlocks.trust.description}</p>
+              <ul className="mt-2 space-y-2 flex-grow">
+                {trustBadges.map((badge, i) => (
+                  <li key={i} className="flex items-start text-sm text-slate-600">
+                    <CheckCircle className="w-4 h-4 text-indigo-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>{badge.text}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
             </AnimateOnScroll>
 
@@ -189,16 +198,16 @@ export default function HomePage() {
                   <MessageCircle className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-2">Получить расчёт</h3>
-                <p className="text-sm text-white/80 mb-4">Пришлём КП с ценой за 2 часа. Без обязательств и лишних звонков.</p>
+                <p className="text-sm text-white/80 mb-4">Пришлём примерный расчет за 15 минут. Без долгих звонков.</p>
                 <ul className="space-y-1 mb-4">
-                  {['Бесплатный аудит объекта', 'КП в течение 2 часов', 'Фиксированная цена'].map(f => (
+                  {['Прозрачная цена до старта', 'Работаем по договору с НДС', 'Сдача по чек-листу'].map(f => (
                     <li key={f} className="flex items-center gap-1.5 text-xs text-white/90">
                       <CheckCircle className="w-3.5 h-3.5 flex-shrink-0" /> {f}
                     </li>
                   ))}
                 </ul>
                 <span className="mt-auto inline-flex items-center text-sm text-white font-semibold group-hover:underline">
-                  Запросить КП <ArrowRight className="w-4 h-4 ml-1" />
+                  {hero.cta1.text} <ArrowRight className="w-4 h-4 ml-1" />
                 </span>
               </Link>
             </AnimateOnScroll>
@@ -279,8 +288,8 @@ export default function HomePage() {
       <section className="py-16 md:py-20 bg-white">
         <div className="container-custom">
           <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Рассчитайте стоимость</h2>
-            <p className="text-slate-500 max-w-xl mx-auto">Мгновенный ориентировочный расчёт — введите тип услуги и площадь объекта</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Рассчитайте стоимость уборки</h2>
+            <p className="text-slate-500 max-w-xl mx-auto">Быстрый примерный расчёт — выберите услугу и укажите площадь</p>
           </div>
           <div className="max-w-xl mx-auto">
             <CostCalculator />

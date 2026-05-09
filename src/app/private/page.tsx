@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Check, Shield, Clock, Star, Phone, Sparkles, Home, Info } from 'lucide-react'
-import { privateClient, contacts } from '@/content/site'
+import { ArrowRight, Check, Shield, Clock, Star, Phone, Sparkles, Home, Info, Users, FileText, ShieldCheck } from 'lucide-react'
+import { privateClient, contacts, trustBadges } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
@@ -17,6 +17,10 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'be_BY',
   },
+}
+
+const iconMap: Record<string, any> = {
+  Users, FileText, ShieldCheck, Shield, Clock, Sparkles, Home
 }
 
 // Residential testimonials
@@ -57,14 +61,6 @@ const privateTestimonials = [
     text: 'У нас лоджия 6 метров, 15 этаж. У меня от одного взгляда вниз голова кружится, не то что окна мыть. Приехали два парня, работали очень слаженно и, главное, безопасно. Вычистили не только стекла, но и все пазы, куда забивается уличная грязь, и даже подоконники снаружи. Теперь окна буквально прозрачные. Стоимость за такой объем абсолютно оправдана.',
     rating: 5,
   },
-]
-
-// Trust badges
-const trustBadges = [
-  { icon: Shield, text: 'Гарантия качества' },
-  { icon: Clock, text: 'Приезд в течение 24 часов' },
-  { icon: Sparkles, text: 'Профессиональная химия' },
-  { icon: Home, text: 'Безопасно для детей и животных' },
 ]
 
 // Price examples with modern styling
@@ -134,17 +130,20 @@ export default function PrivatePage() {
             
             {/* Trust badges */}
             <div className="flex flex-wrap justify-center gap-4 mb-10">
-              {trustBadges.map((badge) => (
-                <div key={badge.text} className="flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 text-sm">
-                  <badge.icon className="w-4 h-4 text-indigo-400" />
-                  <span>{badge.text}</span>
-                </div>
-              ))}
+              {trustBadges.map((badge) => {
+                const IconComponent = iconMap[badge.icon] || Shield
+                return (
+                  <div key={badge.text} className="flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 text-sm">
+                    <IconComponent className="w-4 h-4 text-indigo-400" />
+                    <span>{badge.text}</span>
+                  </div>
+                )
+              })}
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/quote" className="btn btn-primary text-lg px-8 py-4 shadow-xl shadow-indigo-500/30">
-                Рассчитать стоимость <ArrowRight className="ml-2 w-5 h-5" />
+              <Link href={privateClient.cta.path} className="btn btn-primary text-lg px-8 py-4 shadow-xl shadow-indigo-500/30">
+                {privateClient.cta.text} <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
               <a 
                 href={`tel:${contacts.phone.replace(/\s|-/g, '')}`}
@@ -234,7 +233,7 @@ export default function PrivatePage() {
                         <p className="text-indigo-600 font-extrabold text-2xl">{svc.price}</p>
                       </div>
                       <Link 
-                        href="/quote" 
+                        href={privateClient.cta.path} 
                         className="inline-flex items-center gap-2 bg-indigo-600 text-white px-5 py-3 rounded-xl text-base font-semibold hover:bg-indigo-700 transition-all shadow-md hover:shadow-lg hover:shadow-indigo-500/25 active:scale-95"
                       >
                         Заказать <ArrowRight className="w-5 h-5" />
@@ -447,8 +446,8 @@ export default function PrivatePage() {
               <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Закажите уборку сегодня</h2>
               <p className="text-white/80 mb-6 text-lg">Бесплатный выезд менеджера для оценки. Работаем по договору с гарантией качества.</p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10 text-lg px-6 py-3">
-                  Рассчитать стоимость <ArrowRight className="ml-2 w-5 h-5" />
+                <Link href={privateClient.cta.path} className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10 text-lg px-6 py-3">
+                  {privateClient.cta.text} <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
                 <a 
                   href={`tel:${contacts.phone.replace(/\s|-/g, '')}`}

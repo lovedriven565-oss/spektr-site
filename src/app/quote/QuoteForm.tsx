@@ -141,7 +141,7 @@ export default function QuoteForm() {
             className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-3.5 px-6 rounded-xl font-semibold hover:shadow-lg hover:shadow-blue-500/25 hover:scale-[1.02] transition-all cursor-pointer"
           >
             <Send className="w-5 h-5" />
-            Отправить в Telegram
+            Узнать цену в Telegram
           </button>
           <button 
             onClick={handleEmailClick}
