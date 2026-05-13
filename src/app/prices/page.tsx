@@ -242,10 +242,10 @@ export default function PricesPage() {
       {/* Trust Footer */}
       <section className="py-12 border-t border-slate-100">
         <div className="container-custom flex flex-wrap justify-center gap-8 md:gap-16 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-500">
-          <div className="flex items-center gap-2 font-bold text-slate-900 italic">OFFICIAL CONTRACT</div>
-          <div className="flex items-center gap-2 font-bold text-slate-900">SLA GUARANTEE</div>
-          <div className="flex items-center gap-2 font-bold text-slate-900 uppercase tracking-widest">Safe Chemistry</div>
-          <div className="flex items-center gap-2 font-bold text-slate-900">7+ YEARS EXP</div>
+          <div className="flex items-center gap-2 font-bold text-slate-900 italic">ОФИЦИАЛЬНЫЙ ДОГОВОР</div>
+          <div className="flex items-center gap-2 font-bold text-slate-900">ГАРАНТИЯ КАЧЕСТВА ПО SLA</div>
+          <div className="flex items-center gap-2 font-bold text-slate-900 uppercase tracking-widest">Безопасная химия</div>
+          <div className="flex items-center gap-2 font-bold text-slate-900">7+ ЛЕТ ОПЫТА</div>
         </div>
       </section>
     </div>
