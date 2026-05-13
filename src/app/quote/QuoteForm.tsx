@@ -88,7 +88,32 @@ function QuoteFormInner() {
     document.body.removeChild(a)
   }
 
+  const [showEmailModal, setShowEmailModal] = useState(false)
+  const [copied, setCopied] = useState(false)
+
   const handleEmailClick = () => {
+    setShowEmailModal(true)
+  }
+
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(generateMailBody())
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Fallback для старых браузеров
+      const textarea = document.createElement('textarea')
+      textarea.value = generateMailBody()
+      document.body.appendChild(textarea)
+      textarea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textarea)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    }
+  }
+
+  const openMailClient = () => {
     const mailUrl = `mailto:${contacts.email}?subject=${encodeURIComponent(quoteForm.emailSubject)}&body=${encodeURIComponent(generateMailBody())}`
     const a = document.createElement('a')
     a.href = mailUrl
@@ -195,6 +220,46 @@ function QuoteFormInner() {
         
         <p className="text-xs text-slate-400 text-center">Нажимая кнопку, вы соглашаетесь с <Link href="/privacy" className="underline hover:text-indigo-600 transition-colors">политикой конфиденциальности</Link></p>
       </div>
+
+      {showEmailModal && (
+        <div 
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[200] p-4"
+          onClick={() => setShowEmailModal(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl"
+            onClick={e => e.stopPropagation()}
+          >
+            <h3 className="text-lg font-bold text-slate-900 mb-1">Отправить заявку на email</h3>
+            <p className="text-sm text-slate-500 mb-4">{contacts.email}</p>
+            
+            <div className="bg-slate-50 rounded-xl p-4 mb-4 max-h-60 overflow-y-auto border border-slate-200">
+              <p className="text-sm text-slate-700 whitespace-pre-wrap font-mono leading-relaxed">{generateMailBody()}</p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button 
+                onClick={copyToClipboard}
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-indigo-600 text-white py-3 px-4 rounded-xl font-medium hover:bg-indigo-700 transition-colors"
+              >
+                {copied ? 'Скопировано!' : 'Скопировать текст'}
+              </button>
+              <button 
+                onClick={openMailClient}
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 py-3 px-4 rounded-xl font-medium hover:bg-slate-50 transition-colors"
+              >
+                Открыть почту
+              </button>
+              <button 
+                onClick={() => setShowEmailModal(false)}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-600 py-3 px-4 rounded-xl font-medium hover:bg-slate-200 transition-colors"
+              >
+                Закрыть
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
