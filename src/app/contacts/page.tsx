@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Phone, Mail, MapPin, Clock, ArrowRight, MessageCircle } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react'
 import { contacts, siteConfig } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import ContactForm from './ContactForm'
 
 export const metadata: Metadata = {
   title: 'Контакты — Спектр Клининг Минск',
@@ -115,28 +115,7 @@ export default function ContactsPage() {
               </div>
             </div>
 
-            <div className="bg-slate-50/50 rounded-3xl p-8 border border-slate-200/60">
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">Запросить расчёт</h2>
-              <p className="text-slate-500 text-sm mb-6">Опишите ваш объект — ответим в течение часа и бесплатно выедем на аудит.</p>
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Тип объекта</label>
-                  <input type="text" placeholder="Офис, склад, квартира..." className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Площадь (м²)</label>
-                  <input type="text" placeholder="Например: 500" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Ваш телефон или Telegram</label>
-                  <input type="text" placeholder="+375 __ ___-__-__" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm" />
-                </div>
-                <Link href="/quote" className="btn btn-primary w-full text-center block mt-2">
-                  Перейти к полной форме <ArrowRight className="inline ml-2 w-4 h-4" />
-                </Link>
-              </div>
-              <p className="text-xs text-slate-400 mt-4 text-center">Или звоните: <a href={`tel:${contacts.phone.replace(/\s|-/g, '')}`} className="text-indigo-600 font-medium">{contacts.phone}</a></p>
-            </div>
+            <ContactForm />
           </div>
         </div>
       </section>
