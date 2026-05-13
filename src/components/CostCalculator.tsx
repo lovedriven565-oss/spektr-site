@@ -33,6 +33,15 @@ export default function CostCalculator() {
     window.location.href = `mailto:${contacts.email}?subject=${subject}&body=${body}`
   }
 
+  const handleAreaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    // Разрешаем только цифры
+    if (value === '' || /^\d+$/.test(value)) {
+      setArea(value)
+      setShowResult(false)
+    }
+  }
+
   return (
     <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-8 shadow-lg shadow-indigo-500/5">
       <div className="flex items-center mb-6">
@@ -77,10 +86,10 @@ export default function CostCalculator() {
             Площадь ({selectedService.id === 'furniture' ? 'кол-во единиц' : 'м²'})
           </label>
           <input
-            type="number"
-            min="1"
+            type="text"
+            inputMode="numeric"
             value={area}
-            onChange={(e) => { setArea(e.target.value); setShowResult(false) }}
+            onChange={handleAreaChange}
             placeholder={selectedService.id === 'furniture' ? 'Например: 10' : 'Например: 500'}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
           />

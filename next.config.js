@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // images: {
-  //   unoptimized: true
-  // }
+  // Cloudflare Pages compatibility
+  experimental: {
+    // This is required for Next.js on Cloudflare to work correctly with SSR
+  },
 }
 
 module.exports = nextConfig

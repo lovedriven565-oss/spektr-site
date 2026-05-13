@@ -21,6 +21,16 @@ export default function Header() {
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setIsMenuOpen(false)
+      }
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setIsServicesOpen(false)
@@ -31,7 +41,7 @@ export default function Header() {
   }, [])
 
   return (
-    <header className="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-200/60 z-50">
+    <header className="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-200/60 z-[100]">
       <div className="container-custom mx-auto">
         <div className="flex items-center justify-between py-4">
           {/* Логотип */}

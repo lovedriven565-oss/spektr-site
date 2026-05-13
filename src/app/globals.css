@@ -75,7 +75,7 @@ body {
   }
 
   .btn {
-    @apply px-5 py-2.5 rounded-lg font-medium transition-all duration-300 inline-flex items-center justify-center;
+    @apply px-5 py-2.5 rounded-lg font-medium transition-all duration-300 inline-flex items-center justify-center cursor-pointer select-none active:scale-95;
   }
 
   .btn-primary {

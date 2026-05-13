@@ -28,8 +28,25 @@ function QuoteFormInner() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
+    
+    // Валидация для поля площади (только числа)
+    if (name === 'area') {
+      const numericValue = value.replace(/[^0-9]/g, '')
+      setFormData(prev => ({ ...prev, [name]: numericValue }))
+      return
+    }
+
+    // Ограничение для телефона (цифры и некоторые символы)
+    if (name === 'phone') {
+      const phoneValue = value.replace(/[^0-9+\s-()]/g, '')
+      setFormData(prev => ({ ...prev, [name]: phoneValue }))
+      return
+    }
+
     setFormData(prev => ({ ...prev, [name]: value }))
   }
+
+  const isFormValid = formData.name.trim() !== '' && formData.phone.trim().length >= 7
 
   const generateTelegramMessage = () => {
     const message = `📋 Новый запрос на расчёт стоимости:
@@ -149,14 +166,16 @@ function QuoteFormInner() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <button 
             onClick={handleTelegramClick}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-3.5 px-6 rounded-xl font-semibold hover:shadow-lg hover:shadow-blue-500/25 hover:scale-[1.02] transition-all cursor-pointer"
+            disabled={!isFormValid}
+            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-3.5 px-6 rounded-xl font-semibold hover:shadow-lg hover:shadow-blue-500/25 hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
             <Send className="w-5 h-5" />
             Узнать цену в Telegram
           </button>
           <button 
             onClick={handleEmailClick}
-            className="inline-flex items-center justify-center gap-2 bg-indigo-600 text-white py-3.5 px-6 rounded-xl font-semibold hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/25 hover:scale-[1.02] transition-all cursor-pointer"
+            disabled={!isFormValid}
+            className="inline-flex items-center justify-center gap-2 bg-indigo-600 text-white py-3.5 px-6 rounded-xl font-semibold hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/25 hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
             <Mail className="w-5 h-5" />
             Отправить на email

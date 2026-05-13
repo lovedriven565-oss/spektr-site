@@ -31,6 +31,7 @@ yarn-error.log*
 # cloudflare / open-next
 .open-next
 .cloudflare
+.vercel
 
 # typescript
 *.tsbuildinfo
