@@ -79,12 +79,23 @@ function QuoteFormInner() {
 
   const handleTelegramClick = () => {
     const telegramUrl = `${siteConfig.Telegram}?text=${generateTelegramMessage()}`
-    window.open(telegramUrl, '_blank')
+    const a = document.createElement('a')
+    a.href = telegramUrl
+    a.target = '_blank'
+    a.rel = 'noopener noreferrer'
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
   }
 
   const handleEmailClick = () => {
     const mailUrl = `mailto:${contacts.email}?subject=${encodeURIComponent(quoteForm.emailSubject)}&body=${encodeURIComponent(generateMailBody())}`
-    window.location.href = mailUrl
+    const a = document.createElement('a')
+    a.href = mailUrl
+    a.target = '_blank'
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
   }
 
   return (
