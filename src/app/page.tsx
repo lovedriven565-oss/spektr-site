@@ -47,7 +47,7 @@ export default function HomePage() {
               </div>
             </AnimateOnScroll>
             <h1 className="text-4xl md:text-7xl font-bold mb-8 tracking-tight leading-tight">
-              Клининг будущего в <span className="gradient-text">Минске</span>: SLA, Прозрачность, ИИ-контроль
+              Клининг будущего в <span className="text-indigo-300">Минске</span>: SLA, Прозрачность, ИИ-контроль
             </h1>
             <p className="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
               Профессиональный уход за вашим бизнесом и домом. Фиксированная цена от <span className="text-white font-semibold">1.10 BYN/м²</span>. Официальный договор и гарантия чистоты 100%.
@@ -107,7 +107,7 @@ export default function HomePage() {
                 <p className="text-slate-200 text-lg leading-relaxed mb-8">{homeBlocks.contract.description}</p>
                 <div className="flex flex-wrap gap-3">
                   {['SLA Гарантия', 'Пост-оплата', 'Фото-отчеты', 'Персональный менеджер'].map((tag) => (
-                    <span key={tag} className="text-sm bg-indigo-500/10 text-indigo-200 px-4 py-1.5 rounded-full border border-indigo-500/20">{tag}</span>
+                    <span key={tag} className="text-sm bg-indigo-500/20 text-white px-4 py-1.5 rounded-full border border-indigo-400/30">{tag}</span>
                   ))}
                 </div>
               </SpotlightCard>
@@ -115,7 +115,7 @@ export default function HomePage() {
 
             {/* Small card — Projects */}
             <AnimateOnScroll delay={0.1}>
-              <SpotlightCard className="h-full p-8 group">
+              <SpotlightCard className="h-full bg-white/80 backdrop-blur-sm border border-slate-200/60 p-8 group">
                 <div className="icon-box mb-6 group-hover:scale-110">
                   <CalendarRange className="w-6 h-6 text-white" />
                 </div>
@@ -131,7 +131,7 @@ export default function HomePage() {
 
             {/* Small card — Trust */}
             <AnimateOnScroll delay={0.15}>
-              <SpotlightCard className="h-full p-8 group">
+              <SpotlightCard className="h-full bg-white/80 backdrop-blur-sm border border-slate-200/60 p-8 group">
                 <div className="flex items-center mb-6">
                   <div className="icon-box mr-4 group-hover:scale-110">
                     <Shield className="w-5 h-5 text-white" />

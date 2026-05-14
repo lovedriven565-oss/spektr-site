@@ -36,7 +36,7 @@ export default function SpotlightCard({ children, className = '' }: SpotlightCar
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-2xl border border-slate-200/60 bg-white/80 backdrop-blur-sm transition-all duration-300 ${className}`}
+      className={`relative overflow-hidden rounded-2xl transition-all duration-300 ${className}`}
     >
       <div
         className="pointer-events-none absolute -inset-px transition duration-300"
