@@ -47,7 +47,7 @@ export default function HomePage() {
               </div>
             </AnimateOnScroll>
             <h1 className="text-4xl md:text-7xl font-bold mb-8 tracking-tight leading-tight">
-              Клининг в <span className="text-cyan-400">Минске</span>: <span className="text-cyan-400">уборка по договору</span>, <span className="text-cyan-400">фиксированная цена</span>, <span className="text-cyan-400">фото-отчёт</span>
+              Клининг в <span className="text-indigo-400">Минске</span>: <span className="text-cyan-400">уборка по договору</span>, <span className="text-indigo-400">фиксированная цена</span>, <span className="text-cyan-400">фото-отчёт</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto leading-relaxed">
               Убираем офисы, магазины и производства. Фиксируем цену в договоре — никаких сюрпризов. Присылаем фото результата. От <span className="text-white font-semibold">1.10 BYN/м²</span>.
