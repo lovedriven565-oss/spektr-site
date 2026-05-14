@@ -126,7 +126,7 @@ export default function Header() {
               href="/quote"
               className="btn btn-primary text-sm py-2"
             >
-              Запросить аудит
+              Бесплатный расчёт
             </Link>
           </div>
 
@@ -214,7 +214,7 @@ export default function Header() {
                 className="btn btn-primary w-full text-center min-h-[44px] flex items-center justify-center mt-2"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Запросить аудит объекта
+                Бесплатный расчёт
               </Link>
             </nav>
           </div>

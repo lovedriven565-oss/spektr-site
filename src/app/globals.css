@@ -140,4 +140,18 @@ body {
   .icon-box-lg {
     @apply w-16 h-16 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 transition-transform duration-300;
   }
+
+  .hero-gradient-text {
+    background: linear-gradient(90deg, #e2e8f0 0%, #818cf8 25%, #22d3ee 50%, #818cf8 75%, #e2e8f0 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 5s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
 }

@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Calculator, ArrowRight } from 'lucide-react'
-import { calculatorConfig, contacts } from '@/content/site'
+import { calculatorConfig } from '@/content/site'
 
 export default function CostCalculator() {
   const [serviceType, setServiceType] = useState(calculatorConfig.serviceTypes[0].id)
@@ -23,14 +24,6 @@ export default function CostCalculator() {
     if (areaNum > 0) {
       setShowResult(true)
     }
-  }
-
-  const handleRequest = () => {
-    const subject = encodeURIComponent('Запрос КП - SPEKTR Cleaning')
-    const body = encodeURIComponent(
-      `Добрый день!\n\nПрошу рассчитать стоимость клининговых услуг:\n\nТип услуги: ${selectedService.label}\nТип объекта: ${selectedObject.label}\nПлощадь: ${areaNum} м²\nОриентировочная стоимость: от ${totalCost} BYN${isContract ? '/мес' : ''}\n\nКонтактные данные:\nИмя: \nТелефон: \n\nС уважением,`
-    )
-    window.location.href = `mailto:${contacts.email}?subject=${subject}&body=${body}`
   }
 
   const handleAreaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -56,8 +49,9 @@ export default function CostCalculator() {
 
       <div className="space-y-5">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">Тип услуги</label>
+          <label htmlFor="calc-service" className="block text-sm font-medium text-slate-700 mb-1.5">Тип услуги</label>
           <select
+            id="calc-service"
             value={serviceType}
             onChange={(e) => { setServiceType(e.target.value); setShowResult(false) }}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
@@ -69,8 +63,9 @@ export default function CostCalculator() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">Тип объекта</label>
+          <label htmlFor="calc-object" className="block text-sm font-medium text-slate-700 mb-1.5">Тип объекта</label>
           <select
+            id="calc-object"
             value={objectType}
             onChange={(e) => { setObjectType(e.target.value); setShowResult(false) }}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
@@ -82,12 +77,14 @@ export default function CostCalculator() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+          <label htmlFor="calc-area" className="block text-sm font-medium text-slate-700 mb-1.5">
             Площадь ({selectedService.id === 'furniture' ? 'кол-во единиц' : 'м²'})
           </label>
           <input
+            id="calc-area"
             type="text"
             inputMode="numeric"
+            aria-label={`Площадь в ${selectedService.id === 'furniture' ? 'единицах' : 'квадратных метрах'}`}
             value={area}
             onChange={handleAreaChange}
             placeholder={selectedService.id === 'furniture' ? 'Например: 10' : 'Например: 500'}
@@ -117,12 +114,12 @@ export default function CostCalculator() {
             Точная стоимость фиксируется после бесплатного выезда нашего менеджера.
           </p>
 
-          <button
-            onClick={handleRequest}
+          <Link
+            href={`/quote?service=${encodeURIComponent(selectedService.label)}&area=${areaNum}&type=${encodeURIComponent(selectedObject.label)}&price=${totalCost}`}
             className="btn btn-primary w-full mt-4 flex items-center justify-center"
           >
             Узнать точную стоимость <ArrowRight className="ml-2 w-4 h-4" />
-          </button>
+          </Link>
         </div>
       )}
     </div>
