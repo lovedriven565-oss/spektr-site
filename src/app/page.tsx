@@ -43,11 +43,11 @@ export default function HomePage() {
             <AnimateOnScroll>
               <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6 text-sm text-slate-300 backdrop-blur-md">
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                Работаем во всех районах Минска: от Фрунзенского до Новой Боровой
+                Принимаем заказы по всей Беларуси
               </div>
             </AnimateOnScroll>
             <h1 className="text-4xl md:text-7xl font-bold mb-8 tracking-tight leading-tight">
-              Клининг в <span className="text-indigo-300">Минске</span>: <span className="text-cyan-300">уборка по договору</span>, <span className="text-indigo-300">фиксированная цена</span>, <span className="text-cyan-300">фото-отчёт</span>
+              Клининг в <span className="text-cyan-400">Минске</span>: <span className="text-cyan-400">уборка по договору</span>, <span className="text-cyan-400">фиксированная цена</span>, <span className="text-cyan-400">фото-отчёт</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto leading-relaxed">
               Убираем офисы, магазины и производства. Фиксируем цену в договоре — никаких сюрпризов. Присылаем фото результата. От <span className="text-white font-semibold">1.10 BYN/м²</span>.
@@ -74,7 +74,7 @@ export default function HomePage() {
             {/* AI-Friendly Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto border-t border-white/10 pt-10">
               {[
-                { value: siteConfig.stats.area, label: 'м² убрано ежемесячно' },
+                { value: siteConfig.stats.area, label: 'убрано более' },
                 { value: siteConfig.stats.experience + ' лет', label: 'на рынке Беларуси' },
                 { value: siteConfig.stats.clients, label: 'бизнес-клиентов' },
                 { value: 'от 200 р.', label: 'минимальный заказ' },
