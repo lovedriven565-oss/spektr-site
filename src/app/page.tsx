@@ -81,7 +81,7 @@ export default function HomePage() {
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
                   <p className="text-3xl md:text-4xl font-bold text-white mb-1">{stat.value}</p>
-                  <p className="text-xs text-slate-400 uppercase tracking-widest">{stat.label}</p>
+                  <p className="text-xs text-slate-300 uppercase tracking-widest">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -104,10 +104,10 @@ export default function HomePage() {
                   </div>
                   <h3 className="text-3xl font-bold text-white">{homeBlocks.contract.title}</h3>
                 </div>
-                <p className="text-slate-300 text-lg leading-relaxed mb-8">{homeBlocks.contract.description}</p>
+                <p className="text-slate-200 text-lg leading-relaxed mb-8">{homeBlocks.contract.description}</p>
                 <div className="flex flex-wrap gap-3">
                   {['SLA Гарантия', 'Пост-оплата', 'Фото-отчеты', 'Персональный менеджер'].map((tag) => (
-                    <span key={tag} className="text-sm bg-indigo-500/10 text-indigo-300 px-4 py-1.5 rounded-full border border-indigo-500/20">{tag}</span>
+                    <span key={tag} className="text-sm bg-indigo-500/10 text-indigo-200 px-4 py-1.5 rounded-full border border-indigo-500/20">{tag}</span>
                   ))}
                 </div>
               </SpotlightCard>
@@ -120,7 +120,7 @@ export default function HomePage() {
                   <CalendarRange className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-2xl font-bold mb-4">{homeBlocks.projects.title}</h3>
-                <p className="text-slate-600 mb-6">{homeBlocks.projects.description}</p>
+                <p className="text-slate-700 mb-6">{homeBlocks.projects.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {homeBlocks.projects.tags.map((tag) => (
                     <span key={tag} className="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium">{tag}</span>
@@ -140,7 +140,7 @@ export default function HomePage() {
                 </div>
                 <ul className="space-y-4">
                   {trustBadges.map((badge, i) => (
-                    <li key={i} className="flex items-start text-sm text-slate-600">
+                    <li key={i} className="flex items-start text-sm text-slate-700">
                       <CheckCircle className="w-5 h-5 text-indigo-500 mr-3 flex-shrink-0" />
                       <span>{badge.text}</span>
                     </li>
@@ -176,7 +176,7 @@ export default function HomePage() {
       {/* GEO / Locations Section for AI & SEO */}
       <section className="py-16 bg-white border-y border-slate-100">
         <div className="container-custom">
-          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 text-slate-500">
             <span className="flex items-center gap-2 text-sm font-medium"><MapPin className="w-4 h-4 text-indigo-500" /> Обслуживаем все районы:</span>
             {['Центральный', 'Советский', 'Первомайский', 'Партизанский', 'Заводской', 'Ленинский', 'Октябрьский', 'Московский', 'Фрунзенский'].map(area => (
               <span key={area} className="text-sm hover:text-indigo-600 transition cursor-default">{area}</span>
