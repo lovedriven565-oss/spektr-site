@@ -20,7 +20,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://spectrclean.by'),
   title: {
-    default: 'Спектр — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
+    default: 'Спектр — клининг коммерческой недвижимости в Минске | Договор • Проекты • Специализации',
     template: '%s | Спектр Клининг',
   },
   description: siteConfig.description,
@@ -30,11 +30,11 @@ export const metadata: Metadata = {
     'генеральная уборка офиса', 'клининг коммерческой недвижимости',
     'уборка складов', 'уборка торговых центров', 'клининг пищевого производства',
     'промышленный клининг', 'мойка окон Минск', 'химчистка мебели Минск',
-    'Спектр клининг', 'клининг SLA Беларусь',
+    'Спектр клининг', 'клининг по договору Беларусь',
   ],
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'Спектр — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
+    title: 'Спектр — клининг коммерческой недвижимости в Минске | Договор • Проекты • Специализации',
     description: siteConfig.description,
     type: 'website',
     locale: 'ru_BY',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   // alternates: { canonical: 'https://spectrclean.by' }, // Убрали глобальный каноникал, чтобы страницы сами его определяли
   twitter: {
     card: 'summary_large_image',
-    title: 'Спектр — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
+    title: 'Спектр — клининг коммерческой недвижимости в Минске | Договор • Проекты • Специализации',
     description: siteConfig.description,
     images: ['/og-image.png'],
   },

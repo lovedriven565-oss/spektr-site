@@ -47,10 +47,10 @@ export default function HomePage() {
               </div>
             </AnimateOnScroll>
             <h1 className="text-4xl md:text-7xl font-bold mb-8 tracking-tight leading-tight">
-              Клининг будущего в <span className="text-indigo-300">Минске</span>: SLA, Прозрачность, ИИ-контроль
+              Клининг в <span className="text-indigo-300">Минске</span>: <span className="text-cyan-300">уборка по договору</span>, <span className="text-indigo-300">фиксированная цена</span>, <span className="text-cyan-300">фото-отчёт</span>
             </h1>
-            <p className="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Профессиональный уход за вашим бизнесом и домом. Фиксированная цена от <span className="text-white font-semibold">1.10 BYN/м²</span>. Официальный договор и гарантия чистоты 100%.
+            <p className="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto leading-relaxed">
+              Убираем офисы, магазины и производства. Фиксируем цену в договоре — никаких сюрпризов. Присылаем фото результата. От <span className="text-white font-semibold">1.10 BYN/м²</span>.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
               <Magnetic>
@@ -106,7 +106,7 @@ export default function HomePage() {
                 </div>
                 <p className="text-slate-200 text-lg leading-relaxed mb-8">{homeBlocks.contract.description}</p>
                 <div className="flex flex-wrap gap-3">
-                  {['SLA Гарантия', 'Пост-оплата', 'Фото-отчеты', 'Персональный менеджер'].map((tag) => (
+                  {['Гарантия чистоты по договору', 'Пост-оплата', 'Фото-отчеты', 'Персональный менеджер'].map((tag) => (
                     <span key={tag} className="text-sm bg-indigo-500/20 text-white px-4 py-1.5 rounded-full border border-indigo-400/30">{tag}</span>
                   ))}
                 </div>
@@ -201,7 +201,7 @@ export default function HomePage() {
                   <Building2 className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-2">Для бизнеса</h3>
-                <p className="text-sm text-slate-300 mb-4">Контрактная уборка, генеральные, профхимия оптом. Документы, SLA, фото-отчёты.</p>
+                <p className="text-sm text-slate-300 mb-4">Контрактная уборка, генеральные, профхимия оптом. Документы, договор, фото-отчёты.</p>
                 <span className="mt-auto inline-flex items-center text-sm text-indigo-400 font-medium group-hover:text-indigo-300">
                   Подробнее <ArrowRight className="w-4 h-4 ml-1" />
                 </span>
