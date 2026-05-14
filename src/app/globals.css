@@ -79,7 +79,20 @@ body {
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-indigo-600 to-cyan-500 text-white hover:from-indigo-700 hover:to-cyan-600 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40;
+    @apply bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 relative overflow-hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full;
+  }
+
+  .btn-primary:hover::after {
+    @apply animate-[shimmer_1.5s_infinite];
+  }
+
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
   }
 
   .btn-outline {
@@ -91,7 +104,25 @@ body {
   }
 
   .card {
-    @apply bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-6 transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 hover:border-indigo-300/50;
+    @apply relative bg-white/80 backdrop-blur-md rounded-2xl border border-slate-200/60 p-6 transition-all duration-500 hover:shadow-2xl hover:shadow-indigo-500/10 hover:-translate-y-1 hover:border-indigo-300/50;
+  }
+
+  .card-dark {
+    @apply relative bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-800 p-6 transition-all duration-500 hover:shadow-2xl hover:shadow-indigo-500/20 hover:-translate-y-1 hover:border-indigo-500/50;
+  }
+
+  .noise {
+    position: relative;
+  }
+
+  .noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Cfilter id='noiseFilter'%3%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3%3C/filter%3%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3%3C/svg%3");
+    opacity: 0.03;
+    pointer-events: none;
   }
 
   .gradient-text {

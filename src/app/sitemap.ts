@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { serviceLandings } from '@/content/serviceLandings'
+import { blogPosts } from '@/content/blog'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://spectrclean.by'
@@ -32,5 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...staticRoutes, ...serviceRoutes]
+  const blogRoutes = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes]
 }

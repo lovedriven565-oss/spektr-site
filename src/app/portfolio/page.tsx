@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Портфолио Спектр — примеры клининга в Минске',
     description: 'Фото работ: офисы, торговые центры, склады, квартиры. Результаты говорят сами за себя.',
     type: 'website',
-    locale: 'be_BY',
+    locale: 'ru_BY',
   },
 }
 

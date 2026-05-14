@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'Как мы работаем — Спектр Клининг',
     description: 'От заявки до фото-отчёта: прозрачный процесс профессионального клининга.',
     type: 'website',
-    locale: 'be_BY',
+    locale: 'ru_BY',
   },
 }
 

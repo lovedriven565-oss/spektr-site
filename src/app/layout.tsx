@@ -37,12 +37,12 @@ export const metadata: Metadata = {
     title: 'Спектр — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',
     description: siteConfig.description,
     type: 'website',
-    locale: 'be_BY',
+    locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Спектр Клининг — профессиональный клининг в Минске' }],
   },
-  alternates: { canonical: 'https://spectrclean.by' },
+  // alternates: { canonical: 'https://spectrclean.by' }, // Убрали глобальный каноникал, чтобы страницы сами его определяли
   twitter: {
     card: 'summary_large_image',
     title: 'Спектр — клининг коммерческой недвижимости в Минске | SLA • Проекты • Специализации',

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Контакты Спектр Клининг — Минск, Беларусь',
     description: 'Свяжитесь с нами для расчёта стоимости клининга вашего объекта.',
     type: 'website',
-    locale: 'be_BY',
+    locale: 'ru_BY',
   },
 }
 

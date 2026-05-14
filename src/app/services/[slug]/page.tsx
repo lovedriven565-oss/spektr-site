@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: service.title,
       description: service.metaDescription,
       type: 'website',
-      locale: 'be_BY',
+      locale: 'ru_BY',
       siteName: 'SPEKTR Cleaning',
     },
   }
