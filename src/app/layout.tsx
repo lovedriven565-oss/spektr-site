@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import { Suspense } from 'react'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -9,6 +10,7 @@ import MobileStickyBar from '@/components/MobileStickyBar'
 // import AIChatWidget from '@/components/AIChatWidget'
 import PageTransition from '@/components/PageTransition'
 import ScrollProgress from '@/components/ScrollProgress'
+import Analytics from '@/components/Analytics'
 import { siteConfig } from '@/content/site'
 
 const inter = Inter({ 
@@ -49,6 +51,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: ['/og-image.png'],
   },
+  verification: {
+    google: 'T_kZf3QxLCOtyQC8OsSQ0WIH5Qhljo3nbTnGNik2zpg',
+    yandex: 'f39ce26715f2a1b9', // Будет заменено владельцем на точный id при необходимости
+  },
 }
 
 export default function RootLayout({
@@ -58,10 +64,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru" className={inter.className}>
-      <head>
-        <meta name="google-site-verification" content="T_kZf3QxLCOtyQC8OsSQ0WIH5Qhljo3nbTnGNik2zpg" />
-      </head>
       <body className="flex flex-col min-h-screen">
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
         <ScrollProgress />
         <Header />
         <main className="flex-grow">

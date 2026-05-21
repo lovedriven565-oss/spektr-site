@@ -22,37 +22,69 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           {/* О компании */}
           <div>
             <h3 className="text-xl font-semibold mb-4 text-white">SPEKTR</h3>
-            <p className="text-slate-300 mb-4">
+            <p className="text-slate-300 mb-4 text-sm leading-relaxed">
               SPEKTR — экосистема профессионального клининга и единая точка ответственности для клиента.
               Мы проектируем технологическую карту, обеспечиваем химию и оборудование и управляем
               проверенными мобильными командами по договору с гарантией результата.
             </p>
-            <div className="flex items-center text-slate-300 mb-2">
-              <Phone size={18} className="mr-2" />
+            <div className="flex items-center text-slate-300 mb-2 text-sm">
+              <Phone size={16} className="mr-2" />
               <a href={`tel:${contacts.phone}`} className="hover:text-white transition">
                 {contacts.phone}
               </a>
             </div>
-            <div className="flex items-center text-slate-300 mb-2">
-              <Mail size={18} className="mr-2" />
+            <div className="flex items-center text-slate-300 mb-2 text-sm">
+              <Mail size={16} className="mr-2" />
               <a href={`mailto:${contacts.email}`} className="hover:text-white transition">
                 {contacts.email}
               </a>
             </div>
-            <div className="flex items-center text-slate-300">
-              <MapPin size={18} className="mr-2 flex-shrink-0" />
+            <div className="flex items-center text-slate-300 text-sm">
+              <MapPin size={16} className="mr-2 flex-shrink-0" />
               <span>{contacts.location}</span>
             </div>
           </div>
 
-          {/* Быстрые ссылки */}
+          {/* Популярные услуги */}
           <div>
             <h3 className="text-xl font-semibold mb-4 text-white">Услуги</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/services/uborka-ofisov-na-kontrakte" className="text-slate-300 hover:text-white transition">
+                  Уборка офисов по договору
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/uborka-posle-stroitelstva" className="text-slate-300 hover:text-white transition">
+                  Уборка после ремонта
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/generalnaya-uborka" className="text-slate-300 hover:text-white transition">
+                  Генеральная уборка
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/myte-okon-i-vitrin" className="text-slate-300 hover:text-white transition">
+                  Мойка окон и витрин
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/uborka-skladov" className="text-slate-300 hover:text-white transition">
+                  Клининг складов и БЦ
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Быстрые ссылки */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4 text-white">Разделы</h3>
+            <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/services" className="text-slate-300 hover:text-white transition">
                   Все услуги
@@ -60,7 +92,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/prices" className="text-slate-300 hover:text-white transition">
-                  Цены
+                  Цены и тарифы
                 </Link>
               </li>
               <li>
@@ -84,7 +116,7 @@ export default function Footer() {
           {/* Информация */}
           <div>
             <h3 className="text-xl font-semibold mb-4 text-white">Информация</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/how" className="text-slate-300 hover:text-white transition">
                   Как мы работаем
@@ -92,7 +124,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/blog" className="text-slate-300 hover:text-white transition">
-                  Блог
+                  Блог компании
                 </Link>
               </li>
               <li>

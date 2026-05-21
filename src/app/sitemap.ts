@@ -7,23 +7,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Base static routes
   const staticRoutes = [
-    '',
-    '/services',
-    '/b2b',
-    '/prices',
-    '/contacts',
-    '/private',
-    '/specialization',
-    '/portfolio',
-    '/how',
-    '/quote',
-    '/documents',
-    '/blog'
-  ].map((route) => ({
+    { route: '', priority: 1.0, changeFrequency: 'daily' as const },
+    { route: '/services', priority: 0.9, changeFrequency: 'weekly' as const },
+    { route: '/b2b', priority: 0.9, changeFrequency: 'weekly' as const },
+    { route: '/private', priority: 0.9, changeFrequency: 'weekly' as const },
+    { route: '/prices', priority: 0.9, changeFrequency: 'weekly' as const },
+    { route: '/contacts', priority: 0.9, changeFrequency: 'weekly' as const },
+    { route: '/portfolio', priority: 0.8, changeFrequency: 'weekly' as const },
+    { route: '/specialization', priority: 0.8, changeFrequency: 'weekly' as const },
+    { route: '/how', priority: 0.7, changeFrequency: 'monthly' as const },
+    { route: '/quote', priority: 0.7, changeFrequency: 'monthly' as const },
+    { route: '/documents', priority: 0.6, changeFrequency: 'monthly' as const },
+    { route: '/blog', priority: 0.8, changeFrequency: 'weekly' as const },
+    { route: '/privacy', priority: 0.4, changeFrequency: 'monthly' as const },
+    { route: '/terms', priority: 0.4, changeFrequency: 'monthly' as const }
+  ].map(({ route, priority, changeFrequency }) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: route === '' ? 1 : 0.8,
+    changeFrequency,
+    priority,
   }))
 
   const serviceRoutes = serviceLandings.map((service) => ({

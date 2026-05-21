@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Пользовательское соглашение — Спектр Клининг',
   description: 'Условия использования сайта spectrclean.by. Правила и ограничения при работе с ресурсом.',
   alternates: { canonical: 'https://spectrclean.by/terms' },
-  robots: { index: false },
+  robots: { index: true, follow: true },
 }
 
 export default function TermsPage() {
