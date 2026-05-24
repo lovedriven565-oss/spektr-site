@@ -7,12 +7,13 @@ interface AreaServedInput {
 }
 
 export function generateLocalBusinessSchema(override?: { areaServed?: AreaServedInput }) {
-  const areaServed = override?.areaServed
+  const areaOverride = override?.areaServed
+  const areaServedValue = areaOverride
     ? [
         {
           '@type': 'City',
           name: 'Минск',
-          ...(areaServed.district ? { containsPlace: { '@type': 'District', name: areaServed.district } } : {}),
+          ...(areaOverride.district ? { containsPlace: { '@type': 'District', name: areaOverride.district } } : {}),
         },
         { '@type': 'AdministrativeArea', name: 'Минская область' },
       ]
@@ -37,9 +38,9 @@ export function generateLocalBusinessSchema(override?: { areaServed?: AreaServed
       addressLocality: 'Минск',
       addressRegion: 'Минская область',
       addressCountry: 'BY',
-      ...(areaServed?.district ? { addressLocality: areaServed.district } : {}),
+      ...(areaOverride?.district ? { addressLocality: areaOverride.district } : {}),
     },
-    areaServed,
+    areaServed: areaServedValue,
     priceRange: 'от 1.10 BYN/м²',
     openingHours: 'Mo-Su 00:00-24:00',
     serviceType: [
