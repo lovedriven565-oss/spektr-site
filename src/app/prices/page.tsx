@@ -11,6 +11,7 @@ import {
 import { prices } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
+import CostCalculator from '@/components/CostCalculator'
 
 // Note: Metadata must be in a separate layout or handled differently for Client Components if using Next.js 13+ app router
 // For simplicity in this rewrite, we'll focus on the UI. In a real app, 
