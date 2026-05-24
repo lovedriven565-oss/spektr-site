@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle, Sparkles, Tag } from 'lucide-react'
 import { serviceLandings } from '@/content/serviceLandings'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
+import CostCalculator from '@/components/CostCalculator'
 
 export const metadata: Metadata = {
   title: 'Услуги профессионального клининга в Минске — Спектр',
@@ -52,6 +53,21 @@ export default function ServicesPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/quote" className="btn btn-primary">Получить расчёт бесплатно</Link>
             <Link href="/prices" className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20">Смотреть цены</Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Калькулятор стоимости */}
+      <section className="py-16 md:py-20 bg-slate-50/50">
+        <div className="container-custom">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости онлайн</h2>
+              <p className="text-slate-500">Выберите услугу, тип объекта и площадь — получите ориентировочную цену</p>
+            </div>
+            <CostCalculator />
           </div>
         </div>
       </section>

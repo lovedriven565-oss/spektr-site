@@ -11,9 +11,14 @@ import {
   getAllRecurringOptions,
 } from '@/lib/pricing'
 
-export default function CostCalculator() {
-  const [serviceId, setServiceId] = useState('contract')
-  const [objectTypeId, setObjectTypeId] = useState('office')
+interface CostCalculatorProps {
+  defaultServiceId?: string
+  defaultObjectTypeId?: string
+}
+
+export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }: CostCalculatorProps = {}) {
+  const [serviceId, setServiceId] = useState(defaultServiceId || 'contract')
+  const [objectTypeId, setObjectTypeId] = useState(defaultObjectTypeId || 'office')
   const [area, setArea] = useState('')
   const [urgencyId, setUrgencyId] = useState('standard')
   const [periodicityId, setPeriodicityId] = useState('once')

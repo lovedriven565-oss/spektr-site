@@ -8,6 +8,22 @@ interface Props {
   params: { slug: string }
 }
 
+const serviceSlugToPricingId: Record<string, string> = {
+  'uborka-ofisov-na-kontrakte': 'contract',
+  'generalnaya-uborka': 'general',
+  'uborka-posle-stroitelstva': 'post-construction',
+  'myte-okon-i-vitrin': 'windows',
+  'mehanizirovannaya-uborka-polov': 'floors',
+  'uborka-parkingov': 'industrial',
+  'uborka-skladov': 'warehouse',
+  'moyka-magazinov': 'shops',
+  'chistka-basseinov': 'pool',
+  'klining-pischevogo-proizvodstva': 'food',
+  'himchistka-mebeli-i-kovrov': 'furniture',
+  'promyshlennyj-klining': 'industrial',
+  'vysotnyj-klining': 'windows',
+}
+
 export function generateStaticParams() {
   return serviceLandings.map(s => ({ slug: s.slug }))
 }
@@ -42,6 +58,7 @@ export default function ServicePage({ params }: Props) {
   })
 
   const jsonLd = [serviceSchema, cleaningSchema]
+  const defaultServiceId = serviceSlugToPricingId[service.slug]
 
   return (
     <>
@@ -49,7 +66,7 @@ export default function ServicePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ServiceLandingPage data={service} />
+      <ServiceLandingPage data={service} defaultServiceId={defaultServiceId} />
     </>
   )
 }

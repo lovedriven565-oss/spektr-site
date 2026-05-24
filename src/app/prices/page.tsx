@@ -6,9 +6,9 @@ import Link from 'next/link'
 import { 
   ArrowRight, Info, CheckCircle2, Sparkles, Building2, Home, 
   Briefcase, Factory, Warehouse, Store, Droplets, Armchair,
-  CheckCircle, MessageCircle, Send, Calculator
+  CheckCircle, MessageCircle, Send
 } from 'lucide-react'
-import { prices, siteConfig } from '@/content/site'
+import { prices } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
 
@@ -186,26 +186,15 @@ export default function PricesPage() {
         </div>
       </section>
 
-      {/* Calculator Integration - Subtle */}
-      <section className="py-16 bg-slate-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-indigo-500 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
-        </div>
-        
-        <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
-          <Calculator className="w-12 h-12 mx-auto mb-6 text-indigo-400" />
-          <h2 className="text-3xl font-bold mb-4">Хотите точный расчет?</h2>
-          <p className="text-slate-400 mb-8">
-            Наш менеджер выедет к вам в любую точку Минска совершенно бесплатно. Составим смету и технологическую карту за 15 минут.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/quote" className="btn btn-primary px-8">
-              Вызвать менеджера
-            </Link>
-            <Link href={siteConfig.Telegram} target="_blank" className="btn bg-white/10 text-white border-white/20 hover:bg-white/20 px-8">
-              Узнать в Telegram
-            </Link>
+      {/* Калькулятор стоимости */}
+      <section className="py-16 md:py-20 bg-slate-50/50">
+        <div className="container-custom">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости онлайн</h2>
+              <p className="text-slate-500">Укажите площадь и параметры — получите ориентировочную цену за 10 секунд</p>
+            </div>
+            <CostCalculator />
           </div>
         </div>
       </section>

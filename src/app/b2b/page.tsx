@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle, FileText, Shield, Clock, BarChart } from 'luci
 import { services, specializations, clients, testimonials } from '@/content/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import AnimateOnScroll from '@/components/AnimateOnScroll'
+import CostCalculator from '@/components/CostCalculator'
 
 export const metadata: Metadata = {
   title: 'Клининг для бизнеса в Минске — уборка по договору с гарантией | Спектр',
@@ -92,6 +93,21 @@ export default function B2BPage() {
                 </Link>
               </AnimateOnScroll>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* Калькулятор для B2B */}
+      <section className="py-16 md:py-20">
+        <div className="container-custom">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости контрактного клининга</h2>
+              <p className="text-slate-500">Укажите площадь объекта и параметры — получите ориентировочную цену по договору</p>
+            </div>
+            <CostCalculator defaultServiceId="contract" defaultObjectTypeId="office" />
           </div>
         </div>
       </section>

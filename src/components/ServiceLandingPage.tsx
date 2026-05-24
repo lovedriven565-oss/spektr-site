@@ -8,8 +8,9 @@ import { serviceLandings } from '@/content/serviceLandings'
 import type { ServiceLanding } from '@/content/serviceLandings'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
+import CostCalculator from '@/components/CostCalculator'
 
-export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
+export default function ServiceLandingPage({ data, defaultServiceId }: { data: ServiceLanding; defaultServiceId?: string }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   const mailtoLink = `mailto:${contacts.email}?subject=${encodeURIComponent(`Запрос КП — ${data.h1}`)}&body=${encodeURIComponent(`Добрый день!\n\nИнтересует услуга: ${data.h1}\n\nТип объекта: \nАдрес/район: \nПлощадь (м²): \nДополнительная информация: \n\nКонтактные данные:\nИмя: \nТелефон: \n\nС уважением,`)}`
@@ -171,6 +172,21 @@ export default function ServiceLandingPage({ data }: { data: ServiceLanding }) {
           <div className="section-divider" />
         </>
       )}
+
+      {/* Калькулятор стоимости */}
+      <section className="py-16 md:py-20">
+        <div className="container-custom">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости онлайн</h2>
+              <p className="text-slate-500">Укажите площадь и параметры — получите ориентировочную цену за 10 секунд</p>
+            </div>
+            <CostCalculator defaultServiceId={defaultServiceId} />
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
 
       {/* Кейсы */}
       <section className="py-16 md:py-20 bg-slate-50/50">
