@@ -7,6 +7,7 @@ import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 import TestimonialsSection from '@/components/TestimonialsSection'
 import FloatingOrbs from '@/components/FloatingOrbs'
 import CostCalculator from '@/components/CostCalculator'
+import TrustSignals from '@/components/TrustSignals'
 import SpotlightCard from '@/components/SpotlightCard'
 import Magnetic from '@/components/Magnetic'
 
@@ -305,6 +306,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="section-divider" />
+
+      <TrustSignals />
 
       <div className="section-divider" />
 

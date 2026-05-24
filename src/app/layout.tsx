@@ -6,8 +6,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import FloatingTelegram from '@/components/FloatingTelegram'
 import MobileStickyBar from '@/components/MobileStickyBar'
-// Chat widget disabled - not functional
-// import AIChatWidget from '@/components/AIChatWidget'
+import AIChatWidget from '@/components/AIChatWidget'
 import PageTransition from '@/components/PageTransition'
 import ScrollProgress from '@/components/ScrollProgress'
 import Analytics from '@/components/Analytics'
@@ -76,8 +75,7 @@ export default function RootLayout({
         <Footer />
         <FloatingTelegram />
         <MobileStickyBar />
-        {/* Chat widget disabled */}
-        {/* <AIChatWidget /> */}
+        <AIChatWidget />
       </body>
     </html>
   )

@@ -1,6 +1,26 @@
 import { siteConfig } from '@/content/site'
 
-export function generateLocalBusinessSchema() {
+interface AreaServedInput {
+  district?: string
+  streetAddress?: string
+  postalCode?: string
+}
+
+export function generateLocalBusinessSchema(override?: { areaServed?: AreaServedInput }) {
+  const areaServed = override?.areaServed
+    ? [
+        {
+          '@type': 'City',
+          name: 'Минск',
+          ...(areaServed.district ? { containsPlace: { '@type': 'District', name: areaServed.district } } : {}),
+        },
+        { '@type': 'AdministrativeArea', name: 'Минская область' },
+      ]
+    : [
+        { '@type': 'City', name: 'Минск' },
+        { '@type': 'AdministrativeArea', name: 'Минская область' },
+      ]
+
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -17,11 +37,9 @@ export function generateLocalBusinessSchema() {
       addressLocality: 'Минск',
       addressRegion: 'Минская область',
       addressCountry: 'BY',
+      ...(areaServed?.district ? { addressLocality: areaServed.district } : {}),
     },
-    areaServed: [
-      { '@type': 'City', name: 'Минск' },
-      { '@type': 'AdministrativeArea', name: 'Минская область' },
-    ],
+    areaServed,
     priceRange: 'от 1.10 BYN/м²',
     openingHours: 'Mo-Su 00:00-24:00',
     serviceType: [
@@ -53,6 +71,32 @@ export function generateServiceSchema(service: any) {
       '@type': 'City',
       name: 'Минск'
     }
+  }
+}
+
+export function generateCleaningServiceSchema(service: {
+  title: string
+  metaDescription: string
+  priceRange?: string
+  slug?: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CleaningService',
+    name: service.title,
+    description: service.metaDescription,
+    url: service.slug ? `https://spectrclean.by/services/${service.slug}` : 'https://spectrclean.by',
+    provider: {
+      '@type': 'LocalBusiness',
+      name: siteConfig.name,
+      telephone: '+375291869888',
+      url: 'https://spectrclean.by',
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'Минск',
+    },
+    ...(service.priceRange ? { priceRange: service.priceRange } : {}),
   }
 }
 

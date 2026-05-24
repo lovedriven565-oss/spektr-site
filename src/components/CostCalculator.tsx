@@ -1,79 +1,102 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import Link from 'next/link'
-import { Calculator, ArrowRight } from 'lucide-react'
-import { calculatorConfig } from '@/content/site'
+import { Calculator, ArrowRight, ChevronDown, Info } from 'lucide-react'
+import {
+  calculatePrice,
+  getAllServiceOptions,
+  getAllComplexityOptions,
+  getAllUrgencyOptions,
+  getAllRecurringOptions,
+} from '@/lib/pricing'
 
 export default function CostCalculator() {
-  const [serviceType, setServiceType] = useState(calculatorConfig.serviceTypes[0].id)
-  const [objectType, setObjectType] = useState(calculatorConfig.objectTypes[0].id)
+  const [serviceId, setServiceId] = useState('contract')
+  const [objectTypeId, setObjectTypeId] = useState('office')
   const [area, setArea] = useState('')
+  const [urgencyId, setUrgencyId] = useState('standard')
+  const [periodicityId, setPeriodicityId] = useState('once')
+  const [showAdvanced, setShowAdvanced] = useState(false)
   const [showResult, setShowResult] = useState(false)
 
-  const selectedService = calculatorConfig.serviceTypes.find(s => s.id === serviceType)!
-  const selectedObject = calculatorConfig.objectTypes.find(o => o.id === objectType)!
-
   const areaNum = parseFloat(area) || 0
-  const minOrder = 200
-  const rawCost = Math.ceil(areaNum * selectedService.basePrice * selectedObject.coefficient)
-  const totalCost = Math.max(rawCost, areaNum > 0 ? minOrder : 0)
-  const isContract = serviceType === 'contract'
+
+  const breakdown = useMemo(() => {
+    if (areaNum <= 0) return null
+    try {
+      return calculatePrice({
+        area: areaNum,
+        serviceId,
+        objectTypeId,
+        urgencyId,
+        periodicityId,
+      })
+    } catch {
+      return null
+    }
+  }, [areaNum, serviceId, objectTypeId, urgencyId, periodicityId])
 
   const handleCalculate = () => {
-    if (areaNum > 0) {
-      setShowResult(true)
-    }
+    if (areaNum > 0) setShowResult(true)
   }
 
   const handleAreaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
-    // Разрешаем только цифры
     if (value === '' || /^\d+$/.test(value)) {
       setArea(value)
       setShowResult(false)
     }
   }
 
+  const services = getAllServiceOptions()
+  const complexities = getAllComplexityOptions()
+  const urgencies = getAllUrgencyOptions()
+  const periodics = getAllRecurringOptions()
+
+  const selectedService = services.find(s => s.id === serviceId)!
+
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-8 shadow-lg shadow-indigo-500/5">
+    <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-6 md:p-8 shadow-lg shadow-indigo-500/5">
       <div className="flex items-center mb-6">
         <div className="icon-box mr-4">
           <Calculator className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold">Примерный расчет цены</h2>
-          <p className="text-sm text-slate-500">Узнайте стоимость за пару кликов</p>
+          <h2 className="text-2xl font-bold">Расчёт стоимости уборки</h2>
+          <p className="text-sm text-slate-500">Математическая модель ценообразования SPEKTR</p>
         </div>
       </div>
 
       <div className="space-y-5">
-        <div>
-          <label htmlFor="calc-service" className="block text-sm font-medium text-slate-700 mb-1.5">Тип услуги</label>
-          <select
-            id="calc-service"
-            value={serviceType}
-            onChange={(e) => { setServiceType(e.target.value); setShowResult(false) }}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
-          >
-            {calculatorConfig.serviceTypes.map(s => (
-              <option key={s.id} value={s.id}>{s.label} — от {s.basePrice.toFixed(2)} BYN/{s.unit}</option>
-            ))}
-          </select>
-        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label htmlFor="calc-service" className="block text-sm font-medium text-slate-700 mb-1.5">Тип услуги</label>
+            <select
+              id="calc-service"
+              value={serviceId}
+              onChange={(e) => { setServiceId(e.target.value); setShowResult(false) }}
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
+            >
+              {services.map(s => (
+                <option key={s.id} value={s.id}>{s.label} — от {s.price.toFixed(2)} BYN/{s.unit}</option>
+              ))}
+            </select>
+          </div>
 
-        <div>
-          <label htmlFor="calc-object" className="block text-sm font-medium text-slate-700 mb-1.5">Тип объекта</label>
-          <select
-            id="calc-object"
-            value={objectType}
-            onChange={(e) => { setObjectType(e.target.value); setShowResult(false) }}
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
-          >
-            {calculatorConfig.objectTypes.map(o => (
-              <option key={o.id} value={o.id}>{o.label}</option>
-            ))}
-          </select>
+          <div>
+            <label htmlFor="calc-object" className="block text-sm font-medium text-slate-700 mb-1.5">Тип объекта</label>
+            <select
+              id="calc-object"
+              value={objectTypeId}
+              onChange={(e) => { setObjectTypeId(e.target.value); setShowResult(false) }}
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
+            >
+              {complexities.map(c => (
+                <option key={c.id} value={c.id}>{c.label} (β = {c.beta})</option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div>
@@ -93,6 +116,51 @@ export default function CostCalculator() {
         </div>
 
         <button
+          type="button"
+          onClick={() => setShowAdvanced(v => !v)}
+          className="flex items-center gap-2 text-sm text-indigo-600 font-medium hover:text-indigo-800 transition"
+        >
+          <ChevronDown className={`w-4 h-4 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
+          Дополнительные параметры
+        </button>
+
+        {showAdvanced && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 rounded-xl bg-slate-50 border border-slate-100">
+            <div>
+              <label htmlFor="calc-urgency" className="block text-sm font-medium text-slate-700 mb-1.5">
+                Срочность (α)
+              </label>
+              <select
+                id="calc-urgency"
+                value={urgencyId}
+                onChange={(e) => { setUrgencyId(e.target.value); setShowResult(false) }}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
+              >
+                {urgencies.map(u => (
+                  <option key={u.id} value={u.id}>{u.label} — α = {u.alpha}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="calc-periodicity" className="block text-sm font-medium text-slate-700 mb-1.5">
+                Периодичность (γ)
+              </label>
+              <select
+                id="calc-periodicity"
+                value={periodicityId}
+                onChange={(e) => { setPeriodicityId(e.target.value); setShowResult(false) }}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
+              >
+                {periodics.map(p => (
+                  <option key={p.id} value={p.id}>{p.label} — γ = {p.gamma}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        )}
+
+        <button
           onClick={handleCalculate}
           disabled={areaNum <= 0}
           className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
@@ -101,21 +169,34 @@ export default function CostCalculator() {
         </button>
       </div>
 
-      {showResult && areaNum > 0 && (
+      {showResult && breakdown && (
         <div className="mt-6 p-5 rounded-xl bg-gradient-to-r from-indigo-50 to-cyan-50 border border-indigo-100">
           <p className="text-sm text-slate-600 mb-1">Ориентировочная стоимость:</p>
           <p className="text-3xl font-bold gradient-text">
-            от {totalCost.toLocaleString('ru-RU')} BYN{isContract ? '/мес' : ''}
+            от {breakdown.total.toLocaleString('ru-RU')} BYN{breakdown.isContract ? '/мес' : ''}
           </p>
-          {rawCost < minOrder && rawCost > 0 && (
-            <p className="text-xs text-slate-500 mt-1">Минимальная стоимость выезда — {minOrder} BYN</p>
+
+          <div className="mt-4 space-y-2">
+            {breakdown.explanation.map((line, i) => (
+              <div key={i} className="flex items-start gap-2 text-sm text-slate-600">
+                <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
+                <span>{line}</span>
+              </div>
+            ))}
+          </div>
+
+          {breakdown.total === breakdown.minOrder && breakdown.subtotal < breakdown.minOrder && (
+            <p className="text-xs text-slate-500 mt-3">
+              Применён минимальный заказ — {breakdown.minOrder} BYN
+            </p>
           )}
-          <p className="text-xs text-slate-500 mt-2">
+
+          <p className="text-xs text-slate-500 mt-3">
             Точная стоимость фиксируется после бесплатного выезда нашего менеджера.
           </p>
 
           <Link
-            href={`/quote?service=${encodeURIComponent(selectedService.label)}&area=${areaNum}&type=${encodeURIComponent(selectedObject.label)}&price=${totalCost}`}
+            href={`/quote?service=${encodeURIComponent(selectedService.label)}&area=${areaNum}&type=${encodeURIComponent(breakdown.complexityLabel)}&price=${breakdown.total}`}
             className="btn btn-primary w-full mt-4 flex items-center justify-center"
           >
             Узнать точную стоимость <ArrowRight className="ml-2 w-4 h-4" />
