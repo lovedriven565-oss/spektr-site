@@ -1,3 +1,5 @@
+export const runtime = 'edge'
+
 import { NextRequest, NextResponse } from 'next/server'
 import { siteConfig } from '@/content/site'
 import { baseRates, complexityCoefficients, urgencyCoefficients, recurringDiscounts } from '@/lib/pricing'
