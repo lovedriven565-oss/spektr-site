@@ -106,16 +106,16 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
 
         <div>
           <label htmlFor="calc-area" className="block text-sm font-medium text-slate-700 mb-1.5">
-            Площадь ({selectedService.id === 'furniture' ? 'кол-во единиц' : 'м²'})
+            Площадь (м²)
           </label>
           <input
             id="calc-area"
             type="text"
             inputMode="numeric"
-            aria-label={`Площадь в ${selectedService.id === 'furniture' ? 'единицах' : 'квадратных метрах'}`}
+            aria-label="Площадь в квадратных метрах"
             value={area}
             onChange={handleAreaChange}
-            placeholder={selectedService.id === 'furniture' ? 'Например: 10' : 'Например: 500'}
+            placeholder="Например: 500"
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
           />
         </div>
