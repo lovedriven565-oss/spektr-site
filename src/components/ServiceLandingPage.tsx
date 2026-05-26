@@ -3,22 +3,26 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Check, ChevronDown, ChevronUp, Phone, Mail, ArrowRight, Shield, Clock, FileText, Camera } from 'lucide-react'
-import { contacts, hero, workProcess } from '@/content/site'
+import { contacts, hero } from '@/content/site'
 import { serviceLandings } from '@/content/serviceLandings'
 import type { ServiceLanding } from '@/content/serviceLandings'
+import type { Location } from '@/content/locations'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 import CostCalculator from '@/components/CostCalculator'
+import ReviewsSection from '@/components/ReviewsSection'
 
-export default function ServiceLandingPage({ data, defaultServiceId }: { data: ServiceLanding; defaultServiceId?: string }) {
+export default function ServiceLandingPage({ service, location, defaultServiceId }: { service: ServiceLanding; location: Location; defaultServiceId?: string }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
-  const mailtoLink = `mailto:${contacts.email}?subject=${encodeURIComponent(`Запрос КП — ${data.h1}`)}&body=${encodeURIComponent(`Добрый день!\n\nИнтересует услуга: ${data.h1}\n\nТип объекта: \nАдрес/район: \nПлощадь (м²): \nДополнительная информация: \n\nКонтактные данные:\nИмя: \nТелефон: \n\nС уважением,`)}`
+  const h1 = `${service.h1} в ${location.name_prepositional}`
+
+  const mailtoLink = `mailto:${contacts.email}?subject=${encodeURIComponent(`Запрос КП — ${h1}`)}&body=${encodeURIComponent(`Добрый день!\n\nИнтересует услуга: ${h1}\n\nТип объекта: \nАдрес/район: ${location.name}\nПлощадь (м²): \nДополнительная информация: \n\nКонтактные данные:\nИмя: \nТелефон: \n\nС уважением,`)}`
 
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: data.faq.map(item => ({
+    mainEntity: service.faq.map(item => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -32,15 +36,16 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <Breadcrumbs items={[
-        { label: 'Услуги', href: '/services' },
-        { label: data.h1.replace(' в Минске и Минской области', '') },
+        { label: 'Главная', href: '/' },
+        { label: location.name, href: `/${location.slug}` },
+        { label: service.title },
       ]} />
       {/* Hero */}
       <section className="hero-gradient py-16 md:py-24">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">{data.h1}</h1>
-            <p className="text-lg text-slate-300 mb-8">{data.offer}</p>
+            <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">{h1}</h1>
+            <p className="text-lg text-slate-300 mb-8">{service.offer}</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href={hero.cta1.path} className="btn btn-primary">
                 {hero.cta1.text}
@@ -49,7 +54,7 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
                 <Phone className="w-4 h-4 mr-2" /> {contacts.phone}
               </a>
             </div>
-            <p className="mt-6 text-2xl font-bold gradient-text">{data.priceFrom}</p>
+            <p className="mt-6 text-2xl font-bold gradient-text">{service.priceFrom}</p>
           </div>
         </div>
       </section>
@@ -60,9 +65,9 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
       <section className="py-16 md:py-20">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Почему выбирают SPEKTR</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Почему выбирают SPEKTR в {location.name_prepositional}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {data.benefits.map((b, i) => {
+              {service.benefits.map((b, i) => {
                 const icons = [Shield, Clock, FileText, Camera, Check]
                 const Icon = icons[i % icons.length]
                 return (
@@ -85,9 +90,9 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
       <section className="py-16 md:py-20 bg-slate-50/50">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Что входит в услугу</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Что входит в услугу «{service.title}»</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {data.includes.map((item, i) => (
+              {service.includes.map((item, i) => (
                 <div key={i} className="flex items-center bg-white rounded-xl p-4 border border-slate-200/60 shadow-sm">
                   <Check className="w-5 h-5 text-indigo-500 mr-3 flex-shrink-0" />
                   <span className="text-slate-700">{item}</span>
@@ -107,7 +112,7 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
             <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Что влияет на стоимость</h2>
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-8 shadow-lg shadow-indigo-500/5">
               <ul className="space-y-4">
-                {data.priceFactors.map((f, i) => (
+                {service.priceFactors.map((f, i) => (
                   <li key={i} className="flex items-start">
                     <span className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-600 to-cyan-500 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mr-4 mt-0.5">
                       {i + 1}
@@ -129,12 +134,12 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
       <div className="section-divider" />
 
       {/* Цены */}
-      {data.prices && data.prices.length > 0 && (
+      {service.prices && service.prices.length > 0 && (
         <>
           <section className="py-16 md:py-20 bg-slate-50/50">
             <div className="container-custom">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">Стоимость</h2>
+                <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center">Стоимость услуги в {location.name_prepositional}</h2>
                 <p className="text-slate-500 text-center mb-10">Ориентировочные цены в BYN. Точный расчёт — после аудита объекта.</p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
@@ -147,7 +152,7 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
                       </tr>
                     </thead>
                     <tbody>
-                      {data.prices.map((p, i) => (
+                      {service.prices.map((p, i) => (
                         <tr key={i} className="border-b border-slate-100 hover:bg-indigo-50/30 transition">
                           <td className="py-3 px-4 text-slate-800">{p.service}</td>
                           <td className="py-3 px-4 text-slate-500">{p.unit}</td>
@@ -181,7 +186,7 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
               <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости онлайн</h2>
               <p className="text-slate-500">Укажите площадь и параметры — получите ориентировочную цену за 10 секунд</p>
             </div>
-            <CostCalculator defaultServiceId={defaultServiceId} />
+            <CostCalculator location={location} defaultServiceId={defaultServiceId || service.slug} />
           </div>
         </div>
       </section>
@@ -194,7 +199,7 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Примеры выполненных работ</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {data.cases.map((c, i) => (
+              {service.cases.map((c, i) => (
                 <div key={i} className="card">
                   <div className="text-xs font-medium text-indigo-500 mb-3">Кейс #{i + 1}</div>
                   <div className="space-y-3">
@@ -225,14 +230,14 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
       <div className="section-divider" />
 
       {/* Before / After */}
-      {data.beforeAfter && data.beforeAfter.length > 0 && (
+      {service.beforeAfter && service.beforeAfter.length > 0 && (
         <>
           <section className="py-16 md:py-20 bg-slate-50/50">
             <div className="container-custom">
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Результаты работ</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {data.beforeAfter.map((item, i) => (
+                  {service.beforeAfter.map((item, i) => (
                     <BeforeAfterSlider
                       key={i}
                       before={item.before}
@@ -249,14 +254,14 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
       )}
 
       {/* Gallery */}
-      {data.gallery && data.gallery.length > 0 && (
+      {service.gallery && service.gallery.length > 0 && (
         <>
           <section className="py-16 md:py-20">
             <div className="container-custom">
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Галерея</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {data.gallery.map((img, i) => (
+                  {service.gallery.map((img, i) => (
                     <div key={i} className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-md">
                       <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
                     </div>
@@ -275,7 +280,7 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Часто задаваемые вопросы</h2>
             <div className="space-y-3">
-              {data.faq.map((item, i) => (
+              {service.faq.map((item, i) => (
                 <div key={i} className="bg-white rounded-xl border border-slate-200/60 overflow-hidden shadow-sm">
                   <button
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -301,27 +306,33 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
 
       <div className="section-divider" />
 
+      <ReviewsSection 
+        locationSlug={location.slug} 
+        serviceSlug={service.slug} 
+        locationName={location.name_prepositional} 
+      />
+
       {/* Другие услуги (Перелинковка для SEO) */}
       <section className="py-16 md:py-20 bg-slate-50/50">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center text-slate-900">Рекомендуемые сопутствующие услуги</h2>
-            <p className="text-slate-500 text-center mb-10">Профессиональные клининговые решения для коммерческих и частных объектов любой сложности в Минске</p>
+            <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center text-slate-900">Другие наши услуги в {location.name_prepositional}</h2>
+            <p className="text-slate-500 text-center mb-10">Профессиональные клининговые решения для коммерческих и частных объектов любой сложности.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {serviceLandings
-                .filter((s) => s.slug !== data.slug)
+                .filter((s) => s.slug !== service.slug)
                 .slice(0, 3)
-                .map((service) => (
-                  <div key={service.slug} className="group relative bg-white rounded-2xl border border-slate-200/60 p-6 hover:shadow-xl hover:border-indigo-300 transition duration-300 flex flex-col justify-between">
+                .map((s) => (
+                  <div key={s.slug} className="group relative bg-white rounded-2xl border border-slate-200/60 p-6 hover:shadow-xl hover:border-indigo-300 transition duration-300 flex flex-col justify-between">
                     <div>
                       <h3 className="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition mb-3">
-                        {service.title.replace(' в Минске — SPEKTR', '').replace(' в Минске и Минской области', '')}
+                        {s.title}
                       </h3>
-                      <p className="text-slate-600 text-sm mb-4 line-clamp-3">{service.metaDescription}</p>
+                      <p className="text-slate-600 text-sm mb-4 line-clamp-3">{s.metaDescription}</p>
                     </div>
                     <div className="pt-4 border-t border-slate-100 flex items-center justify-between mt-auto">
-                      <span className="text-sm font-semibold text-indigo-600">{service.priceFrom}</span>
-                      <Link href={`/services/${service.slug}`} className="text-indigo-600 hover:text-indigo-800 text-sm font-bold flex items-center gap-1">
+                      <span className="text-sm font-semibold text-indigo-600">{s.priceFrom}</span>
+                      <Link href={`/${location.slug}/${s.slug}`} className="text-indigo-600 hover:text-indigo-800 text-sm font-bold flex items-center gap-1">
                         Подробнее <ArrowRight className="w-4 h-4 transition group-hover:translate-x-1" />
                       </Link>
                     </div>
@@ -339,9 +350,9 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
         <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Готовы навести порядок?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Готовы навести порядок в {location.name_prepositional}?</h2>
             <p className="text-lg text-white/80 mb-8">
-              Оставьте заявку, и мы рассчитаем стоимость уборки без долгих звонков
+              Оставьте заявку, и мы рассчитаем стоимость уборки для вашего объекта.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href={hero.cta1.path} className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
@@ -354,7 +365,7 @@ export default function ServiceLandingPage({ data, defaultServiceId }: { data: S
             <div className="mt-8 flex flex-wrap gap-4 justify-center text-sm text-white/70">
               <span>✓ Аудит бесплатно</span>
               <span>✓ Расчёт за 24 часа</span>
-              <span>✓ {data.slug.includes('private') || data.slug.includes('general') || data.slug.includes('remont') ? 'Гарантия 24 часа' : 'Договор с мат. ответственностью'}</span>
+              <span>✓ {service.slug.includes('private') || service.slug.includes('general') || service.slug.includes('remont') ? 'Гарантия 24 часа' : 'Договор с мат. ответственностью'}</span>
             </div>
           </div>
         </div>

@@ -1,19 +1,23 @@
+
+import { locations } from '@/content/locations'
+
 /**
- * Pricing Engine — математическая модель ценообразования Спектр Клининг
+ * Pricing Engine v2.1 — математическая модель ценообразования Спектр Клининг
  *
- * Формула: P = S × p₀ × β × α × γ
+ * Формула: P = S × p₀ × β × α × γ × δ
  *   S  — площадь (м²) или количество единиц
  *   p₀ — базовая ставка за единицу
  *   β  — коэффициент сложности объекта (complexity)
  *   α  — коэффициент срочности (urgency)
  *   γ  — скидочный множитель за периодичность (recurring discount)
+ *   δ  — региональный коэффициент (location delta)
  */
 
 export interface PricingParams {
   area: number
   serviceId: string
   objectTypeId: string
-  complexityOverride?: number // ручной β
+  locationId: string // slug города
   urgencyId?: string
   periodicityId?: string
 }
@@ -28,6 +32,8 @@ export interface PricingBreakdown {
   urgencyLabel: string
   recurringGamma: number
   recurringLabel: string
+  locationDelta: number
+  locationLabel: string
   total: number
   minOrder: number
   isContract: boolean
@@ -35,7 +41,7 @@ export interface PricingBreakdown {
   explanation: string[]
 }
 
-// Базовые ставки (p₀) — синхронизированы с site.ts / calculatorConfig
+// Базовые ставки (p₀)
 export const baseRates: Record<string, { label: string; price: number; unit: string; isContract: boolean }> = {
   contract: { label: 'Регулярная уборка по договору', price: 3.80, unit: 'м²/мес', isContract: true },
   general: { label: 'Генеральная уборка', price: 6.00, unit: 'м²', isContract: false },
@@ -94,7 +100,7 @@ export function calculatePrice(params: PricingParams): PricingBreakdown {
   }
 
   const complexity = complexityCoefficients[params.objectTypeId] || complexityCoefficients.other
-  const beta = params.complexityOverride ?? complexity.beta
+  const beta = complexity.beta
 
   const urgency = urgencyCoefficients[params.urgencyId || 'standard'] || urgencyCoefficients.standard
   const alpha = urgency.alpha
@@ -102,16 +108,20 @@ export function calculatePrice(params: PricingParams): PricingBreakdown {
   const recurring = recurringDiscounts[params.periodicityId || 'once'] || recurringDiscounts.once
   const gamma = recurring.gamma
 
+  const location = locations.find(l => l.slug === params.locationId) || locations.find(l => l.slug === 'minsk')!
+  const delta = location.delta
+
   const subtotal = params.area * service.price
-  const totalRaw = subtotal * beta * alpha * gamma
+  const totalRaw = subtotal * beta * alpha * gamma * delta
   const total = Math.max(Math.ceil(totalRaw), params.area > 0 ? MIN_ORDER_BYN : 0)
 
   const explanation: string[] = []
   explanation.push(`Базовая ставка: ${service.price.toFixed(2)} BYN/${service.unit}`)
   explanation.push(`Площадь / объём: ${params.area} ${service.unit.split('/')[0]}`)
-  explanation.push(`Коэфф. сложности β = ${beta.toFixed(2)} (${complexity.label})`)
-  if (alpha !== 1) explanation.push(`Коэфф. срочности α = ${alpha.toFixed(2)} (${urgency.label})`)
-  if (gamma !== 1) explanation.push(`Скидка периодичности γ = ${gamma.toFixed(2)} (${recurring.label})`)
+  explanation.push(`Коэфф. сложности (β): ${beta.toFixed(2)} (${complexity.label})`)
+  if (delta !== 1) explanation.push(`Региональный коэфф. (δ): ${delta.toFixed(2)} (${location.name})`)
+  if (alpha !== 1) explanation.push(`Коэфф. срочности (α): ${alpha.toFixed(2)} (${urgency.label})`)
+  if (gamma !== 1) explanation.push(`Скидка периодичности (γ): ${gamma.toFixed(2)} (${recurring.label})`)
   explanation.push(`Итого: от ${total.toLocaleString('ru-RU')} BYN`)
 
   return {
@@ -124,6 +134,8 @@ export function calculatePrice(params: PricingParams): PricingBreakdown {
     urgencyLabel: urgency.label,
     recurringGamma: gamma,
     recurringLabel: recurring.label,
+    locationDelta: delta,
+    locationLabel: location.name,
     total,
     minOrder: MIN_ORDER_BYN,
     isContract: service.isContract,

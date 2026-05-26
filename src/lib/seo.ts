@@ -1,107 +1,94 @@
-import { siteConfig } from '@/content/site'
 
-interface AreaServedInput {
-  district?: string
-  streetAddress?: string
-  postalCode?: string
-}
+import { contacts, siteConfig } from '@/content/site'
+import type { Location } from '@/content/locations'
+import type { ServiceLanding } from '@/content/serviceLandings'
 
-export function generateLocalBusinessSchema(override?: { areaServed?: AreaServedInput }) {
-  const areaOverride = override?.areaServed
-  const areaServedValue = areaOverride
-    ? [
-        {
-          '@type': 'City',
-          name: 'Минск',
-          ...(areaOverride.district ? { containsPlace: { '@type': 'District', name: areaOverride.district } } : {}),
-        },
-        { '@type': 'AdministrativeArea', name: 'Минская область' },
-      ]
-    : [
-        { '@type': 'City', name: 'Минск' },
-        { '@type': 'AdministrativeArea', name: 'Минская область' },
-      ]
+/**
+ * SEO Engine v2.0 - Динамическая генерация JSON-LD для мульти-региональной архитектуры
+ */
+
+/**
+ * Генерирует JSON-LD для LocalBusiness.
+ * Для каждого города создается своя уникальная сущность LocalBusiness.
+ * @param location - Объект текущей локации
+ */
+export function generateLocalBusinessJsonLd(location: Location) {
+  const address = {
+    '@type': 'PostalAddress',
+    addressLocality: location.schemaAddress.city,
+    addressCountry: 'BY',
+    ...(location.schemaAddress.district && { streetAddress: location.schemaAddress.district }),
+  }
+
+  const areaServed = [
+    {
+      '@type': 'City',
+      name: location.name,
+    },
+    {
+      '@type': 'AdministrativeArea',
+      name: `${location.name}ская область`,
+    },
+  ]
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: siteConfig.name,
-    url: 'https://spectrclean.by',
-    description: siteConfig.description,
-    telephone: '+375291869888',
-    email: 'info@spectrclean.by',
-    sameAs: [
-      siteConfig.Telegram,
-    ],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Минск',
-      addressRegion: 'Минская область',
-      addressCountry: 'BY',
-      ...(areaOverride?.district ? { addressLocality: areaOverride.district } : {}),
-    },
-    areaServed: areaServedValue,
-    priceRange: 'от 1.10 BYN/м²',
+    '@type': 'ProfessionalService', // Более точный тип, чем LocalBusiness
+    '@id': `${siteConfig.url}/${location.slug}`,
+    name: `${siteConfig.name} в ${location.name_prepositional}`,
+    url: `${siteConfig.url}/${location.slug}`,
+    telephone: contacts.phone,
+    email: contacts.email,
+    address,
+    areaServed,
+    image: `${siteConfig.url}/images/covers/hero-main.webp`,
+    priceRange: 'BYN',
     openingHours: 'Mo-Su 00:00-24:00',
-    serviceType: [
-      'Регулярная уборка по договору',
-      'Генеральная уборка',
-      'Послестроительная уборка',
-      'Мойка окон и витрин',
-      'Механизированная уборка полов',
-      'Химчистка мебели и ковролина',
-      'Клининг пищевого производства',
-      'Уборка серверных и IT-помещений',
-      'Промышленный клининг',
-    ],
   }
 }
 
-export function generateServiceSchema(service: any) {
+/**
+ * Генерирует JSON-LD для конкретной услуги (Service).
+ * @param service - Объект услуги
+ * @param location - Объект локации
+ * @param aggregateRating - Объект AggregateRating из компонента отзывов
+ */
+export function generateServiceJsonLd(
+  service: ServiceLanding,
+  location: Location,
+  aggregateRating?: { '@type': 'AggregateRating', ratingValue: string, reviewCount: number }
+) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.title,
+    '@type': 'CleaningService', // Максимально точный тип
+    serviceType: service.title,
+    name: `${service.title} в ${location.name_prepositional}`,
     description: service.metaDescription,
+    url: `${siteConfig.url}/${location.slug}/${service.slug}`,
     provider: {
-      '@type': 'LocalBusiness',
-      name: siteConfig.name,
-      url: 'https://spectrclean.by',
+      '@type': 'ProfessionalService',
+      '@id': `${siteConfig.url}/${location.slug}`,
+      name: `${siteConfig.name} в ${location.name_prepositional}`,
     },
     areaServed: {
       '@type': 'City',
-      name: 'Минск'
-    }
+      name: location.name,
+    },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'BYN',
+      price: service.priceFrom.replace(/[^0-9.]/g, ''), // Извлекаем число из строки "от X BYN/м²"
+      url: `${siteConfig.url}/${location.slug}/${service.slug}`,
+    },
+    ...(aggregateRating && { aggregateRating }),
   }
 }
 
-export function generateCleaningServiceSchema(service: {
-  title: string
-  metaDescription: string
-  priceRange?: string
-  slug?: string
-}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'CleaningService',
-    name: service.title,
-    description: service.metaDescription,
-    url: service.slug ? `https://spectrclean.by/services/${service.slug}` : 'https://spectrclean.by',
-    provider: {
-      '@type': 'LocalBusiness',
-      name: siteConfig.name,
-      telephone: '+375291869888',
-      url: 'https://spectrclean.by',
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'Минск',
-    },
-    ...(service.priceRange ? { priceRange: service.priceRange } : {}),
-  }
-}
-
-export function generateBreadcrumbSchema(items: { name: string; url: string }[]) {
+/**
+ * Генерирует JSON-LD для навигационной цепочки (хлебных крошек).
+ * @param items - Массив элементов для крошек
+ */
+export function generateBreadcrumbJsonLd(items: { name: string; url: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -109,7 +96,7 @@ export function generateBreadcrumbSchema(items: { name: string; url: string }[])
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: item.url,
+      item: `${siteConfig.url}${item.url}`,
     })),
   }
 }

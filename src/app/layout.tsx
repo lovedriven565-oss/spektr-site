@@ -61,9 +61,49 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/logo.png`, // Убедитесь, что logo.png существует
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: contacts.phone,
+      contactType: 'customer service',
+      areaServed: 'BY',
+      availableLanguage: ['Russian'],
+    },
+    sameAs: [
+      siteConfig.Telegram,
+      // Добавить другие соцсети, если есть
+    ],
+  };
+
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.name,
+    url: siteConfig.url,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteConfig.url}/search?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  };
+
   return (
     <html lang="ru" className={inter.className}>
-      <body className="flex flex-col min-h-screen">
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>

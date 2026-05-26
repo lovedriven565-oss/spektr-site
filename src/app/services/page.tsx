@@ -86,14 +86,14 @@ export default function ServicesPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {items.map((service, i) => (
                   <AnimateOnScroll key={service.slug} delay={i * 0.05}>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="group flex flex-col h-full bg-white rounded-2xl border border-slate-200/60 p-5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-300"
-                    >
-                      <div className="flex items-start justify-between gap-3 mb-3">
-                        <h3 className="text-lg font-semibold text-slate-900 group-hover:text-indigo-600 transition leading-tight">
-                          {service.h1.replace(' в Минске и Минской области', '')}
-                        </h3>
+                      <Link
+                        href={`/minsk/${service.slug}`}
+                        className="group flex flex-col h-full bg-white rounded-2xl border border-slate-200/60 p-5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-300"
+                      >
+                        <div className="flex items-start justify-between gap-3 mb-3">
+                          <h3 className="text-lg font-semibold text-slate-900 group-hover:text-indigo-600 transition leading-tight">
+                            {service.h1}
+                          </h3>
                       </div>
                       <p className="text-sm text-slate-600 mb-4 flex-grow leading-relaxed">{service.offer}</p>
                       <div className="mt-auto pt-4 border-t border-slate-100">

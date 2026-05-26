@@ -1,8 +1,10 @@
+
 'use client'
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { Calculator, ArrowRight, ChevronDown, Info } from 'lucide-react'
+import { Location } from '@/content/locations'
 import {
   calculatePrice,
   getAllServiceOptions,
@@ -12,14 +14,15 @@ import {
 } from '@/lib/pricing'
 
 interface CostCalculatorProps {
+  location: Location
   defaultServiceId?: string
   defaultObjectTypeId?: string
 }
 
-export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }: CostCalculatorProps = {}) {
-  const [serviceId, setServiceId] = useState(defaultServiceId || 'contract')
+export default function CostCalculator({ location, defaultServiceId, defaultObjectTypeId }: CostCalculatorProps) {
+  const [serviceId, setServiceId] = useState(defaultServiceId || 'general')
   const [objectTypeId, setObjectTypeId] = useState(defaultObjectTypeId || 'office')
-  const [area, setArea] = useState('')
+  const [area, setArea] = useState(location.avgAreaSqm?.toString() || '')
   const [urgencyId, setUrgencyId] = useState('standard')
   const [periodicityId, setPeriodicityId] = useState('once')
   const [showAdvanced, setShowAdvanced] = useState(false)
@@ -34,13 +37,14 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
         area: areaNum,
         serviceId,
         objectTypeId,
+        locationId: location.slug,
         urgencyId,
         periodicityId,
       })
     } catch {
       return null
     }
-  }, [areaNum, serviceId, objectTypeId, urgencyId, periodicityId])
+  }, [areaNum, serviceId, objectTypeId, urgencyId, periodicityId, location.slug])
 
   const handleCalculate = () => {
     if (areaNum > 0) setShowResult(true)
@@ -48,7 +52,7 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
 
   const handleAreaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
-    if (value === '' || /^\d+$/.test(value)) {
+    if (value === '' || /^\d*$/.test(value)) {
       setArea(value)
       setShowResult(false)
     }
@@ -68,7 +72,7 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
           <Calculator className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold">Расчёт стоимости уборки</h2>
+          <h2 className="text-2xl font-bold">Расчёт стоимости в {location.name_prepositional}</h2>
           <p className="text-sm text-slate-500">Математическая модель ценообразования SPEKTR</p>
         </div>
       </div>
@@ -84,7 +88,7 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
             >
               {services.map(s => (
-                <option key={s.id} value={s.id}>{s.label} — от {s.price.toFixed(2)} BYN/{s.unit}</option>
+                <option key={s.id} value={s.id}>{s.label}</option>
               ))}
             </select>
           </div>
@@ -98,7 +102,7 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
             >
               {complexities.map(c => (
-                <option key={c.id} value={c.id}>{c.label} (β = {c.beta})</option>
+                <option key={c.id} value={c.id}>{c.label}</option>
               ))}
             </select>
           </div>
@@ -115,7 +119,7 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
             aria-label="Площадь в квадратных метрах"
             value={area}
             onChange={handleAreaChange}
-            placeholder="Например: 500"
+            placeholder={`Например: ${location.avgAreaSqm || 500}`}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
           />
         </div>
@@ -133,7 +137,7 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 rounded-xl bg-slate-50 border border-slate-100">
             <div>
               <label htmlFor="calc-urgency" className="block text-sm font-medium text-slate-700 mb-1.5">
-                Срочность (α)
+                Срочность
               </label>
               <select
                 id="calc-urgency"
@@ -142,14 +146,14 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
               >
                 {urgencies.map(u => (
-                  <option key={u.id} value={u.id}>{u.label} — α = {u.alpha}</option>
+                  <option key={u.id} value={u.id}>{u.label}</option>
                 ))}
               </select>
             </div>
 
             <div>
               <label htmlFor="calc-periodicity" className="block text-sm font-medium text-slate-700 mb-1.5">
-                Периодичность (γ)
+                Периодичность
               </label>
               <select
                 id="calc-periodicity"
@@ -158,7 +162,7 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
               >
                 {periodics.map(p => (
-                  <option key={p.id} value={p.id}>{p.label} — γ = {p.gamma}</option>
+                  <option key={p.id} value={p.id}>{p.label}</option>
                 ))}
               </select>
             </div>
@@ -201,7 +205,7 @@ export default function CostCalculator({ defaultServiceId, defaultObjectTypeId }
           </p>
 
           <Link
-            href={`/quote?service=${encodeURIComponent(selectedService.label)}&area=${areaNum}&type=${encodeURIComponent(breakdown.complexityLabel)}&price=${breakdown.total}`}
+            href={`/quote?service=${encodeURIComponent(selectedService.label)}&area=${areaNum}&type=${encodeURIComponent(breakdown.complexityLabel)}&price=${breakdown.total}&location=${location.name}`}
             className="btn btn-primary w-full mt-4 flex items-center justify-center"
           >
             Узнать точную стоимость <ArrowRight className="ml-2 w-4 h-4" />
