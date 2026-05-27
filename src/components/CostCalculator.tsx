@@ -4,7 +4,7 @@
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { Calculator, ArrowRight, ChevronDown, Info } from 'lucide-react'
-import { Location } from '@/content/locations'
+import { Location, locations } from '@/content/locations'
 import {
   calculatePrice,
   getAllServiceOptions,
@@ -14,12 +14,15 @@ import {
 } from '@/lib/pricing'
 
 interface CostCalculatorProps {
-  location: Location
+  location?: Location
   defaultServiceId?: string
   defaultObjectTypeId?: string
 }
 
-export default function CostCalculator({ location, defaultServiceId, defaultObjectTypeId }: CostCalculatorProps) {
+const defaultLocation = locations.find(l => l.slug === 'minsk')!
+
+export default function CostCalculator({ location: locProp, defaultServiceId, defaultObjectTypeId }: CostCalculatorProps) {
+  const location = locProp || defaultLocation
   const [serviceId, setServiceId] = useState(defaultServiceId || 'general')
   const [objectTypeId, setObjectTypeId] = useState(defaultObjectTypeId || 'office')
   const [area, setArea] = useState(location.avgAreaSqm?.toString() || '')
