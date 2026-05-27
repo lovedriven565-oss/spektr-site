@@ -80,6 +80,15 @@ body {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
+  .btn-primary-new {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+  }
+
+  .btn-outline-new {
+    @apply border border-slate-300 text-slate-700 hover:bg-slate-50;
+  }
+
+
   .btn {
     @apply px-5 py-2.5 rounded-lg font-medium transition-all duration-300 inline-flex items-center justify-center cursor-pointer select-none active:scale-95;
   }
