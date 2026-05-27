@@ -1,6 +1,7 @@
 import { siteConfig } from '@/content/site'
+import type { Location } from '@/content/locations'
 
-export function generateLocalBusinessSchema() {
+export function generateLocalBusinessSchema(location: Location) {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -14,13 +15,12 @@ export function generateLocalBusinessSchema() {
     ],
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Минск',
-      addressRegion: 'Минская область',
-      addressCountry: 'BY',
+      addressLocality: location.schemaAddress.city,
+      addressRegion: location.schemaAddress.district,
+      addressCountry: location.schemaAddress.country,
     },
     areaServed: [
-      { '@type': 'City', name: 'Минск' },
-      { '@type': 'AdministrativeArea', name: 'Минская область' },
+      { '@type': 'City', name: location.schemaAddress.city },
     ],
     priceRange: 'от 1.10 BYN/м²',
     openingHours: 'Mo-Su 00:00-24:00',
@@ -38,8 +38,8 @@ export function generateLocalBusinessSchema() {
   }
 }
 
-export function generateServiceSchema(service: any) {
-  return {
+export function generateServiceSchema(service: any, location: Location, aggregateRating: any) {
+  const schema: any = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: service.title,
@@ -51,9 +51,15 @@ export function generateServiceSchema(service: any) {
     },
     areaServed: {
       '@type': 'City',
-      name: 'Минск'
-    }
+      name: location.name,
+    },
+  };
+
+  if (aggregateRating) {
+    schema.aggregateRating = aggregateRating;
   }
+
+  return schema;
 }
 
 export function generateBreadcrumbSchema(items: { name: string; url: string }[]) {
