@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { navigation } from "@/content/site"
+import MegaMenu from './MegaMenu'
+import { ChevronDown } from 'lucide-react'
 
 export default function NewHeader() {
   return (
@@ -39,15 +40,27 @@ export default function NewHeader() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                className="text-slate-700 hover:text-blue-600 transition-colors"
-              >
-                {item.name}
-              </Link>
-            ))}
+            <div className="relative group">
+              <button className="flex items-center text-slate-700 hover:text-blue-600 transition-colors">
+                Услуги
+                <ChevronDown className="w-4 h-4 ml-1" />
+              </button>
+              <div className="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                <MegaMenu />
+              </div>
+            </div>
+            {navigation.map((item) => {
+              if (item.path === '/services') return null; // Already handled
+              return (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className="text-slate-700 hover:text-blue-600 transition-colors"
+                >
+                  {item.name}
+                </Link>
+              )
+            })}
           </nav>
 
           {/* Desktop Buttons */}
