@@ -50,7 +50,7 @@ const CityServicePage = ({ params }: { params: { city: string; service: string }
 
   // Генерация JSON-LD
   const reviews = getReviewsForPage(locationData.slug, serviceData.slug)
-  let aggregateRatingJson = null
+  let aggregateRatingJson: { '@type': 'AggregateRating'; ratingValue: string; reviewCount: number } | undefined = undefined
   if (reviews.length > 0) {
     const totalRating = reviews.reduce((acc, review) => acc + review.ratingValue, 0)
     const averageRating = (totalRating / reviews.length).toFixed(1)
