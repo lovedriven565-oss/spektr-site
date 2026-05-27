@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { serviceLandings } from '@/content/serviceLandings'
 import { locations } from '@/content/locations'
 import ServiceLandingPage from '@/components/ServiceLandingPage'
-import { generateServiceSchema, generateCleaningServiceSchema } from '@/lib/seo'
+import { generateServiceSchema } from '@/lib/seo'
 
 const defaultLocation = locations.find(l => l.slug === 'minsk')!
 
@@ -53,21 +53,14 @@ export default function ServicePage({ params }: Props) {
   if (!service) notFound()
 
   const serviceSchema = generateServiceSchema(service)
-  const cleaningSchema = generateCleaningServiceSchema({
-    title: service.title,
-    metaDescription: service.metaDescription,
-    slug: service.slug,
-    priceRange: service.priceFrom,
-  })
 
-  const jsonLd = [serviceSchema, cleaningSchema]
   const defaultServiceId = serviceSlugToPricingId[service.slug]
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       <ServiceLandingPage service={service} location={defaultLocation} defaultServiceId={defaultServiceId} />
     </>

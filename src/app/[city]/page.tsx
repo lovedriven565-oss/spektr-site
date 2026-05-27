@@ -1,7 +1,7 @@
 
 import { locations } from '@/content/locations'
 import { serviceLandings } from '@/content/serviceLandings'
-import { generateLocalBusinessJsonLd } from '@/lib/seo'
+import { generateLocalBusinessSchema } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowRight, MapPin } from 'lucide-react'
@@ -31,7 +31,7 @@ const CityHubPage = ({ params }: { params: { city: string } }) => {
     return notFound()
   }
 
-  const localBusinessJsonLd = generateLocalBusinessJsonLd(locationData)
+  const localBusinessJsonLd = generateLocalBusinessSchema(locationData)
 
   const popularServices = locationData.popularServices
     .map(slug => serviceLandings.find(s => s.slug === slug))

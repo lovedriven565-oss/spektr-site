@@ -3,7 +3,7 @@ import ServiceLandingPage from '@/components/ServiceLandingPage'
 import { serviceLandings } from '@/content/serviceLandings'
 import { locations } from '@/content/locations'
 import { getReviewsForPage } from '@/content/reviews'
-import { generateLocalBusinessJsonLd, generateServiceJsonLd } from '@/lib/seo'
+import { generateLocalBusinessSchema, generateServiceSchema } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 
 export async function generateStaticParams() {
@@ -61,8 +61,8 @@ const CityServicePage = ({ params }: { params: { city: string; service: string }
     }
   }
 
-  const localBusinessJsonLd = generateLocalBusinessJsonLd(locationData)
-  const serviceJsonLd = generateServiceJsonLd(serviceData, locationData, aggregateRatingJson)
+  const localBusinessJsonLd = generateLocalBusinessSchema(locationData)
+  const serviceJsonLd = generateServiceSchema(serviceData, locationData, aggregateRatingJson)
 
   return (
     <>

@@ -3,13 +3,13 @@
 import Link from 'next/link'
 import { services } from '@/content/site'
 import { serviceLandings } from '@/content/serviceLandings'
-import { ChevronRight, Building, Sparkles, Hammer, WindowsLogo } from 'lucide-react'
+import { ChevronRight, Building, Sparkles, Hammer, Wind } from 'lucide-react'
 
 const iconMap: { [key: string]: React.ReactNode } = {
   contract: <Building className="w-6 h-6 text-blue-600" />,
   general: <Sparkles className="w-6 h-6 text-blue-600" />,
   'post-construction': <Hammer className="w-6 h-6 text-blue-600" />,
-  windows: <WindowsLogo className="w-6 h-6 text-blue-600" />,
+  windows: <Wind className="w-6 h-6 text-blue-600" />,
 }
 
 export default function MegaMenu() {
