@@ -144,7 +144,7 @@ export default function Footer() {
         <div className="border-t border-slate-800 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-slate-400 text-sm mb-4 md:mb-0">
-              &copy; {new Date().getFullYear()} SPEKTR. Все права защищены.
+              &copy; {new Date().getFullYear()} SPEKTR. Все права защищены. <span className="text-slate-600 text-xs ml-1">v.2</span>
             </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <Link href="/privacy" className="text-slate-400 hover:text-white transition">
