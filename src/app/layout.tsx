@@ -10,7 +10,7 @@ import AIChatWidget from '@/components/AIChatWidget'
 import PageTransition from '@/components/PageTransition'
 import ScrollProgress from '@/components/ScrollProgress'
 import Analytics from '@/components/Analytics'
-import { siteConfig } from '@/content/site'
+import { siteConfig, contacts } from '@/content/site'
 
 const inter = Inter({ 
   subsets: ['latin', 'cyrillic'],
