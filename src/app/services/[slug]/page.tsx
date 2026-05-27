@@ -1,8 +1,11 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { serviceLandings } from '@/content/serviceLandings'
+import { locations } from '@/content/locations'
 import ServiceLandingPage from '@/components/ServiceLandingPage'
 import { generateServiceSchema, generateCleaningServiceSchema } from '@/lib/seo'
+
+const defaultLocation = locations.find(l => l.slug === 'minsk')!
 
 interface Props {
   params: { slug: string }
@@ -66,7 +69,7 @@ export default function ServicePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ServiceLandingPage data={service} defaultServiceId={defaultServiceId} />
+      <ServiceLandingPage service={service} location={defaultLocation} defaultServiceId={defaultServiceId} />
     </>
   )
 }
