@@ -152,7 +152,7 @@ export default function Footer() {
         <div className="border-t border-navy-800 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-slate-400 text-sm">
-              &copy; {new Date().getFullYear()} ИП «SPEKTR Клининг». Все права защищены. <span className="text-slate-600 text-xs ml-1">v.2</span>
+              &copy; {new Date().getFullYear()} ИП «SPEKTR Клининг». Все права защищены. <span className="text-slate-600 text-xs ml-1">v.3</span>
             </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <Link href="/privacy" className="text-slate-400 hover:text-emerald-400 transition">

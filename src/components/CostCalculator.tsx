@@ -1,17 +1,10 @@
 
 'use client'
 
-import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { Calculator, ArrowRight, ChevronDown, Info } from 'lucide-react'
-import { Location, locations } from '@/content/locations'
-import {
-  calculatePrice,
-  getAllServiceOptions,
-  getAllComplexityOptions,
-  getAllUrgencyOptions,
-  getAllRecurringOptions,
-} from '@/lib/pricing'
+import { usePriceCalculator } from '@/hooks/usePriceCalculator'
+import type { Location } from '@/content/locations'
 
 interface CostCalculatorProps {
   location?: Location
@@ -19,54 +12,31 @@ interface CostCalculatorProps {
   defaultObjectTypeId?: string
 }
 
-const defaultLocation = locations.find(l => l.slug === 'minsk')!
-
-export default function CostCalculator({ location: locProp, defaultServiceId, defaultObjectTypeId }: CostCalculatorProps) {
-  const location = locProp || defaultLocation
-  const [serviceId, setServiceId] = useState(defaultServiceId || 'general')
-  const [objectTypeId, setObjectTypeId] = useState(defaultObjectTypeId || 'office')
-  const [area, setArea] = useState(location.avgAreaSqm?.toString() || '')
-  const [urgencyId, setUrgencyId] = useState('standard')
-  const [periodicityId, setPeriodicityId] = useState('once')
-  const [showAdvanced, setShowAdvanced] = useState(false)
-  const [showResult, setShowResult] = useState(false)
-
-  const areaNum = parseFloat(area) || 0
-
-  const breakdown = useMemo(() => {
-    if (areaNum <= 0) return null
-    try {
-      return calculatePrice({
-        area: areaNum,
-        serviceId,
-        objectTypeId,
-        locationId: location.slug,
-        urgencyId,
-        periodicityId,
-      })
-    } catch {
-      return null
-    }
-  }, [areaNum, serviceId, objectTypeId, urgencyId, periodicityId, location.slug])
-
-  const handleCalculate = () => {
-    if (areaNum > 0) setShowResult(true)
-  }
-
-  const handleAreaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value
-    if (value === '' || /^\d*$/.test(value)) {
-      setArea(value)
-      setShowResult(false)
-    }
-  }
-
-  const services = getAllServiceOptions()
-  const complexities = getAllComplexityOptions()
-  const urgencies = getAllUrgencyOptions()
-  const periodics = getAllRecurringOptions()
-
-  const selectedService = services.find(s => s.id === serviceId)!
+export default function CostCalculator(props: CostCalculatorProps) {
+  const {
+    location,
+    serviceId,
+    objectTypeId,
+    area,
+    areaNum,
+    urgencyId,
+    periodicityId,
+    showAdvanced,
+    isCalculated,
+    breakdown,
+    selectedService,
+    setShowAdvanced,
+    handleServiceChange,
+    handleObjectTypeChange,
+    handleAreaChange,
+    handleUrgencyChange,
+    handlePeriodicityChange,
+    handleCalculate,
+    services,
+    complexities,
+    urgencies,
+    periodics
+  } = usePriceCalculator(props)
 
   return (
     <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-6 md:p-8 shadow-lg shadow-indigo-500/5">
@@ -87,7 +57,7 @@ export default function CostCalculator({ location: locProp, defaultServiceId, de
             <select
               id="calc-service"
               value={serviceId}
-              onChange={(e) => { setServiceId(e.target.value); setShowResult(false) }}
+              onChange={(e) => handleServiceChange(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
             >
               {services.map(s => (
@@ -101,7 +71,7 @@ export default function CostCalculator({ location: locProp, defaultServiceId, de
             <select
               id="calc-object"
               value={objectTypeId}
-              onChange={(e) => { setObjectTypeId(e.target.value); setShowResult(false) }}
+              onChange={(e) => handleObjectTypeChange(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
             >
               {complexities.map(c => (
@@ -121,7 +91,7 @@ export default function CostCalculator({ location: locProp, defaultServiceId, de
             inputMode="numeric"
             aria-label="Площадь в квадратных метрах"
             value={area}
-            onChange={handleAreaChange}
+            onChange={(e) => handleAreaChange(e.target.value)}
             placeholder={`Например: ${location.avgAreaSqm || 500}`}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
           />
@@ -145,7 +115,7 @@ export default function CostCalculator({ location: locProp, defaultServiceId, de
               <select
                 id="calc-urgency"
                 value={urgencyId}
-                onChange={(e) => { setUrgencyId(e.target.value); setShowResult(false) }}
+                onChange={(e) => handleUrgencyChange(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
               >
                 {urgencies.map(u => (
@@ -161,7 +131,7 @@ export default function CostCalculator({ location: locProp, defaultServiceId, de
               <select
                 id="calc-periodicity"
                 value={periodicityId}
-                onChange={(e) => { setPeriodicityId(e.target.value); setShowResult(false) }}
+                onChange={(e) => handlePeriodicityChange(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition"
               >
                 {periodics.map(p => (
@@ -181,7 +151,7 @@ export default function CostCalculator({ location: locProp, defaultServiceId, de
         </button>
       </div>
 
-      {showResult && breakdown && (
+      {isCalculated && breakdown && (
         <div className="mt-6 p-5 rounded-xl bg-gradient-to-r from-indigo-50 to-cyan-50 border border-indigo-100">
           <p className="text-sm text-slate-600 mb-1">Ориентировочная стоимость:</p>
           <p className="text-3xl font-bold gradient-text">

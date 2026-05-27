@@ -6,21 +6,12 @@ import Link from 'next/link'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { quoteFormSchema, generateTelegramMessage, generateMailBody, type QuoteFormValues } from '@/lib/quote-formatters'
 import { Mail, Send } from 'lucide-react'
 import { contacts, quoteForm, siteConfig } from '@/content/site'
+import EmailModal from '@/components/EmailModal'
 
-// Схема валидации с использованием Zod
-const formSchema = z.object({
-  name: z.string().min(2, { message: 'Имя должно быть не менее 2 символов' }),
-  phone: z.string().min(9, { message: 'Введите корректный номер телефона' }),
-  objectType: z.string().optional(),
-  area: z.string().optional(),
-  service: z.string().optional(),
-  location: z.string().optional(),
-  comment: z.string().optional(),
-})
 
-type FormValues = z.infer<typeof formSchema>
 
 function QuoteFormInner() {
   const searchParams = useSearchParams()
@@ -30,8 +21,8 @@ function QuoteFormInner() {
     handleSubmit,
     formState: { errors, isValid },
     reset,
-  } = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
+  } = useForm<QuoteFormValues>({
+    resolver: zodResolver(quoteFormSchema),
     mode: 'onChange',
   })
 
@@ -58,11 +49,9 @@ function QuoteFormInner() {
     })
   }, [searchParams, reset])
 
-  const generateTelegramMessage = (data: FormValues) => {
-    return encodeURIComponent(`📋 Новый запрос на расчёт стоимости:\n\n👤 Имя: ${data.name}\n📞 Телефон: ${data.phone}\n🏢 Тип объекта: ${data.objectType || 'Не указано'}\n🌍 Город: ${data.location || 'Не указан'}\n📐 Площадь: ${data.area || 'Не указано'} м²\n🧹 Услуга: ${data.service || 'Не указано'}\n💬 Комментарий: ${data.comment || 'Нет'}\n\nОтправлено со страницы: spectrclean.by/quote`)
-  }
 
-  const onTelegramSubmit = (data: FormValues) => {
+
+  const onTelegramSubmit = (data: QuoteFormValues) => {
     const telegramUrl = `${siteConfig.Telegram}?text=${generateTelegramMessage(data)}`
     window.open(telegramUrl, '_blank', 'noopener,noreferrer')
   }
@@ -70,27 +59,16 @@ function QuoteFormInner() {
   // Логика для Email модального окна
   const [showEmailModal, setShowEmailModal] = useState(false)
   const [emailBody, setEmailBody] = useState('')
-  const [copied, setCopied] = useState(false)
-  
-  const generateMailBody = (data: FormValues) => {
-    return `Прошу рассчитать стоимость клининговых услуг:\n\n👤 Имя: ${data.name}\n📞 Телефон: ${data.phone}\n🏢 Тип объекта: ${data.objectType || 'Не указано'}\n🌍 Город: ${data.location || 'Не указан'}\n📐 Площадь: ${data.area || 'Не указано'} м²\n🧹 Услуга: ${data.service || 'Не указано'}\n💬 Комментарий: ${data.comment || 'Нет'}`
-  }
 
-  const onEmailSubmit = (data: FormValues) => {
+  
+
+
+  const onEmailSubmit = (data: QuoteFormValues) => {
     setEmailBody(generateMailBody(data))
     setShowEmailModal(true)
   }
 
-  const copyToClipboard = async () => {
-      await navigator.clipboard.writeText(emailBody)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-  }
 
-  const openMailClient = () => {
-    const mailUrl = `mailto:${contacts.email}?subject=${encodeURIComponent(quoteForm.emailSubject)}&body=${encodeURIComponent(emailBody)}`
-    window.open(mailUrl, '_blank')
-  }
 
   return (
     <div className="bg-slate-50/50 rounded-3xl p-8 border border-slate-200/60">
@@ -140,28 +118,13 @@ function QuoteFormInner() {
         <p className="text-xs text-slate-400 text-center">Нажимая кнопку, вы соглашаетесь с <Link href="/privacy" className="underline hover:text-indigo-600 transition-colors">политикой конфиденциальности</Link></p>
       </div>
 
-      {showEmailModal && (
-         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[200] p-4" onClick={() => setShowEmailModal(false)}>
-           <div className="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl" onClick={e => e.stopPropagation()}>
-             <h3 className="text-lg font-bold text-slate-900 mb-1">Отправить заявку на email</h3>
-             <p className="text-sm text-slate-500 mb-4">{contacts.email}</p>
-             <div className="bg-slate-50 rounded-xl p-4 mb-4 max-h-60 overflow-y-auto border border-slate-200">
-               <p className="text-sm text-slate-700 whitespace-pre-wrap font-mono leading-relaxed">{emailBody}</p>
-             </div>
-             <div className="flex flex-col sm:flex-row gap-3">
-               <button onClick={copyToClipboard} className="flex-1 inline-flex items-center justify-center gap-2 bg-indigo-600 text-white py-3 px-4 rounded-xl font-medium hover:bg-indigo-700 transition-colors">
-                 {copied ? 'Скопировано!' : 'Скопировать текст'}
-               </button>
-               <button onClick={openMailClient} className="flex-1 inline-flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 py-3 px-4 rounded-xl font-medium hover:bg-slate-50 transition-colors">
-                 Открыть почту
-               </button>
-                <button onClick={() => setShowEmailModal(false)} className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-600 py-3 px-4 rounded-xl font-medium hover:bg-slate-200 transition-colors">
-                 Закрыть
-               </button>
-             </div>
-           </div>
-         </div>
-      )}
+      <EmailModal
+        isOpen={showEmailModal}
+        onClose={() => setShowEmailModal(false)}
+        emailBody={emailBody}
+        emailAddress={contacts.email}
+        emailSubject={quoteForm.emailSubject}
+      />
     </div>
   )
 }

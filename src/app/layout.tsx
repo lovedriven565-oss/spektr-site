@@ -11,7 +11,7 @@ import PageTransition from '@/components/PageTransition'
 import ScrollProgress from '@/components/ScrollProgress'
 import Analytics from '@/components/Analytics'
 import { siteConfig, contacts } from '@/content/site'
-import SmoothScrollProvider from '@/components/SmoothScrollProvider'
+
 
 const playfair = Playfair_Display({
   subsets: ['latin', 'cyrillic'],
@@ -105,28 +105,26 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${playfair.variable} ${inter.variable} font-body`}>
       <body>
-        <SmoothScrollProvider>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-          />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-          />
-          <Suspense fallback={null}>
-            <Analytics />
-          </Suspense>
-          <ScrollProgress />
-          <Header />
-          <main className="flex-grow">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <Footer />
-          <FloatingTelegram />
-          <MobileStickyBar />
-          <AIChatWidget />
-        </SmoothScrollProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
+        <ScrollProgress />
+        <Header />
+        <main className="flex-grow">
+          <PageTransition>{children}</PageTransition>
+        </main>
+        <Footer />
+        <FloatingTelegram />
+        <MobileStickyBar />
+        <AIChatWidget />
       </body>
     </html>
   )
