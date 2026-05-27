@@ -57,7 +57,7 @@ export default function LocationLandingPage({ data }: { data: Location }) {
                   <h3 className="font-semibold">Ориентиры</h3>
                 </div>
                 <ul className="space-y-2">
-                  {data.landmarks.map((l, i) => (
+                  {data.landmarks?.map((l, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
                       <CheckCircle className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
                       {l}
@@ -71,7 +71,7 @@ export default function LocationLandingPage({ data }: { data: Location }) {
                   <h3 className="font-semibold">Транспорт</h3>
                 </div>
                 <ul className="space-y-2">
-                  {data.transport.map((t, i) => (
+                  {data.transport?.map((t, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
                       <CheckCircle className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
                       {t}
