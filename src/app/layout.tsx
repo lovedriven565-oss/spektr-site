@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Playfair_Display, Outfit } from 'next/font/google'
 import { Suspense } from 'react'
 import './globals.css'
 import Header from '@/components/Header'
@@ -11,11 +11,20 @@ import PageTransition from '@/components/PageTransition'
 import ScrollProgress from '@/components/ScrollProgress'
 import Analytics from '@/components/Analytics'
 import { siteConfig, contacts } from '@/content/site'
+import SmoothScrollProvider from '@/components/SmoothScrollProvider'
 
-const inter = Inter({ 
+const playfair = Playfair_Display({
   subsets: ['latin', 'cyrillic'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-playfair',
+  weight: ['400', '500', '600', '700'],
+})
+
+const outfit = Outfit({
+  subsets: ['latin', 'cyrillic'],
+  display: 'swap',
+  variable: '--font-outfit',
+  weight: ['300', '400', '500', '600', '700'],
 })
 
 export const metadata: Metadata = {
@@ -94,28 +103,30 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="ru" className={inter.className}>
+    <html lang="ru" className={`${playfair.variable} ${outfit.variable} font-body`}>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <Suspense fallback={null}>
-          <Analytics />
-        </Suspense>
-        <ScrollProgress />
-        <Header />
-        <main className="flex-grow">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
-        <FloatingTelegram />
-        <MobileStickyBar />
-        <AIChatWidget />
+        <SmoothScrollProvider>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          />
+          <Suspense fallback={null}>
+            <Analytics />
+          </Suspense>
+          <ScrollProgress />
+          <Header />
+          <main className="flex-grow">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <Footer />
+          <FloatingTelegram />
+          <MobileStickyBar />
+          <AIChatWidget />
+        </SmoothScrollProvider>
       </body>
     </html>
   )

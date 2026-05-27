@@ -27,64 +27,82 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* Hero секция */}
-      <section className="relative py-20 md:py-32 text-white overflow-hidden bg-slate-900 noise">
-        <Image
-          src="/images/covers/hero-main.webp"
-          alt="Профессиональный клининг в Минске — Спектр Клининг"
-          fill
-          priority
-          className="object-cover object-center opacity-40 mix-blend-overlay"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-900/60 to-slate-900/95" />
-        <FloatingOrbs />
+      {/* Hero секция — Premium Clean Light асимметричный layout */}
+      <section className="relative py-16 md:py-24 lg:py-32 overflow-hidden bg-cream">
         <div className="container-custom relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <AnimateOnScroll>
-              <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6 text-sm text-slate-300 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                Принимаем заказы по всей Беларуси
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+            {/* Левая колонка — текст */}
+            <div className="max-w-xl">
+              <AnimateOnScroll>
+                <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-full px-4 py-1.5 mb-6 text-xs text-emerald-700 tracking-widest uppercase font-medium">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  Контрактная уборка / Разовые проекты
+                </div>
+              </AnimateOnScroll>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight leading-[1.1]">
+                Чистота, которая работает на ваш бизнес
+              </h1>
+              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                Убираем офисы, магазины и производства в Минске и Минской области. Фиксируем цену в договоре — никаких сюрпризов. Присылаем фото результата.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 mb-10">
+                <Magnetic>
+                  <Link
+                    href={hero.cta1.path}
+                    className="btn btn-primary text-center px-8 py-4 text-lg shadow-xl shadow-emerald-600/20"
+                  >
+                    Получить расчёт <ArrowRight className="ml-2 w-5 h-5" />
+                  </Link>
+                </Magnetic>
+                <Magnetic>
+                  <Link
+                    href="/services"
+                    className="btn border border-slate-300 text-navy-900 hover:bg-slate-50 text-center px-8 py-4 text-lg"
+                  >
+                    Все услуги
+                  </Link>
+                </Magnetic>
               </div>
-            </AnimateOnScroll>
-            <h1 className="text-4xl md:text-7xl font-bold mb-8 tracking-tight leading-tight hero-gradient-text">
-              Клининг в Минске: уборка по договору, фиксированная цена, фото-отчёт
-            </h1>
-            <p className="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Убираем офисы, магазины и производства. Фиксируем цену в договоре — никаких сюрпризов. Присылаем фото результата. От <span className="text-white font-semibold">1.10 BYN/м²</span>.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
-              <Magnetic>
-                <Link
-                  href={hero.cta1.path}
-                  className="btn btn-primary text-center px-10 py-4 text-lg shadow-2xl shadow-indigo-500/40"
-                >
-                  Запросить КП <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-              </Magnetic>
-              <Magnetic>
-                <Link
-                  href={hero.cta2.path}
-                  className="btn border border-white/20 text-white hover:bg-white/10 text-center px-10 py-4 text-lg backdrop-blur-sm"
-                >
-                  {hero.cta2.text}
-                </Link>
-              </Magnetic>
+
+              {/* Stats */}
+              <div className="grid grid-cols-2 gap-6 pt-8 border-t border-slate-200">
+                {[
+                  { value: siteConfig.stats.area, label: 'убрано более' },
+                  { value: siteConfig.stats.experience + ' лет', label: 'на рынке' },
+                ].map((stat) => (
+                  <div key={stat.label}>
+                    <p className="text-2xl md:text-3xl font-bold text-navy-900 mb-1">{stat.value}</p>
+                    <p className="text-xs text-slate-500 uppercase tracking-widest">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* AI-Friendly Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto border-t border-white/10 pt-10">
-              {[
-                { value: siteConfig.stats.area, label: 'убрано более' },
-                { value: siteConfig.stats.experience + ' лет', label: 'на рынке Беларуси' },
-                { value: siteConfig.stats.clients, label: 'бизнес-клиентов' },
-                { value: 'от 200 р.', label: 'минимальный заказ' },
-              ].map((stat) => (
-                <div key={stat.label} className="text-center">
-                  <p className="text-3xl md:text-4xl font-bold text-white mb-1">{stat.value}</p>
-                  <p className="text-xs text-slate-300 uppercase tracking-widest">{stat.label}</p>
+            {/* Правая колонка — медиа с overflow */}
+            <div className="relative">
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-navy-900/10 lg:-mr-12 xl:-mr-24">
+                <Image
+                  src="/images/covers/hero-main.webp"
+                  alt="Профессиональный клининг в Минске — Спектр Клининг"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-900/30 to-transparent" />
+              </div>
+              {/* Floating badge */}
+              <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl shadow-navy-900/10 p-5 border border-slate-100">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
+                    <Shield className="w-5 h-5 text-emerald-600" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-navy-900">Договор с гарантией</p>
+                    <p className="text-xs text-slate-500">Материальная ответственность</p>
+                  </div>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </div>

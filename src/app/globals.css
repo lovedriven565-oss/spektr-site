@@ -4,24 +4,20 @@
 
 :root {
   --foreground-rgb: 30, 41, 59;
-  --background-start-rgb: 250, 250, 252;
+  --background-start-rgb: 250, 251, 252;
   --background-end-rgb: 255, 255, 255;
-  --primary: 30, 64, 175;
-  --accent-gradient-from: 79, 70, 229;
-  --accent-gradient-to: 6, 182, 212;
+  --primary: 30, 58, 95;
+  --accent-gradient-from: 30, 58, 95;
+  --accent-gradient-to: 5, 150, 105;
+  --gold: 201, 169, 110;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      rgb(var(--background-start-rgb)),
-      rgb(var(--background-end-rgb))
-    )
-    fixed;
+  background: #FAFBFC;
 }
 
-/* ── Animated mesh gradient for hero ── */
+/* ── Premium mesh gradient for hero ── */
 @keyframes mesh-move {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -30,14 +26,14 @@ body {
 .hero-gradient {
   background: linear-gradient(
     135deg,
-    #0f172a 0%,
-    #1e1b4b 25%,
-    #0f172a 50%,
-    #164e63 75%,
-    #0f172a 100%
+    #1E3A5F 0%,
+    #1a3048 25%,
+    #1E3A5F 50%,
+    #243b53 75%,
+    #1E3A5F 100%
   );
   background-size: 400% 400%;
-  animation: mesh-move 12s ease infinite;
+  animation: mesh-move 15s ease infinite;
 }
 
 /* ── Scroll reveal animation ── */
@@ -58,14 +54,24 @@ body {
 
 @layer base {
   html {
-    font-family: Inter, system-ui, sans-serif;
     scroll-behavior: smooth;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold text-slate-800 tracking-tight;
+  h1, h2 {
+    font-family: var(--font-playfair), Georgia, serif;
+    @apply font-semibold text-navy-900 tracking-tight;
+    line-height: 1.15;
+  }
+  h3, h4, h5, h6 {
+    font-family: var(--font-outfit), Inter, system-ui, sans-serif;
+    @apply font-semibold text-navy-900 tracking-tight;
   }
   p {
-    @apply leading-relaxed text-slate-800;
+    @apply leading-relaxed text-slate-700;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+  body {
+    font-family: var(--font-outfit), Inter, system-ui, sans-serif;
   }
 }
 
@@ -79,7 +85,7 @@ body {
   }
 
   .btn-primary {
-    @apply bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 relative overflow-hidden;
+    @apply bg-emerald-600 text-white hover:bg-emerald-700 shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/40 relative overflow-hidden;
   }
 
   .btn-primary::after {
@@ -96,7 +102,7 @@ body {
   }
 
   .btn-outline {
-    @apply border border-indigo-500/50 text-indigo-600 hover:bg-indigo-50 hover:border-indigo-500;
+    @apply border border-emerald-600/50 text-emerald-700 hover:bg-emerald-50 hover:border-emerald-600;
   }
 
   .section {
@@ -104,11 +110,11 @@ body {
   }
 
   .card {
-    @apply relative bg-white/80 backdrop-blur-md rounded-2xl border border-slate-200/60 p-6 transition-all duration-500 hover:shadow-2xl hover:shadow-indigo-500/10 hover:-translate-y-1 hover:border-indigo-300/50;
+    @apply relative bg-white backdrop-blur-md rounded-2xl border border-slate-200/60 p-6 transition-all duration-500 hover:shadow-2xl hover:shadow-navy-900/5 hover:-translate-y-1 hover:border-emerald-200/50;
   }
 
   .card-dark {
-    @apply relative bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-800 p-6 transition-all duration-500 hover:shadow-2xl hover:shadow-indigo-500/20 hover:-translate-y-1 hover:border-indigo-500/50;
+    @apply relative bg-navy-950/90 backdrop-blur-md rounded-2xl border border-navy-800 p-6 transition-all duration-500 hover:shadow-2xl hover:shadow-emerald-500/10 hover:-translate-y-1 hover:border-emerald-500/30;
   }
 
   .noise {
@@ -126,28 +132,28 @@ body {
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-cyan-500;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-navy-800 to-emerald-600;
   }
 
   .section-divider {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-indigo-400/30 to-transparent;
+    @apply h-px w-full bg-gradient-to-r from-transparent via-navy-300/30 to-transparent;
   }
 
   .icon-box {
-    @apply w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 transition-transform duration-300;
+    @apply w-12 h-12 rounded-xl bg-gradient-to-br from-navy-800 to-emerald-600 flex items-center justify-center shadow-lg shadow-navy-900/20 transition-transform duration-300;
   }
 
   .icon-box-lg {
-    @apply w-16 h-16 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 transition-transform duration-300;
+    @apply w-16 h-16 rounded-xl bg-gradient-to-br from-navy-800 to-emerald-600 flex items-center justify-center shadow-lg shadow-navy-900/20 transition-transform duration-300;
   }
 
   .hero-gradient-text {
-    background: linear-gradient(90deg, #e2e8f0 0%, #818cf8 25%, #22d3ee 50%, #818cf8 75%, #e2e8f0 100%);
+    background: linear-gradient(90deg, #1E3A5F 0%, #059669 50%, #1E3A5F 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: gradient-shift 5s ease infinite;
+    animation: gradient-shift 6s ease infinite;
   }
 
   @keyframes gradient-shift {

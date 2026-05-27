@@ -51,19 +51,19 @@ export default function BeforeAfterSlider({ before, after, title, description }:
 
         {/* Slider line */}
         <div
-          className="absolute top-0 bottom-0 w-0.5 bg-white shadow-lg z-10 pointer-events-none"
+          className="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-lg z-10 pointer-events-none"
           style={{ left: `${sliderPos}%` }}
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center pointer-events-auto cursor-col-resize">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-indigo-600">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-2xl flex items-center justify-center pointer-events-auto cursor-col-resize border-2 border-emerald-500 ring-4 ring-white/20">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" className="text-emerald-600">
               <path d="M5 3L2 8L5 13M11 3L14 8L11 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
         </div>
 
         {/* Labels */}
-        <span className="absolute top-3 left-3 bg-black/50 text-white text-xs px-2 py-1 rounded-full z-10">До</span>
-        <span className="absolute top-3 right-3 bg-indigo-600/80 text-white text-xs px-2 py-1 rounded-full z-10">После</span>
+        <span className="absolute top-3 left-3 bg-navy-950/60 text-white text-xs px-3 py-1.5 rounded-full z-10 backdrop-blur-sm tracking-wide">До</span>
+        <span className="absolute top-3 right-3 bg-emerald-600/90 text-white text-xs px-3 py-1.5 rounded-full z-10 backdrop-blur-sm tracking-wide">После</span>
       </div>
 
       <div className="p-5">
