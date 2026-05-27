@@ -1,10 +1,26 @@
 "use client"
 
+import { useState, useEffect } from 'react'
 import Link from "next/link"
+import { navigation } from "@/content/site"
+import { serviceLandings } from "@/content/serviceLandings"
 import MegaMenu from './MegaMenu'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 
 export default function NewHeader() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isServicesOpen, setIsServicesOpen] = useState(false)
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsMenuOpen(false)
+      }
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
   return (
     <header className="sticky top-0 bg-white border-b border-slate-200 z-50">
       <div className="container-custom mx-auto">
@@ -79,8 +95,72 @@ export default function NewHeader() {
             </Link>
           </div>
 
+          {/* Mobile Menu Button */}
+          <div className="md:hidden">
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2">
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-white border-t border-slate-200">
+          <div className="container-custom mx-auto py-4">
+            <nav className="flex flex-col space-y-4">
+              {navigation.map((item) => {
+                if (item.path === '/services') {
+                  return (
+                    <div key={item.path}>
+                      <button
+                        onClick={() => setIsServicesOpen(!isServicesOpen)}
+                        className="flex items-center justify-between w-full text-slate-700 hover:text-blue-600 transition-colors"
+                      >
+                        {item.name}
+                        <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                      {isServicesOpen && (
+                        <div className="pl-4 mt-2 space-y-2">
+                          <Link href="/services" className="block text-blue-600 font-semibold" onClick={() => setIsMenuOpen(false)}>Все услуги</Link>
+                          {serviceLandings.map((service) => (
+                            <Link
+                              key={service.slug}
+                              href={`/services/${service.slug}`}
+                              className="block text-slate-600 hover:text-blue-600 transition-colors"
+                              onClick={() => setIsMenuOpen(false)}
+                            >
+                              {service.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )
+                }
+                return (
+                  <Link
+                    key={item.path}
+                    href={item.path}
+                    className="text-slate-700 hover:text-blue-600 transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                )
+              })}
+              <Link
+                href="/quote"
+                className="btn btn-primary-new w-full"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Расчет стоимости
+              </Link>
+            </nav>
+          </div>
+        </div>
+      )}
     </header>
   )
 }
