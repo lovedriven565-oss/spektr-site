@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { services } from '@/content/site'
-import { services } from '@/content/site'
 import { serviceLandings } from '@/content/serviceLandings'
 import { ChevronRight, Building, Sparkles, Hammer, WindowsLogo } from 'lucide-react'
 

@@ -8,7 +8,7 @@ import './globals.css'
 
 import NewHeader from '@/components/NewHeader'
 
-import Footer from '@/components/Footer'
+import NewFooter from '@/components/NewFooter'
 
 import FloatingTelegram from '@/components/FloatingTelegram'
 
@@ -148,7 +148,7 @@ export default function RootLayout({
 
         </main>
 
-        <Footer />
+        <NewFooter />
 
         <FloatingTelegram />
 
