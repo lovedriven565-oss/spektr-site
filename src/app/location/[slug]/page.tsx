@@ -33,7 +33,7 @@ export default function LocationPage({ params }: Props) {
   const location = getLocationBySlug(params.slug)
   if (!location) notFound()
 
-  const jsonLd = generateLocalBusinessSchema({ areaServed: location.schemaAddress })
+  const jsonLd = generateLocalBusinessSchema(location)
 
   return (
     <>

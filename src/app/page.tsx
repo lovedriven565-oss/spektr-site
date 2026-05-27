@@ -4,6 +4,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { hero } from '@/content/site'
+import NewTrustSignals from '@/components/NewTrustSignals'
+import NewServices from '@/components/NewServices'
 
 export default function NewHomePage() {
   return (
@@ -21,5 +23,7 @@ export default function NewHomePage() {
         </Link>
       </div>
     </section>
+    <NewTrustSignals />
+    <NewServices />
   )
 }
