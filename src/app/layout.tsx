@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Playfair_Display, Outfit } from 'next/font/google'
+import { Playfair_Display, Inter } from 'next/font/google'
 import { Suspense } from 'react'
 import './globals.css'
 import Header from '@/components/Header'
@@ -20,10 +20,10 @@ const playfair = Playfair_Display({
   weight: ['400', '500', '600', '700'],
 })
 
-const outfit = Outfit({
+const inter = Inter({
   subsets: ['latin', 'cyrillic'],
   display: 'swap',
-  variable: '--font-outfit',
+  variable: '--font-inter',
   weight: ['300', '400', '500', '600', '700'],
 })
 
@@ -103,7 +103,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="ru" className={`${playfair.variable} ${outfit.variable} font-body`}>
+    <html lang="ru" className={`${playfair.variable} ${inter.variable} font-body`}>
       <body>
         <SmoothScrollProvider>
           <script
