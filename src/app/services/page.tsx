@@ -87,7 +87,7 @@ export default function ServicesPage() {
                 {items.map((service, i) => (
                   <AnimateOnScroll key={service.slug} delay={i * 0.05}>
                       <Link
-                        href={`/minsk/${service.slug}`}
+                        href={`/services/${service.slug}`}
                         className="group flex flex-col h-full bg-white rounded-2xl border border-slate-200/60 p-5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-300"
                       >
                         <div className="flex items-start justify-between gap-3 mb-3">

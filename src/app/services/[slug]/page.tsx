@@ -19,6 +19,7 @@ import ReviewsSection from '@/components/ReviewsSection'
 import ServiceCrossLinks from '@/components/service-landing/ServiceCrossLinks'
 import ServiceCTA from '@/components/service-landing/ServiceCTA'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import ContentBlockMapper from '@/components/ContentBlockMapper'
 
 const defaultLocation = locations.find(l => l.slug === 'minsk')!
 
@@ -83,44 +84,56 @@ export default function ServicePage({ params }: Props) {
         { label: service.title },
       ]} />
 
-      <ServiceHero service={service} location={defaultLocation} />
-      <div className="section-divider" />
-      <ServiceBenefits service={service} location={defaultLocation} />
-      <div className="section-divider" />
-      <ServiceIncludes service={service} />
-      <div className="section-divider" />
-      <PriceFactors service={service} />
-      <div className="section-divider" />
-      <ServicePricingTable service={service} location={defaultLocation} />
-      
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости онлайн</h2>
-              <p className="text-slate-500">Укажите площадь и параметры — получите ориентировочную цену за 10 секунд</p>
+      {/* New data-driven renderer */}
+      {service.contentBlocks && service.contentBlocks.length > 0 ? (
+        <div className="p-4 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <ContentBlockMapper service={service} />
+      </div>
+      ) : (
+        <>
+          {/* Fallback to old procedural layout if contentBlocks are not defined */}
+          <ServiceHero service={service} location={defaultLocation} />
+          <div className="section-divider" />
+          <ServiceBenefits service={service} location={defaultLocation} />
+          <div className="section-divider" />
+          <ServiceIncludes service={service} />
+          <div className="section-divider" />
+          <PriceFactors service={service} />
+          <div className="section-divider" />
+          <ServicePricingTable service={service} location={defaultLocation} />
+          
+          <section className="py-16 md:py-20">
+            <div className="container-custom">
+              <div className="max-w-3xl mx-auto">
+                <div className="text-center mb-8">
+                  <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости онлайн</h2>
+                  <p className="text-slate-500">Укажите площадь и параметры — получите ориентировочную цену за 10 секунд</p>
+                </div>
+                <CostCalculator location={defaultLocation} defaultServiceId={defaultServiceId || service.slug} />
+              </div>
             </div>
-            <CostCalculator location={defaultLocation} defaultServiceId={defaultServiceId || service.slug} />
-          </div>
-        </div>
-      </section>
-      
-      <div className="section-divider" />
-      <ServiceCases service={service} />
-      <div className="section-divider" />
-      <ServiceBeforeAfter service={service} />
-      <ServiceGallery service={service} />
-      <ServiceFAQ service={service} />
-      <div className="section-divider" />
-      <ReviewsSection 
-        locationSlug={defaultLocation.slug} 
-        serviceSlug={service.slug} 
-        locationName={defaultLocation.name_prepositional} 
-      />
-      <div className="section-divider" />
-      <ServiceCrossLinks location={defaultLocation} currentServiceSlug={service.slug} />
-      <div className="section-divider" />
-      <ServiceCTA service={service} location={defaultLocation} />
+          </section>
+          
+          <div className="section-divider" />
+          <ServiceCases service={service} />
+          <div className="section-divider" />
+          <ServiceBeforeAfter service={service} />
+          <div className="section-divider" />
+          <ServiceGallery service={service} />
+          <div className="section-divider" />
+          <ServiceFAQ service={service} />
+          <div className="section-divider" />
+          <ReviewsSection 
+            locationSlug={defaultLocation.slug} 
+            serviceSlug={service.slug} 
+            locationName={defaultLocation.name_prepositional} 
+          />
+          <div className="section-divider" />
+          <ServiceCrossLinks location={defaultLocation} currentServiceSlug={service.slug} />
+          <div className="section-divider" />
+          <ServiceCTA service={service} location={defaultLocation} />
+        </>
+      )}
     </div>
   )
 }

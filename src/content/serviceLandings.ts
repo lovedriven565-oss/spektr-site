@@ -45,6 +45,15 @@ export interface ServiceLanding {
   prices?: ServicePrice[]
   beforeAfter?: BeforeAfterPair[]
   gallery?: GalleryImage[]
+  contentBlocks?: {
+    type: string
+    props?: any
+    layout?: {
+      colSpan?: number
+      rowSpan?: number
+      order?: number
+    }
+  }[]
 }
 
 export const serviceLandings: ServiceLanding[] = [
@@ -183,6 +192,19 @@ export const serviceLandings: ServiceLanding[] = [
         after: '/images/posle-stroyki-2-after.webp',
         alt: 'Уборка после ремонта — квартира под ключ',
       },
+    ],
+    contentBlocks: [
+      { type: 'ServiceHero', layout: { colSpan: 3 } },
+      { type: 'ServiceBenefits', layout: { colSpan: 2 } },
+      { type: 'ServiceIncludes', layout: { colSpan: 1 } },
+      { type: 'ServicePricingTable', layout: { colSpan: 3 } },
+      { type: 'CostCalculator', layout: { colSpan: 3 } },
+      { type: 'ServiceBeforeAfter', layout: { colSpan: 3 } },
+      { type: 'ServiceCases', layout: { colSpan: 2 } },
+      { type: 'ServiceFAQ', layout: { colSpan: 1 } },
+      { type: 'ReviewsSection', layout: { colSpan: 3 } },
+      { type: 'ServiceCrossLinks', layout: { colSpan: 3 } },
+      { type: 'ServiceCTA', layout: { colSpan: 3 } },
     ],
   },
 
