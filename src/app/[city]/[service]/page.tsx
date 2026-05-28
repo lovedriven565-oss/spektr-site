@@ -100,16 +100,16 @@ const CityServicePage = ({ params }: { params: { city: string; service: string }
   return (
     <div>
       <ServiceHero service={serviceData} location={locationData} />
-      <ServiceBenefits service={serviceData} />
+      <ServiceBenefits service={serviceData} location={locationData} />
       <ServiceIncludes service={serviceData} />
       <PriceFactors service={serviceData} />
-      {serviceData.prices && <ServicePricingTable service={serviceData} />}
+      {serviceData.prices && <ServicePricingTable service={serviceData} location={locationData} />}
       <ServiceCases service={serviceData} />
       {serviceData.beforeAfter && <ServiceBeforeAfter service={serviceData} />}
       {serviceData.gallery && <ServiceGallery service={serviceData} />}
       <ServiceFAQ service={serviceData} />
-      <ServiceCrossLinks />
-      <ServiceCTA />
+      <ServiceCrossLinks location={locationData} currentServiceSlug={serviceData.slug} />
+      <ServiceCTA service={serviceData} location={locationData} />
     </div>
   );
 };
