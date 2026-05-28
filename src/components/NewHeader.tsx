@@ -1,19 +1,13 @@
-"use client"
+'use client'
 
-import { useState, useEffect } from 'react'
-import Link from "next/link"
-import { navigation } from "@/content/site"
-import { serviceLandings } from "@/content/serviceLandings"
-import MegaMenu from './MegaMenu'
-import { ChevronDown, Menu, X } from 'lucide-react'
-import { useScroll } from '@/hooks/useScroll'
-import { useState, useEffect } from 'react'
-import Link from "next/link"
-import { navigation } from "@/content/site"
-import { serviceLandings } from "@/content/serviceLandings"
-import MegaMenu from './MegaMenu'
-import { ChevronDown, Menu, X } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useState, useEffect } from 'react';
+import Link from "next/link";
+import { navigation } from "@/content/site";
+import { serviceLandings } from "@/content/serviceLandings";
+import MegaMenu from './MegaMenu';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { useScroll } from '@/hooks/useScroll';
+import { AnimatePresence, motion } from 'framer-motion';
 
 export default function NewHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)

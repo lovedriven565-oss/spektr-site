@@ -1,10 +1,19 @@
-
-import ServiceLandingPage from '@/components/ServiceLandingPage';
 import { serviceLandings } from '@/content/serviceLandings';
 import { locations } from '@/content/locations';
 import { getReviewsForPage } from '@/content/reviews';
 import { generateLocalBusinessSchema, generateServiceSchema } from '@/lib/seo';
 import { notFound } from 'next/navigation';
+import ServiceHero from '@/components/service-landing/ServiceHero';
+import ServiceBenefits from '@/components/service-landing/ServiceBenefits';
+import ServiceIncludes from '@/components/service-landing/ServiceIncludes';
+import PriceFactors from '@/components/service-landing/PriceFactors';
+import ServicePricingTable from '@/components/service-landing/ServicePricingTable';
+import ServiceCases from '@/components/service-landing/ServiceCases';
+import ServiceFAQ from '@/components/service-landing/ServiceFAQ';
+import ServiceCrossLinks from '@/components/service-landing/ServiceCrossLinks';
+import ServiceCTA from '@/components/service-landing/ServiceCTA';
+import ServiceBeforeAfter from '@/components/service-landing/ServiceBeforeAfter';
+import ServiceGallery from '@/components/service-landing/ServiceGallery';
 
 export async function generateStaticParams() {
   const paths: { city: string; service: string }[] = [];
@@ -88,7 +97,21 @@ const CityServicePage = ({ params }: { params: { city: string; service: string }
     return notFound();
   }
 
-  return <ServiceLandingPage service={serviceData} location={locationData} />;
+  return (
+    <div>
+      <ServiceHero service={serviceData} location={locationData} />
+      <ServiceBenefits service={serviceData} />
+      <ServiceIncludes service={serviceData} />
+      <PriceFactors service={serviceData} />
+      {serviceData.prices && <ServicePricingTable service={serviceData} />}
+      <ServiceCases service={serviceData} />
+      {serviceData.beforeAfter && <ServiceBeforeAfter service={serviceData} />}
+      {serviceData.gallery && <ServiceGallery service={serviceData} />}
+      <ServiceFAQ service={serviceData} />
+      <ServiceCrossLinks />
+      <ServiceCTA />
+    </div>
+  );
 };
 
 export default CityServicePage;

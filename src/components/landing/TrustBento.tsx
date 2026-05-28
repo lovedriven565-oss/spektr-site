@@ -32,11 +32,11 @@ export default function TrustBento() {
     <section>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {trustBadges.map((badge, index) => (
-          <div
+<div
             key={index}
             className={`p-8 rounded-3xl transition-all duration-300 ease-in-out ${badge.gridClass} ${badge.gridClass.includes('bg-navy-900') ? '' : 'bg-white shadow-lg'}`}>
             <div className={`mb-4 ${badge.gridClass.includes('bg-navy-900') ? 'text-blue-400' : 'text-blue-600'}`}>{badge.icon}</div>
-            <h3 className="text-2xl font-bold mb-2 ${badge.gridClass.includes('bg-navy-900') ? 'text-white' : 'text-navy-900'}`}>{badge.title}</h3>
+            <h3 className={`text-2xl font-bold mb-2 ${badge.gridClass.includes('bg-navy-900') ? 'text-white' : 'text-navy-900'}`}>{badge.title}</h3>
             <p className={`${badge.gridClass.includes('bg-navy-900') ? 'text-slate-300' : 'text-slate-600'}`}>{badge.text}</p>
           </div>
         ))}
