@@ -1,5 +1,4 @@
-"use client"
-
+import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { services } from '@/content/site'
 import { serviceLandings } from '@/content/serviceLandings'
@@ -14,7 +13,13 @@ const iconMap: { [key: string]: React.ReactNode } = {
 
 export default function MegaMenu() {
   return (
-    <div className="absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-lg">
+    <motion.div
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.3, ease: 'easeInOut' }}
+      className="absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-lg"
+    >
       <div className="container-custom mx-auto grid grid-cols-12 gap-8 py-8">
         {/* Left Column - Featured Services */}
         <div className="col-span-5">

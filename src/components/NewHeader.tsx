@@ -6,10 +6,20 @@ import { navigation } from "@/content/site"
 import { serviceLandings } from "@/content/serviceLandings"
 import MegaMenu from './MegaMenu'
 import { ChevronDown, Menu, X } from 'lucide-react'
+import { useScroll } from '@/hooks/useScroll'
+import { useState, useEffect } from 'react'
+import Link from "next/link"
+import { navigation } from "@/content/site"
+import { serviceLandings } from "@/content/serviceLandings"
+import MegaMenu from './MegaMenu'
+import { ChevronDown, Menu, X } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
 
 export default function NewHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isServicesOpen, setIsServicesOpen] = useState(false)
+  const [isMegaMenuOpen, setMegaMenuOpen] = useState(false)
+  const { isScrolled } = useScroll()
 
   useEffect(() => {
     const handleResize = () => {
@@ -22,7 +32,13 @@ export default function NewHeader() {
   }, [])
 
   return (
-    <header className="sticky top-0 bg-white border-b border-slate-200 z-50">
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-white/80 backdrop-blur-lg border-b border-slate-200/80'
+          : 'bg-white border-b border-slate-200'
+      }`}>
+
       <div className="container-custom mx-auto">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -56,14 +72,18 @@ export default function NewHeader() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <div className="relative group">
+            <div
+              className="relative"
+              onMouseEnter={() => setMegaMenuOpen(true)}
+              onMouseLeave={() => setMegaMenuOpen(false)}
+            >
               <button className="flex items-center text-slate-700 hover:text-blue-600 transition-colors">
                 Услуги
                 <ChevronDown className="w-4 h-4 ml-1" />
               </button>
-              <div className="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
-                <MegaMenu />
-              </div>
+              <AnimatePresence>
+                {isMegaMenuOpen && <MegaMenu />}
+              </AnimatePresence>
             </div>
             {navigation.map((item) => {
               if (item.path === '/services') return null; // Already handled
@@ -106,10 +126,17 @@ export default function NewHeader() {
       </div>
 
       {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-200">
-          <div className="container-custom mx-auto py-4">
-            <nav className="flex flex-col space-y-4">
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden bg-white border-t border-slate-200"
+          >
+            <div className="container-custom mx-auto py-4">
+              <nav className="flex flex-col space-y-4">
               {navigation.map((item) => {
                 if (item.path === '/services') {
                   return (
@@ -121,21 +148,29 @@ export default function NewHeader() {
                         {item.name}
                         <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
                       </button>
-                      {isServicesOpen && (
-                        <div className="pl-4 mt-2 space-y-2">
-                          <Link href="/services" className="block text-blue-600 font-semibold" onClick={() => setIsMenuOpen(false)}>Все услуги</Link>
-                          {serviceLandings.map((service) => (
-                            <Link
-                              key={service.slug}
-                              href={`/services/${service.slug}`}
-                              className="block text-slate-600 hover:text-blue-600 transition-colors"
-                              onClick={() => setIsMenuOpen(false)}
-                            >
-                              {service.title}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
+                                            <AnimatePresence>
+                        {isServicesOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.3, ease: 'easeInOut' }}
+                            className="pl-4 mt-2 space-y-2 overflow-hidden"
+                          >
+                            <Link href="/services" className="block text-blue-600 font-semibold" onClick={() => setIsMenuOpen(false)}>Все услуги</Link>
+                            {serviceLandings.map((service) => (
+                              <Link
+                                key={service.slug}
+                                href={`/services/${service.slug}`}
+                                className="block text-slate-600 hover:text-blue-600 transition-colors"
+                                onClick={() => setIsMenuOpen(false)}
+                              >
+                                {service.title}
+                              </Link>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   )
                 }
@@ -157,10 +192,11 @@ export default function NewHeader() {
               >
                 Расчет стоимости
               </Link>
-            </nav>
-          </div>
-        </div>
-      )}
+              </nav>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }
