@@ -66,6 +66,6 @@ export default function MegaMenu() {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }
