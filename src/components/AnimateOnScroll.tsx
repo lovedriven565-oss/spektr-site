@@ -1,24 +1,32 @@
-'use client'
+'use client';
 
-import { motion } from 'framer-motion'
-import { ReactNode } from 'react'
+import { motion, useAnimation } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import { useEffect } from 'react';
 
-interface AnimateOnScrollProps {
-  children: ReactNode
-  className?: string
-  delay?: number
-}
+const AnimateOnScroll = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
+  const controls = useAnimation();
+  const [ref, inView] = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
 
-export default function AnimateOnScroll({ children, className = '', delay = 0 }: AnimateOnScrollProps) {
+  useEffect(() => {
+    if (inView) {
+      controls.start('visible');
+    }
+  }, [controls, inView]);
+
+  const variants = {
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay } },
+    hidden: { opacity: 0, y: 20 },
+  };
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, ease: 'easeOut', delay }}
-      className={className}
-    >
+    <motion.div ref={ref} animate={controls} initial="hidden" variants={variants}>
       {children}
     </motion.div>
-  )
-}
+  );
+};
+
+export default AnimateOnScroll;

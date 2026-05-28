@@ -9,6 +9,7 @@ module.exports = {
     extend: {
       colors: {
         primary: '#1E3A5F',
+        'primary-dark': '#132a4a',
         emerald: {
           50: '#ecfdf5',
           100: '#d1fae5',
@@ -49,7 +50,7 @@ module.exports = {
         cream: '#FAFBFC',
       },
       fontFamily: {
-        display: ['var(--font-playfair)', 'Georgia', 'serif'],
+        display: ['var(--font-inter)', 'Georgia', 'serif'],
         body: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
@@ -58,7 +59,7 @@ module.exports = {
         'gradient-gold': 'linear-gradient(135deg, #C9A96E 0%, #b08d55 100%)',
       },
       letterSpacing: {
-        widest: '.15em',
+        widest: '.25em',
       },
     },
   },
