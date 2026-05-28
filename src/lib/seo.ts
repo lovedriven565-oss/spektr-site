@@ -38,7 +38,7 @@ export function generateLocalBusinessSchema(location: Location) {
   }
 }
 
-export function generateServiceSchema(service: any, location: Location, aggregateRating: any) {
+export function generateServiceSchema(service: any, location?: Location, aggregateRating?: any) {
   const schema: any = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -49,11 +49,14 @@ export function generateServiceSchema(service: any, location: Location, aggregat
       name: siteConfig.name,
       url: 'https://spectrclean.by',
     },
-    areaServed: {
+  };
+
+  if (location) {
+    schema.areaServed = {
       '@type': 'City',
       name: location.name,
-    },
-  };
+    };
+  }
 
   if (aggregateRating) {
     schema.aggregateRating = aggregateRating;

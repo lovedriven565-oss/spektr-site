@@ -52,7 +52,7 @@ export default function ServicePage({ params }: Props) {
   const service = serviceLandings.find(s => s.slug === params.slug)
   if (!service) notFound()
 
-  const serviceSchema = generateServiceSchema(service)
+  const serviceSchema = generateServiceSchema(service, defaultLocation)
 
   const defaultServiceId = serviceSlugToPricingId[service.slug]
 
