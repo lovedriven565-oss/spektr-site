@@ -28,6 +28,7 @@ export const BentoCard = ({
   header,
   icon,
   href,
+  children,
 }: {
   className?: string;
   title?: string | React.ReactNode;
