@@ -37,20 +37,20 @@ export default function EmailModal({ isOpen, onClose, emailBody, emailAddress, e
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[200] p-4" onClick={onClose}>
-      <div className="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl" onClick={e => e.stopPropagation()}>
-        <h3 className="text-lg font-bold text-slate-900 mb-1">Отправить заявку на email</h3>
-        <p className="text-sm text-slate-500 mb-4">{emailAddress}</p>
-        <div className="bg-slate-50 rounded-xl p-4 mb-4 max-h-60 overflow-y-auto border border-slate-200">
-          <p className="text-sm text-slate-700 whitespace-pre-wrap font-mono leading-relaxed">{emailBody}</p>
+      <div className="bg-navy-900 rounded-2xl p-6 max-w-lg w-full shadow-2xl border border-white/10" onClick={e => e.stopPropagation()}>
+        <h3 className="text-lg font-bold text-white mb-1">Отправить заявку на email</h3>
+        <p className="text-sm text-slate-400 mb-4">{emailAddress}</p>
+        <div className="bg-white/5 rounded-xl p-4 mb-4 max-h-60 overflow-y-auto border border-white/10">
+          <p className="text-sm text-slate-300 whitespace-pre-wrap font-mono leading-relaxed">{emailBody}</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3">
-          <button onClick={copyToClipboard} className="flex-1 inline-flex items-center justify-center gap-2 bg-indigo-600 text-white py-3 px-4 rounded-xl font-medium hover:bg-indigo-700 transition-colors">
+          <button onClick={copyToClipboard} className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 text-white py-3 px-4 rounded-xl font-medium hover:bg-emerald-600 transition-colors">
             {copied ? 'Скопировано!' : 'Скопировать текст'}
           </button>
-          <button onClick={openMailClient} className="flex-1 inline-flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 py-3 px-4 rounded-xl font-medium hover:bg-slate-50 transition-colors">
+          <button onClick={openMailClient} className="flex-1 inline-flex items-center justify-center gap-2 bg-white/5 text-slate-300 border border-white/10 py-3 px-4 rounded-xl font-medium hover:bg-white/10 transition-colors">
             Открыть почту
           </button>
-          <button onClick={onClose} className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-600 py-3 px-4 rounded-xl font-medium hover:bg-slate-200 transition-colors">
+          <button onClick={onClose} className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-white/5 text-slate-400 py-3 px-4 rounded-xl font-medium hover:bg-white/10 transition-colors">
             Закрыть
           </button>
         </div>

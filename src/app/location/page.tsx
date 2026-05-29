@@ -28,7 +28,7 @@ export default function LocationsHubPage() {
           <h1 className="text-3xl md:text-5xl font-bold text-white max-w-3xl leading-tight">
             Клининг по районам Минска
           </h1>
-          <p className="mt-6 text-lg text-slate-200 max-w-2xl leading-relaxed">
+          <p className="mt-6 text-lg text-slate-300 max-w-2xl leading-relaxed">
             Работаем во всех районах Минска и ключевых жилых комплексах. Выезд от 20 минут, договор, гарантия.
           </p>
         </div>
@@ -38,8 +38,8 @@ export default function LocationsHubPage() {
         {districts.length > 0 && (
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-6">
-              <MapPin className="w-6 h-6 text-indigo-600" />
-              <h2 className="text-2xl font-bold">Районы Минска</h2>
+              <MapPin className="w-6 h-6 text-emerald-400" />
+              <h2 className="text-2xl font-bold text-white">Районы Минска</h2>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {districts.map(location => (
@@ -48,9 +48,9 @@ export default function LocationsHubPage() {
                   href={`/location/${location.slug}`}
                   className="card group"
                 >
-                  <h3 className="font-semibold text-slate-800 mb-2 group-hover:text-indigo-600 transition">{location.title}</h3>
-                  <p className="text-sm text-slate-500 mb-4">{location.shortDescription}</p>
-                  <span className="inline-flex items-center text-sm font-medium text-indigo-600">
+                  <h3 className="font-semibold text-white mb-2 group-hover:text-emerald-400 transition">{location.title}</h3>
+                  <p className="text-sm text-slate-400 mb-4">{location.shortDescription}</p>
+                  <span className="inline-flex items-center text-sm font-medium text-emerald-400">
                     Подробнее <ArrowRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition" />
                   </span>
                 </Link>
@@ -62,8 +62,8 @@ export default function LocationsHubPage() {
         {microdistricts.length > 0 && (
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-6">
-              <Building2 className="w-6 h-6 text-indigo-600" />
-              <h2 className="text-2xl font-bold">Микрорайоны и ЖК</h2>
+              <Building2 className="w-6 h-6 text-emerald-400" />
+              <h2 className="text-2xl font-bold text-white">Микрорайоны и ЖК</h2>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {microdistricts.map(location => (
@@ -72,9 +72,9 @@ export default function LocationsHubPage() {
                   href={`/location/${location.slug}`}
                   className="card group"
                 >
-                  <h3 className="font-semibold text-slate-800 mb-2 group-hover:text-indigo-600 transition">{location.title}</h3>
-                  <p className="text-sm text-slate-500 mb-4">{location.shortDescription}</p>
-                  <span className="inline-flex items-center text-sm font-medium text-indigo-600">
+                  <h3 className="font-semibold text-white mb-2 group-hover:text-emerald-400 transition">{location.title}</h3>
+                  <p className="text-sm text-slate-400 mb-4">{location.shortDescription}</p>
+                  <span className="inline-flex items-center text-sm font-medium text-emerald-400">
                     Подробнее <ArrowRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition" />
                   </span>
                 </Link>
@@ -86,8 +86,8 @@ export default function LocationsHubPage() {
         {buildings.length > 0 && (
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-6">
-              <Building2 className="w-6 h-6 text-indigo-600" />
-              <h2 className="text-2xl font-bold">Жилые комплексы</h2>
+              <Building2 className="w-6 h-6 text-emerald-400" />
+              <h2 className="text-2xl font-bold text-white">Жилые комплексы</h2>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {buildings.map(location => (
@@ -96,9 +96,9 @@ export default function LocationsHubPage() {
                   href={`/location/${location.slug}`}
                   className="card group"
                 >
-                  <h3 className="font-semibold text-slate-800 mb-2 group-hover:text-indigo-600 transition">{location.title}</h3>
-                  <p className="text-sm text-slate-500 mb-4">{location.shortDescription}</p>
-                  <span className="inline-flex items-center text-sm font-medium text-indigo-600">
+                  <h3 className="font-semibold text-white mb-2 group-hover:text-emerald-400 transition">{location.title}</h3>
+                  <p className="text-sm text-slate-400 mb-4">{location.shortDescription}</p>
+                  <span className="inline-flex items-center text-sm font-medium text-emerald-400">
                     Подробнее <ArrowRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition" />
                   </span>
                 </Link>

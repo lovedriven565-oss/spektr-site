@@ -35,7 +35,7 @@ export default function ServiceBenefits({ service, location }: ServiceBenefitsPr
               <BentoGridItem
                 key={i}
                 title={b}
-                icon={<Icon className="h-8 w-8 text-blue-400" />}
+                icon={<Icon className="h-8 w-8 text-emerald-400" />}
                 className="border border-white/10 bg-white/5 backdrop-blur-sm lg:col-span-1"
               />
             );

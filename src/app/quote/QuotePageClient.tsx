@@ -72,13 +72,13 @@ export default function QuotePageClient() {
                         <div className="space-y-4">
                              <h2 className="text-2xl font-bold mb-2">Или свяжитесь напрямую</h2>
                             {contactItems.map((item, i) => (
-                                <a key={i} href={item.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 p-5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-blue-400/50 hover:bg-white/10 transition-all">
+                                <a key={i} href={item.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 p-5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-emerald-400/50 hover:bg-white/10 transition-all">
                                     <div className="flex-shrink-0 rounded-lg bg-white/10 p-3">
                                         {item.icon}
                                     </div>
                                     <div>
                                         <p className="text-xs text-neutral-400 mb-0.5">{item.title}</p>
-                                        <p className="font-semibold text-white group-hover:text-blue-400 transition">{item.content}</p>
+                                        <p className="font-semibold text-white group-hover:text-emerald-400 transition">{item.content}</p>
                                         <p className="text-xs text-neutral-500">{item.subContent}</p>
                                     </div>
                                 </a>
@@ -88,7 +88,7 @@ export default function QuotePageClient() {
                                 <ul className="space-y-2">
                                     {['Тип и адрес объекта', 'Площадь (м²)', 'Нужная услуга', 'Удобный график', 'Контактный телефон'].map(item => (
                                         <li key={item} className="flex items-center gap-2 text-sm text-neutral-300">
-                                            <CheckCircle className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                                            <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                                             {item}
                                         </li>
                                     ))}

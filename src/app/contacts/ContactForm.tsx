@@ -108,20 +108,20 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="bg-slate-50/50 rounded-3xl p-6 md:p-8 border border-slate-200/60">
-      <h2 className="text-2xl font-bold text-slate-900 mb-1">Быстрая заявка</h2>
-      <p className="text-slate-500 text-sm mb-6">Заполните форму — перезвоним в течение 15 минут в рабочее время.</p>
+    <div className="glass-card p-6 md:p-8">
+      <h2 className="text-2xl font-bold text-white mb-1">Быстрая заявка</h2>
+      <p className="text-slate-400 text-sm mb-6">Заполните форму — перезвоним в течение 15 минут в рабочее время.</p>
 
       <div className="space-y-4">
         {/* Услуга — ключевое поле */}
         <div className="relative">
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">Интересующая услуга <span className="text-red-400">*</span></label>
+          <label className="block text-sm font-medium text-slate-300 mb-1.5">Интересующая услуга <span className="text-red-400">*</span></label>
           <div className="relative">
             <select
               name="service"
               value={formData.service}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm appearance-none cursor-pointer"
+              className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-500/20 text-sm appearance-none cursor-pointer"
             >
               {serviceOptions.map(s => (
                 <option key={s.id} value={s.id}>{s.label}</option>
@@ -133,57 +133,57 @@ export default function ContactForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">Имя <span className="text-red-400">*</span></label>
+            <label className="block text-sm font-medium text-slate-300 mb-1.5">Имя <span className="text-red-400">*</span></label>
             <input
               type="text" name="name" value={formData.name} onChange={handleInputChange}
               placeholder="Иван"
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 focus:outline-none focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-500/20 text-sm"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">Телефон <span className="text-red-400">*</span></label>
+            <label className="block text-sm font-medium text-slate-300 mb-1.5">Телефон <span className="text-red-400">*</span></label>
             <input
               type="tel" name="phone" value={formData.phone} onChange={handleInputChange}
               placeholder="+375 29 186-98-88"
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 focus:outline-none focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-500/20 text-sm"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
+          <label className="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
           <input
             type="email" name="email" value={formData.email} onChange={handleInputChange}
             placeholder="info@company.by"
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm"
+            className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 focus:outline-none focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-500/20 text-sm"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">Тип объекта</label>
+            <label className="block text-sm font-medium text-slate-300 mb-1.5">Тип объекта</label>
             <input
               type="text" name="objectType" value={formData.objectType} onChange={handleInputChange}
               placeholder="Офис, склад, квартира..."
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 focus:outline-none focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-500/20 text-sm"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">Площадь (м²)</label>
+            <label className="block text-sm font-medium text-slate-300 mb-1.5">Площадь (м²)</label>
             <input
               type="text" name="area" value={formData.area} onChange={handleInputChange}
               placeholder="Например: 500"
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 focus:outline-none focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-500/20 text-sm"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">Комментарий</label>
+          <label className="block text-sm font-medium text-slate-300 mb-1.5">Комментарий</label>
           <textarea
             name="comment" rows={3} value={formData.comment} onChange={handleInputChange}
             placeholder="Адрес, пожелания к срокам, доп. требования..."
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm resize-none"
+            className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 focus:outline-none focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-500/20 text-sm resize-none"
           />
         </div>
 
@@ -192,7 +192,7 @@ export default function ContactForm() {
           <button
             onClick={() => { if (isFormValid) handleTelegramClick() }}
             disabled={!isFormValid}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-3.5 px-6 rounded-xl font-semibold hover:shadow-lg hover:shadow-blue-500/25 hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-gold-500 text-white py-3.5 px-6 rounded-xl font-semibold hover:shadow-lg hover:shadow-emerald-500/25 hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
             <Send className="w-5 h-5" />
             Отправить в Telegram
@@ -200,7 +200,7 @@ export default function ContactForm() {
           <button
             onClick={() => { if (isFormValid) setShowModal(true) }}
             disabled={!isFormValid}
-            className="inline-flex items-center justify-center gap-2 bg-indigo-600 text-white py-3.5 px-6 rounded-xl font-semibold hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/25 hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+            className="inline-flex items-center justify-center gap-2 bg-emerald-500 text-white py-3.5 px-6 rounded-xl font-semibold hover:bg-emerald-600 hover:shadow-lg hover:shadow-emerald-500/25 hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
             <Mail className="w-5 h-5" />
             Отправить на email
@@ -208,7 +208,7 @@ export default function ContactForm() {
         </div>
 
         <p className="text-xs text-slate-400 text-center">
-          Нажимая кнопку, вы соглашаетесь с <a href="/privacy" className="underline hover:text-indigo-600 transition-colors">политикой конфиденциальности</a>
+          Нажимая кнопку, вы соглашаетесь с <a href="/privacy" className="underline hover:text-emerald-400 transition-colors">политикой конфиденциальности</a>
         </p>
       </div>
 
@@ -219,32 +219,32 @@ export default function ContactForm() {
           onClick={() => setShowModal(false)}
         >
           <div
-            className="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl"
+            className="bg-navy-900 rounded-2xl p-6 max-w-lg w-full shadow-2xl border border-white/10"
             onClick={e => e.stopPropagation()}
           >
-            <h3 className="text-lg font-bold text-slate-900 mb-1">Отправить заявку на email</h3>
-            <p className="text-sm text-slate-500 mb-4">{contacts.email}</p>
+            <h3 className="text-lg font-bold text-white mb-1">Отправить заявку на email</h3>
+            <p className="text-sm text-slate-400 mb-4">{contacts.email}</p>
 
-            <div className="bg-slate-50 rounded-xl p-4 mb-4 max-h-60 overflow-y-auto border border-slate-200">
-              <p className="text-sm text-slate-700 whitespace-pre-wrap font-mono leading-relaxed">{generateMailBody()}</p>
+            <div className="bg-white/5 rounded-xl p-4 mb-4 max-h-60 overflow-y-auto border border-white/10">
+              <p className="text-sm text-slate-300 whitespace-pre-wrap font-mono leading-relaxed">{generateMailBody()}</p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={copyToClipboard}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-indigo-600 text-white py-3 px-4 rounded-xl font-medium hover:bg-indigo-700 transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 text-white py-3 px-4 rounded-xl font-medium hover:bg-emerald-600 transition-colors"
               >
                 {copied ? <><Check className="w-4 h-4" /> Скопировано!</> : 'Скопировать текст'}
               </button>
               <button
                 onClick={openMailClient}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 py-3 px-4 rounded-xl font-medium hover:bg-slate-50 transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-white/5 text-slate-300 border border-white/10 py-3 px-4 rounded-xl font-medium hover:bg-white/10 transition-colors"
               >
                 Открыть почту
               </button>
               <button
                 onClick={() => setShowModal(false)}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-600 py-3 px-4 rounded-xl font-medium hover:bg-slate-200 transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-white/5 text-slate-400 py-3 px-4 rounded-xl font-medium hover:bg-white/10 transition-colors"
               >
                 Закрыть
               </button>

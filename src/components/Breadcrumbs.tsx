@@ -34,16 +34,16 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <nav aria-label="Breadcrumb" className={cn("container-custom py-3", className)}>
-        <ol className="flex items-center flex-wrap gap-1 text-sm text-slate-500">
+        <ol className="flex items-center flex-wrap gap-1 text-sm text-slate-400">
           {allItems.map((item, i) => (
             <li key={i} className="flex items-center">
               {i > 0 && <ChevronRight className="w-3.5 h-3.5 mx-1 text-slate-400" />}
               {item.href && i < allItems.length - 1 ? (
-                <Link href={item.href} className="hover:text-indigo-600 transition">
+                <Link href={item.href} className="hover:text-emerald-400 transition">
                   {item.label}
                 </Link>
               ) : (
-                <span className="text-slate-800 font-medium">{item.label}</span>
+                <span className="text-white font-medium">{item.label}</span>
               )}
             </li>
           ))}

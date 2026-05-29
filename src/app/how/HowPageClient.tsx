@@ -44,9 +44,9 @@ export default function HowPageClient() {
                                 className="relative flex items-start gap-8 my-8"
                             >
                                 <div className="flex-shrink-0 w-24 text-right">
-                                    <span className="text-5xl font-bold text-blue-500">{String(i + 1).padStart(2, '0')}</span>
+                                    <span className="text-5xl font-bold text-emerald-400">{String(i + 1).padStart(2, '0')}</span>
                                 </div>
-                                <div className="pl-8 border-l-2 border-blue-500 py-2">
+                                <div className="pl-8 border-l-2 border-emerald-400 py-2">
                                     <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
                                     <p className="text-neutral-400">{step.description}</p>
                                 </div>
@@ -75,7 +75,7 @@ export default function HowPageClient() {
                         <ul className="space-y-4">
                             {workProcess.techCardExample.lines.map((line, i) => (
                                 <li key={i} className="flex items-start gap-4">
-                                    <CheckCircle className="w-5 h-5 text-blue-400 flex-shrink-0 mt-1" />
+                                    <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-1" />
                                     <span className="text-neutral-300">{line}</span>
                                 </li>
                             ))}
@@ -106,7 +106,7 @@ export default function HowPageClient() {
             </div>
 
             <div className="relative py-20 md:py-32 border-t border-white/10">
-                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-cyan-500/10 backdrop-blur-sm"/>
+                 <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent backdrop-blur-sm"/>
                 <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}

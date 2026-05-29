@@ -29,8 +29,8 @@ export default function NewHeader() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/80 backdrop-blur-lg border-b border-slate-200/80'
-          : 'bg-white border-b border-slate-200'
+          ? 'bg-navy-950/80 backdrop-blur-lg border-b border-white/10'
+          : 'bg-navy-950/40 backdrop-blur-md border-b border-white/5'
       }`}>
 
       <div className="container-custom mx-auto">
@@ -60,7 +60,7 @@ export default function NewHeader() {
                   opacity="0.6"
                 />
               </svg>
-              <span className="text-xl font-bold text-navy-900">SPEKTR</span>
+              <span className="text-xl font-bold text-white">SPEKTR</span>
             </Link>
           </div>
 
@@ -71,7 +71,7 @@ export default function NewHeader() {
               onMouseEnter={() => setMegaMenuOpen(true)}
               onMouseLeave={() => setMegaMenuOpen(false)}
             >
-              <button className="flex items-center text-slate-700 hover:text-blue-600 transition-colors">
+              <button className="flex items-center text-slate-300 hover:text-emerald-400 transition-colors">
                 Услуги
                 <ChevronDown className="w-4 h-4 ml-1" />
               </button>
@@ -85,7 +85,7 @@ export default function NewHeader() {
                 <Link
                   key={item.path}
                   href={item.path}
-                  className="text-slate-700 hover:text-blue-600 transition-colors"
+                  className="text-slate-300 hover:text-emerald-400 transition-colors"
                 >
                   {item.name}
                 </Link>
@@ -127,7 +127,7 @@ export default function NewHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-white border-t border-slate-200"
+            className="md:hidden bg-navy-950/95 backdrop-blur-lg border-t border-white/10"
           >
             <div className="container-custom mx-auto py-4">
               <nav className="flex flex-col space-y-4">
@@ -137,7 +137,7 @@ export default function NewHeader() {
                     <div key={item.path}>
                       <button
                         onClick={() => setIsServicesOpen(!isServicesOpen)}
-                        className="flex items-center justify-between w-full text-slate-700 hover:text-blue-600 transition-colors"
+                        className="flex items-center justify-between w-full text-slate-300 hover:text-emerald-400 transition-colors"
                       >
                         {item.name}
                         <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
@@ -151,12 +151,12 @@ export default function NewHeader() {
                             transition={{ duration: 0.3, ease: 'easeInOut' }}
                             className="pl-4 mt-2 space-y-2 overflow-hidden"
                           >
-                            <Link href="/services" className="block text-blue-600 font-semibold" onClick={() => setIsMenuOpen(false)}>Все услуги</Link>
+                            <Link href="/services" className="block text-emerald-400 font-semibold" onClick={() => setIsMenuOpen(false)}>Все услуги</Link>
                             {serviceLandings.map((service) => (
                               <Link
                                 key={service.slug}
                                 href={`/services/${service.slug}`}
-                                className="block text-slate-600 hover:text-blue-600 transition-colors"
+                                className="block text-slate-400 hover:text-emerald-400 transition-colors"
                                 onClick={() => setIsMenuOpen(false)}
                               >
                                 {service.title}
@@ -172,7 +172,7 @@ export default function NewHeader() {
                   <Link
                     key={item.path}
                     href={item.path}
-                    className="text-slate-700 hover:text-blue-600 transition-colors"
+                    className="text-slate-300 hover:text-emerald-400 transition-colors"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {item.name}

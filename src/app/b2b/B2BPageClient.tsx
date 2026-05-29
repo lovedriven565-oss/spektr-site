@@ -48,7 +48,7 @@ export default function B2BPageClient() {
                     transition={{ duration: 0.8 }}
                     className="relative z-10 container-custom max-w-4xl mx-auto"
                 >
-                    <p className="text-blue-400 text-sm font-medium uppercase tracking-widest mb-4">Для бизнеса / B2B</p>
+                    <p className="text-emerald-400 text-sm font-medium uppercase tracking-widest mb-4">Для бизнеса / B2B</p>
                     <h1 className="text-4xl md:text-6xl font-bold mb-6">
                         Контрактный клининг для вашего бизнеса
                     </h1>
@@ -100,7 +100,7 @@ export default function B2BPageClient() {
                         {objectTypes.map((obj) => (
                             <Link key={obj.name} href={obj.href} className="group block p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all text-center">
                                 <p className="font-semibold text-white transition">{obj.name}</p>
-                                <span className="inline-flex items-center text-xs text-blue-400 mt-2 font-medium">
+                                <span className="inline-flex items-center text-xs text-emerald-400 mt-2 font-medium">
                                     Подробнее <ArrowRight className="w-3 h-3 ml-1" />
                                 </span>
                             </Link>
@@ -131,7 +131,7 @@ export default function B2BPageClient() {
             </div>
 
              <div className="relative py-20 md:py-32">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-cyan-500/10 border-t border-b border-white/10 backdrop-blur-sm"/>
+                <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent border-t border-b border-white/10 backdrop-blur-sm"/>
                 <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}

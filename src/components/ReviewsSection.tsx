@@ -33,7 +33,7 @@ export default function ReviewsSection({ locationSlug, serviceSlug, locationName
   }
 
   return (
-    <section className="py-16 md:py-20 bg-white">
+    <section className="py-16 md:py-20">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(aggregateRatingJsonLd) }}
@@ -41,8 +41,8 @@ export default function ReviewsSection({ locationSlug, serviceSlug, locationName
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">Отзывы наших клиентов в {locationName}</h2>
-            <div className="flex items-center justify-center gap-2 text-slate-500">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-white">Отзывы наших клиентов в {locationName}</h2>
+            <div className="flex items-center justify-center gap-2 text-slate-400">
               <Star className="w-5 h-5 text-amber-400 fill-current" />
               <span className="font-semibold">{averageRating}</span>
               <span>/</span>
@@ -55,17 +55,17 @@ export default function ReviewsSection({ locationSlug, serviceSlug, locationName
               <div key={review.id} className="card flex flex-col justify-between">
                 <div>
                   <div className="flex items-center mb-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center text-white font-bold text-xl mr-4">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-gold-500 flex items-center justify-center text-white font-bold text-xl mr-4">
                       {review.author.charAt(0)}
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-800">{review.author}</p>
-                      <p className="text-sm text-slate-500">{review.location}</p>
+                      <p className="font-semibold text-white">{review.author}</p>
+                      <p className="text-sm text-slate-400">{review.location}</p>
                     </div>
                   </div>
-                  <p className="text-slate-600 italic">«{review.reviewBody}»</p>
+                  <p className="text-slate-300 italic">«{review.reviewBody}»</p>
                 </div>
-                <div className="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+                <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/10">
                     <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
                             <Star key={i} className={`w-5 h-5 ${i < review.ratingValue ? 'text-amber-400 fill-current' : 'text-slate-300'}`} />

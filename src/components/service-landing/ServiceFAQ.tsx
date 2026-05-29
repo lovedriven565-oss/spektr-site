@@ -56,7 +56,7 @@ export default function ServiceFAQ({ service }: ServiceFAQProps) {
                 >
                   <span className="font-semibold text-white pr-4">{item.q}</span>
                   {openFaq === i
-                    ? <ChevronUp className="w-5 h-5 text-blue-400 flex-shrink-0" />
+                    ? <ChevronUp className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                     : <ChevronDown className="w-5 h-5 text-neutral-500 flex-shrink-0" />
                   }
                 </button>

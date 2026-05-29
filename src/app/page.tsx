@@ -4,7 +4,7 @@ import TrustBento from '@/components/landing/TrustBento'
 
 export default function NewHomePage() {
   return (
-    <main className="bg-slate-50">
+    <main>
       <HeroSection />
       <div className="container-custom py-16 md:py-24 space-y-24">
         <TrustBento />

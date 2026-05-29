@@ -32,7 +32,7 @@ export default function ScrollProgress() {
   return (
     <div className="fixed top-0 left-0 right-0 z-[60] h-0.5 bg-white/10">
       <div
-        className="h-full origin-left bg-gradient-to-r from-indigo-600 to-cyan-500 transition-transform duration-100 ease-linear"
+        className="h-full origin-left bg-gradient-to-r from-emerald-500 to-gold-500 transition-transform duration-100 ease-linear"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

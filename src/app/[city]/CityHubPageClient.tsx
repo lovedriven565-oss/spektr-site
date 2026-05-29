@@ -48,7 +48,7 @@ const CityHubPageClient = ({ params }: { params: { city: string } }) => {
                 transition={{ duration: 0.8 }}
                 className="relative z-10 container-custom max-w-4xl mx-auto"
             >
-                <MapPin className="w-12 h-12 text-blue-400 mx-auto mb-4" />
+                <MapPin className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
                 <h1 className="text-4xl md:text-6xl font-bold mb-6">{locationData.h1}</h1>
                 <p className="text-lg text-neutral-300 mb-8 max-w-2xl mx-auto">
                     {locationData.shortDescription}
@@ -79,7 +79,7 @@ const CityHubPageClient = ({ params }: { params: { city: string } }) => {
                         description={service.offer}
                         className={`border border-white/10 bg-white/5 backdrop-blur-sm ${i < 2 ? 'lg:col-span-2' : 'lg:col-span-1'}`}
                         footer={
-                            <Link href={`/${locationData.slug}/${service.slug}`} className="text-blue-400 font-semibold flex items-center gap-1.5 mt-4">
+                            <Link href={`/${locationData.slug}/${service.slug}`} className="text-emerald-400 font-semibold flex items-center gap-1.5 mt-4">
                                 Подробнее <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                             </Link>
                         }

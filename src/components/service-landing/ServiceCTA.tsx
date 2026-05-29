@@ -19,7 +19,7 @@ export default function ServiceCTA({ service, location }: ServiceCTAProps) {
 
   return (
     <section className="relative py-20 md:py-32 border-t border-white/10">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-cyan-500/10 backdrop-blur-sm"/>
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent backdrop-blur-sm"/>
         <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}

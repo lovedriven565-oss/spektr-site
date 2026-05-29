@@ -13,7 +13,7 @@ export default function NewFooter() {
   ]
 
   return (
-    <footer className="bg-white border-t border-slate-200">
+    <footer className="bg-navy-950/60 backdrop-blur-md border-t border-white/10">
       <div className="container-custom mx-auto py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Logo and description */}
@@ -24,18 +24,18 @@ export default function NewFooter() {
                 <path d="M16 4.5L7.5 9L16 13.5L24.5 9L16 4.5Z" fill="white" opacity="0.8" />
                 <path d="M7.5 11.5V18.5L16 23L24.5 18.5V11.5L16 16L7.5 11.5Z" fill="white" opacity="0.6" />
               </svg>
-              <span className="text-xl font-bold text-navy-900">SPEKTR</span>
+              <span className="text-xl font-bold text-white">SPEKTR</span>
             </Link>
-            <p className="text-sm text-slate-600">{siteConfig.description}</p>
+            <p className="text-sm text-slate-400">{siteConfig.description}</p>
           </div>
 
           {/* Navigation Links */}
           <div className="col-span-1">
-            <h3 className="text-lg font-semibold text-navy-900 mb-4">Навигация</h3>
+            <h3 className="text-lg font-semibold text-white mb-4">Навигация</h3>
             <ul className="space-y-2">
               {navigation.map((item) => (
                 <li key={item.path}>
-                  <Link href={item.path} className="text-slate-600 hover:text-blue-600 transition-colors">
+                  <Link href={item.path} className="text-slate-400 hover:text-emerald-400 transition-colors">
                     {item.name}
                   </Link>
                 </li>
@@ -45,8 +45,8 @@ export default function NewFooter() {
 
           {/* Contact Info */}
           <div className="col-span-1">
-            <h3 className="text-lg font-semibold text-navy-900 mb-4">Контакты</h3>
-            <ul className="space-y-2 text-slate-600">
+            <h3 className="text-lg font-semibold text-white mb-4">Контакты</h3>
+            <ul className="space-y-2 text-slate-400">
               <li>{contacts.phone}</li>
               <li>{contacts.email}</li>
               <li>{contacts.location}</li>
@@ -55,10 +55,10 @@ export default function NewFooter() {
 
           {/* Social Links */}
           <div className="col-span-1">
-            <h3 className="text-lg font-semibold text-navy-900 mb-4">Мы в соцсетях</h3>
+            <h3 className="text-lg font-semibold text-white mb-4">Мы в соцсетях</h3>
             <div className="flex space-x-4">
               {socialLinks.map((link, index) => (
-                <a key={index} href={link.href} className="text-slate-600 hover:text-blue-600 transition-colors">
+                <a key={index} href={link.href} className="text-slate-400 hover:text-emerald-400 transition-colors">
                   {link.icon}
                 </a>
               ))}
@@ -66,15 +66,15 @@ export default function NewFooter() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-slate-600">
-            &copy; {new Date().getFullYear()} {siteConfig.name}. Все права защищены. <span className="text-slate-400 text-xs ml-1">v5.0!</span>
+        <div className="mt-12 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p className="text-sm text-slate-400">
+            &copy; {new Date().getFullYear()} {siteConfig.name}. Все права защищены. <span className="text-slate-500 text-xs ml-1">v5.0</span>
           </p>
           <div className="flex space-x-4 mt-4 md:mt-0">
-            <Link href="/privacy" className="text-sm text-slate-600 hover:text-blue-600 transition-colors">
+            <Link href="/privacy" className="text-sm text-slate-400 hover:text-emerald-400 transition-colors">
               Политика конфиденциальности
             </Link>
-            <Link href="/terms" className="text-sm text-slate-600 hover:text-blue-600 transition-colors">
+            <Link href="/terms" className="text-sm text-slate-400 hover:text-emerald-400 transition-colors">
               Договор оферты
             </Link>
           </div>

@@ -13,8 +13,13 @@
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: #FAFBFC;
+  color: #cbd5e1;
+  background-color: #0a1322;
+  background-image:
+    radial-gradient(60rem 60rem at 15% -10%, rgba(5, 150, 105, 0.10), transparent 60%),
+    radial-gradient(50rem 50rem at 100% 0%, rgba(201, 169, 110, 0.08), transparent 55%),
+    radial-gradient(70rem 70rem at 50% 120%, rgba(30, 58, 95, 0.35), transparent 60%);
+  background-attachment: fixed;
 }
 
 /* ── Premium mesh gradient for hero ── */
@@ -26,11 +31,11 @@ body {
 .hero-gradient {
   background: linear-gradient(
     135deg,
-    #1E3A5F 0%,
-    #1a3048 25%,
-    #1E3A5F 50%,
-    #243b53 75%,
-    #1E3A5F 100%
+    #0a1322 0%,
+    #132a4a 25%,
+    #0f2035 50%,
+    #1E3A5F 75%,
+    #0a1322 100%
   );
   background-size: 400% 400%;
   animation: mesh-move 15s ease infinite;
@@ -58,15 +63,15 @@ body {
   }
   h1, h2 {
     font-family: var(--font-playfair), Georgia, serif;
-    @apply font-semibold text-navy-900 tracking-tight;
+    @apply font-semibold text-white tracking-tight;
     line-height: 1.15;
   }
   h3, h4, h5, h6 {
     font-family: var(--font-inter), Inter, system-ui, sans-serif;
-    @apply font-semibold text-navy-900 tracking-tight;
+    @apply font-semibold text-white tracking-tight;
   }
   p {
-    @apply leading-relaxed text-slate-700;
+    @apply leading-relaxed text-slate-300;
     font-size: 18px;
     line-height: 1.75;
   }
@@ -81,11 +86,11 @@ body {
   }
 
   .btn-primary-new {
-    @apply bg-blue-600 text-white hover:bg-blue-700;
+    @apply bg-emerald-500 text-navy-950 font-semibold hover:bg-emerald-400 shadow-lg shadow-emerald-500/25;
   }
 
   .btn-outline-new {
-    @apply border border-slate-300 text-slate-700 hover:bg-slate-50;
+    @apply border border-white/20 text-white hover:bg-white/10;
   }
 
 
@@ -119,7 +124,20 @@ body {
   }
 
   .card {
-    @apply relative bg-white backdrop-blur-md rounded-2xl border border-slate-200/60 p-6 transition-all duration-500 hover:shadow-2xl hover:shadow-navy-900/5 hover:-translate-y-1 hover:border-emerald-200/50;
+    @apply relative bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-6 transition-all duration-500 hover:shadow-2xl hover:shadow-emerald-500/10 hover:-translate-y-1 hover:border-emerald-400/30;
+  }
+
+  /* ── Glassmorphism primitives (Digital Zen V5.0) ── */
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .glass-card {
+    @apply relative bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-6 transition-all duration-500 hover:bg-white/[0.07] hover:border-emerald-400/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-emerald-500/10;
+  }
+
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md rounded-2xl border border-white/10;
   }
 
   .card-dark {
@@ -141,11 +159,11 @@ body {
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-navy-800 to-emerald-600;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-300 via-emerald-400 to-gold-400;
   }
 
   .section-divider {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-navy-300/30 to-transparent;
+    @apply h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent;
   }
 
   .icon-box {
@@ -157,7 +175,7 @@ body {
   }
 
   .hero-gradient-text {
-    background: linear-gradient(90deg, #1E3A5F 0%, #059669 50%, #1E3A5F 100%);
+    background: linear-gradient(90deg, #6ee7b7 0%, #34d399 35%, #C9A96E 70%, #6ee7b7 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;

@@ -29,7 +29,7 @@ export default function PriceFactors({ service }: PriceFactorsProps) {
               <BentoGridItem
                 key={i}
                 title={f}
-                icon={<span className="text-2xl font-bold text-blue-500">{String(i + 1).padStart(2, '0')}</span>}
+                icon={<span className="text-2xl font-bold text-emerald-400">{String(i + 1).padStart(2, '0')}</span>}
                 className="border border-white/10 bg-white/5 backdrop-blur-sm lg:col-span-1"
               />
             ))}

@@ -53,7 +53,7 @@ export default function ServicePageClient({ params }: Props) {
   const defaultServiceId = serviceSlugToPricingId[service.slug]
 
   return (
-    <div className="bg-white">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
@@ -87,8 +87,8 @@ export default function ServicePageClient({ params }: Props) {
             <div className="container-custom">
               <div className="max-w-3xl mx-auto">
                 <div className="text-center mb-8">
-                  <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости онлайн</h2>
-                  <p className="text-slate-500">Укажите площадь и параметры — получите ориентировочную цену за 10 секунд</p>
+                  <h2 className="text-2xl md:text-3xl font-bold mb-3 text-white">Расчёт стоимости онлайн</h2>
+                  <p className="text-slate-400">Укажите площадь и параметры — получите ориентировочную цену за 10 секунд</p>
                 </div>
                 <CostCalculator location={defaultLocation} defaultServiceId={defaultServiceId || service.slug} />
               </div>

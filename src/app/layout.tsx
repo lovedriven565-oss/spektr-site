@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { Inter } from 'next/font/google'
+import { Inter, Playfair_Display } from 'next/font/google'
 
 import { Suspense } from 'react'
 
@@ -35,6 +35,18 @@ const inter = Inter({
   display: 'swap',
 
   variable: '--font-inter',
+
+})
+
+const playfair = Playfair_Display({
+
+  subsets: ['latin', 'cyrillic'],
+
+  display: 'swap',
+
+  weight: ['600', '700', '800'],
+
+  variable: '--font-playfair',
 
 })
 
@@ -128,9 +140,9 @@ export default function RootLayout({
 
   return (
 
-    <html lang="ru" className={inter.className}>
+    <html lang="ru" className={`${inter.variable} ${playfair.variable} ${inter.className}`}>
 
-      <body className="flex flex-col min-h-screen">
+      <body className="flex flex-col min-h-screen bg-navy-950 text-slate-300 antialiased">
 
         <Suspense fallback={null}>
 

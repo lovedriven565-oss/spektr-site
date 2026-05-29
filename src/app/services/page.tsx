@@ -39,10 +39,10 @@ const serviceGroups = [
 
 export default function ServicesPage() {
   return (
-    <div className="bg-white">
+    <div>
       <Breadcrumbs items={[{ label: 'Услуги' }]} />
 
-      <section className="hero-gradient py-16 md:py-24">
+      <section className="hero-gradient py-16 md:py-24 overflow-hidden relative">
         <div className="container-custom text-center">
           <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">
             Профессиональный клининг в Минске
@@ -60,12 +60,12 @@ export default function ServicesPage() {
       <div className="section-divider" />
 
       {/* Калькулятор стоимости */}
-      <section className="py-16 md:py-20 bg-slate-50/50">
+      <section className="py-16 md:py-20">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости онлайн</h2>
-              <p className="text-slate-500">Выберите услугу, тип объекта и площадь — получите ориентировочную цену</p>
+              <h2 className="text-2xl md:text-3xl font-bold mb-3 text-white">Расчёт стоимости онлайн</h2>
+              <p className="text-slate-400">Выберите услугу, тип объекта и площадь — получите ориентировочную цену</p>
             </div>
             <CostCalculator />
           </div>
@@ -82,27 +82,27 @@ export default function ServicesPage() {
         return (
           <section key={group.label} className="py-12 md:py-16">
             <div className="container-custom">
-              <h2 className="text-2xl md:text-3xl font-bold mb-8 text-slate-900">{group.label}</h2>
+              <h2 className="text-2xl md:text-3xl font-bold mb-8 text-white">{group.label}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {items.map((service, i) => (
                   <AnimateOnScroll key={service.slug} delay={i * 0.05}>
                       <Link
                         href={`/services/${service.slug}`}
-                        className="group flex flex-col h-full bg-white rounded-2xl border border-slate-200/60 p-5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-300"
+                        className="group flex flex-col h-full glass-card p-5 hover:border-emerald-400/30 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300"
                       >
                         <div className="flex items-start justify-between gap-3 mb-3">
-                          <h3 className="text-lg font-semibold text-slate-900 group-hover:text-indigo-600 transition leading-tight">
+                          <h3 className="text-lg font-semibold text-white group-hover:text-emerald-400 transition leading-tight">
                             {service.h1}
                           </h3>
                       </div>
-                      <p className="text-sm text-slate-600 mb-4 flex-grow leading-relaxed">{service.offer}</p>
-                      <div className="mt-auto pt-4 border-t border-slate-100">
+                      <p className="text-sm text-slate-300 mb-4 flex-grow leading-relaxed">{service.offer}</p>
+                      <div className="mt-auto pt-4 border-t border-white/10">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <Tag className="w-4 h-4 text-indigo-500" />
-                            <span className="text-indigo-600 font-bold text-lg">{service.priceFrom.replace('от ', '')}</span>
+                            <Tag className="w-4 h-4 text-emerald-400" />
+                            <span className="text-emerald-400 font-bold text-lg">{service.priceFrom.replace('от ', '')}</span>
                           </div>
-                          <span className="inline-flex items-center gap-1 text-sm font-medium text-indigo-500 group-hover:text-indigo-700 transition-colors">
+                          <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-400 group-hover:text-emerald-300 transition-colors">
                             Подробнее
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </span>
@@ -118,9 +118,9 @@ export default function ServicesPage() {
         )
       })}
 
-      <section className="py-16 bg-slate-50/50">
+      <section className="py-16">
         <div className="container-custom max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">Почему SPEKTR</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center text-white">Почему SPEKTR</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               'Аудит объекта за 24 часа — бесплатно',
@@ -132,9 +132,9 @@ export default function ServicesPage() {
               'Цветовая кодировка инвентаря по зонам',
               'Опыт 7+ лет, 350+ довольных клиентов',
             ].map((item) => (
-              <div key={item} className="flex items-center gap-3 bg-white rounded-xl p-4 border border-slate-200/60 shadow-sm">
-                <CheckCircle className="w-5 h-5 text-indigo-500 flex-shrink-0" />
-                <span className="text-slate-700 text-sm">{item}</span>
+              <div key={item} className="flex items-center gap-3 glass-panel rounded-xl p-4">
+                <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+                <span className="text-slate-300 text-sm">{item}</span>
               </div>
             ))}
           </div>
@@ -143,12 +143,12 @@ export default function ServicesPage() {
 
       <div className="section-divider" />
 
-      <section className="py-16 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">
+      <section className="py-16 hero-gradient text-white">
         <div className="container-custom text-center max-w-2xl mx-auto">
           <h2 className="text-3xl font-bold mb-4 text-white">Нужна консультация?</h2>
           <p className="text-white/80 mb-8">Расскажите о вашем объекте — рассчитаем стоимость и ответим на все вопросы в течение часа.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/quote" className="btn bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg shadow-black/10">
+            <Link href="/quote" className="btn btn-primary-new shadow-lg shadow-black/10">
               Запросить аудит объекта <ArrowRight className="ml-2 w-4 h-4" />
             </Link>
             <Link href="/contacts" className="btn bg-white/10 text-white border border-white/20 hover:bg-white/20">

@@ -58,7 +58,7 @@ export default function DocumentsPageClient() {
                             description={item.description}
                             header={<div className="flex-shrink-0 rounded-lg bg-white/10 p-3">{item.icon}</div>}
                             className={`border border-white/10 bg-white/5 backdrop-blur-sm ${item.className}`}>
-                            <button className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition">
+                            <button className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition">
                                 <Download className="w-4 h-4" /> Запросить документ
                             </button>
                         </BentoGridItem>
@@ -71,7 +71,7 @@ export default function DocumentsPageClient() {
                     transition={{ duration: 0.5, delay: 0.2 }}
                     className="mt-12 md:mt-20"
                 >
-                     <div className="relative p-8 rounded-3xl bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-white/10 overflow-hidden">
+                     <div className="relative p-8 rounded-3xl bg-gradient-to-r from-emerald-500/10 to-transparent border border-white/10 overflow-hidden">
                         <div className="relative z-10">
                             <h2 className="text-2xl md:text-3xl font-bold mb-3">Нужен пакет для тендера?</h2>
                             <p className="text-neutral-300 max-w-xl mb-6">

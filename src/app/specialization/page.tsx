@@ -87,7 +87,7 @@ export default function SpecializationPage() {
               onClick={() => setActiveSpec(spec)}
               className={`flex items-center gap-3 px-5 py-3 rounded-full text-base font-semibold transition-all border ${activeSpec.id === spec.id ? 'bg-white text-black border-white' : 'bg-transparent text-white border-white/20 hover:bg-white/10'}`}
             >
-              <spec.icon className={`w-5 h-5 ${activeSpec.id === spec.id ? 'text-blue-500' : ''}`} />
+              <spec.icon className={`w-5 h-5 ${activeSpec.id === spec.id ? 'text-emerald-400' : ''}`} />
               {spec.title}
             </motion.button>
           ))}

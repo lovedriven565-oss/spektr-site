@@ -47,7 +47,7 @@ export default function BlogSlugPageClient({ params }: Props) {
             className="max-w-3xl mx-auto"
         >
           <header className="mb-10">
-            <p className="text-sm font-semibold text-blue-400 mb-4 uppercase tracking-wider">
+            <p className="text-sm font-semibold text-emerald-400 mb-4 uppercase tracking-wider">
               {post.category}
             </p>
             <h1 className="text-3xl md:text-5xl font-bold text-white mb-6">{post.title}</h1>
@@ -60,7 +60,7 @@ export default function BlogSlugPageClient({ params }: Props) {
           </header>
 
           <div
-            className="prose prose-invert max-w-none prose-headings:font-bold prose-h2:text-2xl prose-h3:text-xl prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white prose-a:text-blue-400 hover:prose-a:text-blue-300"
+            className="prose prose-invert max-w-none prose-headings:font-bold prose-h2:text-2xl prose-h3:text-xl prose-p:text-neutral-300 prose-li:text-neutral-300 prose-strong:text-white prose-a:text-emerald-400 hover:prose-a:text-emerald-300"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </motion.article>
@@ -73,7 +73,7 @@ export default function BlogSlugPageClient({ params }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="p-8 rounded-2xl bg-gradient-to-r from-blue-600/10 to-cyan-500/10 border border-white/10 text-center"
+                className="p-8 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-transparent border border-white/10 text-center"
             >
                 <h2 className="text-2xl md:text-3xl font-bold mb-3">Нужна профессиональная уборка?</h2>
                 <p className="text-neutral-300 max-w-xl mx-auto mb-6">Запросите бесплатный аудит — выедем к вам в течение 24 часов.</p>
@@ -94,8 +94,8 @@ export default function BlogSlugPageClient({ params }: Props) {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         {related.map(p => (
                             <Link key={p.slug} href={`/blog/${p.slug}`} className="group block p-6 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all">
-                                <p className="text-xs font-semibold text-blue-400 mb-2 uppercase tracking-wide">{p.category}</p>
-                                <h3 className="font-semibold text-white group-hover:text-blue-400 transition mb-3">{p.title}</h3>
+                                <p className="text-xs font-semibold text-emerald-400 mb-2 uppercase tracking-wide">{p.category}</p>
+                                <h3 className="font-semibold text-white group-hover:text-emerald-400 transition mb-3">{p.title}</h3>
                                 <span className="text-xs text-neutral-500 flex items-center gap-1.5">
                                     {p.readTime} <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
                                 </span>

@@ -50,7 +50,7 @@ module.exports = {
         cream: '#FAFBFC',
       },
       fontFamily: {
-        display: ['var(--font-inter)', 'Georgia', 'serif'],
+        display: ['var(--font-playfair)', 'Georgia', 'serif'],
         body: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {

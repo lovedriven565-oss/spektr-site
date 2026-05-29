@@ -42,13 +42,13 @@ export default function ServiceCrossLinks({ location, currentServiceSlug }: Serv
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
                 <Link href={`/${location.slug}/${s.slug}`} className="group block p-6 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all h-full">
-                    <h3 className="text-lg font-bold text-white group-hover:text-blue-400 transition mb-3">
+                    <h3 className="text-lg font-bold text-white group-hover:text-emerald-400 transition mb-3">
                       {s.title}
                     </h3>
                     <p className="text-neutral-400 text-sm mb-4 line-clamp-3 flex-grow">{s.metaDescription}</p>
                     <div className="pt-4 border-t border-white/10 flex items-center justify-between mt-auto">
                         <span className="text-sm font-semibold text-white">{s.priceFrom}</span>
-                        <span className="text-blue-400 font-semibold flex items-center gap-1.5 text-sm">
+                        <span className="text-emerald-400 font-semibold flex items-center gap-1.5 text-sm">
                             Подробнее <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                         </span>
                     </div>

@@ -59,7 +59,7 @@ export default function PortfolioPageClient() {
                                             sizes="(max-width: 768px) 50vw, 33vw"
                                             loading="lazy"
                                         />
-                                        <span className="absolute top-2 left-2 z-10 text-xs font-semibold bg-blue-500/80 text-white px-2 py-1 rounded-full backdrop-blur-sm">После</span>
+                                        <span className="absolute top-2 left-2 z-10 text-xs font-semibold bg-emerald-500/80 text-white px-2 py-1 rounded-full backdrop-blur-sm">После</span>
                                     </div>
                                 </div>
                             }
@@ -105,7 +105,7 @@ export default function PortfolioPageClient() {
             </div>
 
             <div className="relative py-20 md:py-32 border-t border-white/10">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-cyan-500/10 backdrop-blur-sm"/>
+                <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent backdrop-blur-sm"/>
                 <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}

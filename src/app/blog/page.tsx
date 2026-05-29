@@ -55,8 +55,8 @@ export default function BlogPage() {
                 <Link href={`/blog/${featuredPost.slug}`} className="group block p-6 md:p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                         <div>
-                           <p className="text-sm font-semibold text-blue-400 mb-3 uppercase tracking-wide">{featuredPost.category}</p>
-                            <h2 className="text-2xl md:text-3xl font-bold text-white group-hover:text-blue-400 transition mb-4">
+                           <p className="text-sm font-semibold text-emerald-400 mb-3 uppercase tracking-wide">{featuredPost.category}</p>
+                            <h2 className="text-2xl md:text-3xl font-bold text-white group-hover:text-emerald-400 transition mb-4">
                                 {featuredPost.title}
                             </h2>
                             <p className="text-neutral-400 mb-6 line-clamp-3">{featuredPost.description}</p>
@@ -65,7 +65,7 @@ export default function BlogPage() {
                                     <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" />{new Date(featuredPost.date).toLocaleDateString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
                                     <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" />{featuredPost.readTime}</span>
                                 </div>
-                                <span className="text-blue-400 font-semibold flex items-center gap-1.5">
+                                <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
                                     Читать <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                                 </span>
                             </div>
@@ -88,8 +88,8 @@ export default function BlogPage() {
                 transition={{ duration: 0.5, delay: i * 0.1 + 0.3 }}
             >
               <Link href={`/blog/${post.slug}`} className="group flex flex-col p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all h-full">
-                <p className="text-xs font-semibold text-blue-400 mb-3 uppercase tracking-wide">{post.category}</p>
-                <h2 className="text-lg font-semibold text-white group-hover:text-blue-400 transition mb-3 flex-grow">
+                <p className="text-xs font-semibold text-emerald-400 mb-3 uppercase tracking-wide">{post.category}</p>
+                <h2 className="text-lg font-semibold text-white group-hover:text-emerald-400 transition mb-3 flex-grow">
                   {post.title}
                 </h2>
                 <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10 text-xs text-neutral-500">
@@ -97,7 +97,7 @@ export default function BlogPage() {
                         <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />{new Date(post.date).toLocaleDateString('ru-RU', { day: '2-digit', month: 'short'})}</span>
                         <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{post.readTime}</span>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-neutral-600 transition-transform group-hover:translate-x-1 group-hover:text-blue-400" />
+                    <ArrowRight className="w-4 h-4 text-neutral-600 transition-transform group-hover:translate-x-1 group-hover:text-emerald-400" />
                 </div>
               </Link>
             </motion.div>

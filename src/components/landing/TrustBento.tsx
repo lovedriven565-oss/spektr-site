@@ -23,7 +23,7 @@ const trustBadges = [
     icon: <Star className="w-8 h-8" />,
     title: 'Рейтинг 4.9+ на всех площадках',
     text: 'Нас рекомендуют лидеры рынка. Работаем на репутацию с 2014 года.',
-    gridClass: 'md:col-span-3 bg-navy-900 text-white'
+    gridClass: 'md:col-span-3 bg-gradient-to-r from-navy-900 to-navy-800 text-white'
   },
 ]
 
@@ -34,10 +34,10 @@ export default function TrustBento() {
         {trustBadges.map((badge, index) => (
 <div
             key={index}
-            className={`p-8 rounded-3xl transition-all duration-300 ease-in-out ${badge.gridClass} ${badge.gridClass.includes('bg-navy-900') ? '' : 'bg-white shadow-lg'}`}>
-            <div className={`mb-4 ${badge.gridClass.includes('bg-navy-900') ? 'text-blue-400' : 'text-blue-600'}`}>{badge.icon}</div>
-            <h3 className={`text-2xl font-bold mb-2 ${badge.gridClass.includes('bg-navy-900') ? 'text-white' : 'text-navy-900'}`}>{badge.title}</h3>
-            <p className={`${badge.gridClass.includes('bg-navy-900') ? 'text-slate-300' : 'text-slate-600'}`}>{badge.text}</p>
+            className={`p-8 rounded-3xl glass-card ${badge.gridClass.includes('md:col-span-3') ? 'bg-gradient-to-r from-navy-900 to-navy-800 border-emerald-500/20' : ''}`}>
+            <div className={`mb-4 ${badge.gridClass.includes('md:col-span-3') ? 'text-gold-400' : 'text-emerald-400'}`}>{badge.icon}</div>
+            <h3 className="text-2xl font-bold mb-2 text-white">{badge.title}</h3>
+            <p className="text-slate-300">{badge.text}</p>
           </div>
         ))}
       </div>

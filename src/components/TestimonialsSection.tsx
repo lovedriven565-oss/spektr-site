@@ -76,7 +76,7 @@ function Initials({ name }: { name: string }) {
   const parts = name.split(' ')
   const initials = parts.map(p => p[0]).join('').slice(0, 2)
   return (
-    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-gold-500 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
       {initials}
     </div>
   )
@@ -98,11 +98,11 @@ export default function TestimonialsSection() {
   }
 
   return (
-    <section className="py-16 md:py-20 bg-white">
+    <section className="py-16 md:py-20">
       <ReviewsSchema />
       <div className="container-custom">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Отзывы клиентов</h2>
-        <p className="text-slate-500 text-center mb-12 max-w-2xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center text-white">Отзывы клиентов</h2>
+        <p className="text-slate-400 text-center mb-12 max-w-2xl mx-auto">
           Что говорят о нас компании, с которыми мы работаем
         </p>
 
@@ -114,35 +114,35 @@ export default function TestimonialsSection() {
               role="group"
               aria-roledescription="slide"
               aria-label={`Отзыв ${active + i + 1} из ${testimonials.length}: ${t.name}`}
-              className="relative bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-6 transition-all duration-500 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 hover:border-indigo-300/50"
+              className="relative glass-card p-6 transition-all duration-500 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-1 hover:border-emerald-400/30"
             >
-              <Quote className="absolute top-4 right-4 w-8 h-8 text-indigo-100" />
+              <Quote className="absolute top-4 right-4 w-8 h-8 text-emerald-500/20" />
               <div className="flex items-center gap-3 mb-4">
                 <Initials name={t.name} />
                 <div>
-                  <p className="font-semibold text-sm text-slate-800">{t.name}</p>
-                  <p className="text-xs text-slate-500">{t.role}</p>
+                  <p className="font-semibold text-sm text-white">{t.name}</p>
+                  <p className="text-xs text-slate-400">{t.role}</p>
                 </div>
               </div>
               <StarRating rating={t.rating} />
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed">{t.text}</p>
+              <p className="mt-3 text-sm text-slate-300 leading-relaxed">{t.text}</p>
             </div>
           ))}
         </div>
 
         {/* Mobile: single card with swipe */}
         <div className="md:hidden" aria-live="polite" aria-roledescription="carousel" role="region" aria-label="Отзывы клиентов">
-          <div role="group" aria-roledescription="slide" aria-label={`Отзыв ${active + 1} из ${testimonials.length}: ${testimonials[active].name}`} className="relative bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/60 p-6">
-            <Quote className="absolute top-4 right-4 w-8 h-8 text-indigo-100" />
+          <div role="group" aria-roledescription="slide" aria-label={`Отзыв ${active + 1} из ${testimonials.length}: ${testimonials[active].name}`} className="relative glass-card p-6">
+            <Quote className="absolute top-4 right-4 w-8 h-8 text-emerald-500/20" />
             <div className="flex items-center gap-3 mb-4">
               <Initials name={testimonials[active].name} />
               <div>
-                <p className="font-semibold text-sm text-slate-800">{testimonials[active].name}</p>
-                <p className="text-xs text-slate-500">{testimonials[active].role}</p>
+                <p className="font-semibold text-sm text-white">{testimonials[active].name}</p>
+                <p className="text-xs text-slate-400">{testimonials[active].role}</p>
               </div>
             </div>
             <StarRating rating={testimonials[active].rating} />
-            <p className="mt-3 text-sm text-slate-600 leading-relaxed">{testimonials[active].text}</p>
+            <p className="mt-3 text-sm text-slate-300 leading-relaxed">{testimonials[active].text}</p>
           </div>
         </div>
 
@@ -150,7 +150,7 @@ export default function TestimonialsSection() {
         <div className="flex items-center justify-center gap-4 mt-8">
           <button
             onClick={prev}
-            className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-indigo-50 hover:border-indigo-300 transition"
+            className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-emerald-500/10 hover:border-emerald-400/30 transition"
             aria-label="Предыдущий отзыв"
           >
             <ChevronLeft className="w-5 h-5 text-slate-600" />
@@ -161,7 +161,7 @@ export default function TestimonialsSection() {
                 key={i}
                 onClick={() => setActive(i)}
                 className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === active ? 'bg-indigo-600 w-6' : 'bg-slate-300 hover:bg-slate-400'
+                  i === active ? 'bg-emerald-500 w-6' : 'bg-slate-600 hover:bg-slate-500'
                 }`}
                 aria-label={`Отзыв ${i + 1}`}
               />
@@ -169,7 +169,7 @@ export default function TestimonialsSection() {
           </div>
           <button
             onClick={next}
-            className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-indigo-50 hover:border-indigo-300 transition"
+            className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-emerald-500/10 hover:border-emerald-400/30 transition"
             aria-label="Следующий отзыв"
           >
             <ChevronRight className="w-5 h-5 text-slate-600" />

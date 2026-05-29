@@ -17,24 +17,24 @@ const serviceData = services.map((service, i) => ({
 export default function ServicesBento() {
   return (
     <section>
-      <h2 className="text-4xl font-bold text-navy-900 mb-12 text-center">Ключевые направления</h2>
+      <h2 className="text-4xl font-bold text-white mb-12 text-center">Ключевые направления</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {serviceData.map((service, i) => (
           <Link
             key={service.id}
             href={`/services/${service.id}`}
-            className={`group relative p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 ease-in-out overflow-hidden ${service.gridClass}`}>
+            className={`group relative p-8 rounded-3xl glass-card overflow-hidden ${service.gridClass}`}>
             
             <div className="relative z-10 flex flex-col h-full">
-              <div className="text-blue-600 mb-4">{iconMap[service.id]}</div>
-              <h3 className="text-2xl font-bold text-navy-900 mb-2">{service.title}</h3>
-              <p className="text-slate-600 mb-4 flex-grow">{service.description}</p>
-              <div className="flex items-center text-blue-600 font-semibold mt-auto">
+              <div className="text-emerald-400 mb-4">{iconMap[service.id]}</div>
+              <h3 className="text-2xl font-bold text-white mb-2">{service.title}</h3>
+              <p className="text-slate-300 mb-4 flex-grow">{service.description}</p>
+              <div className="flex items-center text-emerald-400 font-semibold mt-auto">
                 Подробнее <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
               </div>
             </div>
             
-            <div className="absolute -bottom-12 -right-12 text-blue-600/5 group-hover:text-blue-600/10 transition-colors duration-500">
+            <div className="absolute -bottom-12 -right-12 text-emerald-500/[0.04] group-hover:text-emerald-500/[0.08] transition-colors duration-500">
               {iconMap[service.id] && 
                 <div className="w-40 h-40">{iconMap[service.id]}</div>
               }

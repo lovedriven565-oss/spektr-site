@@ -40,7 +40,7 @@ export default function AIChatWidget() {
         className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center ${
           isOpen
             ? 'bg-slate-700 rotate-90'
-            : 'bg-gradient-to-r from-indigo-600 to-cyan-500 hover:scale-110 hover:shadow-xl'
+            : 'bg-gradient-to-r from-emerald-500 to-gold-500 hover:scale-110 hover:shadow-xl'
         }`}
         aria-label={isOpen ? 'Закрыть чат' : 'Открыть чат'}
       >
@@ -53,9 +53,9 @@ export default function AIChatWidget() {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-[90vw] sm:w-[400px] h-[500px] max-h-[70vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+        <div className="fixed bottom-24 right-6 z-50 w-[90vw] sm:w-[400px] h-[500px] max-h-[70vh] bg-navy-900 rounded-2xl shadow-2xl border border-white/10 flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-indigo-600 to-cyan-500 px-4 py-3 flex items-center gap-3">
+          <div className="bg-gradient-to-r from-emerald-500 to-gold-500 px-4 py-3 flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
               <MessageCircle className="w-5 h-5 text-white" />
             </div>
@@ -72,7 +72,7 @@ export default function AIChatWidget() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900/50">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -81,8 +81,8 @@ export default function AIChatWidget() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-4 py-3 ${
                     msg.role === 'user'
-                      ? 'bg-gradient-to-r from-indigo-600 to-cyan-500 text-white'
-                      : 'bg-white border border-slate-200 text-slate-700 shadow-sm'
+                      ? 'bg-gradient-to-r from-emerald-500 to-gold-500 text-white'
+                      : 'glass-panel text-slate-300 shadow-sm'
                   }`}
                 >
                   <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.content}</p>
@@ -92,10 +92,10 @@ export default function AIChatWidget() {
 
             {isLoading && messages[messages.length - 1]?.role !== 'assistant' && (
               <div className="flex justify-start">
-                <div className="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm">
+                <div className="glass-panel rounded-2xl px-4 py-3 shadow-sm">
                   <div className="flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 text-indigo-600 animate-spin" />
-                    <span className="text-sm text-slate-500">Ассистент печатает...</span>
+                    <Loader2 className="w-4 h-4 text-emerald-400 animate-spin" />
+                    <span className="text-sm text-slate-400">Ассистент печатает...</span>
                   </div>
                 </div>
               </div>
@@ -104,7 +104,7 @@ export default function AIChatWidget() {
           </div>
 
           {/* Input */}
-          <form onSubmit={handleSubmit} className="p-4 bg-white border-t border-slate-200">
+          <form onSubmit={handleSubmit} className="p-4 bg-navy-900 border-t border-white/10">
             <div className="flex items-end gap-2">
                <div className="flex-1 relative">
                 <textarea
@@ -117,7 +117,7 @@ export default function AIChatWidget() {
                     }
                   }}
                   placeholder="Опишите задачу или спросите про цены..."
-                  className="w-full px-4 py-3 pr-10 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 text-sm resize-none bg-white"
+                  className="w-full px-4 py-3 pr-10 rounded-xl border border-white/10 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 text-sm resize-none bg-white/5 text-white"
                   rows={1}
                   style={{ minHeight: '44px', maxHeight: '100px' }}
                 />
@@ -126,7 +126,7 @@ export default function AIChatWidget() {
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
-                className="w-10 h-10 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center transition-all flex-shrink-0"
+                className="w-10 h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-gold-500 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center transition-all flex-shrink-0"
               >
                 {isLoading ? (
                   <Loader2 className="w-5 h-5 text-white animate-spin" />

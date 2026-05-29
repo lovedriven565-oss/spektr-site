@@ -55,7 +55,7 @@ export default function PricesPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap border ${activeCategory === cat ? 'bg-white text-black border-white' : 'bg-transparent text-white border-white/20 hover:bg-white/10'}`}
               >
-                <Icon className={`w-4 h-4 ${activeCategory === cat ? 'text-blue-500' : ''}`} />
+                <Icon className={`w-4 h-4 ${activeCategory === cat ? 'text-emerald-400' : ''}`} />
                 {cat}
               </motion.button>
             );
@@ -74,7 +74,7 @@ export default function PricesPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredItems.map((item, i) => (
                    <div key={i} className="p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm flex flex-col">
-                        <h3 className="font-bold text-lg text-white group-hover:text-blue-400 transition-colors">
+                        <h3 className="font-bold text-lg text-white group-hover:text-emerald-400 transition-colors">
                           {item.service}
                         </h3>
                         <p className="text-sm text-neutral-400 mt-2 flex-grow">{item.note}</p>
@@ -150,7 +150,7 @@ export default function PricesPage() {
                     key={i}
                     title={item.title}
                     description={item.text}
-                    icon={<span className="text-2xl font-bold text-blue-500">{String(i + 1).padStart(2, '0')}</span>}
+                    icon={<span className="text-2xl font-bold text-emerald-400">{String(i + 1).padStart(2, '0')}</span>}
                     className={`border border-white/10 bg-white/5 backdrop-blur-sm ${item.className}`}
                 />
             ))}

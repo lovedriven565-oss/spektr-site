@@ -9,7 +9,7 @@ export default function AnimatedCTA() {
   return (
     <Link href={hero.cta1.path}>
       <motion.button
-        className="btn btn-primary-new px-8 py-4 text-lg shadow-lg shadow-blue-500/30"
+        className="btn btn-primary-new px-8 py-4 text-lg shadow-lg shadow-emerald-500/30"
         whileHover={{ scale: 1.05, y: -2 }}
         whileTap={{ scale: 0.95 }}
         transition={{ type: 'spring', stiffness: 400, damping: 15 }}
