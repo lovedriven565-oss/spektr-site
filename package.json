@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "cf-pages:build": "npx @cloudflare/next-on-pages --compatibility-flags=nodejs_compat"
+    "cf-pages:build": "npx @cloudflare/next-on-pages"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.80",
