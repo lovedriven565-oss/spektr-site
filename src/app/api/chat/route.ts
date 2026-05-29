@@ -1,6 +1,7 @@
 import { streamText } from 'ai';
 import { google } from '@ai-sdk/google';
 
+export const runtime = 'edge';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
