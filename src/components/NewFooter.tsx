@@ -68,7 +68,7 @@ export default function NewFooter() {
 
         <div className="mt-12 border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-slate-600">
-            &copy; {new Date().getFullYear()} {siteConfig.name}. Все права защищены. <span className="text-slate-400 text-xs ml-1">v.3</span>
+            &copy; {new Date().getFullYear()} {siteConfig.name}. Все права защищены. <span className="text-slate-400 text-xs ml-1">v5.0</span>
           </p>
           <div className="flex space-x-4 mt-4 md:mt-0">
             <Link href="/privacy" className="text-sm text-slate-600 hover:text-blue-600 transition-colors">
