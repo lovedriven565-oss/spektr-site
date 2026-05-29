@@ -1,3 +1,4 @@
+
 "use client";
 
 import { locations } from '@/content/locations';
@@ -5,8 +6,9 @@ import { serviceLandings } from '@/content/serviceLandings';
 import { generateLocalBusinessSchema } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
-import AnimateOnScroll from '@/components/AnimateOnScroll';
+import { BentoGrid, BentoGridItem } from '@/components/ui/bento-grid';
 import { motion } from 'framer-motion';
 
 const CityHubPageClient = ({ params }: { params: { city: string } }) => {
@@ -22,92 +24,85 @@ const CityHubPageClient = ({ params }: { params: { city: string } }) => {
     .map((slug) => serviceLandings.find((s) => s.slug === slug))
     .filter(Boolean) as typeof serviceLandings;
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: { y: 0, opacity: 1 },
-  };
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
-      <div className="bg-white">
-        {/* Hero Section */}
-        <section className="hero-gradient py-16 md:py-24">
-          <div className="container-custom text-center">
-            <AnimateOnScroll>
-              <MapPin className="w-12 h-12 text-white/50 mx-auto mb-4" />
-              <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text tracking-widest">{locationData.h1}</h1>
-              <p className="text-lg text-slate-300 max-w-2xl mx-auto mb-8">
-                {locationData.shortDescription}
-              </p>
-            </AnimateOnScroll>
-          </div>
-        </section>
+      <div className="bg-black text-white">
+        <div className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center overflow-hidden">
+            <div className="absolute inset-0 z-0">
+                <Image
+                    src={`/images/cities/${locationData.slug}.webp`}
+                    alt={`Клининг в ${locationData.name_prepositional}`}
+                    fill
+                    priority
+                    className="object-cover object-center opacity-30"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
+            </div>
+            <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="relative z-10 container-custom max-w-4xl mx-auto"
+            >
+                <MapPin className="w-12 h-12 text-blue-400 mx-auto mb-4" />
+                <h1 className="text-4xl md:text-6xl font-bold mb-6">{locationData.h1}</h1>
+                <p className="text-lg text-neutral-300 mb-8 max-w-2xl mx-auto">
+                    {locationData.shortDescription}
+                </p>
+                <Link href="/quote" className="inline-flex items-center justify-center rounded-full bg-white text-black px-8 py-4 font-semibold hover:bg-neutral-200 transition-colors shadow-lg">
+                    Рассчитать стоимость
+                </Link>
+            </motion.div>
+        </div>
 
-        <div className="section-divider" />
-
-        {/* Popular Services Section */}
-        <section className="py-16 md:py-20">
-          <AnimateOnScroll>
-            <div className="container-custom">
-              <h2 className="text-2xl md:text-3xl font-bold mb-8 text-slate-900 text-center">
-                Популярные услуги в {locationData.name_prepositional}
-              </h2>
-              <motion.div
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-              >
-                {popularServices.map((service) => (
-                  <motion.div key={service.slug} variants={itemVariants}>
-                    <Link
-                      href={`/${locationData.slug}/${service.slug}`}
-                      className="group flex flex-col h-full bg-white rounded-2xl border border-slate-200/60 p-6 hover:border-primary-dark/20 hover:shadow-md hover:shadow-primary-dark/10 transition-all duration-300"
-                    >
-                      <h3 className="text-lg font-semibold text-slate-900 group-hover:text-primary-dark transition leading-tight mb-2">
-                        {service.h1}
-                      </h3>
-                      <p className="text-sm text-slate-600 mb-4 flex-grow leading-relaxed">{service.offer}</p>
-                      <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span className="text-primary font-bold text-lg">{service.priceFrom}</span>
-                        <span className="inline-flex items-center gap-1 text-sm font-medium text-primary group-hover:text-primary-dark transition-colors">
-                          Подробнее
-                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </span>
-                      </div>
-                    </Link>
-                  </motion.div>
+        <div className="container-custom py-16 md:py-24">
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.5 }}
+            >
+                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
+                    Популярные услуги в {locationData.name_prepositional}
+                </h2>
+                <p className="text-neutral-400 text-center mb-12 max-w-2xl mx-auto">Мы предлагаем полный спектр клининговых услуг для частных и корпоративных клиентов.</p>
+            </motion.div>
+            <BentoGrid className="auto-rows-auto">
+                {popularServices.map((service, i) => (
+                    <BentoGridItem
+                        key={service.slug}
+                        title={service.h1}
+                        description={service.offer}
+                        className={`border border-white/10 bg-white/5 backdrop-blur-sm ${i < 2 ? 'lg:col-span-2' : 'lg:col-span-1'}`}
+                        footer={
+                            <Link href={`/${locationData.slug}/${service.slug}`} className="text-blue-400 font-semibold flex items-center gap-1.5 mt-4">
+                                Подробнее <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                            </Link>
+                        }
+                    />
                 ))}
-              </motion.div>
-            </div>
-          </AnimateOnScroll>
-        </section>
+            </BentoGrid>
+        </div>
 
-        <div className="section-divider" />
-
-        {/* About Section */}
-        <section className="py-16 md:py-20 bg-slate-50/50">
-          <AnimateOnScroll>
+        <div className="bg-white/5 py-16 md:py-24">
             <div className="container-custom max-w-3xl mx-auto text-center">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4">Работаем в {locationData.name_prepositional}</h2>
-              <p className="text-slate-600 leading-relaxed">{locationData.fullDescription}</p>
+                 <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.5 }}
+                >
+                    <h2 className="text-3xl md:text-4xl font-bold mb-4">Работаем в {locationData.name_prepositional}</h2>
+                    <div className="prose prose-invert text-neutral-300 mx-auto">
+                        <p>{locationData.fullDescription}</p>
+                    </div>
+                </motion.div>
             </div>
-          </AnimateOnScroll>
-        </section>
+        </div>
       </div>
     </>
   );

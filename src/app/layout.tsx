@@ -16,7 +16,7 @@ import MobileStickyBar from '@/components/MobileStickyBar'
 
 // Chat widget disabled - not functional
 
-// import AIChatWidget from '@/components/AIChatWidget'
+import AIChatWidget from '@/components/AIChatWidget'
 
 import PageTransition from '@/components/PageTransition'
 
@@ -156,7 +156,7 @@ export default function RootLayout({
 
         {/* Chat widget disabled */}
 
-        {/* <AIChatWidget /> */}
+        <AIChatWidget />
 
       </body>
 

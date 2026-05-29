@@ -1,21 +1,19 @@
-'use client'
 
-import { useState } from 'react'
-import type { Metadata } from 'next'
-import Link from 'next/link'
+'use client';
+
+import { useState } from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { 
   ArrowRight, Info, CheckCircle2, Sparkles, Building2, Home, 
   Briefcase, Factory, Warehouse, Store, Droplets, Armchair,
-  CheckCircle, MessageCircle, Send
-} from 'lucide-react'
-import { prices } from '@/content/site'
-import Breadcrumbs from '@/components/Breadcrumbs'
-import AnimateOnScroll from '@/components/AnimateOnScroll'
-import CostCalculator from '@/components/CostCalculator'
-
-// Note: Metadata must be in a separate layout or handled differently for Client Components if using Next.js 13+ app router
-// For simplicity in this rewrite, we'll focus on the UI. In a real app, 
-// you'd export metadata from a layout.tsx or a parent server component.
+  Send
+} from 'lucide-react';
+import { prices } from '@/content/site';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import CostCalculator from '@/components/CostCalculator';
+import { BentoGrid, BentoGridItem } from '@/components/ui/bento-grid';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const categoryIcons: Record<string, any> = {
   'B2B Контракт': Briefcase,
@@ -24,220 +22,140 @@ const categoryIcons: Record<string, any> = {
   'Окна и фасады': Droplets,
   'Полы и мебель': Armchair,
   'Розница': Store,
-}
+};
 
-const categories = [...new Set(prices.items.map(i => i.category))]
+const categories = [...new Set(prices.items.map(i => i.category))];
 
 export default function PricesPage() {
-  const [activeCategory, setActiveCategory] = useState(categories[0])
+  const [activeCategory, setActiveCategory] = useState(categories[0]);
 
-  const filteredItems = prices.items.filter(item => item.category === activeCategory)
-  const ActiveIcon = categoryIcons[activeCategory] || Sparkles
+  const filteredItems = prices.items.filter(item => item.category === activeCategory);
 
   return (
-    <div className="bg-white min-h-screen">
-      <Breadcrumbs items={[{ label: 'Цены' }]} />
+    <div className="bg-black text-white">
+      <div className="container-custom py-10 md:py-20">
+        <Breadcrumbs items={[{ label: 'Цены' }]} className="mb-8" />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <h1 className="text-4xl md:text-6xl font-bold mb-4">Прозрачная стоимость клининга</h1>
+          <p className="text-lg text-neutral-400 max-w-3xl">
+            Без скрытых наценок и переплат. Называем окончательную цену после бесплатного осмотра объекта.
+          </p>
+        </motion.div>
 
-      {/* Hero Section - More modern & clean */}
-      <section className="relative py-16 md:py-24 overflow-hidden bg-slate-50">
-        <div className="container-custom relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 rounded-full px-4 py-1.5 mb-6 text-sm text-indigo-600 font-medium">
-              <Sparkles className="w-4 h-4" />
-              Актуальные цены 2025
-            </div>
-            
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-slate-900 tracking-tight">
-              Прозрачная стоимость <span className="text-indigo-600">клининга</span>
-            </h1>
-            
-            <p className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Без скрытых наценок и переплат. Называем окончательную цену после бесплатного осмотра объекта.
-            </p>
-
-            {/* Quick Pricing Highlights */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-              {[
-                { price: '3.80', label: 'Уборка по договору', unit: 'BYN / м²' },
-                { price: '6.00', label: 'Генеральная уборка', unit: 'BYN / м²' },
-                { price: '8.00', label: 'Химчистка мебели', unit: 'BYN / шт' },
-              ].map((item, i) => (
-                <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-                  <p className="text-sm text-slate-500 mb-1">{item.label}</p>
-                  <p className="text-3xl font-bold text-slate-900">от {item.price}</p>
-                  <p className="text-xs text-slate-400 mt-1 font-medium">{item.unit}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="my-12 flex flex-wrap gap-3 md:gap-4">
+          {categories.map((cat) => {
+            const Icon = categoryIcons[cat] || Sparkles;
+            return (
+              <motion.button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap border ${activeCategory === cat ? 'bg-white text-black border-white' : 'bg-transparent text-white border-white/20 hover:bg-white/10'}`}
+              >
+                <Icon className={`w-4 h-4 ${activeCategory === cat ? 'text-blue-500' : ''}`} />
+                {cat}
+              </motion.button>
+            );
+          })}
         </div>
-      </section>
 
-      {/* Category Navigation - Sticky on Desktop */}
-      <section className="sticky top-20 z-30 bg-white/80 backdrop-blur-md border-b border-slate-100 py-4">
-        <div className="container-custom">
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar justify-start md:justify-center">
-            {categories.map((cat) => {
-              const Icon = categoryIcons[cat] || Sparkles
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap ${
-                    activeCategory === cat
-                      ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 scale-105'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  {cat}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content - Dynamic Category View */}
-      <section className="py-12 md:py-20">
-        <div className="container-custom max-w-5xl">
-          <div className="flex flex-col md:flex-row gap-12 items-start">
-            
-            {/* Sidebar info - Hidden on mobile */}
-            <div className="hidden lg:block w-72 sticky top-44">
-              <div className="bg-indigo-600 rounded-3xl p-8 text-white shadow-xl shadow-indigo-100">
-                <ActiveIcon className="w-12 h-12 mb-6 opacity-80" />
-                <h2 className="text-2xl font-bold mb-4">{activeCategory}</h2>
-                <p className="text-indigo-100 text-sm leading-relaxed mb-6">
-                  {activeCategory === 'B2B Контракт' && 'Регулярное обслуживание коммерческих площадей с выделенным менеджером и контролем качества.'}
-                  {activeCategory === 'Разовые работы' && 'Эффективные решения для наведения порядка после событий, переездов или ремонта.'}
-                  {activeCategory === 'Специализация' && 'Профессиональный подход к объектам с особыми требованиями чистоты и безопасности.'}
-                  {activeCategory === 'Окна и фасады' && 'Профессиональная мойка остекления любой сложности, включая высотные работы.'}
-                  {activeCategory === 'Полы и мебель' && 'Глубокая очистка и восстановление поверхностей специализированной техникой.'}
-                </p>
-                <Link href="/quote" className="flex items-center gap-2 text-white font-bold hover:gap-3 transition-all">
-                  Запросить расчет <ArrowRight className="w-5 h-5" />
-                </Link>
-              </div>
-
-              <div className="mt-8 p-6 rounded-2xl border border-slate-100 bg-slate-50/50">
-                <h4 className="font-bold text-slate-900 mb-3 text-sm flex items-center gap-2">
-                  <Info className="w-4 h-4 text-indigo-500" />
-                  Важно знать
-                </h4>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Минимальный заказ — от 200 BYN. Цена зависит от степени загрязнения и удаленности объекта.
-                </p>
-              </div>
-            </div>
-
-            {/* Price Table / Cards Grid */}
-            <div className="flex-1 w-full">
-              <div className="space-y-4">
+        <motion.div layout>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredItems.map((item, i) => (
-                  <AnimateOnScroll key={i}>
-                    <div className="group bg-white rounded-2xl p-5 md:p-6 border border-slate-100 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-500/5 transition-all flex flex-col md:flex-row md:items-center gap-4">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                            {item.service}
-                          </h3>
-                          {i === 0 && (
-                            <span className="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Популярно</span>
-                          )}
-                        </div>
-                        <p className="text-sm text-slate-500 max-w-md">{item.note}</p>
-                      </div>
-                      
-                      <div className="flex items-center justify-between md:justify-end gap-6 md:min-w-[240px]">
-                        <div className="text-right">
-                          <div className="text-2xl font-black text-slate-900 leading-none">
-                            {item.price}
+                   <div key={i} className="p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm flex flex-col">
+                        <h3 className="font-bold text-lg text-white group-hover:text-blue-400 transition-colors">
+                          {item.service}
+                        </h3>
+                        <p className="text-sm text-neutral-400 mt-2 flex-grow">{item.note}</p>
+                        <div className="flex items-end justify-between mt-6">
+                          <div>
+                              <div className="text-3xl font-black text-white leading-none">
+                                  {item.price}
+                              </div>
+                              <div className="text-xs text-neutral-400 font-bold uppercase mt-1 tracking-tight">
+                                  {item.unit}
+                              </div>
                           </div>
-                          <div className="text-[10px] text-slate-400 font-bold uppercase mt-1 tracking-tight">
-                            {item.unit}
-                          </div>
+                          <Link 
+                            href={`/quote?service=${encodeURIComponent(item.service)}`}
+                            className="bg-white/10 text-white p-3 rounded-xl hover:bg-white/20 transition-all shadow-md group-hover:scale-105"
+                            aria-label="Заказать"
+                          >
+                            <Send className="w-5 h-5" />
+                          </Link>
                         </div>
-                        
-                        <Link 
-                          href={`/quote?service=${encodeURIComponent(item.service)}`}
-                          className="bg-slate-900 text-white p-3 rounded-xl hover:bg-indigo-600 transition-all shadow-md group-hover:scale-105"
-                          aria-label="Заказать"
-                        >
-                          <Send className="w-5 h-5" />
-                        </Link>
-                      </div>
                     </div>
-                  </AnimateOnScroll>
                 ))}
               </div>
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
+      </div>
 
-              {/* Mobile Info Card */}
-              <div className="mt-8 lg:hidden bg-indigo-50 rounded-2xl p-6 border border-indigo-100">
-                <div className="flex items-center gap-3 mb-3">
-                  <Info className="w-5 h-5 text-indigo-600" />
-                  <p className="font-bold text-indigo-900">Порядок цен</p>
-                </div>
-                <p className="text-sm text-indigo-800/80 leading-relaxed">
-                  Итоговая стоимость фиксируется после бесплатного аудита. Мы учитываем площадь, график и сложность работ.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Калькулятор стоимости */}
-      <section className="py-16 md:py-20 bg-slate-50/50">
+      <div className="bg-white/5 py-16 md:py-24">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-3xl font-bold mb-3">Расчёт стоимости онлайн</h2>
-              <p className="text-slate-500">Укажите площадь и параметры — получите ориентировочную цену за 10 секунд</p>
-            </div>
-            <CostCalculator />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.5 }}
+              className="text-center mb-10"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-3">Калькулятор стоимости</h2>
+              <p className="text-neutral-400">Получите мгновенный ориентировочный расчет стоимости для вашего объекта.</p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <CostCalculator />
+            </motion.div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Simple FAQ / Help */}
-      <section className="py-16 md:py-24">
-        <div className="container-custom max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">От чего зависит цена?</h2>
-            <p className="text-slate-500">4 фактора, которые влияют на итоговую сумму в договоре</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="container-custom py-16 md:py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">От чего зависит цена?</h2>
+            <p className="text-neutral-400 max-w-xl mx-auto">4 фактора, которые влияют на итоговую сумму в договоре.</p>
+        </motion.div>
+        <BentoGrid className="auto-rows-auto">
             {[
-              { title: 'Площадь и тип объекта', text: 'Чем больше площадь, тем ниже цена за квадратный метр. Склады дешевле офисов из-за сложности покрытий.' },
-              { title: 'Степень загрязнения', text: 'Уборка после капремонта требует больше времени и химии, чем обычное поддерживающее обслуживание.' },
-              { title: 'График и время', text: 'Ночные смены и работы в праздничные дни могут иметь повышающий коэффициент.' },
-              { title: 'Дополнительные опции', text: 'Мойка окон на высоте, кристаллизация мрамора или химчистка мебели рассчитываются отдельно.' },
+                { title: 'Площадь и тип объекта', text: 'Чем больше площадь, тем ниже цена за квадратный метр. Склады дешевле офисов из-за сложности покрытий.', className: 'lg:col-span-1' },
+                { title: 'Степень загрязнения', text: 'Уборка после капремонта требует больше времени и химии, чем обычное поддерживающее обслуживание.', className: 'lg:col-span-1' },
+                { title: 'График и время', text: 'Ночные смены и работы в праздничные дни могут иметь повышающий коэффициент.', className: 'lg:col-span-1' },
+                { title: 'Дополнительные опции', text: 'Мойка окон на высоте, кристаллизация мрамора или химчистка мебели рассчитываются отдельно.', className: 'lg:col-span-1' },
             ].map((item, i) => (
-              <div key={i} className="flex gap-4">
-                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center flex-shrink-0 text-slate-900 font-bold">
-                  {i + 1}
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 mb-1">{item.title}</h4>
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.text}</p>
-                </div>
-              </div>
+                <BentoGridItem
+                    key={i}
+                    title={item.title}
+                    description={item.text}
+                    icon={<span className="text-2xl font-bold text-blue-500">{String(i + 1).padStart(2, '0')}</span>}
+                    className={`border border-white/10 bg-white/5 backdrop-blur-sm ${item.className}`}
+                />
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Footer */}
-      <section className="py-12 border-t border-slate-100">
-        <div className="container-custom flex flex-wrap justify-center gap-8 md:gap-16 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-500">
-          <div className="flex items-center gap-2 font-bold text-slate-900 italic">ОФИЦИАЛЬНЫЙ ДОГОВОР</div>
-          <div className="flex items-center gap-2 font-bold text-slate-900">ГАРАНТИЯ КАЧЕСТВА ПО SLA</div>
-          <div className="flex items-center gap-2 font-bold text-slate-900 uppercase tracking-widest">Безопасная химия</div>
-          <div className="flex items-center gap-2 font-bold text-slate-900">7+ ЛЕТ ОПЫТА</div>
-        </div>
-      </section>
+        </BentoGrid>
+      </div>
     </div>
-  )
+  );
 }

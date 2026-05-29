@@ -1,8 +1,11 @@
-import type { Metadata } from 'next'
-import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react'
-import { contacts, siteConfig } from '@/content/site'
-import Breadcrumbs from '@/components/Breadcrumbs'
-import ContactForm from './ContactForm'
+
+import type { Metadata } from 'next';
+import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
+import { contacts, siteConfig } from '@/content/site';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import ContactFormZen from './ContactFormZen';
+
+import { BentoGrid, BentoCard } from '@/components/ui-zen/BentoGrid';
 
 export const metadata: Metadata = {
   title: 'Контакты — Спектр Клининг Минск',
@@ -14,7 +17,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ru_BY',
   },
-}
+};
 
 export default function ContactsPage() {
   const jsonLd = {
@@ -32,93 +35,69 @@ export default function ContactsPage() {
     },
     openingHours: 'Mo-Su 00:00-24:00',
     priceRange: 'от 1.10 BYN/м²',
+  };
+
+  const contactItems = [
+    {
+      title: 'Телефон',
+      href: `tel:${contacts.phone.replace(/\s|-/g, '')}`,
+      icon: <Phone className="h-6 w-6 text-white" />,
+       content: contacts.phone,
+       subContent: 'Звонки и WhatsApp / Viber',
+     },
+    {
+      title: 'Telegram',
+      href: siteConfig.Telegram,
+      icon: <MessageCircle className="h-6 w-6 text-white" />,
+      content: '@Spektr_clean',
+       subContent: 'Быстрые ответы в мессенджере',
+     },
+    {
+        title: 'Email',
+        href: `mailto:${contacts.email}`,
+        icon: <Mail className="h-6 w-6 text-white" />,
+        content: contacts.email,
+        subContent: 'Для коммерческих запросов и документов',
+      },
+      {
+        title: 'Зона обслуживания',
+        icon: <MapPin className="h-6 w-6 text-white" />,
+        content: contacts.location,
+        subContent: 'Другие регионы — по согласованию',
+      },
+      {
+        title: 'Режим работы',
+        icon: <Clock className="h-6 w-6 text-white" />,
+        content: 'Круглосуточно, 7 дней в неделю',
+        subContent: 'Ночные смены и выходные — стандартная практика',
+      },
+    ];
+  
+    return (
+      <div className="bg-black text-white">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <div className="container-custom py-10 md:py-20">
+          <Breadcrumbs
+            items={[{ label: 'Контакты' }]}
+            className="mb-8"
+          />
+          <BentoGrid className="mt-12">
+            {contactItems.map((item, i) => (
+              <BentoCard
+                key={i}
+                title={item.title}
+                description={item.subContent}
+                href={item.href}
+                icon={item.icon}
+                header={<div className="font-sans font-normal text-neutral-400 text-sm">{item.content}</div>}
+              />
+            ))}
+            <BentoCard
+              className="md:col-span-3"
+              header={<ContactFormZen />}
+            />
+          </BentoGrid>
+        </div>
+      </div>
+    );
   }
-
-  return (
-    <div className="bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Breadcrumbs items={[{ label: 'Контакты' }]} />
-
-      <section className="hero-gradient py-14 md:py-20">
-        <div className="container-custom text-center max-w-2xl mx-auto">
-          <h1 className="text-3xl md:text-5xl font-bold mb-6 gradient-text">Свяжитесь с нами</h1>
-          <p className="text-lg text-slate-300">
-            Работаем круглосуточно. Аудит объекта — бесплатно, выезд в течение 24 часов.
-          </p>
-        </div>
-      </section>
-
-      <div className="section-divider" />
-
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-slate-900">Контактная информация</h2>
-
-              <a href={`tel:${contacts.phone.replace(/\s|-/g, '')}`}
-                className="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
-                <div className="icon-box flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <Phone className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500 mb-0.5">Телефон</p>
-                  <p className="font-semibold text-slate-900 group-hover:text-indigo-600 transition">{contacts.phone}</p>
-                  <p className="text-xs text-slate-400">Звонки и WhatsApp / Viber</p>
-                </div>
-              </a>
-
-              <a href={siteConfig.Telegram} target="_blank" rel="noopener noreferrer"
-                className="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
-                <div className="icon-box flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <MessageCircle className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500 mb-0.5">Telegram</p>
-                  <p className="font-semibold text-slate-900 group-hover:text-indigo-600 transition">@Spektr_clean</p>
-                  <p className="text-xs text-slate-400">Быстрые ответы в мессенджере</p>
-                </div>
-              </a>
-
-              <a href={`mailto:${contacts.email}`}
-                className="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm hover:border-indigo-200 hover:shadow-indigo-500/10 transition-all">
-                <div className="icon-box flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <Mail className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500 mb-0.5">Email</p>
-                  <p className="font-semibold text-slate-900 group-hover:text-indigo-600 transition">{contacts.email}</p>
-                  <p className="text-xs text-slate-400">Для коммерческих запросов и документов</p>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm">
-                <div className="icon-box flex-shrink-0">
-                  <MapPin className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500 mb-0.5">Зона обслуживания</p>
-                  <p className="font-semibold text-slate-900">{contacts.location}</p>
-                  <p className="text-xs text-slate-400">Другие регионы Беларуси — по согласованию</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 p-5 rounded-2xl border border-slate-200/60 bg-white shadow-sm">
-                <div className="icon-box flex-shrink-0">
-                  <Clock className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500 mb-0.5">Режим работы</p>
-                  <p className="font-semibold text-slate-900">Круглосуточно, 7 дней в неделю</p>
-                  <p className="text-xs text-slate-400">Ночные смены и выходные — стандартная практика</p>
-                </div>
-              </div>
-            </div>
-
-            <ContactForm />
-          </div>
-        </div>
-      </section>
-    </div>
-  )
-}

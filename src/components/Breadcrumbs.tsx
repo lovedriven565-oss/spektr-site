@@ -7,10 +7,13 @@ interface BreadcrumbItem {
 }
 
 interface BreadcrumbsProps {
-  items: BreadcrumbItem[]
+  items: BreadcrumbItem[];
+  className?: string;
 }
 
-export default function Breadcrumbs({ items }: BreadcrumbsProps) {
+import { cn } from '@/lib/utils';
+
+export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   const allItems = [{ label: 'Главная', href: '/' }, ...items]
 
   const jsonLd = {
@@ -30,7 +33,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav aria-label="Breadcrumb" className="container-custom py-3">
+      <nav aria-label="Breadcrumb" className={cn("container-custom py-3", className)}>
         <ol className="flex items-center flex-wrap gap-1 text-sm text-slate-500">
           {allItems.map((item, i) => (
             <li key={i} className="flex items-center">

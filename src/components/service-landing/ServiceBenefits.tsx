@@ -1,6 +1,11 @@
-import { Shield, Clock, FileText, Camera, Check } from 'lucide-react'
-import type { ServiceLanding } from '@/content/serviceLandings'
-import type { Location } from '@/content/locations'
+
+"use client";
+
+import { Shield, Clock, FileText, Camera, Check } from 'lucide-react';
+import type { ServiceLanding } from '@/content/serviceLandings';
+import type { Location } from '@/content/locations';
+import { BentoGrid, BentoGridItem } from '@/components/ui/bento-grid';
+import { motion } from 'framer-motion';
 
 interface ServiceBenefitsProps {
   service: ServiceLanding;
@@ -8,27 +13,35 @@ interface ServiceBenefitsProps {
 }
 
 export default function ServiceBenefits({ service, location }: ServiceBenefitsProps) {
+    const icons = [Shield, Clock, FileText, Camera, Check];
+
   return (
-    <section className="py-16 md:py-20">
+    <section className="py-16 md:py-24 bg-black text-white">
       <div className="container-custom">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">Почему выбирают SPEKTR в {location.name_prepositional}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {service.benefits.map((b, i) => {
-              const icons = [Shield, Clock, FileText, Camera, Check]
-              const Icon = icons[i % icons.length]
-              return (
-                <div key={i} className="card flex items-start gap-4">
-                  <div className="icon-box flex-shrink-0">
-                    <Icon className="w-5 h-5 text-white" />
-                  </div>
-                  <p className="text-slate-700 text-sm">{b}</p>
-                </div>
-              )
-            })}
-          </div>
-        </div>
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5 }}
+            className="max-w-4xl mx-auto text-center"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Почему выбирают SPEKTR в {location.name_prepositional}</h2>
+          <p className="text-neutral-400 mb-12">Наш подход гарантирует качество, надежность и полное соответствие вашим ожиданиям.</p>
+        </motion.div>
+        <BentoGrid className="auto-rows-auto">
+          {service.benefits.map((b, i) => {
+            const Icon = icons[i % icons.length];
+            return (
+              <BentoGridItem
+                key={i}
+                title={b}
+                icon={<Icon className="h-8 w-8 text-blue-400" />}
+                className="border border-white/10 bg-white/5 backdrop-blur-sm lg:col-span-1"
+              />
+            );
+          })}
+        </BentoGrid>
       </div>
     </section>
-  )
+  );
 }
