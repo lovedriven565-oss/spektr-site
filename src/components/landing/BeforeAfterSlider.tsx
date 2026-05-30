@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 
 export default function BeforeAfterSlider() {
   const [sliderValue, setSliderValue] = useState(50);
-  const sliderRef = useRef(null);
+  const sliderRef = useRef<HTMLDivElement>(null);
 
   const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSliderValue(Number(e.target.value));
@@ -14,9 +14,11 @@ export default function BeforeAfterSlider() {
     const slider = sliderRef.current;
     if (!slider) return;
 
-    const beforeContainer = slider.querySelector('#before-image-container');
-    const handle = slider.querySelector('#slider-handle');
-    const beforeImg = beforeContainer.querySelector('img');
+    const beforeContainer = slider.querySelector('#before-image-container') as HTMLDivElement | null;
+    const handle = slider.querySelector('#slider-handle') as HTMLDivElement | null;
+    const beforeImg = beforeContainer?.querySelector('img') as HTMLImageElement | null;
+
+    if (!beforeContainer || !handle || !beforeImg) return;
 
     const updateSlider = () => {
       const val = sliderValue;
