@@ -31,9 +31,9 @@ export default function TrustBlock() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-stack-md">
               {trustBadges.map((badge, index) => (
-                <div key={index} className="border border-border-subtle p-6 hover:border-primary-container smooth-transition bg-surface">
+                <div key={index} className={`border border-border-subtle p-6 hover:border-primary-container smooth-transition bg-surface ${index === 2 ? 'sm:col-span-2' : ''}`}>
                   <div className="text-primary-container text-[32px] mb-4">{badge.icon}</div>
-                  <h4 className="font-headline-md text-body-lg text-on-surface mb-2 font-semibold">{badge.title}</h4>
+                  <h4 className="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">{badge.title}</h4>
                   <p className="font-body-md text-[14px] text-on-surface-variant">{badge.text}</p>
                 </div>
               ))}
@@ -52,7 +52,7 @@ export default function TrustBlock() {
                 <Star className="w-6 h-6" />
               </div>
               <span className="font-label-caps text-label-caps text-on-surface font-bold">4.9+</span>
-              <span className="text-[12px] text-text-muted ml-2">Google Reviews</span>
+              <span className="text-[12px] text-text-muted ml-2">Отзывы в Google</span>
             </div>
             <h3 className="font-headline-md text-headline-md text-on-surface mb-stack-lg italic leading-relaxed">
               "Нас рекомендуют лидеры рынка. Работаем на репутацию с 2014 года. Идеальная чистота без лишних вопросов."
@@ -62,7 +62,7 @@ export default function TrustBlock() {
                 <span className="material-symbols-outlined text-on-surface-variant">apartment</span>
               </div>
               <div>
-                <div className="font-label-caps text-label-caps text-on-surface uppercase tracking-widest font-bold">B2B Клиенты</div>
+                <div className="font-label-caps text-label-caps text-on-surface uppercase tracking-widest font-bold">Корпоративные клиенты</div>
                 <div className="text-[14px] text-text-muted">Более 500 офисов в обслуживании</div>
               </div>
             </div>

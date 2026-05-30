@@ -31,8 +31,8 @@ export default function NewFooter() {
         </div>
         <div className="col-span-1 flex flex-col gap-4">
           <h4 className="font-label-caps text-label-caps text-on-surface uppercase tracking-widest mb-2 border-b border-border-subtle pb-2">Информация</h4>
-          <Link className="font-body-md text-[14px] text-text-muted hover:text-primary transition-colors duration-200" href="/privacy">Privacy Policy</Link>
-          <Link className="font-body-md text-[14px] text-text-muted hover:text-primary transition-colors duration-200" href="/terms">Terms of Service</Link>
+          <Link className="font-body-md text-[14px] text-text-muted hover:text-primary transition-colors duration-200" href="/privacy">Политика конфиденциальности</Link>
+          <Link className="font-body-md text-[14px] text-text-muted hover:text-primary transition-colors duration-200" href="/terms">Условия использования</Link>
         </div>
       </div>
     </footer>

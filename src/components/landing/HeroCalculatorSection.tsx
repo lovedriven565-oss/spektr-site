@@ -65,9 +65,9 @@ export default function HeroCalculatorSection() {
                </div>
                <p className="text-[12px] text-text-muted mt-2">*Точная стоимость рассчитывается после осмотра объекта</p>
              </div>
-             <button className="w-full border border-primary-container text-primary-container py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary-container hover:text-surface-white smooth-transition">
+             <a href="/quote" className="block w-full border border-primary-container text-primary-container py-4 font-label-caps text-label-caps uppercase tracking-widest text-center hover:bg-primary-container hover:text-surface-white smooth-transition">
                Оставить заявку
-             </button>
+             </a>
            </div>
          </div>
        </div>

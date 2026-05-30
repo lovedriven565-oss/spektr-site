@@ -464,7 +464,7 @@ export const calculatorConfig = {
     { id: 'shops', label: 'Мойка магазинов', basePrice: 1.50, unit: 'м²' },
     { id: 'pool', label: 'Чистка бассейнов', basePrice: 5.00, unit: 'м²' },
     { id: 'food', label: 'Клининг пищевого производства', basePrice: 4.50, unit: 'м²' },
-    { id: 'industrial', label: 'Industrial Heavy', basePrice: 1.10, unit: 'м²' },
+    { id: 'industrial', label: 'Промышленный клининг', basePrice: 1.10, unit: 'м²' },
     { id: 'warehouse', label: 'Уборка складов', basePrice: 1.10, unit: 'м²' },
     { id: 'carpets', label: 'Химчистка ковров', basePrice: 4.00, unit: 'м²' },
   ],
