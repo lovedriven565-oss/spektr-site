@@ -11,7 +11,7 @@ export default function HeroCalculatorSection() {
     setPrice(Math.floor(area * baseRate));
   }, [area]);
 
-  const handleSliderChange = (e) => {
+  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setArea(e.target.value);
   };
 
