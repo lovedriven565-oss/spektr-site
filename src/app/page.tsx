@@ -1,15 +1,15 @@
-import HeroSection from '@/components/landing/HeroSection'
-import ServicesBento from '@/components/landing/ServicesBento'
-import TrustBento from '@/components/landing/TrustBento'
+import HeroCalculatorSection from '@/components/landing/HeroCalculatorSection';
+import BeforeAfterSlider from '@/components/landing/BeforeAfterSlider';
+import ServicesGrid from '@/components/landing/ServicesGrid';
+import TrustBlock from '@/components/landing/TrustBlock';
 
 export default function NewHomePage() {
   return (
     <main>
-      <HeroSection />
-      <div className="container-custom py-16 md:py-24 space-y-24">
-        <TrustBento />
-        <ServicesBento />
-      </div>
+      <HeroCalculatorSection />
+      <BeforeAfterSlider />
+      <ServicesGrid />
+      <TrustBlock />
     </main>
-  )
+  );
 }
