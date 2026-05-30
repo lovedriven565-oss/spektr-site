@@ -6,7 +6,7 @@ export default function BeforeAfterSlider() {
   const [sliderValue, setSliderValue] = useState(50);
   const sliderRef = useRef(null);
 
-  const handleSliderChange = (e) => {
+  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSliderValue(e.target.value);
   };
 
