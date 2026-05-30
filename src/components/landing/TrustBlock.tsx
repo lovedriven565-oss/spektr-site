@@ -21,8 +21,8 @@ const trustBadges = [
 ];
 
 export default function TrustBlock() {
-  return (
-    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-white">
+  return (<>
+<section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-white">
       <div className="max-w-container-max mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-section-gap">
           <div className="space-y-stack-lg">
@@ -41,7 +41,7 @@ export default function TrustBlock() {
           </div>
           <div className="flex flex-col justify-center border-l border-border-subtle pl-0 lg:pl-stack-lg relative">
             <div className="absolute -left-6 top-10 text-border-subtle opacity-50 hidden lg:block">
-              <span className="material-symbols-outlined text-[120px]" style={{fontVariationSettings: 'FILL' 1}}>format_quote</span>
+              <span className="material-symbols-outlined text-[120px]" style={{fontVariationSettings: "'FILL' 1"}}>format_quote</span>
             </div>
             <div className="mb-stack-md flex items-center gap-2">
               <div className="flex text-accent-warning">
@@ -70,5 +70,6 @@ export default function TrustBlock() {
         </div>
       </div>
     </section>
+    </>
   );
 }
