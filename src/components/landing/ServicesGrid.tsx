@@ -20,7 +20,7 @@ export default function ServicesGrid() {
           {services.map((service) => (
             <div key={service.id} className="border-r border-b border-border-subtle p-8 md:p-10 interactive-hover group bg-surface-white">
               <div className="mb-stack-md">
-                <span className="inline-block border border-border-subtle px-3 py-1 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest bg-surface-white">{service.tag}</span>
+                <span className="inline-block border border-border-subtle px-3 py-1 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest bg-surface-white">{service.id}</span>
               </div>
               <h3 className="font-headline-md text-headline-md text-on-surface mb-stack-sm group-hover:text-primary-container smooth-transition">{service.title}</h3>
               <p className="font-body-md text-body-md text-on-surface-variant mb-stack-lg">{service.description}</p>

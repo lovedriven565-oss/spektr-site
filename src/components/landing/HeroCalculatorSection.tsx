@@ -12,7 +12,7 @@ export default function HeroCalculatorSection() {
   }, [area]);
 
   const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setArea(e.target.value);
+    setArea(Number(e.target.value));
   };
 
   return (<>

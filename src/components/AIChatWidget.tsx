@@ -22,7 +22,7 @@ export default function AIChatWidget() {
         content: 'Здравствуйте! Я ваш помощник по клининговым услугам. Могу оценить стоимость уборки по фото или ответить на вопросы.'
       }
     ]
-  });
+  } as any) as any;
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -73,7 +73,7 @@ export default function AIChatWidget() {
 
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900/50">
-            {messages.map((msg) => (
+            {messages.map((msg: any) => (
               <div
                 key={msg.id}
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
@@ -85,7 +85,7 @@ export default function AIChatWidget() {
                       : 'glass-panel text-slate-300 shadow-sm'
                   }`}
                 >
-                  <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.content}</p>
+                  <p className="text-sm leading-relaxed whitespace-pre-wrap">{(msg as any).content}</p>
                 </div>
               </div>
             ))}
