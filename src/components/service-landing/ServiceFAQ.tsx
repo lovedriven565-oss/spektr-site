@@ -24,7 +24,7 @@ export default function ServiceFAQ({ service }: ServiceFAQProps) {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-black text-white">
+    <section className="py-16 md:py-24 bg-surface text-on-surface">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -48,15 +48,15 @@ export default function ServiceFAQ({ service }: ServiceFAQProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-white/5 rounded-xl border border-white/10 overflow-hidden"
+                className="bg-surface-container rounded-xl border border-border-subtle overflow-hidden"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full flex items-center justify-between p-5 md:p-6 text-left hover:bg-white/5 transition"
                 >
-                  <span className="font-semibold text-white pr-4">{item.q}</span>
+                  <span className="font-semibold text-on-surface pr-4">{item.q}</span>
                   {openFaq === i
-                    ? <ChevronUp className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+                    ? <ChevronUp className="w-5 h-5 text-primary flex-shrink-0" />
                     : <ChevronDown className="w-5 h-5 text-neutral-500 flex-shrink-0" />
                   }
                 </button>
@@ -69,7 +69,7 @@ export default function ServiceFAQ({ service }: ServiceFAQProps) {
                       transition={{ duration: 0.3, ease: 'easeInOut' }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 md:px-6 pb-5 text-neutral-400 border-t border-white/10 pt-4 prose prose-invert prose-p:text-neutral-400">
+                      <div className="px-5 md:px-6 pb-5 text-on-surface-variant border-t border-border-subtle pt-4 prose prose-p:text-on-surface-variant">
                         {item.a}
                       </div>
                     </motion.div>

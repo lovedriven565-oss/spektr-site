@@ -16,7 +16,7 @@ export default function ServiceBenefits({ service, location }: ServiceBenefitsPr
     const icons = [Shield, Clock, FileText, Camera, Check];
 
   return (
-    <section className="py-16 md:py-24 bg-black text-white">
+    <section className="py-16 md:py-24 bg-surface text-on-surface">
       <div className="container-custom">
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -26,7 +26,7 @@ export default function ServiceBenefits({ service, location }: ServiceBenefitsPr
             className="max-w-4xl mx-auto text-center"
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Почему выбирают SPEKTR в {location.name_prepositional}</h2>
-          <p className="text-neutral-400 mb-12">Наш подход гарантирует качество, надежность и полное соответствие вашим ожиданиям.</p>
+          <p className="text-on-surface-variant mb-12">Наш подход гарантирует качество, надежность и полное соответствие вашим ожиданиям.</p>
         </motion.div>
         <BentoGrid className="auto-rows-auto">
           {service.benefits.map((b, i) => {
@@ -35,8 +35,8 @@ export default function ServiceBenefits({ service, location }: ServiceBenefitsPr
               <BentoGridItem
                 key={i}
                 title={b}
-                icon={<Icon className="h-8 w-8 text-emerald-400" />}
-                className="border border-white/10 bg-white/5 backdrop-blur-sm lg:col-span-1"
+                icon={<Icon className="h-8 w-8 text-primary" />}
+                className="border border-border-subtle bg-surface-container lg:col-span-1"
               />
             );
           })}

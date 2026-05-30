@@ -18,8 +18,8 @@ export default function ServiceCTA({ service, location }: ServiceCTAProps) {
   const mailtoLink = `mailto:${contacts.email}?subject=${encodeURIComponent(`Запрос КП — ${h1}`)}&body=${encodeURIComponent(`Добрый день!\n\nИнтересует услуга: ${h1}\n\nТип объекта: \nАдрес/район: ${location.name}\nПлощадь (м²): \nДополнительная информация: \n\nКонтактные данные:\nИмя: \nТелефон: \n\nС уважением,`)}`;
 
   return (
-    <section className="relative py-20 md:py-32 border-t border-white/10">
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent backdrop-blur-sm"/>
+    <section className="relative py-20 md:py-32 bg-primary-container text-on-primary-container">
+        
         <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -27,15 +27,15 @@ export default function ServiceCTA({ service, location }: ServiceCTAProps) {
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.5 }}
             >
-                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">Готовы навести порядок в {location.name_prepositional}?</h2>
-                <p className="text-lg text-neutral-300 mb-10">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6">Готовы навести порядок в {location.name_prepositional}?</h2>
+                <p className="text-lg text-on-primary-container/80 mb-10">
                     Оставьте заявку, и мы рассчитаем стоимость уборки для вашего объекта.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Link href={hero.cta1.path} className="inline-flex items-center justify-center rounded-full bg-white text-black px-8 py-4 font-semibold hover:bg-neutral-200 transition-colors shadow-lg">
+                    <Link href={hero.cta1.path} className="inline-flex items-center justify-center rounded-none bg-primary text-on-primary px-8 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-primary hover:text-primary smooth-transition shadow-lg">
                         {hero.cta1.text} <ArrowRight className="ml-2 w-5 h-5" />
                     </Link>
-                    <a href={mailtoLink} className="inline-flex items-center justify-center rounded-full bg-white/10 text-white border border-white/20 px-8 py-4 font-semibold hover:bg-white/20 transition-colors">
+                    <a href={mailtoLink} className="inline-flex items-center justify-center rounded-none bg-on-primary text-primary px-8 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary smooth-transition">
                         <Mail className="w-4 h-4 mr-2" /> Написать на email
                     </a>
                 </div>

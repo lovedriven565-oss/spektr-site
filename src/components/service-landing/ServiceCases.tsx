@@ -11,7 +11,7 @@ interface ServiceCasesProps {
 
 export default function ServiceCases({ service }: ServiceCasesProps) {
   return (
-    <section className="py-16 md:py-24 bg-black text-white">
+    <section className="py-16 md:py-24 bg-surface text-on-surface">
       <div className="container-custom">
         <div className="max-w-5xl mx-auto">
             <motion.div
@@ -22,7 +22,7 @@ export default function ServiceCases({ service }: ServiceCasesProps) {
                 className="text-center"
             >
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">Примеры выполненных работ</h2>
-                <p className="text-neutral-400 mb-12">Кейсы, демонстрирующие наш подход и результаты.</p>
+                <p className="text-on-surface-variant mb-12">Кейсы, демонстрирующие наш подход и результаты.</p>
             </motion.div>
             <BentoGrid className="auto-rows-auto">
                 {service.cases.map((c, i) => (
@@ -30,20 +30,20 @@ export default function ServiceCases({ service }: ServiceCasesProps) {
                     key={i}
                     title={`Кейс #${i + 1}`}
                     description={c.result}
-                    className="border border-white/10 bg-white/5 backdrop-blur-sm lg:col-span-1"
+                    className="border border-border-subtle bg-surface-container backdrop-blur-sm lg:col-span-1"
                     footer={
-                        <div className="grid grid-cols-3 gap-4 text-xs mt-4 pt-4 border-t border-white/10">
+                        <div className="grid grid-cols-3 gap-4 text-xs mt-4 pt-4 border-t border-border-subtle">
                             <div>
-                                <p className="text-neutral-500 uppercase tracking-wider">Объект</p>
-                                <p className="font-semibold text-neutral-200">{c.area}</p>
+                                <p className="text-on-surface-variant uppercase tracking-wider">Объект</p>
+                                <p className="font-semibold text-on-surface">{c.area}</p>
                             </div>
                              <div>
-                                <p className="text-neutral-500 uppercase tracking-wider">Сроки</p>
-                                <p className="font-semibold text-neutral-200">{c.time}</p>
+                                <p className="text-on-surface-variant uppercase tracking-wider">Сроки</p>
+                                <p className="font-semibold text-on-surface">{c.time}</p>
                             </div>
                              <div>
-                                <p className="text-neutral-500 uppercase tracking-wider">Бригада</p>
-                                <p className="font-semibold text-neutral-200">{c.team}</p>
+                                <p className="text-on-surface-variant uppercase tracking-wider">Бригада</p>
+                                <p className="font-semibold text-on-surface">{c.team}</p>
                             </div>
                         </div>
                     }
