@@ -7,8 +7,8 @@ export default function NewHomePage() {
   return (
     <main>
       <HeroCalculatorSection />
-      <BeforeAfterSlider />
       <ServicesGrid />
+      <BeforeAfterSlider />
       <TrustBlock />
     </main>
   );

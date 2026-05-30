@@ -18,6 +18,11 @@ const trustBadges = [
     title: 'Прозрачная отчетность', 
     text: 'Фото-отчеты и акты выполненных работ в личном кабинете.', 
   },
+  { 
+    icon: <Star className="w-8 h-8" />,
+    title: 'Рейтинг 4.9+ в Google',
+    text: 'Более 100 реальных отзывов от наших клиентов.',
+  },
 ];
 
 export default function TrustBlock() {
@@ -43,17 +48,7 @@ export default function TrustBlock() {
             <div className="absolute -left-6 top-10 text-border-subtle opacity-50 hidden lg:block">
               <span className="material-symbols-outlined text-[120px]" style={{fontVariationSettings: "'FILL' 1"}}>format_quote</span>
             </div>
-            <div className="mb-stack-md flex items-center gap-2">
-              <div className="flex text-accent-warning">
-                <Star className="w-6 h-6" />
-                <Star className="w-6 h-6" />
-                <Star className="w-6 h-6" />
-                <Star className="w-6 h-6" />
-                <Star className="w-6 h-6" />
-              </div>
-              <span className="font-label-caps text-label-caps text-on-surface font-bold">4.9+</span>
-              <span className="text-[12px] text-text-muted ml-2">Отзывы в Google</span>
-            </div>
+            
             <h3 className="font-headline-md text-headline-md text-on-surface mb-stack-lg italic leading-relaxed">
               "Нас рекомендуют лидеры рынка. Работаем на репутацию с 2014 года. Идеальная чистота без лишних вопросов."
             </h3>

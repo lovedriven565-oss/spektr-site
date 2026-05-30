@@ -72,7 +72,7 @@ export default function ServicesGrid() {
                 <h3 className="font-headline-md text-headline-md text-on-surface mb-stack-sm group-hover:text-primary-container smooth-transition">{service.title}</h3>
                 <p className="font-body-md text-body-md text-on-surface-variant mb-stack-lg">{service.description}</p>
                 <Link className="inline-flex items-center justify-center w-10 h-10 border border-border-subtle group-hover:border-primary-container group-hover:bg-primary-container group-hover:text-surface-white smooth-transition" href={`/services/${service.id}`}>
-                  <span className="material-symbols-outlined">arrow_outward</span>
+                  <span className="material-symbols-outlined">auto_awesome</span>
                 </Link>
               </div>
             );

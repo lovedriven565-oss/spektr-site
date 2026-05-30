@@ -7,11 +7,11 @@ export default function TopBar() {
         <div className="flex items-center gap-2">
           <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
           <p className="font-label-caps text-label-caps tracking-widest uppercase">
-            Весеннее обновление: <span className="font-black">-15%</span> на первый заказ для бизнеса
+            Летняя перезагрузка: <span className="font-black">-20%</span> на химчистку для дома
           </p>
         </div>
         <Link className="bg-on-primary text-primary px-4 py-1.5 font-label-caps text-[11px] uppercase tracking-widest font-bold hover:bg-on-primary/90 smooth-transition" href="#calculator">
-          Получить скидку
+          Освежить мебель
         </Link>
       </div>
     </div>
