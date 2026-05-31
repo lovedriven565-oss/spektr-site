@@ -2,16 +2,9 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { Suspense } from 'react'
 import './globals.css'
-import NewHeader from '@/components/NewHeader'
-import NewFooter from '@/components/NewFooter'
-import FloatingTelegram from '@/components/FloatingTelegram'
-import MobileStickyBar from '@/components/MobileStickyBar'
-import AIChatWidget from '@/components/AIChatWidget'
-import PageTransition from '@/components/PageTransition'
-import ScrollProgress from '@/components/ScrollProgress'
 import Analytics from '@/components/Analytics'
 import { siteConfig } from '@/content/site'
-import TopBar from '@/components/TopBar';
+import ChromeShell from '@/components/ChromeShell'
 
 const inter = Inter({ 
   subsets: ['latin', 'cyrillic'],
@@ -64,19 +57,10 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${inter.variable} ${inter.className}`}>
       <body>
-        <TopBar />
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
-        <ScrollProgress />
-        <NewHeader />
-        <main className="flex-grow">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <NewFooter />
-        <FloatingTelegram />
-        <MobileStickyBar />
-        <AIChatWidget />
+        <ChromeShell>{children}</ChromeShell>
       </body>
     </html>
   )
