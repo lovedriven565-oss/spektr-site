@@ -1,0 +1,110 @@
+'use client'
+
+import { useState, useRef, useCallback, useEffect } from 'react'
+import Image from 'next/image'
+import { cases } from '../data/home'
+
+function SliderCard({ c }: { c: (typeof cases)[number] }) {
+  const [pos, setPos] = useState(50)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const dragging = useRef(false)
+
+  const updatePos = useCallback((clientX: number) => {
+    if (!containerRef.current) return
+    const rect = containerRef.current.getBoundingClientRect()
+    const pct = Math.min(Math.max(((clientX - rect.left) / rect.width) * 100, 0), 100)
+    setPos(pct)
+  }, [])
+
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => { if (dragging.current) updatePos(e.clientX) }
+    const onTouchMove = (e: TouchEvent) => {
+      if (dragging.current && e.touches[0]) updatePos(e.touches[0].clientX)
+    }
+    const onUp = () => { dragging.current = false }
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp)
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    window.addEventListener('touchend', onUp)
+    return () => {
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mouseup', onUp)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('touchend', onUp)
+    }
+  }, [updatePos])
+
+  return (
+    <figure className="v2-cases__card">
+      <div
+        ref={containerRef}
+        className="v2-cases__media v2-cases__slider"
+        onMouseDown={(e) => { dragging.current = true; updatePos(e.clientX); e.preventDefault() }}
+        onTouchStart={(e) => { dragging.current = true; if (e.touches[0]) updatePos(e.touches[0].clientX) }}
+      >
+        {/* After — base layer (always visible) */}
+        <Image
+          src={c.after}
+          alt={`${c.title} — после`}
+          fill
+          sizes="(max-width: 760px) 100vw, 50vw"
+          className="v2-cases__img"
+          draggable={false}
+        />
+        {/* Before — clipped to left portion */}
+        <div
+          className="v2-cases__before-layer"
+          style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+        >
+          <Image
+            src={c.before}
+            alt={`${c.title} — до`}
+            fill
+            sizes="(max-width: 760px) 100vw, 50vw"
+            className="v2-cases__img"
+            draggable={false}
+          />
+        </div>
+        {/* Draggable divider */}
+        <div className="v2-cases__divider" style={{ left: `${pos}%` }}>
+          <div className="v2-cases__divider-knob" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M6 6L3 9L6 12M12 6L15 9L12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+        </div>
+        {/* Labels */}
+        <span className="v2-cases__tag v2-cases__tag--before">До</span>
+        <span className="v2-cases__tag v2-cases__tag--after">После</span>
+      </div>
+      <figcaption className="v2-cases__caption">
+        <span className="v2-cases__title">{c.title}</span>
+        <span className="v2-cases__desc">{c.description}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+export default function BeforeAfter() {
+  return (
+    <section className="v2-cases v2-section">
+      <div className="v2-container">
+        <header className="v2-cases__head">
+          <div>
+            <p className="v2-eyebrow">Результат</p>
+            <h2 className="v2-h2">До и после — потяните ползунок</h2>
+          </div>
+          <p className="v2-lede v2-cases__lede">
+            Реальные объекты наших клиентов. Каждую работу сдаём с фото-отчётом.
+          </p>
+        </header>
+
+        <div className="v2-cases__grid">
+          {cases.map((c) => (
+            <SliderCard key={c.id} c={c} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

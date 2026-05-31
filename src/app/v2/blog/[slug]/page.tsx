@@ -1,0 +1,265 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import Image from 'next/image'
+import { Calendar, Clock, User, Phone, ArrowRight } from 'lucide-react'
+import { blogPosts } from '@/content/blog'
+import { contact } from '@/platform-v2/data/home'
+import LeadCTA from '@/platform-v2/components/LeadCTA'
+import V2Footer from '@/platform-v2/components/V2Footer'
+import Reveal from '@/platform-v2/components/Reveal'
+
+interface Props {
+  params: { slug: string }
+}
+
+export async function generateStaticParams() {
+  return blogPosts.map((p) => ({ slug: p.slug }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = blogPosts.find((p) => p.slug === params.slug)
+  if (!post) return {}
+  return {
+    title: post.metaTitle + ' | Спектр Клининг',
+    description: post.metaDescription,
+    robots: { index: false, follow: false },
+    openGraph: {
+      title: post.metaTitle,
+      description: post.metaDescription,
+      type: 'article',
+      publishedTime: post.date,
+      images: [{ url: `https://spectrclean.by${post.imageUrl}` }],
+    },
+  }
+}
+
+function formatDate(d: string) {
+  return new Date(d).toLocaleDateString('ru-RU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+}
+
+export default function V2BlogPostPage({ params }: Props) {
+  const post = blogPosts.find((p) => p.slug === params.slug)
+  if (!post) notFound()
+
+  const related = blogPosts
+    .filter((p) => p.slug !== post.slug && p.category === post.category)
+    .slice(0, 3)
+  const displayRelated =
+    related.length > 0 ? related : blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3)
+
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    image: `https://spectrclean.by${post.imageUrl}`,
+    author: { '@type': 'Person', name: post.author },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Спектр Клининг',
+      url: 'https://spectrclean.by',
+      legalName: 'ИП Гущенков Иван Александрович',
+      taxID: '193209523',
+      foundingDate: '2019',
+    },
+  }
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://spectrclean.by/v2' },
+      { '@type': 'ListItem', position: 2, name: 'Блог', item: 'https://spectrclean.by/v2/blog' },
+      { '@type': 'ListItem', position: 3, name: post.title },
+    ],
+  }
+
+  const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
+      {/* ── Article Hero ── */}
+      <section className="v2-art-hero">
+        <div className="v2-container">
+          <nav className="v2-art-hero__breadcrumb" aria-label="Хлебные крошки">
+            <Link href="/v2">Главная</Link>
+            <span className="v2-art-hero__sep">›</span>
+            <Link href="/v2/blog">Блог</Link>
+            <span className="v2-art-hero__sep">›</span>
+            <span>{post.category}</span>
+          </nav>
+
+          <span className="v2-art-hero__cat">{post.category}</span>
+          <h1 className="v2-art-hero__h1">{post.title}</h1>
+          <p className="v2-art-hero__desc">{post.description}</p>
+
+          <div className="v2-art-hero__meta">
+            <span className="v2-art-hero__metaitem">
+              <User size={14} />
+              {post.author}
+            </span>
+            <span className="v2-art-hero__metaitem">
+              <Calendar size={14} />
+              {formatDate(post.date)}
+            </span>
+            <span className="v2-art-hero__metaitem">
+              <Clock size={14} />
+              {post.readTime} чтения
+            </span>
+          </div>
+        </div>
+
+        {/* Cover image — [ФОТО: обложка статьи] */}
+        <div className="v2-container">
+          <div className="v2-art-hero__cover">
+            <Image
+              src={post.imageUrl}
+              alt={post.title}
+              fill
+              priority
+              sizes="(max-width: 1240px) 100vw, 1240px"
+              className="v2-art-hero__coverimg"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Article Layout ── */}
+      <div className="v2-art-layout">
+        <div className="v2-container">
+          <div className="v2-art-layout__inner">
+
+            {/* Main article */}
+            <article className="v2-art-body">
+              <div dangerouslySetInnerHTML={{ __html: post.content }} />
+            </article>
+
+            {/* Sidebar */}
+            <aside className="v2-art-sidebar">
+
+              {/* Author card — [ФОТО АВТОРА — рекомендуется добавить] */}
+              <div className="v2-art-author v2-card">
+                <div className="v2-art-author__photo">
+                  <span className="v2-art-author__photoplh">
+                    <User size={26} />
+                  </span>
+                  {/* TODO: заменить на реальное фото автора */}
+                </div>
+                <div className="v2-art-author__info">
+                  <p className="v2-eyebrow" style={{ marginBottom: 6 }}>Автор статьи</p>
+                  <p className="v2-art-author__name">{post.author}</p>
+                  <p className="v2-art-author__company">Спектр Клининг</p>
+                </div>
+                <hr className="v2-hairline" style={{ margin: '16px 0' }} />
+                <div className="v2-art-author__about">
+                  <p className="v2-art-author__legal">
+                    <strong>ИП Гущенков Иван Александрович</strong>
+                  </p>
+                  <p className="v2-art-author__legal">УНП 193209523</p>
+                  <p className="v2-art-author__legal">
+                    Профессиональный клининг в Минске с 2019 года
+                  </p>
+                </div>
+                <div className="v2-art-author__ctas">
+                  <a href={tel} className="v2-art-author__ctabtn v2-art-author__ctabtn--solid">
+                    <Phone size={14} />
+                    Позвонить
+                  </a>
+                  <a
+                    href="https://t.me/Spektr_clean"
+                    className="v2-art-author__ctabtn v2-art-author__ctabtn--ghost"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Telegram
+                  </a>
+                </div>
+              </div>
+
+              {/* Category nav */}
+              <div className="v2-art-catcard v2-card">
+                <p className="v2-eyebrow" style={{ marginBottom: 14 }}>Категория</p>
+                <p className="v2-art-catcard__name">{post.category}</p>
+                <Link href="/v2/blog" className="v2-art-catcard__all">
+                  Все статьи <ArrowRight size={13} />
+                </Link>
+              </div>
+
+              {/* CTA card */}
+              <div className="v2-art-ctacard">
+                <p className="v2-eyebrow" style={{ marginBottom: 12 }}>Нужна уборка?</p>
+                <p className="v2-art-ctacard__text">
+                  Выезд специалиста и расчёт бесплатно — за 24 часа.
+                </p>
+                <a href="/v2#cta" className="v2-art-ctacard__btn">
+                  Рассчитать стоимость
+                </a>
+              </div>
+
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Related articles ── */}
+      {displayRelated.length > 0 && (
+        <Reveal>
+          <section className="v2-art-related v2-section">
+            <div className="v2-container">
+              <header className="v2-art-related__head">
+                <p className="v2-eyebrow">Читайте также</p>
+                <h2 className="v2-h2">Похожие статьи</h2>
+              </header>
+              <div className="v2-art-related__grid">
+                {displayRelated.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/v2/blog/${p.slug}`}
+                    className="v2-art-related__card v2-card"
+                  >
+                    <div className="v2-art-related__media">
+                      <Image
+                        src={p.imageUrl}
+                        alt={p.title}
+                        fill
+                        sizes="(max-width: 700px) 100vw, 400px"
+                        className="v2-art-related__img"
+                      />
+                    </div>
+                    <div className="v2-art-related__body">
+                      <span className="v2-art-related__cat">{p.category}</span>
+                      <h3 className="v2-art-related__title">{p.title}</h3>
+                      <span className="v2-art-related__read">
+                        {p.readTime} <ArrowRight size={12} />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        </Reveal>
+      )}
+
+      <Reveal>
+        <LeadCTA />
+      </Reveal>
+      <V2Footer />
+    </>
+  )
+}
