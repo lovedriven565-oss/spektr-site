@@ -30,8 +30,7 @@ export interface WorldDef {
 export const worlds: WorldDef[] = [
   {
     id: 'business',
-    // TODO(routing): migrate to /business once IA is approved.
-    href: '/b2b',
+    href: '/v2/business',
     eyebrow: 'Для бизнеса',
     title: 'Контрактный клининг под полную ответственность',
     subtitle:
@@ -46,8 +45,7 @@ export const worlds: WorldDef[] = [
   },
   {
     id: 'home',
-    // TODO(routing): migrate to /home once IA is approved.
-    href: '/private',
+    href: '/v2/home',
     eyebrow: 'Для дома',
     title: 'Премиальная уборка квартир и домов',
     subtitle:
@@ -94,6 +92,9 @@ export const seoServices = serviceLandings.map((s) => ({
 
 export const contact = contacts
 export const site = siteConfig
+
+/** Telegram bot URL for direct client messages (deeplink with ?text=) */
+export const telegramBotUrl = 'https://t.me/Spectr_Cleaning_Bot'
 
 /** Process — reused from content/site.ts */
 export const process = {

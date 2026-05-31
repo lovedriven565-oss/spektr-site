@@ -26,8 +26,8 @@ export default function V2Header() {
         </Link>
 
         <nav className="v2-head__nav" aria-label="Основная навигация">
-          <Link href="/b2b">Для бизнеса</Link>
-          <Link href="/private">Для дома</Link>
+          <Link href="/v2/business">Для бизнеса</Link>
+          <Link href="/v2/home">Для дома</Link>
           <a href="#services">Услуги</a>
           <Link href="/v2/blog">Блог</Link>
         </nav>

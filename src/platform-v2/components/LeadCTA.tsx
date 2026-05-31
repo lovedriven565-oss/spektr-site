@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Send, Phone, Clock, ShieldCheck, FileCheck, CheckCircle, Loader2 } from 'lucide-react'
 import { generateTelegramMessage } from '@/lib/quote-formatters'
-import { contact, site } from '../data/home'
+import { contact, telegramBotUrl } from '../data/home'
 
 const segments = [
   { id: 'business', label: 'Для бизнеса' },
@@ -42,7 +42,7 @@ export default function LeadCTA() {
       objectType,
       comment: 'Заявка с главной (Vision 2026)',
     })
-    window.open(`${site.Telegram}?text=${text}`, '_blank', 'noopener,noreferrer')
+    window.open(`${telegramBotUrl}?text=${text}`, '_blank', 'noopener,noreferrer')
 
     // Send duplicate notification to manager via Telegram Bot API + GAS email
     try {

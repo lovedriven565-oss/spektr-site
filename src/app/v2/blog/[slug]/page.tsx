@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Calendar, Clock, User, Phone, ArrowRight } from 'lucide-react'
 import { blogPosts } from '@/content/blog'
-import { contact } from '@/platform-v2/data/home'
+import { contact, telegramBotUrl } from '@/platform-v2/data/home'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
@@ -181,7 +181,7 @@ export default function V2BlogPostPage({ params }: Props) {
                     Позвонить
                   </a>
                   <a
-                    href="https://t.me/Spektr_clean"
+                    href={telegramBotUrl}
                     className="v2-art-author__ctabtn v2-art-author__ctabtn--ghost"
                     target="_blank"
                     rel="noopener noreferrer"

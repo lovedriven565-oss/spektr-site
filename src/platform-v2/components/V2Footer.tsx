@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { contact, site } from '../data/home'
+import { contact, site, telegramBotUrl } from '../data/home'
 
 export default function V2Footer() {
   return (
@@ -25,7 +25,7 @@ export default function V2Footer() {
           </a>
           <span className="v2-foot__geo">{contact.location}</span>
           <a
-            href={site.Telegram}
+            href={telegramBotUrl}
             className="v2-foot__link"
             rel="noopener noreferrer"
             target="_blank"

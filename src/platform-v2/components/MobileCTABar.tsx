@@ -1,7 +1,7 @@
 'use client'
 
 import { Phone, Send } from 'lucide-react'
-import { contact, site } from '../data/home'
+import { contact, telegramBotUrl } from '../data/home'
 
 export default function MobileCTABar() {
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
@@ -13,7 +13,7 @@ export default function MobileCTABar() {
         Позвонить
       </a>
       <a
-        href={site.Telegram}
+        href={telegramBotUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="v2-mbar__btn v2-mbar__btn--tg"
