@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import { Suspense } from 'react'
 import './globals.css'
+import '@/platform-v2/styles/world.css'
 import Analytics from '@/components/Analytics'
 import { siteConfig } from '@/content/site'
 import ChromeShell from '@/components/ChromeShell'
@@ -10,6 +11,12 @@ const inter = Inter({
   subsets: ['latin', 'cyrillic'],
   display: 'swap',
   variable: '--font-inter',
+})
+
+const manrope = Manrope({
+  subsets: ['latin', 'cyrillic'],
+  display: 'swap',
+  variable: '--v2-font',
 })
 
 export const metadata: Metadata = {
@@ -55,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ru" className={`${inter.variable} ${inter.className}`}>
+    <html lang="ru" className={`${inter.variable} ${manrope.variable} ${inter.className}`}>
       <body>
         <Suspense fallback={null}>
           <Analytics />

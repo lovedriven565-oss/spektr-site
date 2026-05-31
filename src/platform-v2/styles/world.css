@@ -1090,7 +1090,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
-  }
+}
 
 /* Blog Page */
 .v2-blog-hero {

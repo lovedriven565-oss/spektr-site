@@ -10,11 +10,11 @@ import PageTransition from '@/components/PageTransition'
 import ScrollProgress from '@/components/ScrollProgress'
 import TopBar from '@/components/TopBar'
 
-const BARE_PREFIXES = ['/v2']
+const BARE_PATHS = ['/v2']
 
 export default function ChromeShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const bare = BARE_PREFIXES.some((p) => pathname?.startsWith(p))
+  const bare = pathname === '/' || BARE_PATHS.some((p) => pathname?.startsWith(p))
 
   if (bare) {
     return <main className="flex-grow">{children}</main>
