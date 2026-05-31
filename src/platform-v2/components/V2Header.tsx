@@ -20,7 +20,7 @@ export default function V2Header() {
   return (
     <header className="v2-head" data-scrolled={scrolled}>
       <div className="v2-container v2-head__bar">
-        <Link href="/v2" className="v2-head__brand">
+        <Link href="/" className="v2-head__brand">
           {site.name}
           <span className="v2-head__brandmark" />
         </Link>
