@@ -158,16 +158,15 @@ export async function POST(request: Request) {
 
     console.log('[v2-lead] Final:', { telegram: tgData, email: emailData })
 
-    // Email критичен: если GAS настроен и email не дошёл — ошибка
-    if (!emailData.ok && gasUrl) {
-      console.error('[v2-lead] Email failed (critical channel):', emailData.detail)
+    // Если ОБА канала не сработали — это критично
+    if (!tgData.ok && !emailData.ok) {
       return NextResponse.json(
-        { ok: false, error: 'Email delivery failed. Please retry.', details: { telegram: tgData, email: emailData } },
+        { ok: false, error: 'Both delivery channels failed. Please retry or call us directly.', details: { telegram: tgData, email: emailData } },
         { status: 502 }
       )
     }
 
-    // Email прошёл (или GAS не настроен) — успех
+    // Один канал сработал — считаем успехом
     return NextResponse.json({
       ok: true,
       channels: { telegram: tgData.ok, email: emailData.ok },
