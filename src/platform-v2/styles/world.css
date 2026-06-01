@@ -225,8 +225,9 @@
   }
   .v2-fork__panel {
     height: auto;
-    min-height: 440px;
-    padding-block: 48px;
+    min-height: 0;
+    padding-block: 52px;
+    justify-content: flex-start;
   }
   .v2-fork__title {
     font-size: clamp(28px, 7vw, 40px);
@@ -234,6 +235,9 @@
   .v2-fork__reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .v2-fork__cta {
+    width: 100%;
   }
   .v2-fork__stats {
     grid-template-columns: 1fr;
