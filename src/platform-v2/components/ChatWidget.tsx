@@ -33,25 +33,21 @@ const ChatWidget = () => {
     });
 
     if (response.body) {
+      setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
+
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
-      let streamedContent = '';
-
-      setMessages((prev) => [...prev, { role: 'assistant', content: '...' }]);
 
       while (true) {
         const { value, done } = await reader.read();
         if (done) break;
-        streamedContent += decoder.decode(value, { stream: true });
+
+        const chunk = decoder.decode(value, { stream: true });
 
         setMessages((prev) => {
           const lastMessage = prev[prev.length - 1];
-          if (lastMessage.role === 'assistant') {
-            lastMessage.content = streamedContent;
-            return [...prev.slice(0, -1), lastMessage];
-          } else {
-            return [...prev, { role: 'assistant', content: streamedContent }];
-          }
+          lastMessage.content += chunk;
+          return [...prev];
         });
       }
     }

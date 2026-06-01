@@ -19,11 +19,18 @@ const trust = [
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
+interface ApiDetails {
+  telegram?: string
+  email?: string
+}
+
 export default function LeadCTA({ source }: { source?: string }) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [segment, setSegment] = useState('business')
   const [status, setStatus] = useState<Status>('idle')
+  const [apiDetails, setApiDetails] = useState<ApiDetails | null>(null)
+  const [apiChannels, setApiChannels] = useState<{ telegram?: boolean; email?: boolean }>({})
 
   const valid = name.trim().length >= 2 && phone.replace(/\D/g, '').length >= 9
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
@@ -33,6 +40,8 @@ export default function LeadCTA({ source }: { source?: string }) {
     if (!valid || status === 'loading') return
 
     setStatus('loading')
+    setApiDetails(null)
+    setApiChannels({})
     const objectType = segments.find((s) => s.id === segment)?.label ?? ''
     const pageSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
 
@@ -43,13 +52,17 @@ export default function LeadCTA({ source }: { source?: string }) {
         body: JSON.stringify({ name, phone, segment: objectType, source: pageSource }),
       })
 
-      if (!res.ok) {
-        throw new Error(`API ${res.status}`)
+      const data = await res.json().catch(() => ({ ok: false, error: 'Invalid response' }))
+
+      if (data.details) {
+        setApiDetails(data.details)
+      }
+      if (data.channels) {
+        setApiChannels(data.channels)
       }
 
-      const data = await res.json()
-      if (!data.ok) {
-        throw new Error(data.error ?? 'Server error')
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error ?? `API ${res.status}`)
       }
 
       setStatus('success')

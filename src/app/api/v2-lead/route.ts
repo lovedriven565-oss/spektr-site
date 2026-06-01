@@ -23,6 +23,24 @@ function isValid(body: unknown): body is LeadBody {
   )
 }
 
+export async function GET() {
+  const token = process.env.TELEGRAM_BOT_TOKEN
+  const chatId = process.env.TELEGRAM_CHAT_ID
+  const gasUrl = process.env.GAS_WEB_APP_URL
+
+  // Quick smoke test: validate token format without exposing it
+  const tokenValid = !!token && token.includes(':')
+
+  return NextResponse.json({
+    ok: true,
+    env: {
+      telegramToken: tokenValid,
+      telegramChatId: !!chatId,
+      gasUrl: !!gasUrl,
+    },
+  })
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json()
@@ -39,9 +57,14 @@ export async function POST(request: Request) {
     const chatId = process.env.TELEGRAM_CHAT_ID
     const gasUrl = process.env.GAS_WEB_APP_URL
 
+    console.log('[v2-lead] Request:', { name, phone, segment, source, hasToken: !!token, hasChatId: !!chatId, hasGasUrl: !!gasUrl })
+
     /* ── 1. Telegram Bot API (менеджерам) ─────────────────────────────── */
-    const sendTelegram = async (): Promise<boolean> => {
-      if (!token || !chatId) return false
+    const sendTelegram = async (): Promise<{ ok: boolean; detail?: string }> => {
+      if (!token || !chatId) {
+        console.log('[v2-lead] Telegram skipped: missing env vars')
+        return { ok: false, detail: 'Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID' }
+      }
       const msg = [
         '<b>📋 Новая заявка — Vision 2026</b>',
         '',
@@ -53,30 +76,47 @@ export async function POST(request: Request) {
         '<i>Заявка получена через сайт.</i>',
       ].join('\n')
 
-      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, text: msg, parse_mode: 'HTML' }),
-      })
-      return res.ok
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chatId, text: msg, parse_mode: 'HTML' }),
+        })
+        const body = await res.json().catch(() => ({ ok: false, description: 'Invalid JSON response' }))
+        console.log('[v2-lead] Telegram response:', { status: res.status, ok: body?.ok, description: body?.description })
+        return { ok: !!body?.ok, detail: body?.description }
+      } catch (err) {
+        console.error('[v2-lead] Telegram fetch error:', err)
+        return { ok: false, detail: String(err) }
+      }
     }
 
     /* ── 2. Google Apps Script → email (всегда пытаться) ──────────────── */
-    const sendEmail = async (): Promise<boolean> => {
-      if (!gasUrl) return false
-      const res = await fetch(gasUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          phone,
-          segment,
-          source,
-          token: V2_TOKEN,
-          timestamp: new Date().toISOString(),
-        }),
-      })
-      return res.ok
+    const sendEmail = async (): Promise<{ ok: boolean; detail?: string }> => {
+      if (!gasUrl) {
+        console.log('[v2-lead] GAS skipped: missing GAS_WEB_APP_URL')
+        return { ok: false, detail: 'Missing GAS_WEB_APP_URL' }
+      }
+      try {
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            phone,
+            segment,
+            source,
+            token: V2_TOKEN,
+            timestamp: new Date().toISOString(),
+          }),
+        })
+        const text = await res.text().catch(() => 'Unreadable response')
+        console.log('[v2-lead] GAS response:', { status: res.status, ok: res.ok, body: text.slice(0, 500) })
+        return { ok: res.ok, detail: text.slice(0, 500) }
+      } catch (err) {
+        console.error('[v2-lead] GAS fetch error:', err)
+        return { ok: false, detail: String(err) }
+      }
     }
 
     // Запускаем параллельно и изолируем ошибки: email ВСЕГДА пытаемся отправить
@@ -85,24 +125,27 @@ export async function POST(request: Request) {
       sendEmail(),
     ])
 
-    const telegramOk = tgResult.status === 'fulfilled' && tgResult.value
-    const emailOk = emailResult.status === 'fulfilled' && emailResult.value
+    const tgData = tgResult.status === 'fulfilled' ? tgResult.value : { ok: false, detail: String(tgResult.reason) }
+    const emailData = emailResult.status === 'fulfilled' ? emailResult.value : { ok: false, detail: String(emailResult.reason) }
+
+    console.log('[v2-lead] Final:', { telegram: tgData, email: emailData })
 
     // Если email не ушёл — это критично, возвращаем ошибку
-    if (!emailOk && gasUrl) {
-      console.error('[v2-lead] Email (GAS) failed', emailResult)
+    if (!emailData.ok && gasUrl) {
       return NextResponse.json(
-        { ok: false, error: 'Email delivery failed. Please retry.' },
+        { ok: false, error: 'Email delivery failed. Please retry.', details: { telegram: tgData, email: emailData } },
         { status: 502 }
       )
     }
 
     return NextResponse.json({
       ok: true,
-      channels: { telegram: telegramOk, email: emailOk },
+      channels: { telegram: tgData.ok, email: emailData.ok },
+      details: { telegram: tgData.detail, email: emailData.detail },
     })
   } catch (e) {
-    console.error('[v2-lead] Unexpected error:', e)
-    return NextResponse.json({ ok: false, error: 'Server error' }, { status: 500 })
+    const err = e instanceof Error ? e.message : String(e)
+    console.error('[v2-lead] Unexpected error:', err)
+    return NextResponse.json({ ok: false, error: 'Server error', detail: err }, { status: 500 })
   }
 }
