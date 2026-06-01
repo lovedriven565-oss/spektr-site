@@ -108,7 +108,8 @@ export default function LeadCTA({ source }: { source?: string }) {
               <p className="v2-lead__success-title">Заявка принята!</p>
               <p className="v2-lead__success-sub">
                 Мы получили вашу заявку. Перезвоним в течение 15 минут.
-                Также можете продублировать запрос в Telegram.
+                {apiChannels.telegram === false && ' Уведомление в Telegram не удалось отправить — это не критично.'}
+                {apiChannels.email === false && ' Email-уведомление не удалось отправить — перезвоним в любом случае.'}
               </p>
               <button
                 className="v2-lead__submit"
@@ -124,7 +125,7 @@ export default function LeadCTA({ source }: { source?: string }) {
               </a>
               <button
                 className="v2-lead__success-reset"
-                onClick={() => { setName(''); setPhone(''); setStatus('idle') }}
+                onClick={() => { setName(''); setPhone(''); setStatus('idle'); setApiDetails(null); setApiChannels({}) }}
               >
                 Отправить ещё одну заявку
               </button>
@@ -168,10 +169,25 @@ export default function LeadCTA({ source }: { source?: string }) {
               </label>
 
               {status === 'error' && (
-                <p className="v2-lead__error">
-                  <AlertTriangle size={16} />
-                  Не удалось отправить заявку. Попробуйте ещё раз или позвоните напрямую.
-                </p>
+                <>
+                  <p className="v2-lead__error">
+                    <AlertTriangle size={16} />
+                    Не удалось отправить заявку через сайт.
+                    {apiDetails?.email && ` (${apiDetails.email})`}
+                  </p>
+                  <button
+                    className="v2-lead__submit"
+                    onClick={openTelegram}
+                    style={{ background: 'var(--v2-ink)' }}
+                  >
+                    <Send size={18} />
+                    Отправить в Telegram
+                  </button>
+                  <a href={tel} className="v2-lead__call" style={{ marginBottom: 12 }}>
+                    <Phone size={16} />
+                    {contact.phone}
+                  </a>
+                </>
               )}
 
               <button type="submit" className="v2-lead__submit" disabled={!valid || status === 'loading'}>
@@ -184,10 +200,12 @@ export default function LeadCTA({ source }: { source?: string }) {
                 )}
               </button>
 
-              <a href={tel} className="v2-lead__call">
-                <Phone size={16} />
-                {contact.phone}
-              </a>
+              {status !== 'error' && (
+                <a href={tel} className="v2-lead__call">
+                  <Phone size={16} />
+                  {contact.phone}
+                </a>
+              )}
 
               <p className="v2-lead__legal">
                 Нажимая кнопку, вы соглашаетесь с{' '}
