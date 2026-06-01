@@ -7,6 +7,8 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { worlds, stats } from '../data/home'
 
+const MotionLink = motion(Link)
+
 export default function ForkHero() {
   const [active, setActive] = useState<string | null>(null)
 
@@ -55,19 +57,17 @@ export default function ForkHero() {
         {worlds.map((w, i) => {
           const dimmed = active !== null && active !== w.id
           return (
-            <Link
+            <MotionLink
               key={w.id}
               href={w.href}
               className={`v2-fork__panel v2-${w.id}`}
               data-world={w.id}
               onMouseEnter={() => setActive(w.id)}
               onMouseLeave={() => setActive(null)}
+              animate={{ flexGrow: active === w.id ? 1.25 : dimmed ? 0.85 : 1 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <motion.div
-                className="v2-fork__panel-inner"
-                animate={{ flexGrow: active === w.id ? 1.25 : dimmed ? 0.85 : 1 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              >
+              <div className="v2-fork__panel-inner">
                 <div className="v2-fork__media">
                   <Image
                     src={w.cover}
@@ -109,8 +109,8 @@ export default function ForkHero() {
                     <ArrowUpRight size={18} />
                   </span>
                 </div>
-              </motion.div>
-            </Link>
+              </div>
+            </MotionLink>
           )
         })}
       </div>

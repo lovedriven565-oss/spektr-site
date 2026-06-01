@@ -101,7 +101,9 @@
   flex: 1 1 0%;
   position: relative;
   overflow: hidden;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: left;
   text-decoration: none;
   color: inherit;
