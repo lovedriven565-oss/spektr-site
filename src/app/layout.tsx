@@ -6,7 +6,9 @@ import '@/platform-v2/styles/world.css'
 import Analytics from '@/platform-v2/components/Analytics'
 import V2Header from '@/platform-v2/components/V2Header'
 import MobileCTABar from '@/platform-v2/components/MobileCTABar'
-import ChatWidget from '@/platform-v2/components/ChatWidget'
+import dynamic from 'next/dynamic'
+
+const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidget'), { ssr: false })
 import { siteConfig } from '@/content/site'
 
 const manrope = Manrope({
