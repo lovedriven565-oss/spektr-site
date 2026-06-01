@@ -6,7 +6,12 @@ import {
   portfolio as sitePortfolio,
   workProcess as siteWorkProcess,
 } from '@/content/site'
-import { serviceLandings } from '@/content/serviceLandings'
+import {
+  homeServices,
+  additionalHomeServices,
+  homePriceGrid,
+  homeTestimonials,
+} from './homeServices'
 
 /**
  * V2 home model — a thin adapter over the existing content modules.
@@ -47,7 +52,7 @@ export const worlds: WorldDef[] = [
     id: 'home',
     href: '/home',
     eyebrow: 'Для дома',
-    title: 'Премиальная уборка квартир и домов',
+    title: 'Генеральная уборка квартир и домов',
     subtitle:
       'Проверенные бригады со своей техникой и безопасной химией. Оплата только после приёмки. Гарантия на уборку 24 часа.',
     cta: 'Рассчитать для дома',
@@ -81,14 +86,12 @@ export const principles = [
   },
 ]
 
-export const proofClients = clients
+// export const proofClients = clients
 
-/** SEO link hub — closes current 404s and distributes link weight. */
-export const seoServices = serviceLandings.map((s) => ({
-  slug: s.slug,
-  title: s.title,
-  priceFrom: s.priceFrom,
-}))
+/** Home-specific services, prices and addons */
+export const services = homeServices
+export const addons = additionalHomeServices
+export const prices = homePriceGrid
 
 export const contact = contacts
 export const site = siteConfig
@@ -105,11 +108,11 @@ export const process = {
   standards: siteWorkProcess.techCardExample,
 }
 
-/** Testimonials — reused from content/site.ts */
-export const testimonials = siteTestimonials
+/** Testimonials — home-specific testimonials */
+export const testimonials = homeTestimonials
 
 /** Before/After — representative subset of the portfolio */
-const featuredCaseIds = ['general-1', 'construction-3', 'parking-1', 'pool-1']
+const featuredCaseIds = ['general-1', 'construction-4', 'construction-2', 'pool-1']
 export const cases = featuredCaseIds
   .map((id) => sitePortfolio.find((p) => p.id === id))
   .filter((p): p is (typeof sitePortfolio)[number] => Boolean(p))
