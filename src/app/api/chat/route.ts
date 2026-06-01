@@ -67,19 +67,10 @@ export async function POST(request: Request) {
     // Create a new ReadableStream from the AI's response stream
     const readableStream = new ReadableStream({
       async start(controller) {
-        const reader = stream.getReader();
-        const decoder = new TextDecoder();
-        
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) {
-            break;
-          }
-          const chunk = decoder.decode(value.chunks[0].bytes, { stream: true });
-          const text = JSON.parse(chunk.replace('data: ', '')).candidates[0].content.parts[0].text
-          controller.enqueue(new TextEncoder().encode(text));
+        const encoder = new TextEncoder();
+        for await (const chunk of stream) {
+          controller.enqueue(encoder.encode(chunk.text()));
         }
-        
         controller.close();
       },
     });
