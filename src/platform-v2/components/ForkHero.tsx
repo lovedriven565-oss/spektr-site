@@ -55,57 +55,62 @@ export default function ForkHero() {
         {worlds.map((w, i) => {
           const dimmed = active !== null && active !== w.id
           return (
-            <motion.div
+            <Link
               key={w.id}
+              href={w.href}
               className={`v2-fork__panel v2-${w.id}`}
               data-world={w.id}
               onMouseEnter={() => setActive(w.id)}
               onMouseLeave={() => setActive(null)}
-              animate={{ flexGrow: active === w.id ? 1.25 : dimmed ? 0.85 : 1 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="v2-fork__media">
-                <Image
-                  src={w.cover}
-                  alt={w.title}
-                  fill
-                  priority
-                  sizes="(max-width: 900px) 100vw, 50vw"
-                  className="v2-fork__img"
-                />
-                <span className="v2-fork__veil" />
-              </div>
+              <motion.div
+                className="v2-fork__panel-inner"
+                animate={{ flexGrow: active === w.id ? 1.25 : dimmed ? 0.85 : 1 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="v2-fork__media">
+                  <Image
+                    src={w.cover}
+                    alt={w.title}
+                    fill
+                    priority
+                    sizes="(max-width: 900px) 100vw, 50vw"
+                    className="v2-fork__img"
+                  />
+                  <span className="v2-fork__veil" />
+                </div>
 
-              <div className="v2-fork__content v2-container">
-                <span className="v2-fork__index">{String(i + 1).padStart(2, '0')}</span>
-                <p className="v2-eyebrow v2-fork__eyebrow">{w.eyebrow}</p>
-                <h2 className="v2-display v2-fork__title">{w.title}</h2>
+                <div className="v2-fork__content v2-container">
+                  <span className="v2-fork__index">{String(i + 1).padStart(2, '0')}</span>
+                  <p className="v2-eyebrow v2-fork__eyebrow">{w.eyebrow}</p>
+                  <h2 className="v2-display v2-fork__title">{w.title}</h2>
 
-                <motion.div
-                  className="v2-fork__reveal"
-                  animate={{
-                    opacity: active === w.id ? 1 : 0.001,
-                    y: active === w.id ? 0 : 8,
-                  }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <p className="v2-lede v2-fork__sub">{w.subtitle}</p>
-                  <ul className="v2-fork__bullets">
-                    {w.bullets.map((b) => (
-                      <li key={b}>
-                        <Check size={16} strokeWidth={2.5} />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
+                  <motion.div
+                    className="v2-fork__reveal"
+                    animate={{
+                      opacity: active === w.id ? 1 : 0.001,
+                      y: active === w.id ? 0 : 8,
+                    }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <p className="v2-lede v2-fork__sub">{w.subtitle}</p>
+                    <ul className="v2-fork__bullets">
+                      {w.bullets.map((b) => (
+                        <li key={b}>
+                          <Check size={16} strokeWidth={2.5} />
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
 
-                <Link href={w.href} className="v2-btn v2-btn--accent v2-fork__cta">
-                  {w.cta}
-                  <ArrowUpRight size={18} />
-                </Link>
-              </div>
-            </motion.div>
+                  <span className="v2-btn v2-btn--accent v2-fork__cta">
+                    {w.cta}
+                    <ArrowUpRight size={18} />
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
           )
         })}
       </div>
