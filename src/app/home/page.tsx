@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const world = worlds.find((w) => w.id === 'home')!
 
 export default function V2HomePage() {
-  const minskLocation = locations.find(loc => loc.id === 'minsk')
+  const minskLocation = locations.find(loc => loc.slug === 'minsk')
   const localBusinessSchema = minskLocation ? generateLocalBusinessSchema(minskLocation) : null
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by/home' },
