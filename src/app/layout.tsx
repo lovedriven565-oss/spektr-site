@@ -8,7 +8,7 @@ import V2Header from '@/platform-v2/components/V2Header'
 import MobileCTABar from '@/platform-v2/components/MobileCTABar'
 import dynamic from 'next/dynamic'
 
-const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidget'), { ssr: false })
+const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidgetWrapper'), { ssr: false })
 import { siteConfig } from '@/content/site'
 
 const manrope = Manrope({
