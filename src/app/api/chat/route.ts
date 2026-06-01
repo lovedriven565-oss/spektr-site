@@ -5,6 +5,8 @@ import {
   HarmBlockThreshold,
 } from "@google/generative-ai";
 
+export const runtime = 'edge';
+
 const MODEL_NAME = "gemini-1.5-flash";
 const API_KEY = process.env.GOOGLE_API_KEY as string;
 
