@@ -106,7 +106,8 @@ export async function POST(request: Request) {
         return { ok: false, detail: 'Missing GAS_WEB_APP_URL' }
       }
       try {
-        const res = await fetch(gasUrl, {
+        // First attempt: JSON payload (preferred)
+        const jsonRes = await fetch(gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -114,13 +115,32 @@ export async function POST(request: Request) {
             phone,
             segment,
             source,
-            token: V2_TOKEN,
+            ...(V2_TOKEN ? { token: V2_TOKEN } : {}),
             timestamp: new Date().toISOString(),
           }),
         })
-        const text = await res.text().catch(() => 'Unreadable response')
-        console.log('[v2-lead] GAS response:', { status: res.status, ok: res.ok, body: text.slice(0, 500) })
-        return { ok: res.ok, detail: text.slice(0, 500) }
+        const jsonText = await jsonRes.text().catch(() => 'Unreadable response')
+        console.log('[v2-lead] GAS response (json):', { status: jsonRes.status, ok: jsonRes.ok, body: jsonText.slice(0, 500) })
+        if (jsonRes.ok) return { ok: true, detail: jsonText.slice(0, 500) }
+
+        // Fallback: form-encoded (compat with doPost(e) that reads e.parameter)
+        const formPayload: Record<string, string> = {
+          name,
+          phone,
+          segment,
+          source,
+          timestamp: new Date().toISOString(),
+        }
+        if (V2_TOKEN) formPayload.token = V2_TOKEN
+
+        const formRes = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formPayload).toString(),
+        })
+        const formText = await formRes.text().catch(() => 'Unreadable response')
+        console.log('[v2-lead] GAS response (form-fallback):', { status: formRes.status, ok: formRes.ok, body: formText.slice(0, 500) })
+        return { ok: formRes.ok, detail: formText.slice(0, 500) }
       } catch (err) {
         console.error('[v2-lead] GAS fetch error:', err)
         return { ok: false, detail: String(err) }

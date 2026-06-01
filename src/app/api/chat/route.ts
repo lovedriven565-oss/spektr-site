@@ -3,8 +3,9 @@ import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from '@google/ge
 
 export const runtime = 'edge';
 
-// IMPORTANT: Add your GEMINI_API_KEY to your environment variables
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+// IMPORTANT: Add your GEMINI_API_KEY (or fallback: GOOGLE_CLOUD_API_KEY) to your environment variables
+const API_KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_CLOUD_API_KEY || '';
+const genAI = new GoogleGenerativeAI(API_KEY);
 
 const model = genAI.getGenerativeModel({
   model: 'gemini-1.5-flash-latest',
@@ -53,6 +54,13 @@ async function runChat(prompt: string, history: { role: string; content: string 
 
 export async function POST(request: Request) {
   const { prompt, history } = await request.json();
+
+  if (!API_KEY) {
+    return new Response(JSON.stringify({ error: 'GEMINI_API_KEY is not configured on the server.' }), {
+      status: 503,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
 
   if (!prompt) {
     return new Response(JSON.stringify({ error: 'Prompt is required' }), {
