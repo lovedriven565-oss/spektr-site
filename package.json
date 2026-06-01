@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "cf-pages:build": "npx @cloudflare/next-on-pages"
+    "cf-pages:build": "npx --package=vercel@32.7.2 vercel build && npx @cloudflare/next-on-pages"
   },
   "overrides": {
     "vercel": "32.7.2"
