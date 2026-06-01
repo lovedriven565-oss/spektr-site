@@ -9,7 +9,9 @@ import Testimonials from '@/platform-v2/components/Testimonials'
 import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
-import Reveal from '@/platform-v2/components/Reveal'
+import dynamic from 'next/dynamic'
+
+const Reveal = dynamic(() => import('@/platform-v2/components/Reveal'), { ssr: false })
 import { worlds, faq as faqData } from '@/platform-v2/data/home'
 import { locations } from '@/content/locations'
 import { generateLocalBusinessSchema, generateBreadcrumbSchema } from '@/lib/seo'
@@ -28,18 +30,7 @@ export default function V2HomePage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by/home' },
   ])
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqData.map(item => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.a,
-      },
-    })),
-  };
+
 
   return (
     <div className="v2-home">
@@ -51,10 +42,7 @@ export default function V2HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+
       <WorldHero world={world} />
       <Reveal>
         <ProofBar />
