@@ -37,13 +37,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Спектр Клининг — профессиональный клининг в Минске' }],
+    images: [{ url: '/images/covers/hero-main.webp', width: 1200, height: 630, alt: 'Спектр Клининг — профессиональный клининг в Минске' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Спектр — клининг коммерческой недвижимости в Минске | Договор • Проекты • Специализации',
     description: siteConfig.description,
-    images: ['/og-image.png'],
+    images: ['/images/covers/hero-main.webp'],
   },
   verification: {
     google: 'T_kZf3QxLCOtyQC8OsSQ0WIH5Qhljo3nbTnGNik2zpg',

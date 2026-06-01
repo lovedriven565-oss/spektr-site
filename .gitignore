@@ -31,8 +31,9 @@ yarn-error.log*
 # cloudflare / open-next
 .open-next
 .cloudflare
-.vercel
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
+
+# ai workspace
+.kilo/
