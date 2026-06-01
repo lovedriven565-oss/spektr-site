@@ -55,7 +55,11 @@ export async function POST(request: Request) {
     const { name, phone, segment, source = 'spectrclean.by' } = body
     const token = process.env.TELEGRAM_BOT_TOKEN?.trim()
     const chatId = process.env.TELEGRAM_CHAT_ID?.trim()
-    const gasUrl = process.env.GAS_WEB_APP_URL?.trim()
+    let gasUrl = process.env.GAS_WEB_APP_URL?.trim()
+    // Remove prefix if present (e.g., "GAS_WEB_APP_URL=https://...")
+    if (gasUrl && gasUrl.startsWith('GAS_WEB_APP_URL=')) {
+      gasUrl = gasUrl.replace('GAS_WEB_APP_URL=', '').trim()
+    }
 
     console.log('[v2-lead] Request:', { name, phone, segment, source, hasToken: !!token, hasChatId: !!chatId, hasGasUrl: !!gasUrl })
 
