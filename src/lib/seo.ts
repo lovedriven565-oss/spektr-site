@@ -1,5 +1,6 @@
 import { siteConfig } from '@/content/site'
 import type { Location } from '@/content/locations'
+import type { ServiceLanding } from '@/content/serviceLandings'
 
 export function generateLocalBusinessSchema(location: Location) {
   return {
@@ -24,6 +25,7 @@ export function generateLocalBusinessSchema(location: Location) {
     ],
     priceRange: 'от 1.10 BYN/м²',
     openingHours: 'Mo-Su 00:00-24:00',
+    image: 'https://spectrclean.by/images/covers/hero-main.webp',
     serviceType: [
       'Регулярная уборка по договору',
       'Генеральная уборка',
@@ -38,12 +40,13 @@ export function generateLocalBusinessSchema(location: Location) {
   }
 }
 
-export function generateServiceSchema(service: any, location?: Location, aggregateRating?: any) {
+export function generateServiceSchema(service: ServiceLanding, location?: Location, aggregateRating?: any) {
   const schema: any = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: service.title,
     description: service.metaDescription,
+    url: `https://spectrclean.by/services/${service.slug}`,
     provider: {
       '@type': 'LocalBusiness',
       name: siteConfig.name,
@@ -60,6 +63,12 @@ export function generateServiceSchema(service: any, location?: Location, aggrega
 
   if (aggregateRating) {
     schema.aggregateRating = aggregateRating;
+  }
+  
+  if (service.gallery && service.gallery.length > 0) {
+    schema.image = service.gallery.map(image => `https://spectrclean.by${image.src}`);
+  } else if (service.beforeAfter && service.beforeAfter.length > 0) {
+    schema.image = service.beforeAfter.map(pair => `https://spectrclean.by${pair.after}`);
   }
 
   return schema;
