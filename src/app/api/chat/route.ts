@@ -54,26 +54,18 @@ export async function POST(req: Request) {
   const { prompt, history } = await req.json();
 
   try {
-    const stream = await chatPromise(prompt, history);
+    const result = await chatPromise(prompt, history);
 
-    const reader = stream.stream.getReader();
-    const decoder = new TextDecoder();
-
-    const forwardStream = new ReadableStream({
-      async pull(controller) {
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) {
-            controller.close();
-            break;
-          }
-          const decodedValue = decoder.decode(value);
-          controller.enqueue(new TextEncoder().encode(decodedValue));
+    const readableStream = new ReadableStream({
+      async start(controller) {
+        for await (const chunk of result.stream) {
+          controller.enqueue(new TextEncoder().encode(chunk.text()));
         }
+        controller.close();
       },
     });
 
-    return new Response(forwardStream, {
+    return new Response(readableStream, {
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
       },
