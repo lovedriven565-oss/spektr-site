@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+'use client'
 import WorldHero from '@/platform-v2/components/WorldHero'
 import ProofBar from '@/platform-v2/components/ProofBar'
 import Principles from '@/platform-v2/components/Principles'
@@ -9,18 +9,12 @@ import Testimonials from '@/platform-v2/components/Testimonials'
 import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
-import dynamic from 'next/dynamic'
-
-const Reveal = dynamic(() => import('@/platform-v2/components/Reveal'), { ssr: false })
+import Reveal from '@/platform-v2/components/Reveal'
 import { worlds, faq as faqData } from '@/platform-v2/data/home'
 import { locations } from '@/content/locations'
 import { generateLocalBusinessSchema, generateBreadcrumbSchema } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Уборка квартир и домов в Минске | Спектр Клининг',
-  description:
-    'Премиальная уборка квартир и домов в Минске. Генеральная, после ремонта, химчистка. Оплата после приёмки. Безопасная химия.',
-}
+
 
 const world = worlds.find((w) => w.id === 'home')!
 
