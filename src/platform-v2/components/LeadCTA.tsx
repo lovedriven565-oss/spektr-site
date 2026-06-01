@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Send, Phone, Clock, ShieldCheck, FileCheck, CheckCircle, Loader2 } from 'lucide-react'
+import { Send, Phone, Clock, ShieldCheck, FileCheck, CheckCircle, Loader2, AlertTriangle } from 'lucide-react'
 import { generateTelegramMessage } from '@/lib/quote-formatters'
 import { contact, telegramBotUrl } from '../data/home'
 
@@ -19,7 +19,7 @@ const trust = [
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
-export default function LeadCTA() {
+export default function LeadCTA({ source }: { source?: string }) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [segment, setSegment] = useState('business')
@@ -34,28 +34,40 @@ export default function LeadCTA() {
 
     setStatus('loading')
     const objectType = segments.find((s) => s.id === segment)?.label ?? ''
+    const pageSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
 
-    // Open Telegram immediately (non-blocking duplicate)
+    try {
+      const res = await fetch('/api/v2-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, segment: objectType, source: pageSource }),
+      })
+
+      if (!res.ok) {
+        throw new Error(`API ${res.status}`)
+      }
+
+      const data = await res.json()
+      if (!data.ok) {
+        throw new Error(data.error ?? 'Server error')
+      }
+
+      setStatus('success')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  const openTelegram = () => {
+    const objectType = segments.find((s) => s.id === segment)?.label ?? ''
+    const pageSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
     const text = generateTelegramMessage({
       name,
       phone,
       objectType,
-      comment: 'Заявка с главной (Vision 2026)',
+      comment: `Заявка с ${pageSource} (Vision 2026)`,
     })
     window.open(`${telegramBotUrl}?text=${text}`, '_blank', 'noopener,noreferrer')
-
-    // Send duplicate notification to manager via Telegram Bot API + GAS email
-    try {
-      await fetch('/api/v2-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, segment: objectType }),
-      })
-    } catch {
-      // Silent fail — Telegram direct link is already open
-    }
-
-    setStatus('success')
   }
 
   return (
@@ -82,9 +94,21 @@ export default function LeadCTA() {
               <CheckCircle size={44} strokeWidth={1.5} />
               <p className="v2-lead__success-title">Заявка принята!</p>
               <p className="v2-lead__success-sub">
-                Заявка отправлена менеджеру в Telegram, а мессенджер открылся автоматически.
-                Перезвоним в течение 15 минут.
+                Мы получили вашу заявку. Перезвоним в течение 15 минут.
+                Также можете продублировать запрос в Telegram.
               </p>
+              <button
+                className="v2-lead__submit"
+                onClick={openTelegram}
+                style={{ marginBottom: 12 }}
+              >
+                <Send size={18} />
+                Открыть Telegram
+              </button>
+              <a href={tel} className="v2-lead__call" style={{ marginBottom: 16 }}>
+                <Phone size={16} />
+                {contact.phone}
+              </a>
               <button
                 className="v2-lead__success-reset"
                 onClick={() => { setName(''); setPhone(''); setStatus('idle') }}
@@ -130,9 +154,18 @@ export default function LeadCTA() {
                 />
               </label>
 
+              {status === 'error' && (
+                <p className="v2-lead__error">
+                  <AlertTriangle size={16} />
+                  Не удалось отправить заявку. Попробуйте ещё раз или позвоните напрямую.
+                </p>
+              )}
+
               <button type="submit" className="v2-lead__submit" disabled={!valid || status === 'loading'}>
                 {status === 'loading' ? (
                   <><Loader2 size={18} className="v2-lead__spinner" />Отправляем…</>
+                ) : status === 'error' ? (
+                  <><Send size={18} />Повторить отправку</>
                 ) : (
                   <><Send size={18} />Отправить заявку</>
                 )}

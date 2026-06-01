@@ -1168,6 +1168,18 @@
   cursor: pointer;
 }
 
+.v2-lead__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.08);
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  border-radius: var(--v2-radius);
+  padding: 12px 16px;
+}
+
 @keyframes v2-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
