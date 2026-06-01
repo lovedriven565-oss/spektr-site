@@ -49,7 +49,7 @@ export default function ServicePage({ params }: Props) {
   const service = serviceLandings.find((s) => s.slug === params.slug)
   if (!service) notFound()
 
-  const minskLocation = locations.find(loc => loc.id === 'minsk')
+  const minskLocation = locations.find(loc => loc.slug === 'minsk')
   const localBusinessSchema = minskLocation ? generateLocalBusinessSchema(minskLocation) : null
   const serviceSchema = generateServiceSchema(service, minskLocation)
   const breadcrumbSchema = generateBreadcrumbSchema([
