@@ -16,9 +16,9 @@ export default function ServiceHero({ service }: { service: ServiceLanding }) {
     <section className="v2-svc-hero">
       <div className="v2-container">
         <nav className="v2-svc-hero__breadcrumb" aria-label="Навигация">
-          <Link href="/v2">Главная</Link>
+          <Link href="/">Главная</Link>
           <span className="v2-svc-hero__sep" aria-hidden="true">/</span>
-          <Link href="/v2#services">Услуги</Link>
+          <Link href="/#services">Услуги</Link>
           <span className="v2-svc-hero__sep" aria-hidden="true">/</span>
           <span aria-current="page">{service.title}</span>
         </nav>

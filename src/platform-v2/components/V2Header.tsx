@@ -34,10 +34,10 @@ export default function V2Header() {
         </Link>
 
         <nav className="v2-head__nav" aria-label="Основная навигация">
-          <Link href="/v2/business">Для бизнеса</Link>
-          <Link href="/v2/home">Для дома</Link>
+          <Link href="/business">Для бизнеса</Link>
+          <Link href="/home">Для дома</Link>
           <a href="#services">Услуги</a>
-          <Link href="/v2/blog">Блог</Link>
+          <Link href="/blog">Блог</Link>
         </nav>
 
         <div className="v2-head__actions">
@@ -61,11 +61,11 @@ export default function V2Header() {
       </div>
 
       <nav className="v2-head__mnav" aria-label="Мобильная навигация" aria-hidden={!menuOpen}>
-        <Link href="/v2/business" className="v2-head__mlink" onClick={close}>
+        <Link href="/business" className="v2-head__mlink" onClick={close}>
           <span>Для бизнеса</span>
           <ArrowUpRight size={16} />
         </Link>
-        <Link href="/v2/home" className="v2-head__mlink" onClick={close}>
+        <Link href="/home" className="v2-head__mlink" onClick={close}>
           <span>Для дома</span>
           <ArrowUpRight size={16} />
         </Link>
@@ -73,7 +73,7 @@ export default function V2Header() {
           <span>Услуги</span>
           <ArrowUpRight size={16} />
         </a>
-        <Link href="/v2/blog" className="v2-head__mlink" onClick={close}>
+        <Link href="/blog" className="v2-head__mlink" onClick={close}>
           <span>Блог</span>
           <ArrowUpRight size={16} />
         </Link>

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import ForkHero from '@/platform-v2/components/ForkHero'
 import ProofBar from '@/platform-v2/components/ProofBar'
 import Principles from '@/platform-v2/components/Principles'
@@ -8,14 +9,17 @@ import Testimonials from '@/platform-v2/components/Testimonials'
 import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
-import V2Header from '@/platform-v2/components/V2Header'
-import MobileCTABar from '@/platform-v2/components/MobileCTABar'
 import Reveal from '@/platform-v2/components/Reveal'
 
-export default function HomePage() {
+export const metadata: Metadata = {
+  title: 'Спектр Клининг — профессиональный клининг в Минске | Договор • Контроль качества',
+  description:
+    'Контрактный клининг для бизнеса и премиальная уборка для дома в Минске. Договор, фиксированная цена, фото-отчёты. ИП Гущенков Иван Александрович, УНП 193209523, с 2019 года.',
+}
+
+export default function VisionHomePage() {
   return (
-    <div className="v2-root">
-      <V2Header />
+    <>
       <ForkHero />
       <Reveal>
         <ProofBar />
@@ -46,7 +50,6 @@ export default function HomePage() {
         </Reveal>
       </section>
       <V2Footer />
-      <MobileCTABar />
-    </div>
+    </>
   )
 }

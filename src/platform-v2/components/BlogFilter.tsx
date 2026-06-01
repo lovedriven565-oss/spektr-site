@@ -49,7 +49,7 @@ export default function BlogFilter({ posts, categories }: Props) {
           {filtered.map((post) => (
             <Link
               key={post.slug}
-              href={`/v2/blog/${post.slug}`}
+              href={`/blog/${post.slug}`}
               className="v2-blog-card v2-card"
             >
               <div className="v2-blog-card__media">

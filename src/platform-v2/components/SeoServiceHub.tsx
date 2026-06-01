@@ -47,7 +47,7 @@ export default function SeoServiceHub() {
             const Icon = serviceIcons[s.slug] ?? Brush
             return (
               <li key={s.slug}>
-                <Link href={`/v2/services/${s.slug}`} className="v2-hub__card v2-card">
+                <Link href={`/services/${s.slug}`} className="v2-hub__card v2-card">
                   <span className="v2-hub__icon">
                     <Icon size={20} strokeWidth={1.8} />
                   </span>

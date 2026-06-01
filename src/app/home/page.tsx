@@ -1,4 +1,5 @@
-import ForkHero from '@/platform-v2/components/ForkHero'
+import type { Metadata } from 'next'
+import WorldHero from '@/platform-v2/components/WorldHero'
 import ProofBar from '@/platform-v2/components/ProofBar'
 import Principles from '@/platform-v2/components/Principles'
 import Process from '@/platform-v2/components/Process'
@@ -9,11 +10,20 @@ import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
+import { worlds } from '@/platform-v2/data/home'
 
-export default function VisionHomePage() {
+export const metadata: Metadata = {
+  title: 'Уборка квартир и домов в Минске | Спектр Клининг',
+  description:
+    'Премиальная уборка квартир и домов в Минске. Генеральная, после ремонта, химчистка. Оплата после приёмки. Безопасная химия.',
+}
+
+const world = worlds.find((w) => w.id === 'home')!
+
+export default function V2HomePage() {
   return (
-    <>
-      <ForkHero />
+    <div className="v2-home">
+      <WorldHero world={world} />
       <Reveal>
         <ProofBar />
       </Reveal>
@@ -43,6 +53,6 @@ export default function VisionHomePage() {
         </Reveal>
       </section>
       <V2Footer />
-    </>
+    </div>
   )
 }

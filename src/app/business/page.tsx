@@ -13,17 +13,16 @@ import Reveal from '@/platform-v2/components/Reveal'
 import { worlds } from '@/platform-v2/data/home'
 
 export const metadata: Metadata = {
-  title: 'Уборка квартир и домов в Минске | Спектр Клининг — Vision 2026',
+  title: 'Клининг для бизнеса в Минске | Спектр Клининг',
   description:
-    'Премиальная уборка квартир и домов в Минске. Генеральная, после ремонта, химчистка. Оплата после приёмки. Безопасная химия.',
-  robots: { index: false, follow: false },
+    'Контрактный клининг для офисов, складов, торговых залов в Минске. Договор, фиксированная цена, фото-отчёты.',
 }
 
-const world = worlds.find((w) => w.id === 'home')!
+const world = worlds.find((w) => w.id === 'business')!
 
-export default function V2HomePage() {
+export default function V2BusinessPage() {
   return (
-    <div className="v2-home">
+    <div className="v2-business">
       <WorldHero world={world} />
       <Reveal>
         <ProofBar />

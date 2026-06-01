@@ -1,17 +1,12 @@
 import type { Metadata } from 'next'
-import { Inter, Manrope } from 'next/font/google'
+import { Manrope } from 'next/font/google'
 import { Suspense } from 'react'
 import './globals.css'
 import '@/platform-v2/styles/world.css'
-import Analytics from '@/components/Analytics'
+import Analytics from '@/platform-v2/components/Analytics'
+import V2Header from '@/platform-v2/components/V2Header'
+import MobileCTABar from '@/platform-v2/components/MobileCTABar'
 import { siteConfig } from '@/content/site'
-import ChromeShell from '@/components/ChromeShell'
-
-const inter = Inter({ 
-  subsets: ['latin', 'cyrillic'],
-  display: 'swap',
-  variable: '--font-inter',
-})
 
 const manrope = Manrope({
   subsets: ['latin', 'cyrillic'],
@@ -62,12 +57,16 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ru" className={`${inter.variable} ${manrope.variable} ${inter.className}`}>
+    <html lang="ru" className={manrope.variable}>
       <body>
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
-        <ChromeShell>{children}</ChromeShell>
+        <div className="v2-root">
+          <V2Header />
+          {children}
+          <MobileCTABar />
+        </div>
       </body>
     </html>
   )

@@ -23,7 +23,7 @@ export async function POST(request: Request) {
         `👤 <b>Имя:</b> ${name}`,
         `📞 <b>Телефон:</b> ${phone}`,
         `🏢 <b>Тип объекта:</b> ${segment}`,
-        `🌍 <b>Источник:</b> spectrclean.by/v2`,
+        `🌍 <b>Источник:</b> spectrclean.by`,
         '',
         '<i>Заявка дублирует Telegram-ссылку, которую клиент уже открыл.</i>',
       ].join('\n')
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
         const em = await fetch(gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, phone, segment, source: 'spectrclean.by/v2' }),
+          body: JSON.stringify({ name, phone, segment, source: 'spectrclean.by' }),
         })
         emailOk = em.ok
       } catch (err) {

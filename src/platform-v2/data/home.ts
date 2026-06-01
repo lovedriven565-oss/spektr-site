@@ -30,7 +30,7 @@ export interface WorldDef {
 export const worlds: WorldDef[] = [
   {
     id: 'business',
-    href: '/v2/business',
+    href: '/business',
     eyebrow: 'Для бизнеса',
     title: 'Контрактный клининг под полную ответственность',
     subtitle:
@@ -45,7 +45,7 @@ export const worlds: WorldDef[] = [
   },
   {
     id: 'home',
-    href: '/v2/home',
+    href: '/home',
     eyebrow: 'Для дома',
     title: 'Премиальная уборка квартир и домов',
     subtitle:
