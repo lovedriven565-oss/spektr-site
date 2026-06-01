@@ -59,6 +59,14 @@ export async function POST(request: Request) {
 
     console.log('[v2-lead] Request:', { name, phone, segment, source, hasToken: !!token, hasChatId: !!chatId, hasGasUrl: !!gasUrl })
 
+    if (!token && !gasUrl) {
+      console.error('[v2-lead] No notification channels configured (TELEGRAM_BOT_TOKEN and GAS_WEB_APP_URL missing)')
+      return NextResponse.json(
+        { ok: false, error: 'Notification channels not configured. Please contact us by phone.' },
+        { status: 503 }
+      )
+    }
+
     /* ── 1. Telegram Bot API (менеджерам) ─────────────────────────────── */
     const sendTelegram = async (): Promise<{ ok: boolean; detail?: string }> => {
       if (!token || !chatId) {
@@ -119,7 +127,7 @@ export async function POST(request: Request) {
       }
     }
 
-    // Запускаем параллельно и изолируем ошибки: email ВСЕГДА пытаемся отправить
+    // Запускаем параллельно и изолируем ошибки
     const [tgResult, emailResult] = await Promise.allSettled([
       sendTelegram(),
       sendEmail(),
@@ -130,14 +138,16 @@ export async function POST(request: Request) {
 
     console.log('[v2-lead] Final:', { telegram: tgData, email: emailData })
 
-    // Если email не ушёл — это критично, возвращаем ошибку
+    // Email критичен: если GAS настроен и email не дошёл — ошибка
     if (!emailData.ok && gasUrl) {
+      console.error('[v2-lead] Email failed (critical channel):', emailData.detail)
       return NextResponse.json(
         { ok: false, error: 'Email delivery failed. Please retry.', details: { telegram: tgData, email: emailData } },
         { status: 502 }
       )
     }
 
+    // Email прошёл (или GAS не настроен) — успех
     return NextResponse.json({
       ok: true,
       channels: { telegram: tgData.ok, email: emailData.ok },
