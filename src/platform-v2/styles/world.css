@@ -111,7 +111,7 @@
 .v2-fork__media {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
 }
 
 .v2-fork__img {
@@ -126,16 +126,18 @@
 .v2-fork__veil {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.3);
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.45) 100%);
   transition: background 0.5s var(--v2-ease);
 }
 
 .v2-fork__panel:hover .v2-fork__veil {
-  background: rgba(0,0,0,0.4);
+  background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.55) 100%);
 }
 
 .v2-fork__content {
   position: relative;
+  z-index: 2;
   color: #fff;
   width: 100%;
 }
@@ -223,8 +225,15 @@
   }
   .v2-fork__panel {
     height: auto;
-    min-height: 480px;
+    min-height: 440px;
     padding-block: 48px;
+  }
+  .v2-fork__title {
+    font-size: clamp(28px, 7vw, 40px);
+  }
+  .v2-fork__reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
   .v2-fork__stats {
     grid-template-columns: 1fr;
