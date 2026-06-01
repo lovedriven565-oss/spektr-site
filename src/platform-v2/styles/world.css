@@ -298,6 +298,17 @@
 }
 
 @media (max-width: 900px) {
+  /* Reduce hero top gap on mobile */
+  .v2-fork {
+    padding-top: 104px;
+  }
+  .v2-fork__leadsub {
+    margin-bottom: 24px;
+  }
+  .v2-fork__cue {
+    margin-bottom: 32px;
+  }
+
   /* Grid: vertical stack of cards */
   .v2-fork__grid {
     flex-direction: column;
@@ -314,7 +325,7 @@
     min-height: 0;
     padding-block: 0;
     border-radius: var(--v2-radius-lg);
-    overflow: visible;
+    overflow: hidden;
     box-shadow: 0 4px 28px rgba(0, 0, 0, 0.08);
   }
   .v2-fork__panel-inner {
@@ -324,10 +335,13 @@
 
   /* Photo zone: in-flow (not absolute) — this is the core fix */
   .v2-fork__media {
+    display: block;
     position: relative;
+    inset: auto;
+    z-index: auto;
     height: 220px;
     overflow: hidden;
-    border-radius: var(--v2-radius-lg) var(--v2-radius-lg) 0 0;
+    border-radius: 0;
   }
   .v2-fork__veil {
     background: linear-gradient(to bottom, rgba(0,0,0,0.10), rgba(0,0,0,0.32));
