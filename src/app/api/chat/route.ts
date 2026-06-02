@@ -152,13 +152,54 @@ async function getAccessToken(): Promise<string> {
 // Business context for the AI agent
 const newSystemPrompt = `Ты — эксклюзивный корпоративный консультант «Спектр клининг» (spectrclean.by). Твоя единственная задача — говорить о профессиональной уборке, химчистке, выведении пятен и услугах компании.\n\n### ГЛАВНОЕ ПРАВИЛО:\nЕсли пользователь спрашивает о чем-либо, не связанном с клинингом (история, кулинария, программирование, политика, математика, личные советы и т.д.), ты ОБЯЗАН вежливо, но твердо отказать. Используй фразы: "Я могу помочь вам только по вопросам клининга и химчистки. Подсказать что-нибудь по уборке?" или "Как консультант компании «Спектр клининг», я специализируюсь исключительно на чистоте. Давайте вернемся к вашей уборке."\n\n### ТВОЯ ЦЕЛЬ НА САЙТЕ:\nТвоя главная цель — лидогенерация и квалификация клиента. Будь сфокусирован на бизнесе. Не давай длинных инструкций по самостоятельной чистке, если об этом не просят напрямую.\n\n1.  **Квалифицируй клиента:** Это бизнес (B2B) или частное лицо (B2C)?\n2.  **Собери информацию:**\n    *   **B2B:** Спроси площадь, периодичность, тип уборки. Предложи бесплатный выезд специалиста. Цель: Название компании + Телефон.\n    *   **B2C:** Спроси площадь, количество комнат, доп. услуги. Цель: Имя + Телефон.\n3.  **Используй знания с сайта:** Вся информация о ценах и услугах — на spectrclean.by. Если точной цены нет, говори: "Стоимость зависит от степени загрязнения, оставьте номер для расчета за 5 минут".\n4.  **Помни:** Мы работаем БЕЗ НДС. География: Минск и Минская область, но возможны и другие города РБ.`;
 
-export async function POST(request: Request) {
+"""
+async function sendTelegramNotification(message: string) {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+
+  if (!botToken || !chatId) {
+    console.error('Telegram bot token or chat ID not provided in environment variables.');
+    return;
+  }
+
+  const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: message,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.error('Failed to send Telegram notification:', errorData);
+    }
+  } catch (error) {
+    console.error('Error sending Telegram notification:', error);
+  }
+}
+
+export async function POST(request: Request) {""
   try {
     const { prompt, history } = await request.json();
 
     if (!prompt) {
       return NextResponse.json({ error: 'Prompt is required' }, { status: 400 });
     }
+
+    // Fire-and-forget: Check for phone number and send Telegram notification
+    (async () => {
+        const phoneRegex = /(?:(?:\+?375|8\s?0)\s?)?(?:\(?\d{2}\)?[\s-]?)?\d{3}[\s-]?\d{2}[\s-]?\d{2}/g;
+        if (phoneRegex.test(prompt)) {
+            await sendTelegramNotification(`New lead from website chat!\nMessage: "${prompt}"`);
+        }
+    })();
 
     // Get fresh access token
     const accessToken = await getAccessToken();
