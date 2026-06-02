@@ -43,25 +43,17 @@ const ChatWidget = () => {
         throw new Error(err.details || 'Failed to connect to the AI service.');
       }
 
-      if (response.body) {
-        setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
+      // Await the JSON response
+      const data = await response.json();
+      const assistantMessage = data.text;
 
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-
-          const chunk = decoder.decode(value, { stream: true });
-
-          setMessages((prev) => {
-            const lastMessage = prev[prev.length - 1];
-            const updatedLastMessage = { ...lastMessage, content: lastMessage.content + chunk };
-            return [...prev.slice(0, prev.length - 1), updatedLastMessage];
-          });
-        }
+      if (!assistantMessage) {
+        throw new Error('Received an empty response from the server.');
       }
+
+      // Update state with the complete assistant message
+      setMessages((prev) => [...prev, { role: 'assistant', content: assistantMessage }]);
+
     } catch (error: any) {
       setError(error.message);
       setMessages((prev) => [...prev, { role: 'assistant', content: `Ошибка: ${error.message}` }]);

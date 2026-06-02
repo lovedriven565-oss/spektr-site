@@ -174,8 +174,8 @@ export async function POST(request: Request) {
     const MODEL = 'gemini-2.5-pro';
 
     // Use direct fetch to Vertex AI REST API for Edge Runtime compatibility
-    const endpoint = `https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}:streamGenerateContent`;
-    
+    const endpoint = `https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}:generateContent`;
+
     const payload = {
       systemInstruction: {
         role: 'system',
@@ -219,50 +219,24 @@ export async function POST(request: Request) {
       });
     }
 
-    // Stream the response
-    const reader = response.body?.getReader();
-    if (!reader) {
-      return new Response(JSON.stringify({ error: 'No response stream available.' }), {
+    // Await the full JSON response from Vertex AI
+    const responseData = await response.json();
+    
+    // Extract the generated text from the response
+    const generatedText = responseData.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    if (!generatedText) {
+      console.error('[VERTEX_AI_RESPONSE_ERROR]', 'Could not extract text from Vertex AI response:', JSON.stringify(responseData));
+      return new Response(JSON.stringify({ error: 'Failed to get a valid response from the AI model.' }), {
         status: 500,
         headers: { 'Content-Type': 'application/json' },
       });
     }
 
-    const readableStream = new ReadableStream({
-      async start(controller) {
-        const decoder = new TextDecoder();
-        try {
-          for await (const chunk of response.body as any) {
-            const decodedChunk = decoder.decode(chunk);
-            const lines = decodedChunk.split('\n');
-            for (const line of lines) {
-              if (line.startsWith('data: ')) {
-                try {
-                  const data = JSON.parse(line.slice(6));
-                  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-                  if (text) {
-                    controller.enqueue(new TextEncoder().encode(text));
-                  }
-                } catch (e) {
-                  // Skip invalid JSON
-                }
-              }
-            }
-          }
-        } catch (error) {
-          console.error('[STREAM_ERROR]', error);
-          controller.error(error);
-        } finally {
-          controller.close();
-        }
-      },
-    });
-
-    return new Response(readableStream, {
-      headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
-        'Cache-Control': 'no-cache',
-      },
+    // Return the generated text in a standard JSON response
+    return new Response(JSON.stringify({ text: generatedText }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
     });
 
   } catch (error: any) {
