@@ -227,7 +227,7 @@ export async function POST(request: Request) {
     if (!response.ok) {
       const errorText = await response.text();
       console.error('[VERTEX_AI_ERROR]', response.status, errorText);
-      return new Response(JSON.stringify({ error: 'Failed to connect to the Vertex AI service.' }), {
+      return new Response(JSON.stringify({ error: 'Vertex API Error', details: errorText, status: response.status }), {
         status: 500,
         headers: { 'Content-Type': 'application/json' },
       });
