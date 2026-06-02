@@ -86,7 +86,7 @@ export const principles = [
   },
 ]
 
-// export const proofClients = clients
+export const proofClients = clients
 
 /** Home-specific services, prices and addons */
 export const services = homeServices

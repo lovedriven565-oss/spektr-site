@@ -1,7 +1,18 @@
-import { Star, Quote } from 'lucide-react'
-import { testimonials } from '../data/home'
+import { Star, Quote } from 'lucide-react';
+import { testimonials as siteTestimonials } from '../data/home';
 
-export default function Testimonials() {
+interface Testimonial {
+  name: string;
+  role: string;
+  text: string;
+  rating: number;
+}
+
+interface TestimonialsProps {
+  testimonials?: Testimonial[];
+}
+
+export default function Testimonials({ testimonials = siteTestimonials }: TestimonialsProps) {
   return (
     <section className="v2-reviews v2-section">
       <div className="v2-container">
@@ -29,5 +40,5 @@ export default function Testimonials() {
         </div>
       </div>
     </section>
-  )
+  );
 }
