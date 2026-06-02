@@ -1,3 +1,4 @@
+import { NextResponse } from 'next/server';
 // Verified on 2026-06-02
 export const runtime = 'edge';
 
@@ -159,10 +160,7 @@ export async function POST(request: Request) {
     const { prompt, history } = await request.json();
 
     if (!prompt) {
-      return new Response(JSON.stringify({ error: 'Prompt is required' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      return NextResponse.json({ error: 'Prompt is required' }, { status: 400 });
     }
 
     // Get fresh access token
@@ -213,10 +211,7 @@ export async function POST(request: Request) {
     if (!response.ok) {
       const errorText = await response.text();
       console.error('[VERTEX_AI_ERROR]', response.status, errorText);
-      return new Response(JSON.stringify({ error: 'Vertex API Error', details: errorText, status: response.status }), {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      return NextResponse.json({ error: 'Vertex API Error', details: errorText, status: response.status }, { status: 500 });
     }
 
     // Await the full JSON response from Vertex AI
@@ -227,23 +222,14 @@ export async function POST(request: Request) {
 
     if (!generatedText) {
       console.error('[VERTEX_AI_RESPONSE_ERROR]', 'Could not extract text from Vertex AI response:', JSON.stringify(responseData));
-      return new Response(JSON.stringify({ error: 'Failed to get a valid response from the AI model.' }), {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      return NextResponse.json({ error: 'Failed to get a valid response from the AI model.' }, { status: 500 });
     }
 
     // Return the generated text in a standard JSON response
-    return new Response(JSON.stringify({ text: generatedText }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return NextResponse.json({ text: generatedText });
 
   } catch (error: any) {
     console.error('[CHAT_API_ERROR]', error);
-    return new Response(JSON.stringify({ error: error.message, stack: error.stack }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return NextResponse.json({ error: error.message, stack: error.stack }, { status: 500 });
   }
 }
