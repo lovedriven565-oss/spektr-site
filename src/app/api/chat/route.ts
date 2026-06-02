@@ -1,3 +1,4 @@
+// Verified on 2026-06-02
 export const runtime = 'edge';
 
 interface ServiceAccount {
@@ -148,6 +149,7 @@ async function getAccessToken(): Promise<string> {
 }
 
 // Business context for the AI agent
+// Force rebuild v3
 const newSystemPrompt = `Ты — ведущий консультант компании «Спектр клининг» (spectrclean.by). Твоя цель: квалифицировать клиента (бизнес или частник) и получить контактный телефон для расчета сметы. Налоговый режим: Мы работаем БЕЗ НДС.`;
 
 export async function POST(request: Request) {
@@ -172,34 +174,38 @@ export async function POST(request: Request) {
     // Use direct fetch to Vertex AI REST API for Edge Runtime compatibility
     const endpoint = `https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}:streamGenerateContent`;
     
+    const payload = {
+      systemInstruction: {
+        role: 'system',
+        parts: [{ text: newSystemPrompt }],
+      },
+      contents: [
+        ...(history || []).map((msg: { role: string; content: string }) => ({
+          role: msg.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: msg.content }],
+        })),
+        { role: 'user', parts: [{ text: prompt }] },
+      ],
+      tools: [
+        { 'google_search': {} }
+      ],
+      generationConfig: {
+        temperature: 1,
+        maxOutputTokens: 8192,
+        topP: 0.95,
+        topK: 64,
+      },
+    };
+
+    console.log("RAW VERTEX PAYLOAD:", JSON.stringify(payload));
+
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${accessToken}`,
       },
-      body: JSON.stringify({
-        systemInstruction: {
-          role: 'system',
-          parts: [{ text: newSystemPrompt }],
-        },
-        contents: [
-          ...(history || []).map((msg: { role: string; content: string }) => ({
-            role: msg.role === 'assistant' ? 'model' : 'user',
-            parts: [{ text: msg.content }],
-          })),
-          { role: 'user', parts: [{ text: prompt }] },
-        ],
-        tools: [
-          { 'google_search_retrieval': {} }
-        ],
-        generationConfig: {
-          temperature: 1,
-          maxOutputTokens: 8192,
-          topP: 0.95,
-          topK: 64,
-        },
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
