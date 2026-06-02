@@ -26,6 +26,19 @@ const ADDONS = [
   { id: 'chandelier', label: 'Люстры',        price: 25 },
 ]
 
+const WINDOW_TYPES = [
+  { id: 'std',   label: 'Стандартное окно', price: 15, note: '2-3 створки' },
+  { id: 'balc',  label: 'Балконный блок', price: 25, note: 'Дверь + окно' },
+  { id: 'pano',  label: 'Панорамное окно', price: 40, note: 'Большое / в пол' },
+]
+
+const WINDOW_ADDONS = [
+  { id: 'nets',  label: 'Москитные сетки', price: 5,  note: 'за шт.' },
+  { id: 'deep_frames', label: 'Глубокая чистка рам', price: 10, note: 'за окно' },
+  { id: 'two_sides', label: 'Мойка с 2-х сторон', price: 1.5, note: 'коэф.' },
+]
+
+
 function useCountUp(target: number) {
   const [val, setVal] = useState(target)
   const currentVal = useRef(target)
@@ -57,15 +70,30 @@ function useCountUp(target: number) {
 export default function PriceCalculator() {
   const [svc, setSvc] = useState<ServiceId>('general')
   const [roomIdx, setRoomIdx] = useState(1)
-  const [winCount, setWinCount] = useState(6)
+  const [winCounts, setWinCounts] = useState({ std: 2, balc: 0, pano: 0 })
   const [extras, setExtras] = useState<Set<string>>(new Set())
 
   const isWin = svc === 'windows'
+
+  const winBase = WINDOW_TYPES.reduce((sum, type) => sum + winCounts[type.id as keyof typeof winCounts] * type.price, 0)
+  
+  const extrasSource = isWin ? WINDOW_ADDONS : ADDONS;
+
+  const extrasTotal = [...extras].reduce((s, id) => {
+    const addon = extrasSource.find(a => a.id === id);
+    if (!addon) return s;
+    if (id === 'two_sides') return s; // Will be used as a multiplier
+    const count = id === 'nets' ? Object.values(winCounts).reduce((a,b) => a + b, 0) : undefined;
+    const price = count ? addon.price * count : addon.price;
+    return s + price;
+  }, 0)
+
   const base = isWin
-    ? winCount * 10
+    ? winBase
     : ROOMS[roomIdx].base[svc as 'general' | 'renovation']
-  const extrasTotal = [...extras].reduce((s, id) => s + (ADDONS.find(a => a.id === id)?.price ?? 0), 0)
-  const total = base + extrasTotal
+
+  const totalMultiplier = (isWin && extras.has('two_sides')) ? 1.5 : 1;
+  const total = (base + extrasTotal) * totalMultiplier;
   const animTotal = useCountUp(total)
 
   const toggle = (id: string) =>
@@ -75,8 +103,10 @@ export default function PriceCalculator() {
 
   const handleGetQuote = async () => {
     const serviceName = SERVICES.find(s => s.id === svc)?.title;
-    const objectDetails = isWin ? `${winCount} створок` : ROOMS[roomIdx].label;
-    const extrasList = [...extras].map(id => ADDONS.find(a => a.id === id)?.label).join(', ') || 'Нет';
+    const objectDetails = isWin 
+      ? WINDOW_TYPES.map(w => `${w.label}: ${winCounts[w.id as keyof typeof winCounts]}` ).join(', ')
+      : ROOMS[roomIdx].label;
+    const extrasList = [...extras].map(id => (isWin ? WINDOW_ADDONS : ADDONS).find(a => a.id === id)?.label).join(', ') || 'Нет';
 
     const notificationData = {
         service: `${serviceName} (${objectDetails})`,
@@ -143,74 +173,86 @@ export default function PriceCalculator() {
             <div className="v2-calc__block">
               <p className="v2-calc__blk-hd">
                 <span className="v2-calc__blk-n">02</span>
-                {isWin ? 'Количество створок' : 'Размер объекта'}
+                {isWin ? 'Количество и тип окон' : 'Размер объекта'}
               </p>
-              {isWin ? (
-                <div className="v2-calc__stepper">
-                  <button
-                    className="v2-calc__stp-btn"
-                    type="button"
-                    onClick={() => setWinCount(c => Math.max(1, c - 1))}
-                    disabled={winCount <= 1}
-                    aria-label="Уменьшить"
-                  >
-                    <Minus size={14} strokeWidth={2.5} />
-                  </button>
-                  <span className="v2-calc__stp-val">
-                    {winCount}
-                    <small>створок</small>
-                  </span>
-                  <button
-                    className="v2-calc__stp-btn"
-                    type="button"
-                    onClick={() => setWinCount(c => Math.min(30, c + 1))}
-                    disabled={winCount >= 30}
-                    aria-label="Увеличить"
-                  >
-                    <Plus size={14} strokeWidth={2.5} />
-                  </button>
-                </div>
-              ) : (
-                <div className="v2-calc__pills">
-                  {ROOMS.map((r, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className="v2-calc__pill"
-                      data-active={roomIdx === i}
-                      onClick={() => setRoomIdx(i)}
-                    >
-                      {r.label}
-                    </button>
-                  ))}
-                </div>
-              )}
+              {
+                isWin ? (
+                  <div className="v2-calc__win-types">
+                    {WINDOW_TYPES.map(w => (
+                      <div key={w.id} className="v2-calc__win-type">
+                        <div className="v2-calc__win-type-label">
+                          <span>{w.label}</span>
+                          <small>{w.note}</small>
+                        </div>
+                        <div className="v2-calc__stepper">
+                          <button
+                            className="v2-calc__stp-btn"
+                            type="button"
+                            onClick={() => setWinCounts(p => ({ ...p, [w.id]: Math.max(0, p[w.id as keyof typeof p] - 1) }))}
+                            disabled={winCounts[w.id as keyof typeof winCounts] <= 0}
+                            aria-label="Уменьшить"
+                          >
+                            <Minus size={14} strokeWidth={2.5} />
+                          </button>
+                          <span className="v2-calc__stp-val">
+                            {winCounts[w.id as keyof typeof winCounts]}
+                          </span>
+                          <button
+                            className="v2-calc__stp-btn"
+                            type="button"
+                            onClick={() => setWinCounts(p => ({ ...p, [w.id]: Math.min(30, p[w.id as keyof typeof p] + 1) }))}
+                            disabled={winCounts[w.id as keyof typeof winCounts] >= 30}
+                            aria-label="Увеличить"
+                          >
+                            <Plus size={14} strokeWidth={2.5} />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="v2-calc__pills">
+                    {ROOMS.map((r, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        className="v2-calc__pill"
+                        data-active={roomIdx === i}
+                        onClick={() => setRoomIdx(i)}
+                      >
+                        {r.label}
+                      </button>
+                    ))}
+                  </div>
+                )
+              }
             </div>
 
-            {!isWin && (
-              <div className="v2-calc__block v2-calc__block--last">
-                <p className="v2-calc__blk-hd">
-                  <span className="v2-calc__blk-n">03</span>
-                  Дополнительные услуги
-                  <span className="v2-calc__blk-opt">Опционально</span>
-                </p>
-                <div className="v2-calc__extras">
-                  {ADDONS.map(a => (
-                    <button
-                      key={a.id}
-                      type="button"
-                      className="v2-calc__extra"
-                      data-active={extras.has(a.id)}
-                      onClick={() => toggle(a.id)}
-                    >
-                      <span className="v2-calc__extra-cb" />
-                      <span className="v2-calc__extra-lbl">{a.label}</span>
-                      <span className="v2-calc__extra-prc">+{a.price} BYN</span>
-                    </button>
-                  ))}
-                </div>
+            <div className="v2-calc__block v2-calc__block--last">
+              <p className="v2-calc__blk-hd">
+                <span className="v2-calc__blk-n">03</span>
+                Дополнительные услуги
+                <span className="v2-calc__blk-opt">Опционально</span>
+              </p>
+              <div className="v2-calc__extras">
+                {(isWin ? WINDOW_ADDONS : ADDONS).map(a => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    className="v2-calc__extra"
+                    data-active={extras.has(a.id)}
+                    onClick={() => toggle(a.id)}
+                  >
+                    <span className="v2-calc__extra-cb" />
+                    <span className="v2-calc__extra-lbl">{a.label}</span>
+                    <span className="v2-calc__extra-prc">
+                      {a.id === 'two_sides' ? `x${a.price}` : `+${a.price} BYN`}
+                      {a.note && <small style={{ display: 'block', opacity: 0.7 }}>{a.note}</small>}
+                    </span>
+                  </button>
+                ))}
               </div>
-            )}
+            </div>
           </div>
 
           {/* ── Result panel ── */}
