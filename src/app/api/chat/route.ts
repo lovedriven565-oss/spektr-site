@@ -206,7 +206,7 @@ export async function POST(request: Request) {
     // Vertex AI configuration from environment variables
     const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectrchat-494220';
     const REGION = process.env.GOOGLE_CLOUD_REGION || 'us-central1';
-    const MODEL = 'gemini-3.5-flash';
+    const MODEL = 'gemini-2.5-flash';
 
     // Use direct fetch to Vertex AI REST API for Edge Runtime compatibility
     const endpoint = `https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}:generateContent`;
