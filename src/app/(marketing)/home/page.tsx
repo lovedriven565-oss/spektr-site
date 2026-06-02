@@ -37,14 +37,9 @@ const homePageData = {
       priceFrom: 'от 7.00 BYN/м²',
     },
     {
-      slug: 'myte-okon',
+      slug: 'myte-okon-i-vitrin',
       title: 'Мойка окон и балконов',
       priceFrom: 'от 10 BYN/створка',
-    },
-    {
-      slug: 'himchistka-mebeli',
-      title: 'Химчистка мебели',
-      priceFrom: 'от 40 BYN',
     },
   ],
   priceGrid: {
@@ -117,8 +112,7 @@ const homePageData = {
 const serviceIcons: Record<string, LucideIcon> = {
   'generalnaya-uborka': Sparkles,
   'uborka-posle-stroitelstva': Hammer,
-  'myte-okon': AppWindow,
-  'himchistka-mebeli': Brush,
+  'myte-okon-i-vitrin': AppWindow,
 }
 
 function NewHomeServices() {

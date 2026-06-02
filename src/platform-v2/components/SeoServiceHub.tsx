@@ -13,7 +13,7 @@ import {
   Brush,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { services as seoServices } from '../data/home'
+import { serviceLandings } from '@/content/serviceLandings'
 
 const serviceIcons: Record<string, LucideIcon> = {
   'uborka-ofisov-na-kontrakte': Building2,
@@ -43,7 +43,7 @@ export default function SeoServiceHub() {
         </header>
 
         <ul className="v2-hub__grid">
-          {seoServices.map((s) => {
+          {serviceLandings.map((s) => {
             const Icon = serviceIcons[s.slug] ?? Brush
             return (
               <li key={s.slug}>

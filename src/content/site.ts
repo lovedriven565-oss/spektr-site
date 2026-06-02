@@ -17,8 +17,8 @@ export const contacts = {
 }
 
 export const navigation = [
-  { name: 'Для бизнеса', path: '/b2b' },
-  { name: 'Для дома', path: '/private' },
+  { name: 'Для бизнеса', path: '/business' },
+  { name: 'Для дома', path: '/home' },
   { name: 'Услуги', path: '/services' },
   { name: 'Специализации', path: '/specialization' },
   { name: 'Цены', path: '/prices' },

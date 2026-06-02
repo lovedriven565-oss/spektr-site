@@ -1,13 +1,18 @@
 export const homeServices = [
   {
-    slug: 'uborka-kvartir',
-    title: 'Уборка квартир',
-    priceFrom: 'от 200 BYN',
+    slug: 'generalnaya-uborka',
+    title: 'Генеральная уборка',
+    priceFrom: 'от 6.00 BYN/м²',
   },
   {
-    slug: 'uborka-domov',
-    title: 'Уборка домов',
-    priceFrom: 'от 400 BYN',
+    slug: 'uborka-posle-stroitelstva',
+    title: 'Уборка после ремонта',
+    priceFrom: 'от 7.00 BYN/м²',
+  },
+  {
+    slug: 'myte-okon-i-vitrin',
+    title: 'Мойка окон и витрин',
+    priceFrom: 'от 3.00 BYN/м²',
   },
 ];
 
