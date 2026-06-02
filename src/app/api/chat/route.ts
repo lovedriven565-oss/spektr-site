@@ -231,25 +231,17 @@ export async function POST(request: Request) {
     const readableStream = new ReadableStream({
       async start(controller) {
         const decoder = new TextDecoder();
-        const encoder = new TextEncoder();
         try {
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) {
-              controller.close();
-              break;
-            }
-            
-            const chunk = decoder.decode(value, { stream: true });
-            // Parse SSE format and extract text
-            const lines = chunk.split('\n');
+          for await (const chunk of response.body as any) {
+            const decodedChunk = decoder.decode(chunk);
+            const lines = decodedChunk.split('\n');
             for (const line of lines) {
               if (line.startsWith('data: ')) {
                 try {
                   const data = JSON.parse(line.slice(6));
                   const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
                   if (text) {
-                    controller.enqueue(encoder.encode(text));
+                    controller.enqueue(new TextEncoder().encode(text));
                   }
                 } catch (e) {
                   // Skip invalid JSON
@@ -260,6 +252,8 @@ export async function POST(request: Request) {
         } catch (error) {
           console.error('[STREAM_ERROR]', error);
           controller.error(error);
+        } finally {
+          controller.close();
         }
       },
     });
