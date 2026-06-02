@@ -1,6 +1,8 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 
+export const runtime = 'edge';
+
 export async function POST(req: NextRequest) {
   // 1. Получаем секреты из переменных окружения
   const token = process.env.TELEGRAM_BOT_TOKEN;
