@@ -94,6 +94,26 @@ export const reviews: Review[] = [
     ratingValue: 5,
     reviewBody: 'Хотим выразить благодарность команде «Спектр-Клининг» за помощь в уборке нашей новой квартиры в Новой Боровой. После строителей был полный хаос: пыль, остатки клея, пятна краски. Ребята приехали со своим оборудованием и за день привели все в идеальный порядок. Мы были в восторге! Можно было сразу завозить мебель. Это стоит своих денег.',
   },
+  {
+    id: 'minsk-review-4',
+    author: 'Анна',
+    location: 'Минск',
+    locationSlug: 'minsk',
+    serviceSlug: 'generalnaya-uborka',
+    datePublished: '2024-05-28',
+    ratingValue: 5,
+    reviewBody: 'Отличная работа! Все блестит, спасибо!',
+  },
+  {
+    id: 'minsk-rayon-review-1',
+    author: 'Петр',
+    location: 'Минский район',
+    locationSlug: 'minsk',
+    serviceSlug: 'uborka-domov-kottedzhey',
+    datePublished: '2024-05-25',
+    ratingValue: 5,
+    reviewBody: 'Очень доволен качеством уборки. Рекомендую.',
+  },
 ];
 
 /**
