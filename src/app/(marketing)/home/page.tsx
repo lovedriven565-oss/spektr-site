@@ -3,7 +3,7 @@ import WorldHero from '@/platform-v2/components/WorldHero'
 import ProofBar from '@/platform-v2/components/ProofBar'
 import Principles from '@/platform-v2/components/Principles'
 import Process from '@/platform-v2/components/Process'
-import SeoServiceHub from '@/platform-v2/components/SeoServiceHub'
+import HomeServices from '@/platform-v2/components/HomeServices'
 import BeforeAfter from '@/platform-v2/components/BeforeAfter'
 import Testimonials from '@/platform-v2/components/Testimonials'
 import Faq from '@/platform-v2/components/Faq'
@@ -38,9 +38,9 @@ export default function V2HomePage() {
       />
 
       <WorldHero world={world} />
-      <Reveal>
+      {/* <Reveal>
         <ProofBar />
-      </Reveal>
+      </Reveal> */}
       <Reveal>
         <Principles />
       </Reveal>
@@ -49,7 +49,7 @@ export default function V2HomePage() {
       </Reveal>
       <section id="services">
         <Reveal>
-          <SeoServiceHub />
+          <HomeServices />
         </Reveal>
       </section>
       <Reveal>
