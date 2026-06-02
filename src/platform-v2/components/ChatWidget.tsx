@@ -7,6 +7,8 @@ const ChatWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<{ role: string; content: string }[]>([]);
   const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -18,24 +20,28 @@ const ChatWidget = () => {
   }, [messages]);
 
   const handleSendMessage = async () => {
-    console.log('handleSendMessage called');
+    if (input.trim() === '' || isLoading) return;
+
+    setIsLoading(true);
+    setError(null);
+
+    const newMessages = [...messages, { role: 'user', content: input }];
+    setMessages(newMessages);
+    setInput('');
+
     try {
-      if (input.trim() === '') {
-        console.log("Silent exit: input is empty");
-        return;
-      }
-
-      const newMessages = [...messages, { role: 'user', content: input }];
-      setMessages(newMessages);
-      setInput('');
-
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ prompt: input, history: newMessages }),
+        body: JSON.stringify({ prompt: input, history: messages }),
       });
+
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.details || 'Failed to connect to the AI service.');
+      }
 
       if (response.body) {
         setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
@@ -50,14 +56,18 @@ const ChatWidget = () => {
           const chunk = decoder.decode(value, { stream: true });
 
           setMessages((prev) => {
-            const lastMessage = prev[prev.length - 1];
+            const updatedMessages = [...prev];
+            const lastMessage = updatedMessages[updatedMessages.length - 1];
             lastMessage.content += chunk;
-            return [...prev];
+            return updatedMessages;
           });
         }
       }
-    } catch (error) {
-      console.error("CRASH IN handleSendMessage:", error);
+    } catch (error: any) {
+      setError(error.message);
+      setMessages((prev) => [...prev, { role: 'assistant', content: `Ошибка: ${error.message}` }]);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -96,6 +106,7 @@ const ChatWidget = () => {
                 {msg.content}
               </div>
             ))}
+            {isLoading && <div className="p-2">Печатает...</div>}
             <div ref={messagesEndRef} />
           </div>
           <div className="p-4 border-t flex">
@@ -105,8 +116,13 @@ const ChatWidget = () => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+              disabled={isLoading}
             />
-            <button className="ml-2 px-4 py-2 bg-blue-600 text-white rounded-lg" onClick={handleSendMessage}>
+            <button
+              className="ml-2 px-4 py-2 bg-blue-600 text-white rounded-lg disabled:bg-blue-300"
+              onClick={handleSendMessage}
+              disabled={isLoading}
+            >
               Send
             </button>
           </div>
