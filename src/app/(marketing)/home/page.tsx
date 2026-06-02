@@ -19,6 +19,7 @@ import {
   Hammer,
   AppWindow,
   Brush,
+  Check,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -55,16 +56,22 @@ const homePageData = {
         rooms: '1-комнатная',
         price: 'от 200 BYN',
         features: ['1 комната', 'Кухня', '1 санузел', 'Коридор'],
+        popular: false,
+        badge: '',
       },
       {
         rooms: '2-комнатная',
         price: 'от 250 BYN',
         features: ['2 комнаты', 'Кухня', '1 санузел', 'Коридор'],
+        popular: true,
+        badge: 'Популярно',
       },
       {
         rooms: '3-комнатная',
         price: 'от 300 BYN',
         features: ['3 комнаты', 'Кухня', 'до 2 санузлов', 'Коридор'],
+        popular: false,
+        badge: '',
       },
       {
         rooms: 'Дом / Коттедж',
@@ -74,6 +81,8 @@ const homePageData = {
           'Любое кол-во комнат',
           'Любое кол-во санузлов',
         ],
+        popular: false,
+        badge: '',
       },
     ],
   },
@@ -165,14 +174,27 @@ function NewHomeServices() {
         </header>
         <div className="v2-pricing-grid">
           {homePageData.priceGrid.items.map((item) => (
-            <div key={item.rooms} className="v2-pricing-card v2-card">
+            <div
+              key={item.rooms}
+              className={`v2-pricing-card v2-card${item.popular ? ' v2-pricing-card--popular' : ''}`}
+            >
+              {item.badge && (
+                <span className="v2-pricing-card__badge">{item.badge}</span>
+              )}
               <h3 className="v2-pricing-card__title">{item.rooms}</h3>
               <p className="v2-pricing-card__price">{item.price}</p>
+              <hr className="v2-pricing-card__rule" />
               <ul className="v2-pricing-card__features">
                 {item.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
+                  <li key={feature}>
+                    <Check size={14} strokeWidth={2.5} className="v2-pricing-card__check" />
+                    {feature}
+                  </li>
                 ))}
               </ul>
+              <Link href="#cta" className="v2-pricing-card__cta">
+                Заказать уборку
+              </Link>
             </div>
           ))}
         </div>

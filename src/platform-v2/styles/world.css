@@ -717,6 +717,130 @@
   }
 }
 
+/* Home Page — Pricing Grid */
+.v2-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.v2-pricing-card {
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.v2-pricing-card--popular { border-color: var(--v2-accent-line); }
+.v2-pricing-card__badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--v2-accent);
+  color: var(--v2-accent-ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.v2-pricing-card__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--v2-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.v2-pricing-card__price {
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--v2-ink);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.v2-pricing-card__rule {
+  border: 0;
+  border-top: 1px solid var(--v2-hairline);
+  margin: 0 0 20px;
+}
+.v2-pricing-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+}
+.v2-pricing-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--v2-ink-soft);
+}
+.v2-pricing-card__check { flex-shrink: 0; color: var(--v2-accent); }
+.v2-pricing-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border-radius: var(--v2-radius);
+  background: transparent;
+  border: 1px solid var(--v2-hairline-strong);
+  color: var(--v2-ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: auto;
+  transition: background 0.3s var(--v2-ease), border-color 0.3s var(--v2-ease), color 0.3s var(--v2-ease);
+}
+.v2-pricing-card__cta:hover,
+.v2-pricing-card--popular .v2-pricing-card__cta {
+  background: var(--v2-accent);
+  border-color: var(--v2-accent);
+  color: var(--v2-accent-ink);
+}
+.v2-pricing-card--popular .v2-pricing-card__cta:hover {
+  background: var(--v2-ink);
+  border-color: var(--v2-ink);
+}
+
+/* Home Page — Addons List */
+.v2-addons-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--v2-hairline);
+  border-radius: var(--v2-radius-lg);
+  overflow: hidden;
+  background: var(--v2-surface);
+}
+.v2-addon-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 28px;
+  transition: background 0.2s var(--v2-ease);
+}
+.v2-addon-item:hover { background: var(--v2-canvas); }
+.v2-addon-item:not(:last-child) { border-bottom: 1px solid var(--v2-hairline); }
+.v2-addon-item__title { font-size: 16px; font-weight: 500; color: var(--v2-ink); }
+.v2-addon-item__price { font-size: 15px; font-weight: 600; color: var(--v2-accent); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .v2-pricing-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .v2-pricing-grid { grid-template-columns: 1fr; }
+  .v2-addon-item { padding: 16px 20px; }
+}
+
 /* BeforeAfter (Cases) */
 .v2-cases { overflow-x: hidden; }
 .v2-cases__head {
