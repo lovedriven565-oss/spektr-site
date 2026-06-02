@@ -1,9 +1,7 @@
 'use client'
 import WorldHero from '@/platform-v2/components/WorldHero'
-import ProofBar from '@/platform-v2/components/ProofBar'
 import Principles from '@/platform-v2/components/Principles'
 import Process from '@/platform-v2/components/Process'
-import HomeServices from '@/platform-v2/components/HomeServices'
 import BeforeAfter from '@/platform-v2/components/BeforeAfter'
 import Testimonials from '@/platform-v2/components/Testimonials'
 import Faq from '@/platform-v2/components/Faq'
@@ -14,49 +12,235 @@ import { worlds, faq as faqData } from '@/platform-v2/data/home'
 import { locations } from '@/content/locations'
 import { generateLocalBusinessSchema, generateBreadcrumbSchema } from '@/lib/seo'
 
+import Link from 'next/link'
+import {
+  ArrowUpRight,
+  Sparkles,
+  Hammer,
+  AppWindow,
+  Brush,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
+// --- Data specific to this page ---
+const homePageData = {
+  services: [
+    {
+      slug: 'generalnaya-uborka',
+      title: 'Генеральная уборка',
+      priceFrom: 'от 6.00 BYN/м²',
+    },
+    {
+      slug: 'uborka-posle-stroitelstva',
+      title: 'Уборка после ремонта',
+      priceFrom: 'от 7.00 BYN/м²',
+    },
+    {
+      slug: 'myte-okon',
+      title: 'Мойка окон и балконов',
+      priceFrom: 'от 10 BYN/створка',
+    },
+    {
+      slug: 'himchistka-mebeli',
+      title: 'Химчистка мебели',
+      priceFrom: 'от 40 BYN',
+    },
+  ],
+  priceGrid: {
+    title: 'Стоимость генеральной уборки',
+    description:
+      'Цена зависит от количества комнат и санузлов. В стоимость уже включены все расходные материалы и химия.',
+    items: [
+      {
+        rooms: '1-комнатная',
+        price: 'от 200 BYN',
+        features: ['1 комната', 'Кухня', '1 санузел', 'Коридор'],
+      },
+      {
+        rooms: '2-комнатная',
+        price: 'от 250 BYN',
+        features: ['2 комнаты', 'Кухня', '1 санузел', 'Коридор'],
+      },
+      {
+        rooms: '3-комнатная',
+        price: 'от 300 BYN',
+        features: ['3 комнаты', 'Кухня', 'до 2 санузлов', 'Коридор'],
+      },
+      {
+        rooms: 'Дом / Коттедж',
+        price: 'от 6 BYN/м²',
+        features: [
+          'Расчёт по площади',
+          'Любое кол-во комнат',
+          'Любое кол-во санузлов',
+        ],
+      },
+    ],
+  },
+  addons: {
+    title: 'Дополнительные услуги',
+    services: [
+      { title: 'Мытьё холодильника внутри', price: 'от 35 BYN' },
+      { title: 'Мытьё духовки внутри', price: 'от 30 BYN' },
+      { title: 'Мытьё микроволновки внутри', price: 'от 20 BYN' },
+      { title: 'Мытьё люстр', price: 'от 25 BYN' },
+      { title: 'Уборка гардеробной', price: 'договорная' },
+    ],
+  },
+  testimonials: [
+    {
+      name: 'Анна',
+      role: 'Владелец квартиры',
+      text: 'Заказывала генеральную уборку после зимы. Просто в восторге! Отмыли все, даже самые дальние углы, до которых у меня руки не доходили. Окна блестят, на кухне ни одного жирного пятнышка. Квартира как новая. Однозначно буду обращаться еще!',
+      rating: 5,
+    },
+    {
+      name: 'Сергей Петрович',
+      role: 'Владелец дома',
+      text: 'Бригада приехала после завершения ремонта в коттедже. Строительной пыли было море. Ребята справились за один день. Все отмыли, вычистили, сняли пленку с окон. Сэкономили мне кучу времени и нервов. Огромное спасибо за профессионализм!',
+      rating: 5,
+    },
+  ],
+}
+
+// --- Sub-component to render the new services section ---
+
+const serviceIcons: Record<string, LucideIcon> = {
+  'generalnaya-uborka': Sparkles,
+  'uborka-posle-stroitelstva': Hammer,
+  'myte-okon': AppWindow,
+  'himchistka-mebeli': Brush,
+}
+
+function NewHomeServices() {
+  return (
+    <section id="services" className="v2-hub v2-section">
+      <div className="v2-container">
+        {/* Main Services */}
+        <header className="v2-hub__head">
+          <div>
+            <p className="v2-eyebrow">Услуги</p>
+            <h2 className="v2-h2">Полный спектр работ для вашего дома</h2>
+          </div>
+          <p className="v2-lede v2-hub__lede">
+            От генеральной уборки до химчистки и мойки окон — решаем любые
+            задачи по наведению чистоты.
+          </p>
+        </header>
+        <ul className="v2-hub__grid">
+          {homePageData.services.map((s) => {
+            const Icon = serviceIcons[s.slug] ?? Brush
+            return (
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="v2-hub__card v2-card"
+                >
+                  <span className="v2-hub__icon">
+                    <Icon size={20} strokeWidth={1.8} />
+                  </span>
+                  <span className="v2-hub__title">{s.title}</span>
+                  <span className="v2-hub__meta">
+                    <span className="v2-hub__price">{s.priceFrom}</span>
+                    <ArrowUpRight size={18} className="v2-hub__arrow" />
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+
+        {/* Price Grid */}
+        <header
+          className="v2-hub__head"
+          style={{ marginTop: 'var(--v2-spacing-12)' }}
+        >
+          <div>
+            <p className="v2-eyebrow">Цены</p>
+            <h2 className="v2-h2">{homePageData.priceGrid.title}</h2>
+          </div>
+          <p className="v2-lede v2-hub__lede">
+            {homePageData.priceGrid.description}
+          </p>
+        </header>
+        <div className="v2-pricing-grid">
+          {homePageData.priceGrid.items.map((item) => (
+            <div key={item.rooms} className="v2-pricing-card v2-card">
+              <h3 className="v2-pricing-card__title">{item.rooms}</h3>
+              <p className="v2-pricing-card__price">{item.price}</p>
+              <ul className="v2-pricing-card__features">
+                {item.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Add-on Services */}
+        <header
+          className="v2-hub__head"
+          style={{ marginTop: 'var(--v2-spacing-12)' }}
+        >
+          <div>
+            <h2 className="v2-h2">{homePageData.addons.title}</h2>
+          </div>
+        </header>
+        <ul className="v2-addons-list">
+          {homePageData.addons.services.map((addon) => (
+            <li key={addon.title} className="v2-addon-item">
+              <span className="v2-addon-item__title">{addon.title}</span>
+              <span className="v2-addon-item__price">{addon.price}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+// --- Main Page Component ---
 
 const world = worlds.find((w) => w.id === 'home')!
 
 export default function V2HomePage() {
-  const minskLocation = locations.find(loc => loc.slug === 'minsk')
-  const localBusinessSchema = minskLocation ? generateLocalBusinessSchema(minskLocation) : null
+  const minskLocation = locations.find((loc) => loc.slug === 'minsk')
+  const localBusinessSchema =
+    minskLocation ? generateLocalBusinessSchema(minskLocation) : null
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by/home' },
   ])
 
-
   return (
     <div className="v2-home">
-      {localBusinessSchema && <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />}
+      {localBusinessSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       <WorldHero world={world} />
-      {/* <Reveal>
-        <ProofBar />
-      </Reveal> */}
+      {/* ProofBar is removed */}
       <Reveal>
         <Principles />
       </Reveal>
       <Reveal>
         <Process />
       </Reveal>
-      <section id="services">
-        <Reveal>
-          <HomeServices />
-        </Reveal>
-      </section>
+      
+      <NewHomeServices />
+
       <Reveal>
         <BeforeAfter />
       </Reveal>
       <Reveal>
-        <Testimonials />
+        {/* Pass the new testimonials to the shared Testimonials component */}
+        <Testimonials testimonials={homePageData.testimonials} />
       </Reveal>
       <Reveal>
         <Faq />
@@ -70,3 +254,4 @@ export default function V2HomePage() {
     </div>
   )
 }
+
