@@ -139,6 +139,51 @@ async function getAccessToken(): Promise<string> {
   }
 
   const data = await response.json();
+
+  if (!data.access_token) {
+    throw new Error('Failed to obtain access token from response');
+  }
+
+  cachedAccessToken = data.access_token;
+  tokenExpiry = Date.now() + (data.expires_in - 60) * 1000; // Refresh 60s before expiry
+
+  return cachedAccessToken;
+}
+
+  const jwt = await createJWT();
+
+  const response = await fetch(SERVICE_ACCOUNT.token_uri, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: jwt,
+    }),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    console.error('[TOKEN_ERROR]', response.status, errorText);
+    throw new Error('Failed to obtain access token');
+  }
+
+  const data = await response.json();
+
+  if (!data.access_token) {
+    throw new Error('Failed to obtain access token from response');
+  }
+
+  cachedAccessToken = data.access_token;
+  tokenExpiry = Date.now() + (data.expires_in - 60) * 1000; // Refresh 60s before expiry
+
+  return cachedAccessToken;
+}tatus, errorText);
+    throw new Error('Failed to obtain access token');
+  }
+
+  const data = await response.json();
   if (!data.access_token) {
     throw new Error('Failed to obtain access token from response');
   }
