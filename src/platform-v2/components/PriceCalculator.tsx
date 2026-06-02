@@ -73,6 +73,34 @@ export default function PriceCalculator() {
 
   const changeSvc = (id: ServiceId) => { setSvc(id); setExtras(new Set()) }
 
+  const handleGetQuote = async () => {
+    const serviceName = SERVICES.find(s => s.id === svc)?.title;
+    const objectDetails = isWin ? `${winCount} створок` : ROOMS[roomIdx].label;
+    const extrasList = [...extras].map(id => ADDONS.find(a => a.id === id)?.label).join(', ') || 'Нет';
+
+    const notificationData = {
+        service: `${serviceName} (${objectDetails})`,
+        area: 'N/A',
+        objectType: `Доп. услуги: ${extrasList}`,
+        location: 'Расчет с калькулятора (дом/квартира)',
+        price: total,
+    };
+
+    try {
+        await fetch('/api/notify/telegram', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(notificationData),
+        });
+    } catch (error) {
+        console.error('Failed to send Telegram notification:', error);
+    }
+
+    window.location.hash = "cta";
+  };
+
   return (
     <section className="v2-calc v2-section" id="calculator">
       <div className="v2-container">
@@ -212,10 +240,10 @@ export default function PriceCalculator() {
                 Точную цену назовём после бесплатного выезда. Стоимость фиксируется в договоре.
               </p>
 
-              <Link href="#cta" className="v2-calc__res-cta">
+              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta">
                 Получить точный расчёт
                 <ChevronRight size={16} strokeWidth={2.5} />
-              </Link>
+              </button>
 
               <div className="v2-calc__res-chips">
                 <span>Бесплатный выезд</span>
