@@ -114,7 +114,7 @@ const ChatWidget = () => {
               onClick={handleSendMessage}
               disabled={isLoading}
             >
-              Send
+              Отправить
             </button>
           </div>
         </div>
