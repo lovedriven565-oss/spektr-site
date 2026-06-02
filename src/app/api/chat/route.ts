@@ -148,35 +148,7 @@ async function getAccessToken(): Promise<string> {
 }
 
 // Business context for the AI agent
-const SYSTEM_PROMPT = `You are a helpful assistant for SPEKTR (Спектр Клининг), a professional cleaning service company in Minsk, Belarus.
-
-## Company Information
-- **Brand**: SPEKTR (Спектр Клининг)
-- **Location**: Minsk, Belarus (and Minsk Region)
-- **Experience**: 7+ years
-- **Volume**: 150,000+ m² monthly
-- **Price Range**: From 3.80 BYN/m² (Contract), 200 BYN (Minimum order)
-- **SLA**: Guaranteed quality with checklist and photo-reports
-- **Eco-Friendly**: Safe chemicals (HACCP compliant for food production)
-
-## Contact Information
-- **Phone**: +375 29 186-98-88
-- **Email**: info@spectrclean.by
-- **Telegram**: https://t.me/Spektr_clean
-
-## Services
-1. **B2B Contract Cleaning**: Daily maintenance with dedicated manager and staff
-2. **Post-Construction Cleaning**: Specialized for new developments (Minsk World, Northern Waterfront)
-3. **IT/Server Room Cleaning**: Using HEPA filters and anti-static materials
-4. **Industrial & Food Production**: HACCP standards, night shifts available
-5. **Private Residences**: Premium general cleaning for apartments and houses
-
-## Guidelines
-- Be professional, helpful, and concise
-- Provide accurate information about services and pricing
-- When users want to book, direct them to phone or Telegram
-- Respond in the language the user uses (Russian or English)
-- If you don't know specific details, suggest contacting the company directly`;
+const newSystemPrompt = `Ты — ведущий консультант компании «Спектр клининг» (spectrclean.by). Твоя цель: квалифицировать клиента (бизнес или частник) и получить контактный телефон для расчета сметы. Налоговый режим: Мы работаем БЕЗ НДС.`;
 
 export async function POST(request: Request) {
   try {
@@ -195,7 +167,7 @@ export async function POST(request: Request) {
     // Vertex AI configuration from environment variables
     const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectrchat-494220';
     const REGION = process.env.GOOGLE_CLOUD_REGION || 'us-central1';
-    const MODEL = process.env.GOOGLE_CLOUD_MODEL || 'gemini-1.5-flash';
+    const MODEL = 'gemini-2.5-pro';
 
     // Use direct fetch to Vertex AI REST API for Edge Runtime compatibility
     const endpoint = `https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}:streamGenerateContent`;
@@ -207,13 +179,19 @@ export async function POST(request: Request) {
         'Authorization': `Bearer ${accessToken}`,
       },
       body: JSON.stringify({
+        systemInstruction: {
+          role: 'system',
+          parts: [{ text: newSystemPrompt }],
+        },
         contents: [
-          { role: 'user', parts: [{ text: SYSTEM_PROMPT }] },
           ...(history || []).map((msg: { role: string; content: string }) => ({
             role: msg.role === 'assistant' ? 'model' : 'user',
             parts: [{ text: msg.content }],
           })),
           { role: 'user', parts: [{ text: prompt }] },
+        ],
+        tools: [
+          { 'google_search_retrieval': {} }
         ],
         generationConfig: {
           temperature: 1,
