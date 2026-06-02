@@ -139,6 +139,9 @@ async function getAccessToken(): Promise<string> {
   }
 
   const data = await response.json();
+  if (!data.access_token) {
+    throw new Error('Failed to obtain access token from response');
+  }
   cachedAccessToken = data.access_token;
   tokenExpiry = Date.now() + (data.expires_in - 60) * 1000; // Refresh 60s before expiry
 
