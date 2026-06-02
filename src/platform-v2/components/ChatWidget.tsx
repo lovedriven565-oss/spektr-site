@@ -19,38 +19,42 @@ const ChatWidget = () => {
 
   const handleSendMessage = async () => {
     console.log('handleSendMessage called');
-    if (input.trim() === '') return;
+    try {
+      if (input.trim() === '') return;
 
-    const newMessages = [...messages, { role: 'user', content: input }];
-    setMessages(newMessages);
-    setInput('');
+      const newMessages = [...messages, { role: 'user', content: input }];
+      setMessages(newMessages);
+      setInput('');
 
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ prompt: input, history: newMessages }),
-    });
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt: input, history: newMessages }),
+      });
 
-    if (response.body) {
-      setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
+      if (response.body) {
+        setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
 
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
 
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
 
-        const chunk = decoder.decode(value, { stream: true });
+          const chunk = decoder.decode(value, { stream: true });
 
-        setMessages((prev) => {
-          const lastMessage = prev[prev.length - 1];
-          lastMessage.content += chunk;
-          return [...prev];
-        });
+          setMessages((prev) => {
+            const lastMessage = prev[prev.length - 1];
+            lastMessage.content += chunk;
+            return [...prev];
+          });
+        }
       }
+    } catch (error) {
+      console.error("CRASH IN handleSendMessage:", error);
     }
   };
 
