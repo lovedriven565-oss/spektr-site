@@ -6,6 +6,7 @@ import BeforeAfter from '@/platform-v2/components/BeforeAfter'
 import Testimonials from '@/platform-v2/components/Testimonials'
 import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
+import PriceCalculator from '@/platform-v2/components/PriceCalculator'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
 import { worlds, faq as faqData } from '@/platform-v2/data/home'
@@ -250,6 +251,8 @@ export default function V2HomePage() {
       </Reveal>
       
       <NewHomeServices />
+
+      <PriceCalculator />
 
       <Reveal>
         <BeforeAfter />
