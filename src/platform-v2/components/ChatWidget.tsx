@@ -18,6 +18,7 @@ const ChatWidget = () => {
   }, [messages]);
 
   const handleSendMessage = async () => {
+    console.log('handleSendMessage called');
     if (input.trim() === '') return;
 
     const newMessages = [...messages, { role: 'user', content: input }];
@@ -29,7 +30,7 @@ const ChatWidget = () => {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ prompt: input, history: messages }),
+      body: JSON.stringify({ prompt: input, history: newMessages }),
     });
 
     if (response.body) {
