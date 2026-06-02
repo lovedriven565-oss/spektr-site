@@ -6,6 +6,20 @@ import { Sparkles, Hammer, AppWindow, Minus, Plus, ChevronRight } from 'lucide-r
 
 type ServiceId = 'general' | 'renovation' | 'windows'
 
+type Addon = {
+  id: string;
+  label: string;
+  price: number;
+  note?: string;
+};
+
+type WindowType = {
+  id: 'std' | 'balc' | 'pano';
+  label: string;
+  price: number;
+  note: string;
+};
+
 const SERVICES = [
   { id: 'general' as ServiceId, Icon: Sparkles, title: 'Генеральная уборка', sub: 'Квартира или дом' },
   { id: 'renovation' as ServiceId, Icon: Hammer, title: 'После ремонта', sub: 'Строительная пыль' },
@@ -19,20 +33,20 @@ const ROOMS = [
   { label: '4+ комн.', base: { general: 390, renovation: 510 } },
 ]
 
-const ADDONS = [
+const ADDONS: Addon[] = [
   { id: 'fridge',     label: 'Холодильник',  price: 35 },
   { id: 'oven',       label: 'Духовка',       price: 30 },
   { id: 'microwave',  label: 'Микроволновка', price: 20 },
   { id: 'chandelier', label: 'Люстры',        price: 25 },
 ]
 
-const WINDOW_TYPES = [
+const WINDOW_TYPES: WindowType[] = [
   { id: 'std',   label: 'Стандартное окно', price: 15, note: '2-3 створки' },
   { id: 'balc',  label: 'Балконный блок', price: 25, note: 'Дверь + окно' },
   { id: 'pano',  label: 'Панорамное окно', price: 40, note: 'Большое / в пол' },
 ]
 
-const WINDOW_ADDONS = [
+const WINDOW_ADDONS: Addon[] = [
   { id: 'nets',  label: 'Москитные сетки', price: 5,  note: 'за шт.' },
   { id: 'deep_frames', label: 'Глубокая чистка рам', price: 10, note: 'за окно' },
   { id: 'two_sides', label: 'Мойка с 2-х сторон', price: 1.5, note: 'коэф.' },
