@@ -14,25 +14,7 @@ interface ServiceAccount {
   universe_domain: string;
 }
 
-// Safely parse the service account JSON from environment variables
-let serviceAccountJson: any;
-if (process.env.SERVICE_ACCOUNT_JSON) {
-  try {
-    serviceAccountJson = JSON.parse(process.env.SERVICE_ACCOUNT_JSON);
-  } catch (e) {
-    console.error('Failed to parse SERVICE_ACCOUNT_JSON', e);
-    throw new Error('Invalid SERVICE_ACCOUNT_JSON environment variable');
-  }
-} else {
-  throw new Error('SERVICE_ACCOUNT_JSON environment variable not set');
-}
 
-const SERVICE_ACCOUNT: ServiceAccount = serviceAccountJson;
-
-// Vertex AI configuration from environment variables
-const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT_ID || SERVICE_ACCOUNT.project_id;
-const REGION = process.env.GOOGLE_CLOUD_REGION || 'us-central1';
-const MODEL = process.env.GOOGLE_CLOUD_MODEL || 'gemini-1.5-flash';
 
 // Token cache
 let cachedAccessToken: string | null = null;
@@ -68,7 +50,7 @@ function arrayBufferToBase64Url(ab: ArrayBuffer): string {
 }
 
 // Create JWT for Google OAuth
-async function createJWT(): Promise<string> {
+async function createJWT(SERVICE_ACCOUNT: ServiceAccount): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const expiry = now + 3600; // 1 hour
 
@@ -119,7 +101,22 @@ async function getAccessToken(): Promise<string> {
     return cachedAccessToken;
   }
 
-  const jwt = await createJWT();
+  // Safely parse the service account JSON from environment variables
+  let serviceAccountJson: any;
+  if (process.env.SERVICE_ACCOUNT_JSON) {
+    try {
+      serviceAccountJson = JSON.parse(process.env.SERVICE_ACCOUNT_JSON);
+    } catch (e) {
+      console.error('Failed to parse SERVICE_ACCOUNT_JSON', e);
+      throw new Error('Invalid SERVICE_ACCOUNT_JSON environment variable');
+    }
+  } else {
+    throw new Error('SERVICE_ACCOUNT_JSON environment variable not set');
+  }
+
+  const SERVICE_ACCOUNT: ServiceAccount = serviceAccountJson;
+
+  const jwt = await createJWT(SERVICE_ACCOUNT);
 
   const response = await fetch(SERVICE_ACCOUNT.token_uri, {
     method: 'POST',
@@ -140,11 +137,11 @@ async function getAccessToken(): Promise<string> {
 
   const data = await response.json();
 
-  if (!data.access_token) {
-    throw new Error('Failed to obtain access token from response');
+  if (typeof data.access_token !== 'string') {
+    throw new Error('Failed to obtain a valid access token from response');
   }
 
-  cachedAccessToken = data.access_token;
+  cachedAccessToken = data.access_token as string;
   tokenExpiry = Date.now() + (data.expires_in - 60) * 1000; // Refresh 60s before expiry
 
   return cachedAccessToken;
@@ -194,6 +191,11 @@ export async function POST(request: Request) {
 
     // Get fresh access token
     const accessToken = await getAccessToken();
+
+    // Vertex AI configuration from environment variables
+    const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectrchat-494220';
+    const REGION = process.env.GOOGLE_CLOUD_REGION || 'us-central1';
+    const MODEL = process.env.GOOGLE_CLOUD_MODEL || 'gemini-1.5-flash';
 
     // Use direct fetch to Vertex AI REST API for Edge Runtime compatibility
     const endpoint = `https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}:streamGenerateContent`;
