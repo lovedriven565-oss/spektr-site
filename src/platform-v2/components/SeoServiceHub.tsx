@@ -13,7 +13,7 @@ import {
   Brush,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { seoServices } from '../data/home'
+import { services as seoServices } from '../data/home'
 
 const serviceIcons: Record<string, LucideIcon> = {
   'uborka-ofisov-na-kontrakte': Building2,
