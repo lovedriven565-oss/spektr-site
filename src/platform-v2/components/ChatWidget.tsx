@@ -19,6 +19,22 @@ const ChatWidget = () => {
     scrollToBottom();
   }, [messages]);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (messages.length === 0) {
+        setIsOpen(true);
+        setMessages([
+          {
+            role: 'assistant',
+            content: 'Здравствуйте! Я — ваш личный консультант по чистоте. Могу рассчитать стоимость уборки или ответить на вопросы. Что вас интересует?'
+          }
+        ]);
+      }
+    }, 3000); // 3-second delay
+
+    return () => clearTimeout(timer);
+  }, []); // Empty dependency array ensures this runs only once
+
   const handleSendMessage = async () => {
     if (input.trim() === '' || isLoading) return;
 

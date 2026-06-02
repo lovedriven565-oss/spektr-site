@@ -16,6 +16,7 @@ export default function PricesPage() {
         <h1 className="v2-h1">Цены</h1>
         <div className="v2-content">
           <p className="v2-lede">{prices.disclaimer}</p>
+                    <p>{prices.explanation}</p>
           <p className="v2-note">{prices.note}</p>
           
           <table className="v2-table">
