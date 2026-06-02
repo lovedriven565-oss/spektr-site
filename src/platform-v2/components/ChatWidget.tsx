@@ -101,7 +101,12 @@ const ChatWidget = () => {
       </div>
       {isOpen && (
         <div className="fixed bottom-20 right-4 w-80 h-96 bg-white rounded-lg shadow-lg flex flex-col z-50">
-          <div className="p-4 border-b">Наш консультант</div>
+          <div className="p-4 border-b flex justify-between items-center">
+            <span className="font-semibold">Наш консультант</span>
+            <button onClick={() => setIsOpen(false)} className="text-gray-500 hover:text-gray-800 focus:outline-none">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
           <div className="flex-1 p-4 overflow-y-auto">
             {messages.map((msg, index) => (
               <div
