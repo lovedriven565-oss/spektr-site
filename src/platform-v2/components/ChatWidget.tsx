@@ -56,10 +56,9 @@ const ChatWidget = () => {
           const chunk = decoder.decode(value, { stream: true });
 
           setMessages((prev) => {
-            const updatedMessages = [...prev];
-            const lastMessage = updatedMessages[updatedMessages.length - 1];
-            lastMessage.content += chunk;
-            return updatedMessages;
+            const lastMessage = prev[prev.length - 1];
+            const updatedLastMessage = { ...lastMessage, content: lastMessage.content + chunk };
+            return [...prev.slice(0, prev.length - 1), updatedLastMessage];
           });
         }
       }
