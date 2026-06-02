@@ -20,7 +20,10 @@ const ChatWidget = () => {
   const handleSendMessage = async () => {
     console.log('handleSendMessage called');
     try {
-      if (input.trim() === '') return;
+      if (input.trim() === '') {
+        console.log("Silent exit: input is empty");
+        return;
+      }
 
       const newMessages = [...messages, { role: 'user', content: input }];
       setMessages(newMessages);
