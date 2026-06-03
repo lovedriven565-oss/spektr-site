@@ -268,7 +268,7 @@ export async function POST(request: Request) {
     }
 
     // Await the full JSON response from Vertex AI
-    const responseData = await response.json();
+    const responseData = await response.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> }> }>;
     
     // Extract the generated text from the response
     const generatedText = responseData.candidates?.[0]?.content?.parts?.[0]?.text;
