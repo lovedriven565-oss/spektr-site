@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { getRequestContext } from '@cloudflare/next-on-pages';
 
 export const runtime = 'edge';
 
@@ -126,13 +126,61 @@ async function getAccessToken(): Promise<string> {
     return cachedAccessToken;
 }
 
-async function sendMessage(chatId: number, text: string) {
-    const url = `${TELEGRAM_API_URL}/sendMessage`;
-    await fetch(url, {
+function escapeHtml(text: string): string {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Gemini answers in lightweight Markdown (**bold**, [text](url)). Telegram's
+// legacy "Markdown" mode renders **bold** literally and returns 400 on any
+// unbalanced character, so we convert to a safe HTML subset instead.
+function markdownToTelegramHtml(text: string): string {
+    let out = escapeHtml(text);
+    out = out.replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>');
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
+    return out;
+}
+
+// Telegram hard-limits messages to 4096 chars; split on line boundaries.
+function chunkText(text: string, size = 3500): string[] {
+    if (text.length <= size) return [text];
+    const chunks: string[] = [];
+    let buffer = '';
+    for (const line of text.split('\n')) {
+        if (buffer && (buffer.length + line.length + 1) > size) {
+            chunks.push(buffer);
+            buffer = line;
+        } else {
+            buffer = buffer ? `${buffer}\n${line}` : line;
+        }
+    }
+    if (buffer) chunks.push(buffer);
+    return chunks;
+}
+
+async function tgSendMessage(chatId: number, text: string, parseMode?: 'HTML'): Promise<boolean> {
+    const payload: Record<string, unknown> = {
+        chat_id: chatId,
+        text,
+        disable_web_page_preview: true,
+    };
+    if (parseMode) payload.parse_mode = parseMode;
+
+    const res = await fetch(`${TELEGRAM_API_URL}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'Markdown' }),
+        body: JSON.stringify(payload),
     });
+    return res.ok;
+}
+
+async function sendMessage(chatId: number, text: string) {
+    for (const chunk of chunkText(text)) {
+        // Try rich HTML first, fall back to plain text if Telegram rejects it.
+        const okHtml = await tgSendMessage(chatId, markdownToTelegramHtml(chunk), 'HTML');
+        if (!okHtml) {
+            await tgSendMessage(chatId, chunk);
+        }
+    }
 }
 
 async function processPhotoInBackground(chatId: number, photo: any) {
@@ -207,41 +255,73 @@ async function processPhotoInBackground(chatId: number, photo: any) {
     }
 }
 
-export async function POST(request: Request) {
-    try {
-        const body = await request.json();
-        const message = body.message;
-
-        if (!message) {
-            return NextResponse.json({ status: 'ok' });
-        }
-        
-        const chatId = message.chat.id;
-
-        if (message.text && message.text.toLowerCase() === '/start') {
-            const startMessage = `Привет! Я независимый ИИ-аналитик CleanScan 🔍\n\nЯ помогаю оценить риски очистки любых поверхностей: от пятен на любимом диване и брендовых кроссовках до нагара на плите, известкового налета на хроме или затирки на плитке.\n\n📸 Просто пришли мне качественное фото загрязнения. Я мгновенно определю тип поверхности, уровень угрозы (Зеленая/Желтая/Красная зона) и дам экспертный вердикт!`;
-            await sendMessage(chatId, startMessage);
-            return NextResponse.json({ status: 'ok' });
-        }
-
-        if (message.photo) {
-            const photo = message.photo[message.photo.length - 1]; // Get highest resolution
-            
-            // 1. Send immediate acknowledgment to the user
-            sendMessage(chatId, "🔍 Принял фото. Запускаю химический анализ, это займет около 10-15 секунд...");
-            
-            // 2. Start background processing without awaiting
-            processPhotoInBackground(chatId, photo);
-            
-            // 3. Immediately return 200 OK to Telegram
-            return NextResponse.json({ status: 'ok' });
-        }
-
-        await sendMessage(chatId, "Пожалуйста, пришлите /start или отправьте фото для анализа.");
-        return NextResponse.json({ status: 'ok' });
-
-    } catch (error: any) {
-        console.error("Error handling Telegram webhook:", error);
-        return NextResponse.json({ status: 'error', message: error.message });
+// --- In-memory dedup to neutralise Telegram retries within an isolate ---
+const seenUpdates = new Set<number>();
+function rememberUpdate(id: number) {
+    seenUpdates.add(id);
+    if (seenUpdates.size > 1000) {
+        const first = seenUpdates.values().next().value;
+        if (first !== undefined) seenUpdates.delete(first);
     }
+}
+
+const START_MESSAGE = `Привет! Я независимый ИИ-аналитик CleanScan 🔍\n\nЯ помогаю оценить риски очистки любых поверхностей: от пятен на любимом диване и брендовых кроссовках до нагара на плите, известкового налёта на хроме или затирки на плитке.\n\n📸 Просто пришли мне качественное фото загрязнения. Я мгновенно определю тип поверхности, уровень угрозы (Зелёная/Жёлтая/Красная зона) и дам экспертный вердикт!`;
+
+async function handleUpdate(body: any): Promise<void> {
+    const message = body?.message;
+    if (!message || !message.chat) return;
+    const chatId = message.chat.id as number;
+
+    // Hard intercept of /start BEFORE any AI call.
+    if (typeof message.text === 'string' && message.text.trim().toLowerCase().startsWith('/start')) {
+        await sendMessage(chatId, START_MESSAGE);
+        return;
+    }
+
+    if (Array.isArray(message.photo) && message.photo.length > 0) {
+        const photo = message.photo[message.photo.length - 1]; // highest resolution
+        await sendMessage(chatId, '🔍 Принял фото. Запускаю химический анализ, это займёт около 10–15 секунд...');
+        await processPhotoInBackground(chatId, photo);
+        return;
+    }
+
+    await sendMessage(chatId, 'Пожалуйста, отправьте /start или пришлите фото загрязнения для анализа. 📸');
+}
+
+export async function POST(request: Request) {
+    let body: any;
+    try {
+        body = await request.json();
+    } catch {
+        // Malformed payload — acknowledge so Telegram does not retry.
+        return new Response('ok', { status: 200 });
+    }
+
+    // Idempotency: skip updates we have already accepted in this isolate.
+    const updateId = body?.update_id;
+    if (typeof updateId === 'number') {
+        if (seenUpdates.has(updateId)) {
+            return new Response('ok', { status: 200 });
+        }
+        rememberUpdate(updateId);
+    }
+
+    // All heavy lifting (Telegram download + Gemini) runs in one promise.
+    const work = handleUpdate(body).catch((error) => {
+        console.error('Error handling Telegram update:', error);
+    });
+
+    // CRITICAL FIX: on Cloudflare we must hand the promise to the runtime via
+    // ctx.waitUntil(). Otherwise the isolate is destroyed the instant we return
+    // the Response and the background analysis is killed mid-flight.
+    try {
+        const { ctx } = getRequestContext();
+        ctx.waitUntil(work);
+    } catch {
+        // Local `next dev` has no Cloudflare context: just await inline.
+        await work;
+    }
+
+    // Acknowledge instantly so Telegram never times out or retries.
+    return new Response('ok', { status: 200 });
 }
