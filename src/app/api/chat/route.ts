@@ -16,6 +16,12 @@ interface ServiceAccount {
   universe_domain: string;
 }
 
+interface GoogleTokenResponse {
+  access_token: string;
+  expires_in: number;
+  token_type: string;
+}
+
 
 
 // Token cache
@@ -137,13 +143,13 @@ async function getAccessToken(): Promise<string> {
     throw new Error('Failed to obtain access token');
   }
 
-  const data = await response.json();
+  const data = await response.json() as GoogleTokenResponse;
 
-  if (typeof data.access_token !== 'string') {
+  if (!data.access_token) {
     throw new Error('Failed to obtain a valid access token from response');
   }
 
-  cachedAccessToken = data.access_token as string;
+  cachedAccessToken = data.access_token;
   tokenExpiry = Date.now() + (data.expires_in - 60) * 1000; // Refresh 60s before expiry
 
   return cachedAccessToken;
