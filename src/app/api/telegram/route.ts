@@ -173,6 +173,20 @@ async function tgSendMessage(chatId: number, text: string, parseMode?: 'HTML'): 
     return res.ok;
 }
 
+// Lightweight "печатает..." indicator so the user sees activity while Gemini
+// thinks. Best-effort: failures here must never break the pipeline.
+async function sendTypingAction(chatId: number): Promise<void> {
+    try {
+        await fetch(`${TELEGRAM_API_URL}/sendChatAction`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, action: 'typing' }),
+        });
+    } catch {
+        /* ignore */
+    }
+}
+
 async function sendMessage(chatId: number, text: string) {
     for (const chunk of chunkText(text)) {
         // Try rich HTML first, fall back to plain text if Telegram rejects it.
@@ -181,6 +195,46 @@ async function sendMessage(chatId: number, text: string) {
             await tgSendMessage(chatId, chunk);
         }
     }
+}
+
+// Single entry point to Vertex AI. Both the photo and text pipelines feed
+// their `parts` (multimodal or pure text) through here so the bot's identity
+// (SYSTEM_INSTRUCTION) and generation config stay perfectly consistent.
+async function generateWithGemini(userParts: any[]): Promise<string> {
+    const accessToken = await getAccessToken();
+    const vertexApiUrl = `https://${GOOGLE_CLOUD_REGION}-aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT_ID}/locations/${GOOGLE_CLOUD_REGION}/publishers/google/models/gemini-2.5-flash:generateContent`;
+
+    const vertexPayload = {
+        systemInstruction: {
+            role: 'system',
+            parts: [{ text: SYSTEM_INSTRUCTION }],
+        },
+        contents: [{
+            role: 'user',
+            parts: userParts,
+        }],
+        generationConfig: {
+            temperature: 0.4,
+            maxOutputTokens: 8192,
+        },
+    };
+
+    const vertexResponse = await fetch(vertexApiUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify(vertexPayload),
+    });
+
+    if (!vertexResponse.ok) {
+        const errorText = await vertexResponse.text();
+        throw new Error(`Vertex AI Error: ${vertexResponse.status} ${errorText}`);
+    }
+
+    const vertexData = await vertexResponse.json();
+    return vertexData.candidates?.[0]?.content?.parts?.[0]?.text || "Не удалось получить ответ от ИИ.";
 }
 
 async function processPhotoInBackground(chatId: number, photo: any) {
@@ -203,55 +257,47 @@ async function processPhotoInBackground(chatId: number, photo: any) {
         const imageArrayBuffer = await imageResponse.arrayBuffer();
         const imageBase64 = arrayBufferToBase64(imageArrayBuffer);
         console.log('3. Файл успешно скачан, отправляю в Vertex AI');
-        
-        const accessToken = await getAccessToken();
-        const vertexApiUrl = `https://${GOOGLE_CLOUD_REGION}-aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT_ID}/locations/${GOOGLE_CLOUD_REGION}/publishers/google/models/gemini-2.5-flash:generateContent`;
-        
-        const vertexPayload = {
-            systemInstruction: {
-                role: 'system',
-                parts: [{ text: SYSTEM_INSTRUCTION }],
-            },
-            contents: [{
-                role: 'user',
-                parts: [{
-                    inline_data: {
-                        mime_type: 'image/jpeg',
-                        data: imageBase64
-                    }
-                }, {
-                    text: "Analyze this image and provide a report based on the system instruction."
-                }]
-            }],
-            generationConfig: {
-                temperature: 0.4,
-                maxOutputTokens: 8192,
-            },
-        };
 
-        const vertexResponse = await fetch(vertexApiUrl, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${accessToken}`,
+        const aiResponse = await generateWithGemini([
+            {
+                inline_data: {
+                    mime_type: 'image/jpeg',
+                    data: imageBase64,
+                },
             },
-            body: JSON.stringify(vertexPayload),
-        });
-
-        if (!vertexResponse.ok) {
-            const errorText = await vertexResponse.text();
-            throw new Error(`Vertex AI Error: ${vertexResponse.status} ${errorText}`);
-        }
-
-        const vertexData = await vertexResponse.json();
+            {
+                text: "Analyze this image and provide a report based on the system instruction.",
+            },
+        ]);
         console.log('4. Ответ от Gemini получен');
-        const aiResponse = vertexData.candidates?.[0]?.content?.parts?.[0]?.text || "Не удалось получить ответ от ИИ.";
 
         await sendMessage(chatId, aiResponse);
 
     } catch (error: any) {
         console.error("Error processing photo:", error);
         await sendMessage(chatId, "⚠️ Техническая заминка в лаборатории. ИИ-сервер временно недоступен. Попробуйте отправить фото еще раз через пару минут!");
+    }
+}
+
+// Text questions ("чем отмыть фломастер с обоев?") run the exact same
+// SYSTEM_INSTRUCTION as photos, so the chemist-technologist persona, risk
+// zones and the native Spectrclean.by recommendation are preserved.
+async function processTextInBackground(chatId: number, userText: string) {
+    try {
+        console.log('1. Текстовый запрос получен:', userText);
+
+        const aiResponse = await generateWithGemini([
+            {
+                text: `Пользователь описал свою проблему текстом (без фото). Проанализируй ситуацию со слов пользователя и дай экспертный вердикт строго по системной инструкции. Запрос пользователя:\n\n"""${userText}"""`,
+            },
+        ]);
+        console.log('2. Ответ от Gemini получен (текст)');
+
+        await sendMessage(chatId, aiResponse);
+
+    } catch (error: any) {
+        console.error("Error processing text:", error);
+        await sendMessage(chatId, "⚠️ Техническая заминка в лаборатории. ИИ-сервер временно недоступен. Попробуйте повторить ваш вопрос через пару минут!");
     }
 }
 
@@ -281,11 +327,32 @@ async function handleUpdate(body: any): Promise<void> {
     if (Array.isArray(message.photo) && message.photo.length > 0) {
         const photo = message.photo[message.photo.length - 1]; // highest resolution
         await sendMessage(chatId, '🔍 Принял фото. Запускаю химический анализ, это займёт около 10–15 секунд...');
+        await sendTypingAction(chatId);
         await processPhotoInBackground(chatId, photo);
         return;
     }
 
-    await sendMessage(chatId, 'Пожалуйста, отправьте /start или пришлите фото загрязнения для анализа. 📸');
+    // Photos sent as files (uncompressed) arrive as documents with an image mime.
+    const docMime: string | undefined = message.document?.mime_type;
+    if (message.document && typeof docMime === 'string' && docMime.startsWith('image/')) {
+        await sendMessage(chatId, '🔍 Принял изображение. Запускаю химический анализ, это займёт около 10–15 секунд...');
+        await sendTypingAction(chatId);
+        await processPhotoInBackground(chatId, { file_id: message.document.file_id });
+        return;
+    }
+
+    // Free-form text question — caption of a media-less message. Route it to the
+    // same expert AI pipeline as photos.
+    const userText: string | undefined =
+        typeof message.text === 'string' ? message.text : message.caption;
+    if (typeof userText === 'string' && userText.trim().length > 0) {
+        await sendMessage(chatId, '🧪 Принял вопрос. Анализирую и готовлю экспертный вердикт, это займёт несколько секунд...');
+        await sendTypingAction(chatId);
+        await processTextInBackground(chatId, userText.trim());
+        return;
+    }
+
+    await sendMessage(chatId, 'Пожалуйста, отправьте /start, пришлите фото загрязнения 📸 или опишите проблему текстом — я дам экспертный вердикт.');
 }
 
 export async function POST(request: Request) {
