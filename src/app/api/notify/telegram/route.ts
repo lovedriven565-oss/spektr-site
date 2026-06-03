@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
 
   try {
     // 2. Получаем данные расчета из тела запроса
-    const calculationData = await req.json();
+    const calculationData = await req.json() as Record<string, string | undefined>;
 
     // 3. Форматируем сообщение для отправки
     const message = `
