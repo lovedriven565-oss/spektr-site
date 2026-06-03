@@ -279,7 +279,7 @@ async function generateWithGemini(userParts: any[], history: Message[] = []): Pr
         throw new Error(`Vertex AI Error: ${vertexResponse.status} ${errorText}`);
     }
 
-    const vertexData = await vertexResponse.json();
+    const vertexData = await vertexResponse.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> }> } };
     return vertexData.candidates?.[0]?.content?.parts?.[0]?.text || "Не удалось получить ответ от ИИ.";
 }
 
