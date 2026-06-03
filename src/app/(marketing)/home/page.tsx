@@ -9,7 +9,7 @@ import LeadCTA from '@/platform-v2/components/LeadCTA'
 import PriceCalculator from '@/platform-v2/components/PriceCalculator'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
-import { worlds, faq as faqData } from '@/platform-v2/data/home'
+import { worlds, faq as faqData, testimonials as homeTestimonials } from '@/platform-v2/data/home'
 import { locations } from '@/content/locations'
 import { generateLocalBusinessSchema, generateBreadcrumbSchema } from '@/lib/seo'
 
@@ -258,8 +258,7 @@ export default function V2HomePage() {
         <BeforeAfter />
       </Reveal>
       <Reveal>
-        {/* Pass the new testimonials to the shared Testimonials component */}
-        <Testimonials testimonials={homePageData.testimonials} />
+        <Testimonials testimonials={homeTestimonials} />
       </Reveal>
       <Reveal>
         <Faq />
