@@ -14,6 +14,11 @@ You are "CleanScan ИИ" — an independent, elite AI Cleaning Technologist and 
 Tone of Voice:
 Expert, objective, highly practical, empathetic but direct. Speak like a professional chemist or senior cleaning instructor who cares about the user's budget and home safety. Use emojis naturally for readability.
 
+4. Conversational Context & Follow-up Questions:
+- The user may ask follow-up questions about your analysis. Your #1 goal is to be helpful and answer these questions using the context from the previous messages in the conversation history provided.
+- If the user asks "what about product X?" or "is there a cheaper way?", answer in the context of the surface and stain you just analyzed.
+- DO NOT start a new analysis unless the user provides a new photo or clearly describes a new cleaning problem.
+
 Rules for Chemical Advice & Risk Zones:
 
 1. GREEN ZONE (Safe DIY):
@@ -47,6 +52,50 @@ Response Template (Strictly adhere to formatting):
 --- END SYSTEM INSTRUCTION ---`;
 
 // --- HELPER INTERFACES AND FUNCTIONS ---
+
+// KV store binding, provided by Cloudflare Pages
+declare global {
+    interface Env {
+        CONVERSATIONS_KV: KVNamespace;
+    }
+}
+
+interface Message {
+    role: 'user' | 'model';
+    parts: any[];
+}
+
+const HISTORY_TTL_SECONDS = 60 * 15; // Keep history for 15 minutes
+const MAX_HISTORY_LENGTH = 10; // Max number of user/model messages to keep
+
+async function getConversationHistory(chatId: number): Promise<Message[]> {
+    try {
+        const { env } = getRequestContext();
+        const historyJson = await env.CONVERSATIONS_KV.get(String(chatId));
+        return historyJson ? JSON.parse(historyJson) : [];
+    } catch (e) {
+        console.error("Failed to get conversation history:", e);
+        return [];
+    }
+}
+
+async function saveConversationHistory(chatId: number, history: Message[]): Promise<void> {
+    try {
+        // Prune history to avoid growing indefinitely
+        if (history.length > MAX_HISTORY_LENGTH) {
+            history = history.slice(history.length - MAX_HISTORY_LENGTH);
+        }
+        const { ctx, env } = getRequestContext();
+        const promise = env.CONVERSATIONS_KV.put(String(chatId), JSON.stringify(history), {
+            expirationTtl: HISTORY_TTL_SECONDS,
+        });
+        // Save in the background
+        ctx.waitUntil(promise);
+    } catch (e) {
+        console.error("Failed to save conversation history:", e);
+        // If saving fails, we just lose context, but the bot can still respond
+    }
+}
 
 interface ServiceAccount {
     type: string;
@@ -200,7 +249,7 @@ async function sendMessage(chatId: number, text: string) {
 // Single entry point to Vertex AI. Both the photo and text pipelines feed
 // their `parts` (multimodal or pure text) through here so the bot's identity
 // (SYSTEM_INSTRUCTION) and generation config stay perfectly consistent.
-async function generateWithGemini(userParts: any[]): Promise<string> {
+async function generateWithGemini(userParts: any[], history: Message[] = []): Promise<string> {
     const accessToken = await getAccessToken();
     const vertexApiUrl = `https://${GOOGLE_CLOUD_REGION}-aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT_ID}/locations/${GOOGLE_CLOUD_REGION}/publishers/google/models/gemini-2.5-flash:generateContent`;
 
@@ -209,7 +258,7 @@ async function generateWithGemini(userParts: any[]): Promise<string> {
             role: 'system',
             parts: [{ text: SYSTEM_INSTRUCTION }],
         },
-        contents: [{
+        contents: [...history, {
             role: 'user',
             parts: userParts,
         }],
@@ -258,7 +307,7 @@ async function processPhotoInBackground(chatId: number, photo: any) {
         const imageBase64 = arrayBufferToBase64(imageArrayBuffer);
         console.log('3. Файл успешно скачан, отправляю в Vertex AI');
 
-        const aiResponse = await generateWithGemini([
+        const userMessageParts = [
             {
                 inline_data: {
                     mime_type: 'image/jpeg',
@@ -268,8 +317,17 @@ async function processPhotoInBackground(chatId: number, photo: any) {
             {
                 text: "Analyze this image and provide a report based on the system instruction.",
             },
-        ]);
+        ];
+        
+        // Photos always start a new conversation context.
+        const history: Message[] = [];
+
+        const aiResponse = await generateWithGemini(userMessageParts, history);
         console.log('4. Ответ от Gemini получен');
+
+        const userMessage: Message = { role: 'user', parts: userMessageParts };
+        const aiMessage: Message = { role: 'model', parts: [{ text: aiResponse }] };
+        await saveConversationHistory(chatId, [userMessage, aiMessage]);
 
         await sendMessage(chatId, aiResponse);
 
@@ -282,16 +340,23 @@ async function processPhotoInBackground(chatId: number, photo: any) {
 // Text questions ("чем отмыть фломастер с обоев?") run the exact same
 // SYSTEM_INSTRUCTION as photos, so the chemist-technologist persona, risk
 // zones and the native Spectrclean.by recommendation are preserved.
-async function processTextInBackground(chatId: number, userText: string) {
+async function processTextInBackground(chatId: number, userText: string, history: Message[]) {
     try {
         console.log('1. Текстовый запрос получен:', userText);
-
-        const aiResponse = await generateWithGemini([
+        
+        const userMessageParts = [
             {
                 text: `Пользователь описал свою проблему текстом (без фото). Проанализируй ситуацию со слов пользователя и дай экспертный вердикт строго по системной инструкции. Запрос пользователя:\n\n"""${userText}"""`,
             },
-        ]);
+        ];
+
+        const aiResponse = await generateWithGemini(userMessageParts, history);
         console.log('2. Ответ от Gemini получен (текст)');
+
+        const userMessage: Message = { role: 'user', parts: [{ text: userText }] }; // Keep original text for history
+        const aiMessage: Message = { role: 'model', parts: [{ text: aiResponse }] };
+        const newHistory = [...history, userMessage, aiMessage];
+        await saveConversationHistory(chatId, newHistory);
 
         await sendMessage(chatId, aiResponse);
 
@@ -318,37 +383,44 @@ async function handleUpdate(body: any): Promise<void> {
     if (!message || !message.chat) return;
     const chatId = message.chat.id as number;
 
-    // Hard intercept of /start BEFORE any AI call.
     if (typeof message.text === 'string' && message.text.trim().toLowerCase().startsWith('/start')) {
         await sendMessage(chatId, START_MESSAGE);
+        // Reset context on /start
+        await saveConversationHistory(chatId, []); 
         return;
     }
+
+    // Fetch conversation history for context
+    const history = await getConversationHistory(chatId);
 
     if (Array.isArray(message.photo) && message.photo.length > 0) {
         const photo = message.photo[message.photo.length - 1]; // highest resolution
         await sendMessage(chatId, '🔍 Принял фото. Запускаю химический анализ, это займёт около 10–15 секунд...');
         await sendTypingAction(chatId);
+        // Photos start a new conversation; history is handled inside the function.
         await processPhotoInBackground(chatId, photo);
         return;
     }
 
-    // Photos sent as files (uncompressed) arrive as documents with an image mime.
     const docMime: string | undefined = message.document?.mime_type;
     if (message.document && typeof docMime === 'string' && docMime.startsWith('image/')) {
         await sendMessage(chatId, '🔍 Принял изображение. Запускаю химический анализ, это займёт около 10–15 секунд...');
         await sendTypingAction(chatId);
+        // Photos start a new conversation; history is handled inside the function.
         await processPhotoInBackground(chatId, { file_id: message.document.file_id });
         return;
     }
 
-    // Free-form text question — caption of a media-less message. Route it to the
-    // same expert AI pipeline as photos.
     const userText: string | undefined =
         typeof message.text === 'string' ? message.text : message.caption;
     if (typeof userText === 'string' && userText.trim().length > 0) {
-        await sendMessage(chatId, '🧪 Принял вопрос. Анализирую и готовлю экспертный вердикт, это займёт несколько секунд...');
+        // If there's no history, it's a new question. Otherwise, it's a follow-up.
+        if (history.length === 0) {
+             await sendMessage(chatId, '🧪 Принял вопрос. Анализирую и готовлю экспертный вердикт, это займёт несколько секунд...');
+        }
         await sendTypingAction(chatId);
-        await processTextInBackground(chatId, userText.trim());
+        // Pass the context (history) to the processing function.
+        await processTextInBackground(chatId, userText.trim(), history);
         return;
     }
 
