@@ -22,6 +22,16 @@ interface GoogleTokenResponse {
   token_type: string;
 }
 
+interface ChatHistoryItem {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+interface ChatRequestBody {
+  prompt: string;
+  history: ChatHistoryItem[];
+}
+
 
 
 // Token cache
@@ -192,7 +202,7 @@ async function sendTelegramNotification(message: string) {
 
 export async function POST(request: Request) {
   try {
-    const { prompt, history } = await request.json();
+    const { prompt, history } = (await request.json()) as ChatRequestBody;
 
     if (!prompt) {
       return NextResponse.json({ error: 'Prompt is required' }, { status: 400 });
