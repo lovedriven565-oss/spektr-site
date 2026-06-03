@@ -68,7 +68,7 @@ const MAX_HISTORY_LENGTH = 10; // Max number of user/model messages to keep
 async function getConversationHistory(chatId: number): Promise<Message[]> {
     try {
         const { env } = getRequestContext();
-        const historyJson = await env.CONVERSATIONS_KV.get(String(chatId));
+        const historyJson = await (env as any).CONVERSATIONS_KV.get(String(chatId));
         return historyJson ? JSON.parse(historyJson) : [];
     } catch (e) {
         console.error("Failed to get conversation history:", e);
@@ -83,7 +83,7 @@ async function saveConversationHistory(chatId: number, history: Message[]): Prom
             history = history.slice(history.length - MAX_HISTORY_LENGTH);
         }
         const { ctx, env } = getRequestContext();
-        const promise = env.CONVERSATIONS_KV.put(String(chatId), JSON.stringify(history), {
+        const promise = (env as any).CONVERSATIONS_KV.put(String(chatId), JSON.stringify(history), {
             expirationTtl: HISTORY_TTL_SECONDS,
         });
         // Save in the background
