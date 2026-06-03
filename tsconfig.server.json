@@ -1,0 +1,19 @@
+{
+  // ── BACKEND GATE (ADVISORY) ────────────────────────────────────────────────
+  // Type-checks ONLY the backend systems that share the monolith:
+  //   • Technical Telegram bot / lead routing  → src/app/api/notify, /v2-lead
+  //   • Website AI consultant                   → src/app/api/chat
+  //   • CleanScan AI agent (TELEGRAM_AI_BOT_TOKEN) → src/app/api/telegram
+  //
+  // Run via `npm run typecheck:server` in dev / CI for visibility. It is
+  // DELIBERATELY never wired into `build` — backend issues must surface to
+  // engineers without ever blocking the site deploy (the Absolute Law).
+  "extends": "./tsconfig.json",
+  "include": [
+    "types/**/*.d.ts",
+    "src/app/api/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run typecheck:web && next build",
     "start": "next start",
-    "cf-pages:build": "npx @cloudflare/next-on-pages"
+    "cf-pages:build": "npm run typecheck:web && npx @cloudflare/next-on-pages",
+    "typecheck": "npm run typecheck:web && npm run typecheck:server",
+    "typecheck:web": "tsc -p tsconfig.web.json --noEmit",
+    "typecheck:server": "tsc -p tsconfig.server.json --noEmit"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.80",

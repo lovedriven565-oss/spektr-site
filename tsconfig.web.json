@@ -1,0 +1,21 @@
+{
+  // ── FRONTEND GATE (BLOCKING) ───────────────────────────────────────────────
+  // Type-checks ONLY the website. The three backend systems (technical Telegram
+  // bot, CleanScan AI bot, lead/notify routes) live under src/app/api and are
+  // EXCLUDED here on purpose, so their type conflicts can never fail this gate.
+  //
+  // `npm run typecheck:web` runs this before `next build` (see package.json),
+  // so the production build still fails on real frontend regressions — but only
+  // those. This is what keeps the build green w.r.t. backend changes.
+  "extends": "./tsconfig.json",
+  "include": [
+    "next-env.d.ts",
+    "types/**/*.d.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "src/app/api"
+  ]
+}
