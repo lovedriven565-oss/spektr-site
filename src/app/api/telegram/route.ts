@@ -55,11 +55,7 @@ Response Template (Strictly adhere to formatting):
 // --- HELPER INTERFACES AND FUNCTIONS ---
 
 // KV store binding, provided by Cloudflare Pages
-declare global {
-    interface Env {
-        CONVERSATIONS_KV: KVNamespace;
-    }
-}
+
 
 interface Message {
     role: 'user' | 'model';
