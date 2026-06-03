@@ -135,7 +135,77 @@ async function sendMessage(chatId: number, text: string) {
     });
 }
 
-// --- MAIN HANDLER ---
+async function processPhotoInBackground(chatId: number, photo: any) {
+    try {
+        const fileId = photo.file_id;
+        console.log('1. Фото получено, file_id:', fileId);
+
+        const fileResponse = await fetch(`${TELEGRAM_API_URL}/getFile?file_id=${fileId}`);
+        const fileData = await fileResponse.json();
+
+        if (!fileData.ok) {
+            throw new Error('Failed to get file info from Telegram');
+        }
+        console.log('2. Ссылка на файл получена из Telegram');
+
+        const filePath = fileData.result.file_path;
+        const imageURL = `https://api.telegram.org/file/bot${TELEGRAM_AI_BOT_TOKEN}/${filePath}`;
+
+        const imageResponse = await fetch(imageURL);
+        const imageArrayBuffer = await imageResponse.arrayBuffer();
+        const imageBase64 = arrayBufferToBase64(imageArrayBuffer);
+        console.log('3. Файл успешно скачан, отправляю в Vertex AI');
+        
+        const accessToken = await getAccessToken();
+        const vertexApiUrl = `https://${GOOGLE_CLOUD_REGION}-aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT_ID}/locations/${GOOGLE_CLOUD_REGION}/publishers/google/models/gemini-2.5-flash:generateContent`;
+        
+        const vertexPayload = {
+            systemInstruction: {
+                role: 'system',
+                parts: [{ text: SYSTEM_INSTRUCTION }],
+            },
+            contents: [{
+                role: 'user',
+                parts: [{
+                    inline_data: {
+                        mime_type: 'image/jpeg',
+                        data: imageBase64
+                    }
+                }, {
+                    text: "Analyze this image and provide a report based on the system instruction."
+                }]
+            }],
+            generationConfig: {
+                temperature: 0.4,
+                maxOutputTokens: 8192,
+            },
+        };
+
+        const vertexResponse = await fetch(vertexApiUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify(vertexPayload),
+        });
+
+        if (!vertexResponse.ok) {
+            const errorText = await vertexResponse.text();
+            throw new Error(`Vertex AI Error: ${vertexResponse.status} ${errorText}`);
+        }
+
+        const vertexData = await vertexResponse.json();
+        console.log('4. Ответ от Gemini получен');
+        const aiResponse = vertexData.candidates?.[0]?.content?.parts?.[0]?.text || "Не удалось получить ответ от ИИ.";
+
+        await sendMessage(chatId, aiResponse);
+
+    } catch (error: any) {
+        console.error("Error processing photo:", error);
+        await sendMessage(chatId, "⚠️ Техническая заминка в лаборатории. ИИ-сервер временно недоступен. Попробуйте отправить фото еще раз через пару минут!");
+    }
+}
 
 export async function POST(request: Request) {
     try {
@@ -155,78 +225,15 @@ export async function POST(request: Request) {
         }
 
         if (message.photo) {
-            await sendMessage(chatId, "🔍 Принял фото. Запускаю химический анализ, это займет около 10-15 секунд...");
-
-            try {
-                const photo = message.photo[message.photo.length - 1]; // Get highest resolution
-                const fileId = photo.file_id;
-                console.log('1. Фото получено, file_id:', fileId);
-
-                const fileResponse = await fetch(`${TELEGRAM_API_URL}/getFile?file_id=${fileId}`);
-                const fileData = await fileResponse.json();
-
-                if (!fileData.ok) {
-                    throw new Error('Failed to get file info from Telegram');
-                }
-                console.log('2. Ссылка на файл получена из Telegram');
-
-                const filePath = fileData.result.file_path;
-                const imageURL = `https://api.telegram.org/file/bot${TELEGRAM_AI_BOT_TOKEN}/${filePath}`;
-
-                const imageResponse = await fetch(imageURL);
-                const imageArrayBuffer = await imageResponse.arrayBuffer();
-                const imageBase64 = arrayBufferToBase64(imageArrayBuffer);
-                console.log('3. Файл успешно скачан, отправляю в Vertex AI');
-                
-                const accessToken = await getAccessToken();
-                const vertexApiUrl = `https://${GOOGLE_CLOUD_REGION}-aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT_ID}/locations/${GOOGLE_CLOUD_REGION}/publishers/google/models/gemini-2.5-flash:generateContent`;
-                
-                const vertexPayload = {
-                    systemInstruction: {
-                        role: 'system',
-                        parts: [{ text: SYSTEM_INSTRUCTION }],
-                    },
-                    contents: [{
-                        role: 'user',
-                        parts: [{
-                            inline_data: {
-                                mime_type: 'image/jpeg',
-                                data: imageBase64
-                            }
-                        }, {
-                            text: "Analyze this image and provide a report based on the system instruction."
-                        }]
-                    }],
-                    generationConfig: {
-                        temperature: 0.4,
-                        maxOutputTokens: 8192,
-                    },
-                };
-
-                const vertexResponse = await fetch(vertexApiUrl, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${accessToken}`,
-                    },
-                    body: JSON.stringify(vertexPayload),
-                });
-
-                if (!vertexResponse.ok) {
-                    const errorText = await vertexResponse.text();
-                    throw new Error(`Vertex AI Error: ${vertexResponse.status} ${errorText}`);
-                }
-
-                const vertexData = await vertexResponse.json();
-                console.log('4. Ответ от Gemini получен');
-                const aiResponse = vertexData.candidates?.[0]?.content?.parts?.[0]?.text || "Не удалось получить ответ от ИИ.";
-
-                await sendMessage(chatId, aiResponse);
-
-            } catch (error: any) {
-                console.error("Error processing photo:", error);
-                await sendMessage(chatId, "⚠️ Техническая заминка в лаборатории. ИИ-сервер временно недоступен. Попробуйте отправить фото еще раз через пару минут!");
-            }
+            const photo = message.photo[message.photo.length - 1]; // Get highest resolution
+            
+            // 1. Send immediate acknowledgment to the user
+            sendMessage(chatId, "🔍 Принял фото. Запускаю химический анализ, это займет около 10-15 секунд...");
+            
+            // 2. Start background processing without awaiting
+            processPhotoInBackground(chatId, photo);
+            
+            // 3. Immediately return 200 OK to Telegram
             return NextResponse.json({ status: 'ok' });
         }
 
