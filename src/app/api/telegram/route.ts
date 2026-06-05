@@ -7,6 +7,7 @@ const TELEGRAM_AI_BOT_TOKEN = process.env.TELEGRAM_AI_BOT_TOKEN;
 const TELEGRAM_API_URL = `https://api.telegram.org/bot${TELEGRAM_AI_BOT_TOKEN}`;
 const GOOGLE_CLOUD_PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT_ID;
 const GOOGLE_CLOUD_REGION = process.env.GOOGLE_CLOUD_REGION || 'us-central1';
+const ADMIN_CHAT_ID = 123456789; // Placeholder for Admin Telegram Chat ID
 
 // --- SYSTEM INSTRUCTION FOR VERTEX AI ---
 const SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
@@ -99,6 +100,31 @@ async function saveConversationHistory(chatId: number, history: Message[]): Prom
         // If saving fails, we just lose context, but the bot can still respond
     }
 }
+
+/**
+ * Tracks unique users by checking and setting a key in the KV store.
+ * This operation is non-blocking.
+ */
+async function trackUniqueUser(chatId: number): Promise<void> {
+    try {
+        const { ctx, env } = getRequestContext();
+        const userKey = `user:${chatId}`;
+        
+        // Check if user exists first to avoid unnecessary writes
+        const userExists = await (env as any).CONVERSATIONS_KV.get(userKey);
+
+        if (userExists === null) {
+            // User is new, save them. The value can be simple, like '1'.
+            // This runs in the background and does not block the request.
+            const promise = (env as any).CONVERSATIONS_KV.put(userKey, '1');
+            ctx.waitUntil(promise);
+        }
+    } catch (e) {
+        // Log errors but don't let analytics failures break the bot
+        console.error("Failed to track unique user:", e);
+    }
+}
+
 
 interface ServiceAccount {
     type: string;
@@ -400,11 +426,38 @@ async function handleUpdate(body: any): Promise<void> {
     if (!message || !message.chat) return;
     const chatId = message.chat.id as number;
 
+    // Track every unique user in the background
+    try {
+        const { ctx } = getRequestContext();
+        ctx.waitUntil(trackUniqueUser(chatId));
+    } catch (e) {
+        // In local dev, context might not be available. Ignore.
+        trackUniqueUser(chatId).catch(console.error);
+    }
+
     if (typeof message.text === 'string' && message.text.trim().toLowerCase().startsWith('/start')) {
         await sendMessage(chatId, START_MESSAGE);
         // Reset context on /start
         await saveConversationHistory(chatId, []); 
         return;
+    }
+
+    // Handle /stats command for admin
+    if (typeof message.text === 'string' && message.text.trim().toLowerCase() === '/stats') {
+        if (chatId === ADMIN_CHAT_ID) {
+            try {
+                const { env } = getRequestContext();
+                const list = await (env as any).CONVERSATIONS_KV.list({ prefix: 'user:' });
+                const totalUsers = list.keys.length;
+                const statsMessage = `📊 **Статистика CleanScan ИИ**:\n• Всего уникальных пользователей: ${totalUsers}`;
+                await sendMessage(chatId, statsMessage);
+            } catch (e) {
+                console.error("Failed to get stats:", e);
+                await sendMessage(chatId, "⚠️ Не удалось получить статистику. Ошибка при доступе к KV.");
+            }
+            return; // Stop processing ONLY for the admin
+        } 
+        // Non-admins fall through and are processed by the AI as a regular text message
     }
 
     // Fetch conversation history for context
