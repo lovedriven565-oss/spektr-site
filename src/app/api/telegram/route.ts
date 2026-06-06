@@ -7,7 +7,7 @@ const TELEGRAM_AI_BOT_TOKEN = process.env.TELEGRAM_AI_BOT_TOKEN;
 const TELEGRAM_API_URL = `https://api.telegram.org/bot${TELEGRAM_AI_BOT_TOKEN}`;
 const GOOGLE_CLOUD_PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT_ID;
 const GOOGLE_CLOUD_REGION = process.env.GOOGLE_CLOUD_REGION || 'us-central1';
-const ADMIN_CHAT_ID = 123456789; // Placeholder for Admin Telegram Chat ID
+const ADMIN_CHAT_ID = 1184651845;
 
 // --- SYSTEM INSTRUCTION FOR VERTEX AI ---
 const SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
