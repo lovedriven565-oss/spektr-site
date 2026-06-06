@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "npm run typecheck:web && next build",
     "start": "next start",
+    "dev:cf": "npx wrangler@3 pages dev .next --kv=CONVERSATIONS_KV",
     "cf-pages:build": "npm run typecheck:web && npx @cloudflare/next-on-pages",
     "typecheck": "npm run typecheck:web && npm run typecheck:server",
     "typecheck:web": "tsc -p tsconfig.web.json --noEmit",
