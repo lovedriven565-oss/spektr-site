@@ -15,6 +15,16 @@ const RATE_LIMIT_MAX = 12;          // max requests per window per chat
 const RATE_LIMIT_WINDOW_SEC = 60;   // sliding window length in seconds
 const DAILY_LIMIT_MAX = 3;          // AI-разборов на пользователя в сутки
 const DAILY_TTL_SECONDS = 60 * 60 * 48; // 48ч: ключ самоочищается, покрывает сдвиг таймзоны
+const VERTEX_TIMEOUT_MS = 25_000;   // Vertex AI может думать долго, но не дольше бюджета waitUntil
+const TELEGRAM_TIMEOUT_MS = 15_000; // getFile / скачивание файла / sendMessage
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // 8 МБ: защита памяти изолята от тяжёлых document-картинок
+
+// Любой внешний fetch должен иметь жёсткий дедлайн: на Cloudflare у waitUntil
+// ограниченный бюджет, а зависший Gemini/Telegram молча убивает фоновую задачу.
+// AbortSignal.timeout бросит TimeoutError, который ловится вызывающим try/catch.
+function fetchWithTimeout(url: string, init: RequestInit, timeoutMs: number): Promise<Response> {
+    return fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+}
 
 // --- SYSTEM INSTRUCTION FOR VERTEX AI ---
 const SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
@@ -201,6 +211,22 @@ async function hitDailyQuota(chatId: number): Promise<number> {
     }
 }
 
+// Возврат одного списания дневной квоты, когда разбор не состоялся по нашей
+// вине (сбой Vertex/Telegram, слишком большой файл). Не уходит ниже нуля.
+// Тот же неатомарный read-modify-write — допустимо для N=3. Best-effort.
+async function refundDailyQuota(chatId: number): Promise<void> {
+    try {
+        const { env } = getRequestContext();
+        const key = `daily:${chatId}:${minskDateKey()}`;
+        const current = parseInt((await (env as any).CONVERSATIONS_KV.get(key)) || '0', 10) || 0;
+        if (current > 0) {
+            await (env as any).CONVERSATIONS_KV.put(key, String(current - 1), { expirationTtl: DAILY_TTL_SECONDS });
+        }
+    } catch (e) {
+        console.error('Daily quota refund failed:', e);
+    }
+}
+
 const DAILY_LIMIT_MESSAGE = `🚦 На сегодня бесплатный лимит исчерпан — 3 разбора в сутки.
 
 Лимит обновится завтра, приходи снова! 🌅
@@ -297,12 +323,23 @@ async function getAccessToken(): Promise<string> {
     const serviceAccountJson = JSON.parse(process.env.SERVICE_ACCOUNT_JSON || '{}');
     const SERVICE_ACCOUNT: ServiceAccount = serviceAccountJson;
     const jwt = await createJWT(SERVICE_ACCOUNT);
-    const response = await fetch(SERVICE_ACCOUNT.token_uri, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }),
-    });
-    if (!response.ok) {
+
+    // Один ретрай: единичный сетевой сбой при обмене JWT→token не должен валить
+    // весь разбор. Второй сбой пробрасываем — выше есть graceful fallback.
+    let response: Response | null = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+            response = await fetchWithTimeout(SERVICE_ACCOUNT.token_uri, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }),
+            }, TELEGRAM_TIMEOUT_MS);
+            if (response.ok) break;
+        } catch (e) {
+            if (attempt === 1) throw e;
+        }
+    }
+    if (!response || !response.ok) {
         throw new Error('Failed to obtain access token');
     }
     const data = await response.json() as { access_token: string; expires_in: number };
@@ -351,23 +388,28 @@ async function tgSendMessage(chatId: number, text: string, parseMode?: 'HTML', r
     if (parseMode) payload.parse_mode = parseMode;
     if (replyMarkup) payload.reply_markup = replyMarkup;
 
-    const res = await fetch(`${TELEGRAM_API_URL}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-    });
-    return res.ok;
+    try {
+        const res = await fetchWithTimeout(`${TELEGRAM_API_URL}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        }, TELEGRAM_TIMEOUT_MS);
+        return res.ok;
+    } catch (e) {
+        console.error('tgSendMessage failed:', e);
+        return false;
+    }
 }
 
 // Lightweight "печатает..." indicator so the user sees activity while Gemini
 // thinks. Best-effort: failures here must never break the pipeline.
 async function sendTypingAction(chatId: number): Promise<void> {
     try {
-        await fetch(`${TELEGRAM_API_URL}/sendChatAction`, {
+        await fetchWithTimeout(`${TELEGRAM_API_URL}/sendChatAction`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ chat_id: chatId, action: 'typing' }),
-        });
+        }, TELEGRAM_TIMEOUT_MS);
     } catch {
         /* ignore */
     }
@@ -408,14 +450,14 @@ async function generateWithGemini(userParts: any[], history: Message[] = []): Pr
         },
     };
 
-    const vertexResponse = await fetch(vertexApiUrl, {
+    const vertexResponse = await fetchWithTimeout(vertexApiUrl, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${accessToken}`,
         },
         body: JSON.stringify(vertexPayload),
-    });
+    }, VERTEX_TIMEOUT_MS);
 
     if (!vertexResponse.ok) {
         const errorText = await vertexResponse.text();
@@ -554,14 +596,14 @@ async function analyzePhoto(imageBase64: string): Promise<PhotoAnalysis | null> 
             },
         };
 
-        const res = await fetch(vertexModelUrl(), {
+        const res = await fetchWithTimeout(vertexModelUrl(), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${accessToken}`,
             },
             body: JSON.stringify(payload),
-        });
+        }, VERTEX_TIMEOUT_MS);
 
         if (!res.ok) {
             console.error('Unified photo analyzer Vertex error:', res.status, await res.text());
@@ -583,24 +625,42 @@ async function analyzePhoto(imageBase64: string): Promise<PhotoAnalysis | null> 
 // Viral share footer appended (in code, not by the model) to product reports.
 const PRODUCT_SHARE_FOOTER = '\n\n—\n🤖 Проверьте всю химию в доме с @CleanScan_Ai_bot. Перешлите разбор тем, у кого есть дети или аллергия!';
 
-async function processPhotoInBackground(chatId: number, photo: any) {
+// Возвращает true при успешном разборе, false — при сбое/невалидном фото.
+// Флаг нужен вызывающему (handleUpdate), чтобы вернуть списанную дневную квоту.
+async function processPhotoInBackground(chatId: number, photo: any): Promise<boolean> {
     try {
         const fileId = photo.file_id;
         console.log('1. Фото получено, file_id:', fileId);
 
-        const fileResponse = await fetch(`${TELEGRAM_API_URL}/getFile?file_id=${fileId}`);
-        const fileData = await fileResponse.json() as { ok: boolean; result: { file_path: string } };
+        const fileResponse = await fetchWithTimeout(`${TELEGRAM_API_URL}/getFile?file_id=${fileId}`, {}, TELEGRAM_TIMEOUT_MS);
+        if (!fileResponse.ok) {
+            throw new Error(`Telegram getFile HTTP ${fileResponse.status}`);
+        }
+        const fileData = await fileResponse.json() as { ok: boolean; result: { file_path: string; file_size?: number } };
 
         if (!fileData.ok) {
             throw new Error('Failed to get file info from Telegram');
+        }
+
+        // Защита памяти изолята: тяжёлую document-картинку отклоняем до скачивания.
+        if (typeof fileData.result.file_size === 'number' && fileData.result.file_size > MAX_IMAGE_BYTES) {
+            await sendMessage(chatId, '⚠️ Файл слишком большой. Пришлите фото поменьше (до ~8 МБ) или обычным снимком, а не документом.');
+            return false;
         }
         console.log('2. Ссылка на файл получена из Telegram');
 
         const filePath = fileData.result.file_path;
         const imageURL = `https://api.telegram.org/file/bot${TELEGRAM_AI_BOT_TOKEN}/${filePath}`;
 
-        const imageResponse = await fetch(imageURL);
+        const imageResponse = await fetchWithTimeout(imageURL, {}, TELEGRAM_TIMEOUT_MS);
+        if (!imageResponse.ok) {
+            throw new Error(`Telegram file download HTTP ${imageResponse.status}`);
+        }
         const imageArrayBuffer = await imageResponse.arrayBuffer();
+        if (imageArrayBuffer.byteLength > MAX_IMAGE_BYTES) {
+            await sendMessage(chatId, '⚠️ Файл слишком большой. Пришлите фото поменьше (до ~8 МБ) или обычным снимком, а не документом.');
+            return false;
+        }
         const imageBase64 = arrayBufferToBase64(imageArrayBuffer);
         console.log('3. Файл успешно скачан, отправляю в Vertex AI');
 
@@ -613,7 +673,7 @@ async function processPhotoInBackground(chatId: number, photo: any) {
         if (!analysis) {
             console.error('4. Unified analyzer returned null — graceful fallback');
             await sendMessage(chatId, '⚠️ Не получилось обработать фото. Пришлите более чёткий снимок пятна или состава средства — и я сразу выдам вердикт.');
-            return;
+            return false;
         }
         console.log('4. Ответ получен, content_type =', analysis.content_type);
 
@@ -653,17 +713,19 @@ async function processPhotoInBackground(chatId: number, photo: any) {
         if (counterKey) await bumpCounter(counterKey);
 
         await sendMessage(chatId, responseText, { replyMarkup });
+        return true;
 
     } catch (error: any) {
         console.error("Error processing photo:", error);
         await sendMessage(chatId, "⚠️ Техническая заминка в лаборатории. ИИ-сервер временно недоступен. Попробуйте отправить фото еще раз через пару минут!");
+        return false;
     }
 }
 
 // Text questions ("чем отмыть фломастер с обоев?") run the exact same
 // SYSTEM_INSTRUCTION as photos, so the chemist-technologist persona, risk
 // zones and the native Spectrclean.by recommendation are preserved.
-async function processTextInBackground(chatId: number, userText: string, history: Message[]) {
+async function processTextInBackground(chatId: number, userText: string, history: Message[]): Promise<boolean> {
     try {
         console.log('1. Текстовый запрос получен:', userText);
         
@@ -682,10 +744,12 @@ async function processTextInBackground(chatId: number, userText: string, history
         await saveConversationHistory(chatId, newHistory);
 
         await sendMessage(chatId, aiResponse, { replyMarkup: buildShareKeyboard(chatId) });
+        return true;
 
     } catch (error: any) {
         console.error("Error processing text:", error);
         await sendMessage(chatId, "⚠️ Техническая заминка в лаборатории. ИИ-сервер временно недоступен. Попробуйте повторить ваш вопрос через пару минут!");
+        return false;
     }
 }
 
@@ -791,15 +855,20 @@ async function handleUpdate(body: any): Promise<void> {
     const isTextReq = typeof textForQuota === 'string' && textForQuota.trim().length > 0;
     const isNewAnalysis = isPhotoReq || isImageDocReq || (isTextReq && history.length === 0);
 
+    // Была ли списана дневная квота за этот разбор — чтобы вернуть её при сбое.
+    let quotaCharged = false;
     if (chatId !== ADMIN_CHAT_ID && isNewAnalysis) {
         const used = await hitDailyQuota(chatId);
         if (used > DAILY_LIMIT_MAX) {
             // Уведомляем ровно один раз при пересечении лимита, далее — тишина.
+            // Списанный сверх-лимитный инкремент возвращаем — разбор не выполнялся.
+            await refundDailyQuota(chatId);
             if (used === DAILY_LIMIT_MAX + 1) {
                 await sendMessage(chatId, DAILY_LIMIT_MESSAGE, { replyMarkup: buildShareKeyboard(chatId) });
             }
             return;
         }
+        quotaCharged = true;
     }
 
     if (Array.isArray(message.photo) && message.photo.length > 0) {
@@ -807,7 +876,8 @@ async function handleUpdate(body: any): Promise<void> {
         await sendMessage(chatId, '🔍 Принял фото. Запускаю химический анализ, это займёт около 10–15 секунд...');
         await sendTypingAction(chatId);
         // Photos start a new conversation; history is handled inside the function.
-        await processPhotoInBackground(chatId, photo);
+        const ok = await processPhotoInBackground(chatId, photo);
+        if (!ok && quotaCharged) await refundDailyQuota(chatId);
         return;
     }
 
@@ -816,7 +886,8 @@ async function handleUpdate(body: any): Promise<void> {
         await sendMessage(chatId, '🔍 Принял изображение. Запускаю химический анализ, это займёт около 10–15 секунд...');
         await sendTypingAction(chatId);
         // Photos start a new conversation; history is handled inside the function.
-        await processPhotoInBackground(chatId, { file_id: message.document.file_id });
+        const ok = await processPhotoInBackground(chatId, { file_id: message.document.file_id });
+        if (!ok && quotaCharged) await refundDailyQuota(chatId);
         return;
     }
 
@@ -829,7 +900,8 @@ async function handleUpdate(body: any): Promise<void> {
         }
         await sendTypingAction(chatId);
         // Pass the context (history) to the processing function.
-        await processTextInBackground(chatId, userText.trim(), history);
+        const ok = await processTextInBackground(chatId, userText.trim(), history);
+        if (!ok && quotaCharged) await refundDailyQuota(chatId);
         return;
     }
 
