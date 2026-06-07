@@ -9,6 +9,10 @@ const TELEGRAM_API_URL = `https://api.telegram.org/bot${TELEGRAM_AI_BOT_TOKEN}`;
 const GOOGLE_CLOUD_PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT_ID;
 const GOOGLE_CLOUD_REGION = process.env.GOOGLE_CLOUD_REGION || 'us-central1';
 const ADMIN_CHAT_ID = 1184651845;
+const BOT_USERNAME = 'ScanClean_Ai_bot';
+const TELEGRAM_WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
+const RATE_LIMIT_MAX = 12;          // max requests per window per chat
+const RATE_LIMIT_WINDOW_SEC = 60;   // sliding window length in seconds
 
 // --- SYSTEM INSTRUCTION FOR VERTEX AI ---
 const SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
@@ -106,24 +110,93 @@ async function saveConversationHistory(chatId: number, history: Message[]): Prom
  * Tracks unique users by checking and setting a key in the KV store.
  * This operation is non-blocking.
  */
-async function trackUniqueUser(chatId: number): Promise<void> {
+async function trackUniqueUser(chatId: number): Promise<boolean> {
     try {
-        const { ctx, env } = getRequestContext();
+        const { env } = getRequestContext();
         const userKey = `user:${chatId}`;
-        
-        // Check if user exists first to avoid unnecessary writes
         const userExists = await (env as any).CONVERSATIONS_KV.get(userKey);
-
         if (userExists === null) {
-            // User is new, save them. The value can be simple, like '1'.
-            // This runs in the background and does not block the request.
-            const promise = (env as any).CONVERSATIONS_KV.put(userKey, '1');
-            ctx.waitUntil(promise);
+            await (env as any).CONVERSATIONS_KV.put(userKey, '1');
+            return true; // first-time user
         }
+        return false;
     } catch (e) {
         // Log errors but don't let analytics failures break the bot
         console.error("Failed to track unique user:", e);
+        return false;
     }
+}
+
+// --- Lightweight KV analytics counters (no atomic incr; fine for MVP stats) ---
+async function bumpCounter(key: string, by = 1): Promise<void> {
+    try {
+        const { env } = getRequestContext();
+        const current = parseInt((await (env as any).CONVERSATIONS_KV.get(key)) || '0', 10) || 0;
+        await (env as any).CONVERSATIONS_KV.put(key, String(current + by));
+    } catch (e) {
+        console.error('Failed to bump counter:', key, e);
+    }
+}
+
+async function readCounter(key: string): Promise<number> {
+    try {
+        const { env } = getRequestContext();
+        return parseInt((await (env as any).CONVERSATIONS_KV.get(key)) || '0', 10) || 0;
+    } catch {
+        return 0;
+    }
+}
+
+// Per-user sliding-window rate limit backed by KV. Returns the request count
+// inside the active window so the caller can notify the user exactly once when
+// the limit is first exceeded. Fails OPEN (returns 0) on any KV error.
+async function hitRateLimit(chatId: number): Promise<number> {
+    try {
+        const { env } = getRequestContext();
+        const key = `rate:${chatId}`;
+        const now = Date.now();
+        const raw = await (env as any).CONVERSATIONS_KV.get(key);
+        let count = 0;
+        let windowStart = now;
+        if (raw) {
+            const parsed = JSON.parse(raw) as { count: number; windowStart: number };
+            if (now - parsed.windowStart < RATE_LIMIT_WINDOW_SEC * 1000) {
+                count = parsed.count;
+                windowStart = parsed.windowStart;
+            }
+        }
+        count += 1;
+        await (env as any).CONVERSATIONS_KV.put(key, JSON.stringify({ count, windowStart }), {
+            expirationTtl: RATE_LIMIT_WINDOW_SEC,
+        });
+        return count;
+    } catch (e) {
+        console.error('Rate limit check failed:', e);
+        return 0;
+    }
+}
+
+// Cross-isolate idempotency for Telegram retries (the in-memory Set only covers
+// a single isolate). TTL keeps the namespace from growing unbounded.
+async function isDuplicateUpdate(updateId: number): Promise<boolean> {
+    try {
+        const { env } = getRequestContext();
+        const key = `update:${updateId}`;
+        if (await (env as any).CONVERSATIONS_KV.get(key)) return true;
+        await (env as any).CONVERSATIONS_KV.put(key, '1', { expirationTtl: 600 });
+        return false;
+    } catch {
+        return false;
+    }
+}
+
+// Inline "Поделиться" button carrying a referral deep-link, so every forwarded
+// report attributes new users back to the sharer (k-factor measurement).
+function buildShareKeyboard(chatId: number) {
+    const refLink = `https://t.me/${BOT_USERNAME}?start=ref_${chatId}`;
+    const shareText = 'Проверь свою бытовую химию на скрытую токсичность — ИИ-бот CleanScan разберёт состав за 15 секунд 👇';
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(shareText)}`;
+    return { inline_keyboard: [[{ text: '📤 Поделиться разбором', url: shareUrl }]] };
 }
 
 
@@ -236,13 +309,14 @@ function chunkText(text: string, size = 3500): string[] {
     return chunks;
 }
 
-async function tgSendMessage(chatId: number, text: string, parseMode?: 'HTML'): Promise<boolean> {
+async function tgSendMessage(chatId: number, text: string, parseMode?: 'HTML', replyMarkup?: unknown): Promise<boolean> {
     const payload: Record<string, unknown> = {
         chat_id: chatId,
         text,
         disable_web_page_preview: true,
     };
     if (parseMode) payload.parse_mode = parseMode;
+    if (replyMarkup) payload.reply_markup = replyMarkup;
 
     const res = await fetch(`${TELEGRAM_API_URL}/sendMessage`, {
         method: 'POST',
@@ -266,12 +340,15 @@ async function sendTypingAction(chatId: number): Promise<void> {
     }
 }
 
-async function sendMessage(chatId: number, text: string) {
-    for (const chunk of chunkText(text)) {
+async function sendMessage(chatId: number, text: string, options?: { replyMarkup?: unknown }) {
+    const chunks = chunkText(text);
+    for (let i = 0; i < chunks.length; i++) {
+        // Attach the inline keyboard (if any) only to the final chunk.
+        const replyMarkup = i === chunks.length - 1 ? options?.replyMarkup : undefined;
         // Try rich HTML first, fall back to plain text if Telegram rejects it.
-        const okHtml = await tgSendMessage(chatId, markdownToTelegramHtml(chunk), 'HTML');
+        const okHtml = await tgSendMessage(chatId, markdownToTelegramHtml(chunks[i]), 'HTML', replyMarkup);
         if (!okHtml) {
-            await tgSendMessage(chatId, chunk);
+            await tgSendMessage(chatId, chunks[i], undefined, replyMarkup);
         }
     }
 }
@@ -505,15 +582,15 @@ async function processPhotoInBackground(chatId: number, photo: any) {
         if (labelAnalysis && labelAnalysis.image_type === 'product_label') {
             console.log('3a. Распознан состав товара — рендерю Shelf Scanner отчёт');
             const report = renderLabelReport(labelAnalysis);
+            // Store a lightweight placeholder (NOT the base64 image) so KV stays
+            // small and we never re-send the picture as context on follow-ups.
             const userLabelMessage: Message = {
                 role: 'user',
-                parts: [
-                    { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } },
-                    { text: 'Анализ состава товара (Shelf Scanner).' },
-                ],
+                parts: [{ text: '[Пользователь прислал фото этикетки состава]' }],
             };
             await saveConversationHistory(chatId, [userLabelMessage, { role: 'model', parts: [{ text: report }] }]);
-            await sendMessage(chatId, report);
+            await bumpCounter('stat:label_scans');
+            await sendMessage(chatId, report, { replyMarkup: buildShareKeyboard(chatId) });
             return;
         }
         console.log('3b. Не этикетка состава — продолжаю стандартный анализ загрязнения');
@@ -536,11 +613,14 @@ async function processPhotoInBackground(chatId: number, photo: any) {
         const aiResponse = await generateWithGemini(userMessageParts, history);
         console.log('4. Ответ от Gemini получен');
 
-        const userMessage: Message = { role: 'user', parts: userMessageParts };
+        // Persist a placeholder instead of the base64 image to keep KV lean and
+        // avoid re-sending the photo to Gemini on the next (text) follow-up.
+        const userMessage: Message = { role: 'user', parts: [{ text: '[Пользователь прислал фото загрязнения]' }] };
         const aiMessage: Message = { role: 'model', parts: [{ text: aiResponse }] };
         await saveConversationHistory(chatId, [userMessage, aiMessage]);
+        await bumpCounter('stat:stain_scans');
 
-        await sendMessage(chatId, aiResponse);
+        await sendMessage(chatId, aiResponse, { replyMarkup: buildShareKeyboard(chatId) });
 
     } catch (error: any) {
         console.error("Error processing photo:", error);
@@ -569,7 +649,7 @@ async function processTextInBackground(chatId: number, userText: string, history
         const newHistory = [...history, userMessage, aiMessage];
         await saveConversationHistory(chatId, newHistory);
 
-        await sendMessage(chatId, aiResponse);
+        await sendMessage(chatId, aiResponse, { replyMarkup: buildShareKeyboard(chatId) });
 
     } catch (error: any) {
         console.error("Error processing text:", error);
@@ -611,16 +691,22 @@ async function handleUpdate(body: any): Promise<void> {
     if (!message || !message.chat) return;
     const chatId = message.chat.id as number;
 
-    // Track every unique user in the background
-    try {
-        const { ctx } = getRequestContext();
-        ctx.waitUntil(trackUniqueUser(chatId));
-    } catch (e) {
-        // In local dev, context might not be available. Ignore.
-        trackUniqueUser(chatId).catch(console.error);
-    }
+    // Track unique users AND learn if this is a first-time user (needed for
+    // referral attribution on /start below). handleUpdate already runs in the
+    // background via ctx.waitUntil, so awaiting here costs no Telegram latency.
+    const isNewUser = await trackUniqueUser(chatId);
 
     if (typeof message.text === 'string' && message.text.trim().toLowerCase().startsWith('/start')) {
+        // Referral attribution: deep-links look like "/start ref_<referrerId>".
+        // Credit a referral only when the invitee is genuinely new (no self-ref).
+        const payload = message.text.trim().split(/\s+/)[1];
+        if (isNewUser && typeof payload === 'string' && payload.startsWith('ref_')) {
+            const referrerId = payload.slice(4);
+            if (/^\d+$/.test(referrerId) && referrerId !== String(chatId)) {
+                await bumpCounter('stat:referrals');
+                await bumpCounter(`ref:${referrerId}`);
+            }
+        }
         await sendMessage(chatId, START_MESSAGE);
         // Reset context on /start
         await saveConversationHistory(chatId, []); 
@@ -634,7 +720,12 @@ async function handleUpdate(body: any): Promise<void> {
                 const { env } = getRequestContext();
                 const list = await (env as any).CONVERSATIONS_KV.list({ prefix: 'user:' });
                 const totalUsers = list.keys.length;
-                const statsMessage = `📊 **Статистика CleanScan ИИ**:\n• Всего уникальных пользователей: ${totalUsers}`;
+                const [labelScans, stainScans, referrals] = await Promise.all([
+                    readCounter('stat:label_scans'),
+                    readCounter('stat:stain_scans'),
+                    readCounter('stat:referrals'),
+                ]);
+                const statsMessage = `📊 **Статистика CleanScan ИИ**\n• Уникальных пользователей: ${totalUsers}\n• Сканов состава (Shelf Scanner): ${labelScans}\n• Анализов пятен (фото): ${stainScans}\n• Привлечено по рефералкам: ${referrals}`;
                 await sendMessage(chatId, statsMessage);
             } catch (e) {
                 console.error("Failed to get stats:", e);
@@ -643,6 +734,16 @@ async function handleUpdate(body: any): Promise<void> {
             return; // Stop processing ONLY for the admin
         } 
         // Non-admins fall through and are processed by the AI as a regular text message
+    }
+
+    // Per-user rate limit (protects Vertex spend / abuse during viral spikes).
+    const rlCount = await hitRateLimit(chatId);
+    if (rlCount > RATE_LIMIT_MAX) {
+        // Notify exactly once when the limit is first crossed, then stay silent.
+        if (rlCount === RATE_LIMIT_MAX + 1) {
+            await sendMessage(chatId, '⏳ Слишком много запросов подряд. Дай мне ~минуту передохнуть и пришли снова 🙏');
+        }
+        return;
     }
 
     // Fetch conversation history for context
@@ -683,6 +784,15 @@ async function handleUpdate(body: any): Promise<void> {
 }
 
 export async function POST(request: Request) {
+    // Webhook authenticity: reject anything that doesn't carry our secret token.
+    // Configure the same value via setWebhook's secret_token + TELEGRAM_WEBHOOK_SECRET.
+    if (TELEGRAM_WEBHOOK_SECRET) {
+        const provided = request.headers.get('X-Telegram-Bot-Api-Secret-Token');
+        if (provided !== TELEGRAM_WEBHOOK_SECRET) {
+            return new Response('forbidden', { status: 403 });
+        }
+    }
+
     let body: any;
     try {
         body = await request.json();
@@ -691,13 +801,16 @@ export async function POST(request: Request) {
         return new Response('ok', { status: 200 });
     }
 
-    // Idempotency: skip updates we have already accepted in this isolate.
+    // Idempotency: in-memory fast path (same isolate) + KV (cross-isolate).
     const updateId = body?.update_id;
     if (typeof updateId === 'number') {
         if (seenUpdates.has(updateId)) {
             return new Response('ok', { status: 200 });
         }
         rememberUpdate(updateId);
+        if (await isDuplicateUpdate(updateId)) {
+            return new Response('ok', { status: 200 });
+        }
     }
 
     // All heavy lifting (Telegram download + Gemini) runs in one promise.
