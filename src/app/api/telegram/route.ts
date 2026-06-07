@@ -1,5 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 import { getRequestContext } from '@cloudflare/next-on-pages';
+import { z } from 'zod';
 
 export const runtime = 'edge';
 
@@ -280,7 +281,7 @@ async function sendMessage(chatId: number, text: string) {
 // (SYSTEM_INSTRUCTION) and generation config stay perfectly consistent.
 async function generateWithGemini(userParts: any[], history: Message[] = []): Promise<string> {
     const accessToken = await getAccessToken();
-    const vertexApiUrl = `https://${GOOGLE_CLOUD_REGION}-aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT_ID}/locations/${GOOGLE_CLOUD_REGION}/publishers/google/models/gemini-2.5-flash:generateContent`;
+    const vertexApiUrl = vertexModelUrl();
 
     const vertexPayload = {
         systemInstruction: {
@@ -315,13 +316,173 @@ async function generateWithGemini(userParts: any[], history: Message[] = []): Pr
     return vertexData.candidates?.[0]?.content?.parts?.[0]?.text || "Не удалось получить ответ от ИИ.";
 }
 
+// Shared Vertex AI endpoint builder so the stain pipeline and the Shelf
+// Scanner pipeline can never drift apart on project/region/model.
+function vertexModelUrl(): string {
+    return `https://${GOOGLE_CLOUD_REGION}-aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT_ID}/locations/${GOOGLE_CLOUD_REGION}/publishers/google/models/gemini-2.5-flash:generateContent`;
+}
+
+// ============================================================================
+// SHELF SCANNER (viral MVP): in-store ingredient-label analysis.
+//
+// Design: a SINGLE structured-output Gemini call acts as both classifier and
+// analyst. If the photo is a clear product composition label it returns a
+// fully-typed verdict; otherwise it returns image_type="other" and the caller
+// transparently falls back to the existing, untouched stain pipeline. This is
+// purely additive — the chemist-technologist persona for stains is unchanged.
+// ============================================================================
+
+const LABEL_SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
+You are "CleanScan ИИ" running in SHELF SCANNER mode: an independent chemical-safety auditor for household chemistry and cosmetics. The user is standing in a store and photographs a product. Your job is to classify the photo and, if it is a product ingredient/composition label, deliver a sharp, share-worthy safety + greenwashing verdict.
+
+OUTPUT CONTRACT: Return ONLY valid JSON that matches the provided response schema. No text outside the JSON.
+
+# STEP 1 — CLASSIFY (field: image_type)
+- "product_label": the photo clearly shows a product's ingredient/composition list ("Состав", "Ingredients", "INCI") OR readable packaging of household chemistry / cosmetics whose composition can be assessed.
+- "other": ANYTHING else — a stain, a surface, a sofa/carpet/clothes, a selfie, a pet, food, or any blurry/unreadable image. WHEN IN DOUBT, choose "other". For "other", return ONLY the image_type field and nothing else.
+
+# STEP 2 — ANALYZE (only when image_type="product_label"). ALL text fields MUST be in RUSSIAN.
+- safety_status:
+  - "red": contains genuinely aggressive/hazardous components (e.g. chlorine/hypochlorite, harsh anionic surfactants such as SLS/SLES high in the list, phosphates, methylisothiazolinone/MIT, formaldehyde donors, optical brighteners, undisclosed "parfum/fragrance" with allergen risk).
+  - "yellow": moderate irritants, partly unreadable list, or caution warranted.
+  - "green": mild, low-risk, honestly disclosed composition.
+- findings: up to 4 MOST important components. Each item = { component, risk }. component = the chemical/INCI name as printed; risk = concise expert reason (allergen / skin irritant / harsh surfactant / endocrine concern / not biodegradable). Prioritise HIDDEN toxicity and allergens. Be specific and punchy.
+- marketing_audit: an honest greenwashing verdict. If the product screams "ЭКО/BIO/натуральный" but the composition contradicts it, expose it directly. If eco-claims are honest, say so. 1–2 sentences.
+- verdict: one sharp, shareable bottom line (1–2 sentences): is it worth buying / overpaying, and the single biggest risk.
+
+# RULES
+- Tie EVERY risk to a component actually visible on the label. Never invent components you cannot read.
+- No fearmongering without a real basis. If the list is partly unreadable, analyse what is visible and keep safety_status at "yellow".
+- Be brand-neutral about competitors; you may name the analysed product's own declared components.
+--- END SYSTEM INSTRUCTION ---`;
+
+// Vertex AI controlled-generation schema (OpenAPI subset).
+const LABEL_RESPONSE_SCHEMA = {
+    type: 'OBJECT',
+    properties: {
+        image_type: { type: 'STRING', enum: ['product_label', 'other'] },
+        safety_status: { type: 'STRING', enum: ['red', 'yellow', 'green'] },
+        findings: {
+            type: 'ARRAY',
+            items: {
+                type: 'OBJECT',
+                properties: {
+                    component: { type: 'STRING' },
+                    risk: { type: 'STRING' },
+                },
+                required: ['component', 'risk'],
+            },
+        },
+        marketing_audit: { type: 'STRING' },
+        verdict: { type: 'STRING' },
+    },
+    required: ['image_type'],
+};
+
+// Runtime validation of the model's JSON. zod guarantees the shape before we
+// ever touch the fields, so a malformed LLM response can never crash the bot.
+const labelFindingSchema = z.object({
+    component: z.string().trim().min(1).max(120),
+    risk: z.string().trim().min(1).max(240),
+});
+const labelAnalysisSchema = z.object({
+    image_type: z.enum(['product_label', 'other']),
+    safety_status: z.enum(['red', 'yellow', 'green']).optional(),
+    findings: z.array(labelFindingSchema).optional(),
+    marketing_audit: z.string().optional(),
+    verdict: z.string().optional(),
+});
+type LabelAnalysis = z.infer<typeof labelAnalysisSchema>;
+
+async function analyzeProductLabel(imageBase64: string): Promise<LabelAnalysis | null> {
+    try {
+        const accessToken = await getAccessToken();
+        const payload = {
+            systemInstruction: {
+                role: 'system',
+                parts: [{ text: LABEL_SYSTEM_INSTRUCTION }],
+            },
+            contents: [{
+                role: 'user',
+                parts: [
+                    { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } },
+                    { text: 'Определи тип изображения и, если это этикетка состава, проанализируй её строго по системной инструкции и верни JSON.' },
+                ],
+            }],
+            generationConfig: {
+                temperature: 0.3,
+                maxOutputTokens: 2048,
+                responseMimeType: 'application/json',
+                responseSchema: LABEL_RESPONSE_SCHEMA,
+            },
+        };
+
+        const res = await fetch(vertexModelUrl(), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+            console.error('Shelf Scanner Vertex error:', res.status, await res.text());
+            return null;
+        }
+
+        const data = await res.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) return null;
+
+        const parsed = labelAnalysisSchema.safeParse(JSON.parse(rawText));
+        return parsed.success ? parsed.data : null;
+    } catch (e) {
+        console.error('Shelf Scanner analysis failed:', e);
+        return null;
+    }
+}
+
+const SAFETY_STATUS_LABEL: Record<NonNullable<LabelAnalysis['safety_status']>, string> = {
+    red: '🔴 Критично',
+    yellow: '🟡 Внимание',
+    green: '🟢 Безопасно',
+};
+
+// Renders the validated verdict into the exact viral template. Output uses the
+// project's **markdown** convention so the existing markdownToTelegramHtml ->
+// HTML pipeline renders it without ever hitting a Telegram 400.
+function renderLabelReport(a: LabelAnalysis): string {
+    const status = a.safety_status ?? 'yellow';
+    const findings = (a.findings ?? []).slice(0, 4);
+
+    const lines: string[] = [];
+    lines.push('🔍 **Результат экспресс-анализа состава:**');
+    lines.push('');
+    lines.push(`📊 **Безопасность:** ${SAFETY_STATUS_LABEL[status]}`);
+    if (findings.length > 0) {
+        for (const f of findings) {
+            lines.push(`• **Обнаружено:** ${f.component} — ${f.risk}`);
+        }
+    } else {
+        lines.push('• Критичных компонентов не обнаружено');
+    }
+    lines.push('');
+    if (a.marketing_audit) lines.push(`💸 **Маркетинговый аудит:** ${a.marketing_audit}`);
+    if (a.verdict) lines.push(`⚠️ **ИИ-Вердикт:** ${a.verdict}`);
+    lines.push('');
+    lines.push('—');
+    lines.push('🤖 Проверьте всю химию в доме с @ScanClean_Ai_bot. Перешлите разбор тем, у кого есть дети или аллергия!');
+    return lines.join('\n');
+}
+
 async function processPhotoInBackground(chatId: number, photo: any) {
     try {
         const fileId = photo.file_id;
         console.log('1. Фото получено, file_id:', fileId);
 
         const fileResponse = await fetch(`${TELEGRAM_API_URL}/getFile?file_id=${fileId}`);
-        const fileData = await fileResponse.json();
+        const fileData = await fileResponse.json() as { ok: boolean; result: { file_path: string } };
 
         if (!fileData.ok) {
             throw new Error('Failed to get file info from Telegram');
@@ -335,6 +496,27 @@ async function processPhotoInBackground(chatId: number, photo: any) {
         const imageArrayBuffer = await imageResponse.arrayBuffer();
         const imageBase64 = arrayBufferToBase64(imageArrayBuffer);
         console.log('3. Файл успешно скачан, отправляю в Vertex AI');
+
+        // SHELF SCANNER ROUTER: one structured call decides if this is a product
+        // composition label. Only a confident "product_label" is handled here;
+        // everything else (and any failure) falls through to the untouched stain
+        // pipeline below — guaranteeing zero regression on existing behaviour.
+        const labelAnalysis = await analyzeProductLabel(imageBase64);
+        if (labelAnalysis && labelAnalysis.image_type === 'product_label') {
+            console.log('3a. Распознан состав товара — рендерю Shelf Scanner отчёт');
+            const report = renderLabelReport(labelAnalysis);
+            const userLabelMessage: Message = {
+                role: 'user',
+                parts: [
+                    { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } },
+                    { text: 'Анализ состава товара (Shelf Scanner).' },
+                ],
+            };
+            await saveConversationHistory(chatId, [userLabelMessage, { role: 'model', parts: [{ text: report }] }]);
+            await sendMessage(chatId, report);
+            return;
+        }
+        console.log('3b. Не этикетка состава — продолжаю стандартный анализ загрязнения');
 
         const userMessageParts = [
             {
@@ -414,6 +596,9 @@ const START_MESSAGE = `🤖 CleanScan ИИ | Лаборатория чистот
 Скинь мне чёткое фото пятна (на диване, ковре, матрасе или одежде и других поверхностях).
 
 Я за 15 секунд оценю риски, состав ткани и выдам безопасный пошаговый рецепт очистки.
+
+🧪 Новинка — Сканер состава:
+Фоткаешь этикетку бытовой химии прямо в магазине — я найду скрытую токсичность (аллергены, жёсткие ПАВ) и разоблачу «гринвошинг», если ЭКО только на словах.
 
 🔴 Если дело дрянь (Красная зона):
 Я честно заблокирую самодеятельность, чтобы ты не сжег вещь агрессивной химией, и передам случай человеку.
