@@ -13,6 +13,8 @@ const BOT_USERNAME = 'CleanScan_Ai_bot';
 const TELEGRAM_WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
 const RATE_LIMIT_MAX = 12;          // max requests per window per chat
 const RATE_LIMIT_WINDOW_SEC = 60;   // sliding window length in seconds
+const DAILY_LIMIT_MAX = 3;          // AI-разборов на пользователя в сутки
+const DAILY_TTL_SECONDS = 60 * 60 * 48; // 48ч: ключ самоочищается, покрывает сдвиг таймзоны
 
 // --- SYSTEM INSTRUCTION FOR VERTEX AI ---
 const SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
@@ -175,6 +177,37 @@ async function hitRateLimit(chatId: number): Promise<number> {
         return 0;
     }
 }
+
+// Календарный день по Europe/Minsk (UTC+3): квота сбрасывается в местную полночь.
+function minskDateKey(): string {
+    return new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10); // YYYY-MM-DD
+}
+
+// Дневная квота на пользователя. Неатомарный read-modify-write (тот же
+// компромисс, что и в bumpCounter/hitRateLimit) — для N=3 этого достаточно.
+// Fail-OPEN (return 0) при любой ошибке KV: сбой хранилища не должен блокировать
+// пользователя. Возвращает порядковый номер текущего разбора за сутки.
+async function hitDailyQuota(chatId: number): Promise<number> {
+    try {
+        const { env } = getRequestContext();
+        const key = `daily:${chatId}:${minskDateKey()}`;
+        const current = parseInt((await (env as any).CONVERSATIONS_KV.get(key)) || '0', 10) || 0;
+        const next = current + 1;
+        await (env as any).CONVERSATIONS_KV.put(key, String(next), { expirationTtl: DAILY_TTL_SECONDS });
+        return next;
+    } catch (e) {
+        console.error('Daily quota check failed:', e);
+        return 0;
+    }
+}
+
+const DAILY_LIMIT_MESSAGE = `🚦 На сегодня бесплатный лимит исчерпан — 3 разбора в сутки.
+
+Лимит обновится завтра, приходи снова! 🌅
+
+А пока:
+• 📤 Поделись ботом друзьям кнопкой ниже — спасаешь чьи-то вещи от неправильной чистки.
+• 🧼 Нужна помощь с пятном прямо сейчас? Технологи Spectrclean.by решат вопрос профессионально — промокод CleanScan10.`;
 
 // Cross-isolate idempotency for Telegram retries (the in-memory Set only covers
 // a single isolate). TTL keeps the namespace from growing unbounded.
@@ -745,6 +778,29 @@ async function handleUpdate(body: any): Promise<void> {
 
     // Fetch conversation history for context
     const history = await getConversationHistory(chatId);
+
+    // Дневная квота: тратят её только НОВЫЕ разборы — фото, картинка-документ
+    // или ПЕРВЫЙ текстовый вопрос новой темы (history пуст). Follow-up уточнения
+    // в рамках текущего диалога (history.length > 0) бесплатны. Анти-флуд выше
+    // работает независимо. Админ — без лимита (задел: можно добавить vip:*).
+    const isPhotoReq = Array.isArray(message.photo) && message.photo.length > 0;
+    const isImageDocReq = !!message.document
+        && typeof message.document.mime_type === 'string'
+        && message.document.mime_type.startsWith('image/');
+    const textForQuota = typeof message.text === 'string' ? message.text : message.caption;
+    const isTextReq = typeof textForQuota === 'string' && textForQuota.trim().length > 0;
+    const isNewAnalysis = isPhotoReq || isImageDocReq || (isTextReq && history.length === 0);
+
+    if (chatId !== ADMIN_CHAT_ID && isNewAnalysis) {
+        const used = await hitDailyQuota(chatId);
+        if (used > DAILY_LIMIT_MAX) {
+            // Уведомляем ровно один раз при пересечении лимита, далее — тишина.
+            if (used === DAILY_LIMIT_MAX + 1) {
+                await sendMessage(chatId, DAILY_LIMIT_MESSAGE, { replyMarkup: buildShareKeyboard(chatId) });
+            }
+            return;
+        }
+    }
 
     if (Array.isArray(message.photo) && message.photo.length > 0) {
         const photo = message.photo[message.photo.length - 1]; // highest resolution
