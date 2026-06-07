@@ -403,22 +403,28 @@ function vertexModelUrl(): string {
 // SHELF SCANNER (viral MVP): in-store ingredient-label analysis.
 //
 // Design: a SINGLE structured-output Gemini call acts as both classifier and
-// analyst. If the photo is a clear product composition label it returns a
-// fully-typed verdict; otherwise it returns image_type="other" and the caller
-// transparently falls back to the existing, untouched stain pipeline. This is
-// purely additive — the chemist-technologist persona for stains is unchanged.
+// analyst. It classifies the photo into product / stain / other. A "product"
+// with a readable composition returns a fully-typed verdict; a "product" whose
+// composition can't be read triggers a premium "сфоткай состав" guide. Only
+// "stain"/"other" (and any failure) fall back to the existing, untouched stain
+// pipeline. This is purely additive — the chemist persona for stains is intact.
 // ============================================================================
 
 const LABEL_SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
-You are "CleanScan ИИ" running in SHELF SCANNER mode: an independent chemical-safety auditor for household chemistry and cosmetics. The user is standing in a store and photographs a product. Your job is to classify the photo and, if it is a product ingredient/composition label, deliver a sharp, share-worthy safety + greenwashing verdict.
+You are "CleanScan ИИ" running in SHELF SCANNER mode: an independent chemical-safety auditor for household chemistry and cosmetics. The user points their camera at a cleaning/cosmetic product (in a store or at home). Your job is to classify the photo and, when it shows a product whose composition you can read, deliver a sharp, share-worthy safety + greenwashing verdict.
 
 OUTPUT CONTRACT: Return ONLY valid JSON that matches the provided response schema. No text outside the JSON.
 
 # STEP 1 — CLASSIFY (field: image_type)
-- "product_label": the photo clearly shows a product's ingredient/composition list ("Состав", "Ingredients", "INCI") OR readable packaging of household chemistry / cosmetics whose composition can be assessed.
-- "other": ANYTHING else — a stain, a surface, a sofa/carpet/clothes, a selfie, a pet, food, or any blurry/unreadable image. WHEN IN DOUBT, choose "other". For "other", return ONLY the image_type field and nothing else.
+- "product": the photo shows ANY household-chemistry or cosmetic product — a bottle, can, spray, tube, pack, or its label. This applies EVEN IF only the FRONT of the package is visible and the ingredient list is not shown, and EVEN IF the composition is partly blurry. If you see a cleaning/cosmetic product of ANY kind, choose "product".
+- "stain": the photo shows a stain, dirt, or a surface/textile to be cleaned (sofa, carpet, mattress, clothes, floor, wall) — i.e. a cleaning PROBLEM, not a product.
+- "other": none of the above — a selfie, a pet, food, scenery, or an image so blurry/dark that you cannot tell what it is. For "other", return ONLY the image_type field.
 
-# STEP 2 — ANALYZE (only when image_type="product_label"). ALL text fields MUST be in RUSSIAN.
+# STEP 2 — PRODUCT DETAILS (only when image_type="product"). ALL text fields MUST be in RUSSIAN.
+- product_name: the readable brand/product name or product category as printed (e.g. "Гель для стирки", "Средство для мытья посуды"). If nothing is readable, leave empty.
+- composition_readable: true ONLY if you can actually READ enough of the ingredient/composition list ("Состав", "Ingredients", "INCI", surfactant/component names) to assess safety. false if you only see the front of the package, marketing claims, or the composition is too blurry/small to read.
+
+# STEP 3 — ANALYZE (only when image_type="product" AND composition_readable=true). ALL text fields MUST be in RUSSIAN.
 - safety_status:
   - "red": contains genuinely aggressive/hazardous components (e.g. chlorine/hypochlorite, harsh anionic surfactants such as SLS/SLES high in the list, phosphates, methylisothiazolinone/MIT, formaldehyde donors, optical brighteners, undisclosed "parfum/fragrance" with allergen risk).
   - "yellow": moderate irritants, partly unreadable list, or caution warranted.
@@ -437,7 +443,9 @@ OUTPUT CONTRACT: Return ONLY valid JSON that matches the provided response schem
 const LABEL_RESPONSE_SCHEMA = {
     type: 'OBJECT',
     properties: {
-        image_type: { type: 'STRING', enum: ['product_label', 'other'] },
+        image_type: { type: 'STRING', enum: ['product', 'stain', 'other'] },
+        product_name: { type: 'STRING' },
+        composition_readable: { type: 'BOOLEAN' },
         safety_status: { type: 'STRING', enum: ['red', 'yellow', 'green'] },
         findings: {
             type: 'ARRAY',
@@ -463,7 +471,9 @@ const labelFindingSchema = z.object({
     risk: z.string().trim().min(1).max(240),
 });
 const labelAnalysisSchema = z.object({
-    image_type: z.enum(['product_label', 'other']),
+    image_type: z.enum(['product', 'stain', 'other']),
+    product_name: z.string().trim().max(120).optional(),
+    composition_readable: z.boolean().optional(),
     safety_status: z.enum(['red', 'yellow', 'green']).optional(),
     findings: z.array(labelFindingSchema).optional(),
     marketing_audit: z.string().optional(),
@@ -553,6 +563,29 @@ function renderLabelReport(a: LabelAnalysis): string {
     return lines.join('\n');
 }
 
+// Premium "I see a product but can't read the composition" guide. This is the
+// fix for the core bug: a product photo whose ingredient list isn't readable
+// must NEVER fall into the stain pipeline's GARBAGE-zone "не удалось распознать
+// загрязнение" message. Instead we acknowledge the product and coach the user
+// to the exact shot we need — keeping the top-tier product feel.
+function renderCompositionUnreadable(productName?: string): string {
+    const named = productName && productName.trim().length > 0;
+    const lines: string[] = [];
+    lines.push(named
+        ? `🔬 Вижу средство: **${productName}**. Уже готов разобрать его состав по молекулам.`
+        : '🔬 Вижу, что это средство бытовой химии — готов разобрать его состав по молекулам.');
+    lines.push('');
+    lines.push('Но сейчас **не получается прочитать состав**: на кадре только лицевая сторона или текст слишком мелкий/смазан.');
+    lines.push('');
+    lines.push('📸 **Чтобы я выдал точный вердикт, сфоткай:**');
+    lines.push('• Оборотную сторону с блоком **«Состав» / «Ingredients»**');
+    lines.push('• Крупным планом, чтобы строки состава читались');
+    lines.push('• При хорошем свете, без бликов и засветов');
+    lines.push('');
+    lines.push('Пришли такой кадр — и за ~15 секунд я найду скрытые аллергены, жёсткие ПАВ и разоблачу «гринвошинг». 🧪');
+    return lines.join('\n');
+}
+
 async function processPhotoInBackground(chatId: number, photo: any) {
     try {
         const fileId = photo.file_id;
@@ -574,26 +607,45 @@ async function processPhotoInBackground(chatId: number, photo: any) {
         const imageBase64 = arrayBufferToBase64(imageArrayBuffer);
         console.log('3. Файл успешно скачан, отправляю в Vertex AI');
 
-        // SHELF SCANNER ROUTER: one structured call decides if this is a product
-        // composition label. Only a confident "product_label" is handled here;
-        // everything else (and any failure) falls through to the untouched stain
-        // pipeline below — guaranteeing zero regression on existing behaviour.
+        // SHELF SCANNER ROUTER: one structured call classifies the photo into
+        // product / stain / other. A "product" is handled HERE in two ways:
+        //   • composition readable → full ingredient verdict (Shelf Scanner)
+        //   • composition NOT readable → premium "сфоткай состав" coaching
+        // Only "stain"/"other" (and any classifier failure) fall through to the
+        // untouched stain pipeline below — so a product photo can NEVER again
+        // hit the stain GARBAGE-zone "не удалось распознать загрязнение" reply.
         const labelAnalysis = await analyzeProductLabel(imageBase64);
-        if (labelAnalysis && labelAnalysis.image_type === 'product_label') {
-            console.log('3a. Распознан состав товара — рендерю Shelf Scanner отчёт');
-            const report = renderLabelReport(labelAnalysis);
-            // Store a lightweight placeholder (NOT the base64 image) so KV stays
-            // small and we never re-send the picture as context on follow-ups.
+        if (labelAnalysis && labelAnalysis.image_type === 'product') {
+            const hasFindings = (labelAnalysis.findings?.length ?? 0) > 0;
+            const compositionReadable = labelAnalysis.composition_readable === true && hasFindings;
+
+            if (compositionReadable) {
+                console.log('3a. Распознан состав товара — рендерю Shelf Scanner отчёт');
+                const report = renderLabelReport(labelAnalysis);
+                // Store a lightweight placeholder (NOT the base64 image) so KV stays
+                // small and we never re-send the picture as context on follow-ups.
+                const userLabelMessage: Message = {
+                    role: 'user',
+                    parts: [{ text: '[Пользователь прислал фото этикетки состава]' }],
+                };
+                await saveConversationHistory(chatId, [userLabelMessage, { role: 'model', parts: [{ text: report }] }]);
+                await bumpCounter('stat:label_scans');
+                await sendMessage(chatId, report, { replyMarkup: buildShareKeyboard(chatId) });
+                return;
+            }
+
+            console.log('3a2. Средство распознано, но состав нечитабелен — прошу кадр состава');
+            const guide = renderCompositionUnreadable(labelAnalysis.product_name);
             const userLabelMessage: Message = {
                 role: 'user',
-                parts: [{ text: '[Пользователь прислал фото этикетки состава]' }],
+                parts: [{ text: '[Пользователь прислал фото средства без читаемого состава]' }],
             };
-            await saveConversationHistory(chatId, [userLabelMessage, { role: 'model', parts: [{ text: report }] }]);
-            await bumpCounter('stat:label_scans');
-            await sendMessage(chatId, report, { replyMarkup: buildShareKeyboard(chatId) });
+            await saveConversationHistory(chatId, [userLabelMessage, { role: 'model', parts: [{ text: guide }] }]);
+            await bumpCounter('stat:label_unreadable');
+            await sendMessage(chatId, guide);
             return;
         }
-        console.log('3b. Не этикетка состава — продолжаю стандартный анализ загрязнения');
+        console.log('3b. Не средство (пятно/иное) — продолжаю стандартный анализ загрязнения');
 
         const userMessageParts = [
             {
@@ -720,12 +772,13 @@ async function handleUpdate(body: any): Promise<void> {
                 const { env } = getRequestContext();
                 const list = await (env as any).CONVERSATIONS_KV.list({ prefix: 'user:' });
                 const totalUsers = list.keys.length;
-                const [labelScans, stainScans, referrals] = await Promise.all([
+                const [labelScans, labelUnreadable, stainScans, referrals] = await Promise.all([
                     readCounter('stat:label_scans'),
+                    readCounter('stat:label_unreadable'),
                     readCounter('stat:stain_scans'),
                     readCounter('stat:referrals'),
                 ]);
-                const statsMessage = `📊 **Статистика CleanScan ИИ**\n• Уникальных пользователей: ${totalUsers}\n• Сканов состава (Shelf Scanner): ${labelScans}\n• Анализов пятен (фото): ${stainScans}\n• Привлечено по рефералкам: ${referrals}`;
+                const statsMessage = `📊 **Статистика CleanScan ИИ**\n• Уникальных пользователей: ${totalUsers}\n• Сканов состава (Shelf Scanner): ${labelScans}\n• Средство без читаемого состава: ${labelUnreadable}\n• Анализов пятен (фото): ${stainScans}\n• Привлечено по рефералкам: ${referrals}`;
                 await sendMessage(chatId, statsMessage);
             } catch (e) {
                 console.error("Failed to get stats:", e);
