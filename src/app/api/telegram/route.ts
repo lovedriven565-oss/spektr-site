@@ -13,7 +13,9 @@ const BOT_USERNAME = 'CleanScan_Ai_bot';
 const TELEGRAM_WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
 const RATE_LIMIT_MAX = 12;          // max requests per window per chat
 const RATE_LIMIT_WINDOW_SEC = 60;   // sliding window length in seconds
-const DAILY_LIMIT_MAX = 3;          // AI-разборов на пользователя в сутки
+const DAILY_LIMIT_MAX = 5;          // базовых AI-разборов на пользователя в сутки
+const REFERRAL_BONUS_PER_INVITE = 2; // +разборов в день за каждого приглашённого друга
+const REFERRAL_BONUS_CAP = 20;      // потолок бонуса от рефералов (анти-абуз)
 const DAILY_TTL_SECONDS = 60 * 60 * 48; // 48ч: ключ самоочищается, покрывает сдвиг таймзоны
 const VERTEX_TIMEOUT_MS = 25_000;   // Vertex AI может думать долго, но не дольше бюджета waitUntil
 const TELEGRAM_TIMEOUT_MS = 15_000; // getFile / скачивание файла / sendMessage
@@ -229,13 +231,34 @@ async function refundDailyQuota(chatId: number): Promise<void> {
     }
 }
 
-const DAILY_LIMIT_MESSAGE = `🚦 На сегодня бесплатный лимит исчерпан — 3 разбора в сутки.
+// Русская плюрализация ("1 разбор", "2 разбора", "5 разборов").
+function plural(n: number, one: string, few: string, many: string): string {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
+    return many;
+}
+
+// Эффективный дневной лимит = база + бонус за приглашённых друзей (с потолком).
+// Счётчик ref:<chatId> растёт в /start, когда новый юзер пришёл по реф-ссылке.
+// Fail-soft: при сбое KV readCounter вернёт 0 → юзер получит базовый лимит.
+async function effectiveDailyLimit(chatId: number): Promise<number> {
+    const referrals = await readCounter(`ref:${chatId}`);
+    const bonus = Math.min(referrals * REFERRAL_BONUS_PER_INVITE, REFERRAL_BONUS_CAP);
+    return DAILY_LIMIT_MAX + bonus;
+}
+
+function dailyLimitMessage(limit: number): string {
+    const word = plural(limit, 'разбор', 'разбора', 'разборов');
+    return `🚦 На сегодня бесплатный лимит исчерпан — ${limit} ${word} в сутки.
 
 Лимит обновится завтра, приходи снова! 🌅
 
 А пока:
-• 📤 Поделись ботом друзьям кнопкой ниже — спасаешь чьи-то вещи от неправильной чистки.
+• 📤 Пригласи друзей кнопкой ниже — за каждого получишь **+${REFERRAL_BONUS_PER_INVITE} разбора в день** навсегда (и спасёшь чьи-то вещи от неправильной чистки).
 • 🧼 Нужна помощь с пятном прямо сейчас? Технологи Spectrclean.by решат вопрос профессионально — промокод CleanScan10.`;
+}
 
 // Cross-isolate idempotency for Telegram retries (the in-memory Set only covers
 // a single isolate). TTL keeps the namespace from growing unbounded.
@@ -1013,6 +1036,8 @@ async function handleUpdate(body: any): Promise<void> {
             if (/^\d+$/.test(referrerId) && referrerId !== String(chatId)) {
                 await bumpCounter('stat:referrals');
                 await bumpCounter(`ref:${referrerId}`);
+                // Закрываем петлю: говорим рефереру, что он заработал бонус.
+                await sendMessage(Number(referrerId), `🎉 По твоей ссылке пришёл новый друг! Тебе начислено **+${REFERRAL_BONUS_PER_INVITE} разбора в день** навсегда. Спасибо, что делишься! 🙌`);
             }
         }
         await sendMessage(chatId, START_MESSAGE, { replyMarkup: buildMainKeyboard() });
@@ -1052,9 +1077,13 @@ async function handleUpdate(body: any): Promise<void> {
         if (chatId === ADMIN_CHAT_ID) {
             await sendMessage(chatId, '♾️ У тебя безлимит (админ).', { replyMarkup: buildMainKeyboard() });
         } else {
-            const used = await readDailyQuota(chatId);
-            const left = Math.max(0, DAILY_LIMIT_MAX - used);
-            await sendMessage(chatId, `🚦 Осталось разборов сегодня: **${left}** из ${DAILY_LIMIT_MAX}. Лимит обновится в полночь 🌅`, { replyMarkup: buildMainKeyboard() });
+            const [used, limit] = await Promise.all([readDailyQuota(chatId), effectiveDailyLimit(chatId)]);
+            const left = Math.max(0, limit - used);
+            const bonus = limit - DAILY_LIMIT_MAX;
+            const bonusLine = bonus > 0
+                ? `\n🎁 Из них +${bonus} за приглашённых друзей — спасибо!`
+                : `\n📤 Пригласи друга кнопкой «Поделиться» под любым разбором — получишь +${REFERRAL_BONUS_PER_INVITE} разбора в день навсегда.`;
+            await sendMessage(chatId, `🚦 Осталось разборов сегодня: **${left}** из ${limit}. Лимит обновится в полночь 🌅${bonusLine}`, { replyMarkup: buildMainKeyboard() });
         }
         return;
     }
@@ -1114,13 +1143,15 @@ async function handleUpdate(body: any): Promise<void> {
     // Была ли списана дневная квота за этот разбор — чтобы вернуть её при сбое.
     let quotaCharged = false;
     if (chatId !== ADMIN_CHAT_ID && isNewAnalysis) {
+        // Лимит динамический: база + бонус за приглашённых друзей.
+        const limit = await effectiveDailyLimit(chatId);
         const used = await hitDailyQuota(chatId);
-        if (used > DAILY_LIMIT_MAX) {
+        if (used > limit) {
             // Уведомляем ровно один раз при пересечении лимита, далее — тишина.
             // Списанный сверх-лимитный инкремент возвращаем — разбор не выполнялся.
             await refundDailyQuota(chatId);
-            if (used === DAILY_LIMIT_MAX + 1) {
-                await sendMessage(chatId, DAILY_LIMIT_MESSAGE, { replyMarkup: buildShareKeyboard(chatId) });
+            if (used === limit + 1) {
+                await sendMessage(chatId, dailyLimitMessage(limit), { replyMarkup: buildShareKeyboard(chatId) });
             }
             return;
         }

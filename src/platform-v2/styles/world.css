@@ -2259,6 +2259,22 @@
 }
 
 /* ── Responsive ── */
+@media (max-width: 900px) {
+  .v2-world-hero {
+    min-height: 60vh;
+    padding-block: calc(76px + 40px) 48px;
+  }
+  .v2-world-hero__title {
+    margin-bottom: 16px;
+  }
+  .v2-world-hero__sub {
+    margin-bottom: 20px;
+  }
+  .v2-world-hero__bullets {
+    margin-bottom: 28px;
+  }
+}
+
 @media (max-width: 1100px) {
   .v2-calc__layout { grid-template-columns: 1fr 310px; }
 }
