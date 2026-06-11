@@ -327,6 +327,7 @@
     min-height: initial;
     margin-bottom: 48px;
     gap: 16px;
+    padding-inline: clamp(16px, 4vw, 24px);
   }
 
   /* Card shell */
@@ -363,12 +364,15 @@
     background: var(--v2-surface);
     color: var(--v2-ink);
     padding-block: 28px 48px;
+    padding-inline: 24px;
   }
   .v2-fork__index { color: var(--v2-faint); }
   .v2-fork__eyebrow { color: var(--v2-muted); }
   .v2-fork__title {
     color: var(--v2-ink);
     font-size: clamp(24px, 6.5vw, 36px);
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
   .v2-fork__sub { color: var(--v2-ink-soft); }
   .v2-fork__bullets { color: var(--v2-ink-soft); }
@@ -378,6 +382,7 @@
     opacity: 1 !important;
     transform: none !important;
     max-width: 100%;
+    overflow: visible;
   }
 
   /* Full-width button */
