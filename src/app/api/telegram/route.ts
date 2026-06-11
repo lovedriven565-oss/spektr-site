@@ -251,11 +251,46 @@ async function isDuplicateUpdate(updateId: number): Promise<boolean> {
 
 // Inline "Поделиться" button carrying a referral deep-link, so every forwarded
 // report attributes new users back to the sharer (k-factor measurement).
-function buildShareKeyboard(chatId: number) {
+function shareButtonRow(chatId: number) {
     const refLink = `https://t.me/${BOT_USERNAME}?start=ref_${chatId}`;
     const shareText = 'Проверь свою бытовую химию на скрытую токсичность — ИИ-бот CleanScan разберёт состав за 15 секунд 👇';
     const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(shareText)}`;
-    return { inline_keyboard: [[{ text: '📤 Поделиться разбором', url: shareUrl }]] };
+    return [{ text: '📤 Поделиться разбором', url: shareUrl }];
+}
+
+function buildShareKeyboard(chatId: number) {
+    return { inline_keyboard: [shareButtonRow(chatId)] };
+}
+
+// Keyboard attached under every verdict: share row + 1-tap quality feedback.
+// The 👍/👎 buttons fire callback_query (fb:up / fb:down) handled by
+// handleCallbackQuery, giving us a quality signal and material to tune prompts.
+function buildVerdictKeyboard(chatId: number) {
+    return {
+        inline_keyboard: [
+            shareButtonRow(chatId),
+            [
+                { text: '👍 Полезно', callback_data: 'fb:up' },
+                { text: '� Не то', callback_data: 'fb:down' },
+            ],
+        ],
+    };
+}
+
+// Persistent reply keyboard under the input field so users always have a
+// 1-tap path into the three core intents instead of guessing what to type.
+const BTN_SCAN = '🧴 Проверить состав';
+const BTN_STAIN = '🧼 Разобрать пятно';
+const BTN_CALL = '📞 Вызвать технолога';
+function buildMainKeyboard() {
+    return {
+        keyboard: [
+            [{ text: BTN_SCAN }, { text: BTN_STAIN }],
+            [{ text: BTN_CALL }],
+        ],
+        resize_keyboard: true,
+        input_field_placeholder: 'Пришли фото или опиши проблему…',
+    };
 }
 
 
@@ -412,6 +447,94 @@ async function sendTypingAction(chatId: number): Promise<void> {
         }, TELEGRAM_TIMEOUT_MS);
     } catch {
         /* ignore */
+    }
+}
+
+// Sends a single plain-text status message and returns its message_id so the
+// caller can later edit it through analysis stages (live progress) and delete
+// it just before the final verdict. Best-effort: null on any failure.
+async function tgSendStatus(chatId: number, text: string): Promise<number | null> {
+    try {
+        const res = await fetchWithTimeout(`${TELEGRAM_API_URL}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+        }, TELEGRAM_TIMEOUT_MS);
+        if (!res.ok) return null;
+        const data = await res.json() as { ok: boolean; result?: { message_id: number } };
+        return data.ok && data.result ? data.result.message_id : null;
+    } catch (e) {
+        console.error('tgSendStatus failed:', e);
+        return null;
+    }
+}
+
+// Edits the live-progress status message. No-op if messageId is null. Failures
+// (e.g. "message is not modified") are swallowed — progress UX is non-critical.
+async function tgEditStatus(chatId: number, messageId: number | null, text: string): Promise<void> {
+    if (messageId == null) return;
+    try {
+        await fetchWithTimeout(`${TELEGRAM_API_URL}/editMessageText`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, message_id: messageId, text, disable_web_page_preview: true }),
+        }, TELEGRAM_TIMEOUT_MS);
+    } catch { /* ignore */ }
+}
+
+async function tgDeleteMessage(chatId: number, messageId: number | null): Promise<void> {
+    if (messageId == null) return;
+    try {
+        await fetchWithTimeout(`${TELEGRAM_API_URL}/deleteMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, message_id: messageId }),
+        }, TELEGRAM_TIMEOUT_MS);
+    } catch { /* ignore */ }
+}
+
+// Acknowledges an inline-button tap. Without this, Telegram shows a spinner on
+// the button for ~30s. Optional toast text gives instant feedback.
+async function tgAnswerCallback(callbackQueryId: string, text?: string): Promise<void> {
+    try {
+        await fetchWithTimeout(`${TELEGRAM_API_URL}/answerCallbackQuery`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: callbackQueryId, ...(text ? { text } : {}) }),
+        }, TELEGRAM_TIMEOUT_MS);
+    } catch { /* ignore */ }
+}
+
+async function tgEditReplyMarkup(chatId: number, messageId: number, replyMarkup: unknown): Promise<void> {
+    try {
+        await fetchWithTimeout(`${TELEGRAM_API_URL}/editMessageReplyMarkup`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, message_id: messageId, reply_markup: replyMarkup }),
+        }, TELEGRAM_TIMEOUT_MS);
+    } catch { /* ignore */ }
+}
+
+// Registers the bot's command menu (the blue "Menu" button). Idempotent — call
+// it once via the admin-only /setup command after deploy.
+async function setupBotCommands(): Promise<boolean> {
+    const commands = [
+        { command: 'start', description: 'Начать заново' },
+        { command: 'scan', description: 'Как проверить состав средства' },
+        { command: 'stain', description: 'Как разобрать пятно' },
+        { command: 'limit', description: 'Сколько разборов осталось сегодня' },
+        { command: 'help', description: 'Помощь и возможности' },
+    ];
+    try {
+        const res = await fetchWithTimeout(`${TELEGRAM_API_URL}/setMyCommands`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ commands }),
+        }, TELEGRAM_TIMEOUT_MS);
+        return res.ok;
+    } catch (e) {
+        console.error('setupBotCommands failed:', e);
+        return false;
     }
 }
 
@@ -627,7 +750,7 @@ const PRODUCT_SHARE_FOOTER = '\n\n—\n🤖 Проверьте всю химию
 
 // Возвращает true при успешном разборе, false — при сбое/невалидном фото.
 // Флаг нужен вызывающему (handleUpdate), чтобы вернуть списанную дневную квоту.
-async function processPhotoInBackground(chatId: number, photo: any): Promise<boolean> {
+async function processPhotoInBackground(chatId: number, photo: any, statusMessageId: number | null = null): Promise<boolean> {
     try {
         const fileId = photo.file_id;
         console.log('1. Фото получено, file_id:', fileId);
@@ -644,10 +767,12 @@ async function processPhotoInBackground(chatId: number, photo: any): Promise<boo
 
         // Защита памяти изолята: тяжёлую document-картинку отклоняем до скачивания.
         if (typeof fileData.result.file_size === 'number' && fileData.result.file_size > MAX_IMAGE_BYTES) {
+            await tgDeleteMessage(chatId, statusMessageId);
             await sendMessage(chatId, '⚠️ Файл слишком большой. Пришлите фото поменьше (до ~8 МБ) или обычным снимком, а не документом.');
             return false;
         }
         console.log('2. Ссылка на файл получена из Telegram');
+        await tgEditStatus(chatId, statusMessageId, '📥 Получил фото, считываю изображение…');
 
         const filePath = fileData.result.file_path;
         const imageURL = `https://api.telegram.org/file/bot${TELEGRAM_AI_BOT_TOKEN}/${filePath}`;
@@ -658,11 +783,13 @@ async function processPhotoInBackground(chatId: number, photo: any): Promise<boo
         }
         const imageArrayBuffer = await imageResponse.arrayBuffer();
         if (imageArrayBuffer.byteLength > MAX_IMAGE_BYTES) {
+            await tgDeleteMessage(chatId, statusMessageId);
             await sendMessage(chatId, '⚠️ Файл слишком большой. Пришлите фото поменьше (до ~8 МБ) или обычным снимком, а не документом.');
             return false;
         }
         const imageBase64 = arrayBufferToBase64(imageArrayBuffer);
         console.log('3. Файл успешно скачан, отправляю в Vertex AI');
+        await tgEditStatus(chatId, statusMessageId, '🔬 Анализирую состав и формирую экспертный вердикт…');
 
         // UNIFIED ANALYZER: a SINGLE multimodal call classifies the photo AND
         // writes the final answer. The same generation that sees the image
@@ -672,6 +799,7 @@ async function processPhotoInBackground(chatId: number, photo: any): Promise<boo
         const analysis = await analyzePhoto(imageBase64);
         if (!analysis) {
             console.error('4. Unified analyzer returned null — graceful fallback');
+            await tgDeleteMessage(chatId, statusMessageId);
             await sendMessage(chatId, '⚠️ Не получилось обработать фото. Пришлите более чёткий снимок пятна или состава средства — и я сразу выдам вердикт.');
             return false;
         }
@@ -683,11 +811,12 @@ async function processPhotoInBackground(chatId: number, photo: any): Promise<boo
             ? analysis.response_markdown + PRODUCT_SHARE_FOOTER
             : analysis.response_markdown;
 
-        // The share button helps every report spread; "other" (unrecognised)
-        // is the only case where pushing a share CTA would feel off.
+        // The verdict keyboard (share + 👍/👎) helps every report spread and
+        // collects a quality signal; "other" (unrecognised) is the only case
+        // where pushing such CTAs would feel off.
         const replyMarkup = analysis.content_type === 'other'
             ? undefined
-            : buildShareKeyboard(chatId);
+            : buildVerdictKeyboard(chatId);
 
         // Stats + a human-readable history placeholder per content_type.
         const PLACEHOLDER: Record<PhotoAnalysis['content_type'], string> = {
@@ -712,11 +841,14 @@ async function processPhotoInBackground(chatId: number, photo: any): Promise<boo
         const counterKey = COUNTER[analysis.content_type];
         if (counterKey) await bumpCounter(counterKey);
 
+        // Drop the live-progress placeholder right before the final verdict.
+        await tgDeleteMessage(chatId, statusMessageId);
         await sendMessage(chatId, responseText, { replyMarkup });
         return true;
 
     } catch (error: any) {
         console.error("Error processing photo:", error);
+        await tgDeleteMessage(chatId, statusMessageId);
         await sendMessage(chatId, "⚠️ Техническая заминка в лаборатории. ИИ-сервер временно недоступен. Попробуйте отправить фото еще раз через пару минут!");
         return false;
     }
@@ -725,10 +857,11 @@ async function processPhotoInBackground(chatId: number, photo: any): Promise<boo
 // Text questions ("чем отмыть фломастер с обоев?") run the exact same
 // SYSTEM_INSTRUCTION as photos, so the chemist-technologist persona, risk
 // zones and the native Spectrclean.by recommendation are preserved.
-async function processTextInBackground(chatId: number, userText: string, history: Message[]): Promise<boolean> {
+async function processTextInBackground(chatId: number, userText: string, history: Message[], statusMessageId: number | null = null): Promise<boolean> {
     try {
         console.log('1. Текстовый запрос получен:', userText);
-        
+        await tgEditStatus(chatId, statusMessageId, '🔬 Анализирую и формирую экспертный вердикт…');
+
         const userMessageParts = [
             {
                 text: `Пользователь описал свою проблему текстом (без фото). Проанализируй ситуацию со слов пользователя и дай экспертный вердикт строго по системной инструкции. Запрос пользователя:\n\n"""${userText}"""`,
@@ -743,11 +876,13 @@ async function processTextInBackground(chatId: number, userText: string, history
         const newHistory = [...history, userMessage, aiMessage];
         await saveConversationHistory(chatId, newHistory);
 
-        await sendMessage(chatId, aiResponse, { replyMarkup: buildShareKeyboard(chatId) });
+        await tgDeleteMessage(chatId, statusMessageId);
+        await sendMessage(chatId, aiResponse, { replyMarkup: buildVerdictKeyboard(chatId) });
         return true;
 
     } catch (error: any) {
         console.error("Error processing text:", error);
+        await tgDeleteMessage(chatId, statusMessageId);
         await sendMessage(chatId, "⚠️ Техническая заминка в лаборатории. ИИ-сервер временно недоступен. Попробуйте повторить ваш вопрос через пару минут!");
         return false;
     }
@@ -761,6 +896,76 @@ function rememberUpdate(id: number) {
         const first = seenUpdates.values().next().value;
         if (first !== undefined) seenUpdates.delete(first);
     }
+}
+
+// Read-only daily quota lookup (does NOT increment) for the /limit command.
+async function readDailyQuota(chatId: number): Promise<number> {
+    try {
+        const { env } = getRequestContext();
+        const key = `daily:${chatId}:${minskDateKey()}`;
+        return parseInt((await (env as any).CONVERSATIONS_KV.get(key)) || '0', 10) || 0;
+    } catch {
+        return 0;
+    }
+}
+
+// Inline keyboard for the conversion CTA: a direct link to the cleaning service.
+function buildCallKeyboard() {
+    return { inline_keyboard: [[{ text: '🌐 Открыть Spectrclean.by', url: 'https://spectrclean.by' }]] };
+}
+
+// Static help texts for reply-keyboard taps and slash commands. These never
+// hit Vertex AI, so they bypass the daily quota.
+const SCAN_HELP = `🔬 **Сканер составов**
+
+Сфоткай оборотную сторону упаковки с блоком «Состав» / «Ingredients»:
+• крупным планом, чтобы строки читались
+• при хорошем свете, без бликов
+
+Пришли такой кадр — за ~15 секунд разложу состав на молекулы, найду скрытые аллергены и жёсткие ПАВ, разоблачу «гринвошинг». 🧪`;
+
+const STAIN_HELP = `🧼 **Разбор пятна**
+
+Сфоткай загрязнение крупным планом — на одежде, диване, ковре, плитке, обуви или технике. Можно добавить текстом, что за поверхность и откуда пятно.
+
+Определю материал, тип загрязнения и выдам безопасный пошаговый план, как очистить и не испортить вещь. 🛡️`;
+
+const CALL_MESSAGE = `📞 **Доверить вещь профи — надёжнее всего.**
+
+Технологи Spectrclean.by чистят экстракторным методом: глубоко, безопасно для деликатных материалов, без риска «запечь» пятно.
+
+🎁 Промокод **CleanScan10** — скидка на вызов.
+👇 Оставь заявку на сайте.`;
+
+const HELP_MESSAGE = `🤖 **CleanScan ИИ — что я умею:**
+
+🧴 **Проверить состав** — пришли фото этикетки бытовой химии или косметики, разложу на молекулы и найду риски.
+🧼 **Разобрать пятно** — пришли фото загрязнения, дам безопасный план чистки.
+📞 **Вызвать технолога** — если вещь дорога́, доверь профи.
+
+Команды: /scan, /stain, /limit, /start
+🔴 Все проверки конфиденциальны.`;
+
+// Handles inline-button taps. Currently: 1-tap quality feedback (👍/👎) under
+// every verdict. Acknowledges the tap, bumps a counter and removes the
+// feedback row (keeping the share button) so the user can't re-vote.
+async function handleCallbackQuery(cb: any): Promise<void> {
+    const data: string = typeof cb?.data === 'string' ? cb.data : '';
+    const cbId: string | undefined = cb?.id;
+    const chatId: number | undefined = cb?.message?.chat?.id;
+    const messageId: number | undefined = cb?.message?.message_id;
+    if (!cbId) return;
+
+    if (data === 'fb:up' || data === 'fb:down') {
+        await bumpCounter(data === 'fb:up' ? 'stat:fb_up' : 'stat:fb_down');
+        await tgAnswerCallback(cbId, data === 'fb:up' ? 'Спасибо за оценку! 🙏' : 'Спасибо, учту это 🙏');
+        if (typeof chatId === 'number' && typeof messageId === 'number') {
+            await tgEditReplyMarkup(chatId, messageId, buildShareKeyboard(chatId));
+        }
+        return;
+    }
+    // Unknown callback: acknowledge so Telegram stops the button spinner.
+    await tgAnswerCallback(cbId);
 }
 
 const START_MESSAGE = `👋 Привет! Я — ИИ-ассистент CleanScan, твой универсальный эксперт по чистоте, химии и безопасности.
@@ -780,6 +985,12 @@ const START_MESSAGE = `👋 Привет! Я — ИИ-ассистент CleanSc
 • Либо фото/скриншот состава для экспресс-аудита`;
 
 async function handleUpdate(body: any): Promise<void> {
+    // Inline-button taps arrive as callback_query, not message.
+    if (body?.callback_query) {
+        await handleCallbackQuery(body.callback_query);
+        return;
+    }
+
     const message = body?.message;
     if (!message || !message.chat) return;
     const chatId = message.chat.id as number;
@@ -800,9 +1011,47 @@ async function handleUpdate(body: any): Promise<void> {
                 await bumpCounter(`ref:${referrerId}`);
             }
         }
-        await sendMessage(chatId, START_MESSAGE);
+        await sendMessage(chatId, START_MESSAGE, { replyMarkup: buildMainKeyboard() });
         // Reset context on /start
         await saveConversationHistory(chatId, []); 
+        return;
+    }
+
+    // --- Static menu intents: reply-keyboard taps + slash commands. These
+    // never touch Vertex AI, so they answer instantly and bypass the quota. ---
+    const cmd = typeof message.text === 'string' ? message.text.trim() : '';
+    const cmdLower = cmd.toLowerCase();
+
+    if (cmdLower === '/setup' && chatId === ADMIN_CHAT_ID) {
+        const ok = await setupBotCommands();
+        await sendMessage(chatId, ok ? '✅ Меню команд зарегистрировано.' : '⚠️ Не удалось зарегистрировать меню команд.');
+        return;
+    }
+    if (cmd === BTN_SCAN || cmdLower === '/scan') {
+        await sendMessage(chatId, SCAN_HELP, { replyMarkup: buildMainKeyboard() });
+        return;
+    }
+    if (cmd === BTN_STAIN || cmdLower === '/stain') {
+        await sendMessage(chatId, STAIN_HELP, { replyMarkup: buildMainKeyboard() });
+        return;
+    }
+    if (cmd === BTN_CALL) {
+        await bumpCounter('stat:call_cta');
+        await sendMessage(chatId, CALL_MESSAGE, { replyMarkup: buildCallKeyboard() });
+        return;
+    }
+    if (cmdLower === '/help') {
+        await sendMessage(chatId, HELP_MESSAGE, { replyMarkup: buildMainKeyboard() });
+        return;
+    }
+    if (cmdLower === '/limit') {
+        if (chatId === ADMIN_CHAT_ID) {
+            await sendMessage(chatId, '♾️ У тебя безлимит (админ).', { replyMarkup: buildMainKeyboard() });
+        } else {
+            const used = await readDailyQuota(chatId);
+            const left = Math.max(0, DAILY_LIMIT_MAX - used);
+            await sendMessage(chatId, `🚦 Осталось разборов сегодня: **${left}** из ${DAILY_LIMIT_MAX}. Лимит обновится в полночь 🌅`, { replyMarkup: buildMainKeyboard() });
+        }
         return;
     }
 
@@ -813,13 +1062,16 @@ async function handleUpdate(body: any): Promise<void> {
                 const { env } = getRequestContext();
                 const list = await (env as any).CONVERSATIONS_KV.list({ prefix: 'user:' });
                 const totalUsers = list.keys.length;
-                const [labelScans, labelUnreadable, stainScans, referrals] = await Promise.all([
+                const [labelScans, labelUnreadable, stainScans, referrals, fbUp, fbDown, callCta] = await Promise.all([
                     readCounter('stat:label_scans'),
                     readCounter('stat:label_unreadable'),
                     readCounter('stat:stain_scans'),
                     readCounter('stat:referrals'),
+                    readCounter('stat:fb_up'),
+                    readCounter('stat:fb_down'),
+                    readCounter('stat:call_cta'),
                 ]);
-                const statsMessage = `📊 **Статистика CleanScan ИИ**\n• Уникальных пользователей: ${totalUsers}\n• Сканов состава (Shelf Scanner): ${labelScans}\n• Средство без читаемого состава: ${labelUnreadable}\n• Анализов пятен (фото): ${stainScans}\n• Привлечено по рефералкам: ${referrals}`;
+                const statsMessage = `📊 **Статистика CleanScan ИИ**\n• Уникальных пользователей: ${totalUsers}\n• Сканов состава (Shelf Scanner): ${labelScans}\n• Средство без читаемого состава: ${labelUnreadable}\n• Анализов пятен (фото): ${stainScans}\n• Привлечено по рефералкам: ${referrals}\n• Оценки 👍 ${fbUp} / 👎 ${fbDown}\n• Нажатий «Вызвать технолога»: ${callCta}`;
                 await sendMessage(chatId, statsMessage);
             } catch (e) {
                 console.error("Failed to get stats:", e);
@@ -873,20 +1125,20 @@ async function handleUpdate(body: any): Promise<void> {
 
     if (Array.isArray(message.photo) && message.photo.length > 0) {
         const photo = message.photo[message.photo.length - 1]; // highest resolution
-        await sendMessage(chatId, '🔍 Принял фото. Запускаю химический анализ, это займёт около 10–15 секунд...');
+        const statusId = await tgSendStatus(chatId, '🔍 Принял фото. Запускаю химический анализ…');
         await sendTypingAction(chatId);
         // Photos start a new conversation; history is handled inside the function.
-        const ok = await processPhotoInBackground(chatId, photo);
+        const ok = await processPhotoInBackground(chatId, photo, statusId);
         if (!ok && quotaCharged) await refundDailyQuota(chatId);
         return;
     }
 
     const docMime: string | undefined = message.document?.mime_type;
     if (message.document && typeof docMime === 'string' && docMime.startsWith('image/')) {
-        await sendMessage(chatId, '🔍 Принял изображение. Запускаю химический анализ, это займёт около 10–15 секунд...');
+        const statusId = await tgSendStatus(chatId, '🔍 Принял изображение. Запускаю химический анализ…');
         await sendTypingAction(chatId);
         // Photos start a new conversation; history is handled inside the function.
-        const ok = await processPhotoInBackground(chatId, { file_id: message.document.file_id });
+        const ok = await processPhotoInBackground(chatId, { file_id: message.document.file_id }, statusId);
         if (!ok && quotaCharged) await refundDailyQuota(chatId);
         return;
     }
@@ -895,17 +1147,18 @@ async function handleUpdate(body: any): Promise<void> {
         typeof message.text === 'string' ? message.text : message.caption;
     if (typeof userText === 'string' && userText.trim().length > 0) {
         // If there's no history, it's a new question. Otherwise, it's a follow-up.
+        let statusId: number | null = null;
         if (history.length === 0) {
-             await sendMessage(chatId, '🧪 Принял вопрос. Анализирую и готовлю экспертный вердикт, это займёт несколько секунд...');
+            statusId = await tgSendStatus(chatId, '🧪 Принял вопрос. Анализирую и готовлю экспертный вердикт…');
         }
         await sendTypingAction(chatId);
         // Pass the context (history) to the processing function.
-        const ok = await processTextInBackground(chatId, userText.trim(), history);
+        const ok = await processTextInBackground(chatId, userText.trim(), history, statusId);
         if (!ok && quotaCharged) await refundDailyQuota(chatId);
         return;
     }
 
-    await sendMessage(chatId, 'Пожалуйста, отправьте /start, пришлите фото загрязнения 📸 или опишите проблему текстом — я дам экспертный вердикт.');
+    await sendMessage(chatId, 'Пожалуйста, отправьте /start, пришлите фото загрязнения 📸 или опишите проблему текстом — я дам экспертный вердикт.', { replyMarkup: buildMainKeyboard() });
 }
 
 export async function POST(request: Request) {
