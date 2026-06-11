@@ -296,7 +296,7 @@ function buildVerdictKeyboard(chatId: number) {
             shareButtonRow(chatId),
             [
                 { text: '👍 Полезно', callback_data: 'fb:up' },
-                { text: '� Не то', callback_data: 'fb:down' },
+                { text: '👎 Не то', callback_data: 'fb:down' },
             ],
         ],
     };
@@ -306,15 +306,28 @@ function buildVerdictKeyboard(chatId: number) {
 // 1-tap path into the three core intents instead of guessing what to type.
 const BTN_SCAN = '🧴 Проверить состав';
 const BTN_STAIN = '🧼 Разобрать пятно';
+const BTN_COMPARE = '⚖️ Сравнить средства';
 const BTN_CALL = '📞 Вызвать технолога';
+const BTN_CANCEL = '❌ Отмена';
 function buildMainKeyboard() {
     return {
         keyboard: [
             [{ text: BTN_SCAN }, { text: BTN_STAIN }],
+            [{ text: BTN_COMPARE }],
             [{ text: BTN_CALL }],
         ],
         resize_keyboard: true,
         input_field_placeholder: 'Пришли фото или опиши проблему…',
+    };
+}
+
+// Minimal keyboard shown while the user is inside the two-step compare flow:
+// only a way out, so they always know how to abandon the comparison.
+function buildCancelKeyboard() {
+    return {
+        keyboard: [[{ text: BTN_CANCEL }]],
+        resize_keyboard: true,
+        input_field_placeholder: 'Пришли фото состава средства…',
     };
 }
 
@@ -547,6 +560,7 @@ async function setupBotCommands(): Promise<boolean> {
         { command: 'start', description: 'Начать заново' },
         { command: 'scan', description: 'Как проверить состав средства' },
         { command: 'stain', description: 'Как разобрать пятно' },
+        { command: 'compare', description: 'Сравнить два средства по составу' },
         { command: 'limit', description: 'Сколько разборов осталось сегодня' },
         { command: 'help', description: 'Помощь и возможности' },
     ];
@@ -915,6 +929,287 @@ async function processTextInBackground(chatId: number, userText: string, history
     }
 }
 
+// ============================================================================
+// COMPARE TWO PRODUCTS (flagship of the standalone Shelf Scanner).
+//
+// A short, stateful two-step flow: the user sends a composition photo of
+// product A, then product B, and a single multimodal Gemini call returns a
+// verdict on which is safer and why. State lives in KV under compare:<chatId>
+// with a short TTL so an abandoned comparison self-heals.
+// ============================================================================
+
+const COMPARE_TTL_SECONDS = 60 * 10; // 10 min to send the second photo
+
+interface CompareState {
+    stage: 'first' | 'second';
+    firstFileId?: string;
+}
+
+async function getCompareState(chatId: number): Promise<CompareState | null> {
+    try {
+        const { env } = getRequestContext();
+        const raw = await (env as any).CONVERSATIONS_KV.get(`compare:${chatId}`);
+        return raw ? JSON.parse(raw) as CompareState : null;
+    } catch {
+        return null;
+    }
+}
+
+async function setCompareState(chatId: number, state: CompareState): Promise<void> {
+    try {
+        const { env } = getRequestContext();
+        await (env as any).CONVERSATIONS_KV.put(`compare:${chatId}`, JSON.stringify(state), {
+            expirationTtl: COMPARE_TTL_SECONDS,
+        });
+    } catch (e) {
+        console.error('Failed to set compare state:', e);
+    }
+}
+
+async function clearCompareState(chatId: number): Promise<void> {
+    try {
+        const { env } = getRequestContext();
+        await (env as any).CONVERSATIONS_KV.delete(`compare:${chatId}`);
+    } catch { /* ignore */ }
+}
+
+// Pulls a Telegram photo/document by file_id and returns it base64-encoded.
+// Reused by the compare flow (which holds only the small file_id between
+// steps and re-downloads at comparison time). Null on any failure or oversize.
+async function fetchTelegramImageBase64(fileId: string): Promise<string | null> {
+    try {
+        const fileResp = await fetchWithTimeout(`${TELEGRAM_API_URL}/getFile?file_id=${fileId}`, {}, TELEGRAM_TIMEOUT_MS);
+        if (!fileResp.ok) return null;
+        const fileData = await fileResp.json() as { ok: boolean; result: { file_path: string; file_size?: number } };
+        if (!fileData.ok) return null;
+        if (typeof fileData.result.file_size === 'number' && fileData.result.file_size > MAX_IMAGE_BYTES) return null;
+        const imageURL = `https://api.telegram.org/file/bot${TELEGRAM_AI_BOT_TOKEN}/${fileData.result.file_path}`;
+        const imgResp = await fetchWithTimeout(imageURL, {}, TELEGRAM_TIMEOUT_MS);
+        if (!imgResp.ok) return null;
+        const buf = await imgResp.arrayBuffer();
+        if (buf.byteLength > MAX_IMAGE_BYTES) return null;
+        return arrayBufferToBase64(buf);
+    } catch (e) {
+        console.error('fetchTelegramImageBase64 failed:', e);
+        return null;
+    }
+}
+
+// Extracts the best file_id from a message (highest-res photo, else an image
+// document). Returns null when the message carries no usable image.
+function extractImageFileId(message: any): string | null {
+    if (Array.isArray(message?.photo) && message.photo.length > 0) {
+        return message.photo[message.photo.length - 1].file_id ?? null;
+    }
+    const doc = message?.document;
+    if (doc && typeof doc.mime_type === 'string' && doc.mime_type.startsWith('image/')) {
+        return doc.file_id ?? null;
+    }
+    return null;
+}
+
+const COMPARE_SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
+You are "CleanScan ИИ" — an independent chemical-safety auditor. The user sent TWO photos: product A (first) and product B (second). Compare their compositions and tell, honestly and expertly, which one is SAFER and why. Core directive: SAFETY-FIRST, brand-neutral, no fearmongering without a real basis.
+
+TONE: warm, human, switched-on technologist texting a friend. Russian, "ты"-form, natural spoken phrasing, explain chemistry simply. Emojis sparingly. Keep the template's headers EXACTLY but fill sections with living human sentences.
+
+OUTPUT CONTRACT: Return ONLY valid JSON matching the schema { "content_type": ..., "response_markdown": ... }. Do NOT wrap response_markdown in code fences.
+- content_type = "comparison" when you can read enough of BOTH compositions to compare them.
+- content_type = "invalid" when at least one photo is NOT a product / its composition is unreadable. Then response_markdown is a short, polite message asking the user to resend a clear photo of the missing product's composition block ("Состав" / "Ingredients"), and you do NOT compare.
+
+RULES for "comparison":
+- Speak only in chemical classes / component names actually visible on the labels. NEVER name or recommend commercial brands. Never invent components.
+- Tie every risk to a component genuinely present (e.g. жёсткий ПАВ SLS/SLES высоко в списке, хлор/гипохлорит, фосфаты, MIT/метилизотиазолинон, доноры формальдегида, оптические отбеливатели, нераскрытый parfum с аллергенами).
+- Safety levels: 🟢 Безопасно / 🟡 Внимание / 🔴 Критично.
+
+response_markdown TEMPLATE for "comparison" (RUSSIAN, lightweight markdown):
+⚖️ **Сравнение составов CleanScan:**
+🅰️ **Средство A:** [название/категория] — [🟢/🟡/🔴]
+🅱️ **Средство B:** [название/категория] — [🟢/🟡/🔴]
+
+🧪 **Ключевые отличия:**
+[2–4 bullets "• ..." сравнивающих составы по реальным компонентам — что жёстче/мягче, аллергены, ПАВ, биоразлагаемость]
+
+🏆 **Что безопаснее:** [A / B / примерно равны] — [почему, 1–2 предложения]
+
+💸 **Маркетинговый аудит:** [если кто-то кричит ЭКО/BIO, а состав это опровергает — вскрой; 1 предложение]
+
+⚠️ **ИИ-Вердикт:** [одна острая суть: что брать и какой главный риск проигравшего]
+--- END SYSTEM INSTRUCTION ---`;
+
+const COMPARE_RESPONSE_SCHEMA = {
+    type: 'OBJECT',
+    properties: {
+        content_type: { type: 'STRING', enum: ['comparison', 'invalid'] },
+        response_markdown: { type: 'STRING' },
+    },
+    required: ['content_type', 'response_markdown'],
+};
+
+const compareAnalysisSchema = z.object({
+    content_type: z.enum(['comparison', 'invalid']),
+    response_markdown: z.string().trim().min(1).max(6000),
+});
+type CompareAnalysis = z.infer<typeof compareAnalysisSchema>;
+
+// Single multimodal call that sees BOTH product photos and writes the final
+// comparison verdict. Null on any transport/parse failure for graceful fallback.
+async function analyzeCompare(imageA: string, imageB: string): Promise<CompareAnalysis | null> {
+    try {
+        const accessToken = await getAccessToken();
+        const payload = {
+            systemInstruction: {
+                role: 'system',
+                parts: [{ text: COMPARE_SYSTEM_INSTRUCTION }],
+            },
+            contents: [{
+                role: 'user',
+                parts: [
+                    { text: 'Средство A (первое фото):' },
+                    { inline_data: { mime_type: 'image/jpeg', data: imageA } },
+                    { text: 'Средство B (второе фото):' },
+                    { inline_data: { mime_type: 'image/jpeg', data: imageB } },
+                    { text: 'Сравни составы средства A и средства B по системной инструкции и верни JSON c content_type и полностью готовым response_markdown.' },
+                ],
+            }],
+            generationConfig: {
+                temperature: 0.5,
+                maxOutputTokens: 4096,
+                responseMimeType: 'application/json',
+                responseSchema: COMPARE_RESPONSE_SCHEMA,
+            },
+        };
+
+        const res = await fetchWithTimeout(vertexModelUrl(), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify(payload),
+        }, VERTEX_TIMEOUT_MS);
+
+        if (!res.ok) {
+            console.error('Compare analyzer Vertex error:', res.status, await res.text());
+            return null;
+        }
+
+        const data = await res.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) return null;
+
+        const parsed = compareAnalysisSchema.safeParse(JSON.parse(rawText));
+        return parsed.success ? parsed.data : null;
+    } catch (e) {
+        console.error('Compare analysis failed:', e);
+        return null;
+    }
+}
+
+// Downloads both product photos and produces the comparison verdict. Returns
+// true on a real comparison, false on failure / invalid input so the caller
+// can refund the daily quota (the comparison never actually happened).
+async function processCompareInBackground(chatId: number, firstFileId: string, secondFileId: string, statusMessageId: number | null): Promise<boolean> {
+    try {
+        await tgEditStatus(chatId, statusMessageId, '📥 Считываю оба изображения…');
+        const [imageA, imageB] = await Promise.all([
+            fetchTelegramImageBase64(firstFileId),
+            fetchTelegramImageBase64(secondFileId),
+        ]);
+        if (!imageA || !imageB) {
+            await tgDeleteMessage(chatId, statusMessageId);
+            await sendMessage(chatId, '⚠️ Не получилось скачать одно из фото. Запусти сравнение заново командой /compare.', { replyMarkup: buildMainKeyboard() });
+            return false;
+        }
+
+        await tgEditStatus(chatId, statusMessageId, '🔬 Анализирую и сравниваю составы…');
+        const result = await analyzeCompare(imageA, imageB);
+        if (!result) {
+            await tgDeleteMessage(chatId, statusMessageId);
+            await sendMessage(chatId, '⚠️ Не получилось сравнить составы. Пришли два чётких фото блоков «Состав» — и я разложу оба по молекулам.', { replyMarkup: buildMainKeyboard() });
+            return false;
+        }
+
+        if (result.content_type === 'invalid') {
+            // One of the photos wasn't a readable composition — coach, don't charge.
+            await tgDeleteMessage(chatId, statusMessageId);
+            await sendMessage(chatId, result.response_markdown, { replyMarkup: buildMainKeyboard() });
+            return false;
+        }
+
+        await bumpCounter('stat:compare_scans');
+        await tgDeleteMessage(chatId, statusMessageId);
+        await sendMessage(chatId, result.response_markdown + PRODUCT_SHARE_FOOTER, { replyMarkup: buildVerdictKeyboard(chatId) });
+        return true;
+    } catch (error: any) {
+        console.error('Error processing compare:', error);
+        await tgDeleteMessage(chatId, statusMessageId);
+        await sendMessage(chatId, '⚠️ Техническая заминка в лаборатории. Попробуй сравнить ещё раз через пару минут: /compare', { replyMarkup: buildMainKeyboard() });
+        return false;
+    }
+}
+
+const COMPARE_START_MESSAGE = `⚖️ **Сравнение двух средств**
+
+Пришли фото состава **первого** средства (оборотная сторона с блоком «Состав» / «Ingredients», крупным планом, без бликов).
+
+Потом пришлю запрос на второе — и я скажу, что безопаснее и почему. 🧪`;
+
+// Drives the two-step compare flow once a user is inside it. Photos advance the
+// flow; '❌ Отмена' / /cancel exits; non-photo input gently re-prompts. Charges
+// exactly one daily-quota unit, at the comparison step, and refunds on failure.
+async function handleCompareStep(chatId: number, message: any, state: CompareState): Promise<void> {
+    const text = typeof message?.text === 'string' ? message.text.trim() : '';
+    if (text === BTN_CANCEL || text.toLowerCase() === '/cancel') {
+        await clearCompareState(chatId);
+        await sendMessage(chatId, 'Ок, отменил сравнение. Возвращаемся в меню 👇', { replyMarkup: buildMainKeyboard() });
+        return;
+    }
+
+    const fileId = extractImageFileId(message);
+    if (!fileId) {
+        await sendMessage(chatId, '📸 Жду ФОТО состава средства. Сфоткай оборотную сторону крупным планом — или нажми «Отмена».', { replyMarkup: buildCancelKeyboard() });
+        return;
+    }
+
+    if (state.stage === 'first') {
+        await setCompareState(chatId, { stage: 'second', firstFileId: fileId });
+        await sendMessage(chatId, '✅ Первое средство принял. Теперь пришли фото **второго** средства (состав крупным планом).', { replyMarkup: buildCancelKeyboard() });
+        return;
+    }
+
+    // stage === 'second': run the comparison.
+    if (!state.firstFileId) {
+        // Defensive: lost the first photo (e.g. TTL race) — restart cleanly.
+        await clearCompareState(chatId);
+        await sendMessage(chatId, '⚠️ Потерял первое фото. Запусти сравнение заново: /compare', { replyMarkup: buildMainKeyboard() });
+        return;
+    }
+
+    let quotaCharged = false;
+    if (chatId !== ADMIN_CHAT_ID) {
+        const limit = await effectiveDailyLimit(chatId);
+        const used = await hitDailyQuota(chatId);
+        if (used > limit) {
+            await refundDailyQuota(chatId);
+            await clearCompareState(chatId);
+            if (used === limit + 1) {
+                await sendMessage(chatId, dailyLimitMessage(limit), { replyMarkup: buildShareKeyboard(chatId) });
+            }
+            return;
+        }
+        quotaCharged = true;
+    }
+
+    // Clear state up front so a failure can't strand the user inside compare.
+    const firstFileId = state.firstFileId;
+    await clearCompareState(chatId);
+    const statusId = await tgSendStatus(chatId, '⚖️ Принял оба средства. Сравниваю составы…');
+    await sendTypingAction(chatId);
+    const ok = await processCompareInBackground(chatId, firstFileId, fileId, statusId);
+    if (!ok && quotaCharged) await refundDailyQuota(chatId);
+}
+
 // --- In-memory dedup to neutralise Telegram retries within an isolate ---
 const seenUpdates = new Set<number>();
 function rememberUpdate(id: number) {
@@ -968,9 +1263,10 @@ const HELP_MESSAGE = `🤖 **CleanScan ИИ — что я умею:**
 
 🧴 **Проверить состав** — пришли фото этикетки бытовой химии или косметики, разложу на молекулы и найду риски.
 🧼 **Разобрать пятно** — пришли фото загрязнения, дам безопасный план чистки.
+⚖️ **Сравнить средства** — пришли фото составов двух средств, скажу, что безопаснее и почему.
 📞 **Вызвать технолога** — если вещь дорога́, доверь профи.
 
-Команды: /scan, /stain, /limit, /start
+Команды: /scan, /stain, /compare, /limit, /start
 🔴 Все проверки конфиденциальны.`;
 
 // Handles inline-button taps. Currently: 1-tap quality feedback (👍/👎) under
@@ -1041,8 +1337,9 @@ async function handleUpdate(body: any): Promise<void> {
             }
         }
         await sendMessage(chatId, START_MESSAGE, { replyMarkup: buildMainKeyboard() });
-        // Reset context on /start
-        await saveConversationHistory(chatId, []); 
+        // Reset context on /start (history + any half-finished compare flow).
+        await saveConversationHistory(chatId, []);
+        await clearCompareState(chatId);
         return;
     }
 
@@ -1062,6 +1359,11 @@ async function handleUpdate(body: any): Promise<void> {
     }
     if (cmd === BTN_STAIN || cmdLower === '/stain') {
         await sendMessage(chatId, STAIN_HELP, { replyMarkup: buildMainKeyboard() });
+        return;
+    }
+    if (cmd === BTN_COMPARE || cmdLower === '/compare') {
+        await setCompareState(chatId, { stage: 'first' });
+        await sendMessage(chatId, COMPARE_START_MESSAGE, { replyMarkup: buildCancelKeyboard() });
         return;
     }
     if (cmd === BTN_CALL) {
@@ -1095,16 +1397,17 @@ async function handleUpdate(body: any): Promise<void> {
                 const { env } = getRequestContext();
                 const list = await (env as any).CONVERSATIONS_KV.list({ prefix: 'user:' });
                 const totalUsers = list.keys.length;
-                const [labelScans, labelUnreadable, stainScans, referrals, fbUp, fbDown, callCta] = await Promise.all([
+                const [labelScans, labelUnreadable, stainScans, compareScans, referrals, fbUp, fbDown, callCta] = await Promise.all([
                     readCounter('stat:label_scans'),
                     readCounter('stat:label_unreadable'),
                     readCounter('stat:stain_scans'),
+                    readCounter('stat:compare_scans'),
                     readCounter('stat:referrals'),
                     readCounter('stat:fb_up'),
                     readCounter('stat:fb_down'),
                     readCounter('stat:call_cta'),
                 ]);
-                const statsMessage = `📊 **Статистика CleanScan ИИ**\n• Уникальных пользователей: ${totalUsers}\n• Сканов состава (Shelf Scanner): ${labelScans}\n• Средство без читаемого состава: ${labelUnreadable}\n• Анализов пятен (фото): ${stainScans}\n• Привлечено по рефералкам: ${referrals}\n• Оценки 👍 ${fbUp} / 👎 ${fbDown}\n• Нажатий «Вызвать технолога»: ${callCta}`;
+                const statsMessage = `📊 **Статистика CleanScan ИИ**\n• Уникальных пользователей: ${totalUsers}\n• Сканов состава (Shelf Scanner): ${labelScans}\n• Средство без читаемого состава: ${labelUnreadable}\n• Анализов пятен (фото): ${stainScans}\n• Сравнений средств: ${compareScans}\n• Привлечено по рефералкам: ${referrals}\n• Оценки 👍 ${fbUp} / 👎 ${fbDown}\n• Нажатий «Вызвать технолога»: ${callCta}`;
                 await sendMessage(chatId, statsMessage);
             } catch (e) {
                 console.error("Failed to get stats:", e);
@@ -1122,6 +1425,15 @@ async function handleUpdate(body: any): Promise<void> {
         if (rlCount === RATE_LIMIT_MAX + 1) {
             await sendMessage(chatId, '⏳ Слишком много запросов подряд. Дай мне ~минуту передохнуть и пришли снова 🙏');
         }
+        return;
+    }
+
+    // Mid-comparison? Drive the two-step compare flow and stop here so the
+    // photo never falls through to the single-photo analyzer or gets
+    // double-charged. Checked after the rate limit so it stays abuse-safe.
+    const compareState = await getCompareState(chatId);
+    if (compareState) {
+        await handleCompareStep(chatId, message, compareState);
         return;
     }
 
