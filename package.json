@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "npm run dev:cf",
     "build": "npm run typecheck:web && next build",
     "start": "next start",
     "dev:cf": "npx wrangler@3 pages dev .next --kv=CONVERSATIONS_KV",
