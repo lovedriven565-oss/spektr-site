@@ -25,6 +25,8 @@ yarn-error.log*
 # local env files
 .env
 .env*.local
+.dev.vars
+
 
 # secrets (service-account keys, tokens) — NEVER commit
 /secrets/

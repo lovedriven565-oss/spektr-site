@@ -561,6 +561,7 @@ async function setupBotCommands(): Promise<boolean> {
         { command: 'scan', description: 'Как проверить состав средства' },
         { command: 'stain', description: 'Как разобрать пятно' },
         { command: 'compare', description: 'Сравнить два средства по составу' },
+        { command: 'referral', description: 'Пригласить друга и получить бонусы' },
         { command: 'limit', description: 'Сколько разборов осталось сегодня' },
         { command: 'help', description: 'Помощь и возможности' },
     ];
@@ -1264,10 +1265,31 @@ const HELP_MESSAGE = `🤖 **CleanScan ИИ — что я умею:**
 🧴 **Проверить состав** — пришли фото этикетки бытовой химии или косметики, разложу на молекулы и найду риски.
 🧼 **Разобрать пятно** — пришли фото загрязнения, дам безопасный план чистки.
 ⚖️ **Сравнить средства** — пришли фото составов двух средств, скажу, что безопаснее и почему.
+🎁 **Пригласить друга** — получи бонусные разборы за каждого приглашённого друга.
 📞 **Вызвать технолога** — если вещь дорога́, доверь профи.
 
-Команды: /scan, /stain, /compare, /limit, /start
+Команды: /scan, /stain, /compare, /referral, /limit, /start
 🔴 Все проверки конфиденциальны.`;
+
+async function handleReferralCommand(chatId: number): Promise<void> {
+    const referrals = await readCounter(`ref:${chatId}`);
+    const bonus = Math.min(referrals * REFERRAL_BONUS_PER_INVITE, REFERRAL_BONUS_CAP);
+    const refLink = `https://t.me/${BOT_USERNAME}?start=ref_${chatId}`;
+
+    const message = `🎁 **Приглашай друзей — получай бонусы!**
+
+За каждого нового пользователя, который придёт по твоей ссылке, ты получишь **+${REFERRAL_BONUS_PER_INVITE} бесплатных разбора в день** навсегда.
+
+• Твой текущий бонус: **+${bonus} разборов**
+• Максимальный бонус: **+${REFERRAL_BONUS_CAP} разборов**
+
+**Твоя персональная ссылка для приглашений:**
+\`${refLink}\`
+
+Просто перешли её друзьям. Когда они запустят бот, бонус начислится автоматически.`;
+
+    await sendMessage(chatId, message, { replyMarkup: buildMainKeyboard() });
+};
 
 // Handles inline-button taps. Currently: 1-tap quality feedback (👍/👎) under
 // every verdict. Acknowledges the tap, bumps a counter and removes the
@@ -1373,6 +1395,10 @@ async function handleUpdate(body: any): Promise<void> {
     }
     if (cmdLower === '/help') {
         await sendMessage(chatId, HELP_MESSAGE, { replyMarkup: buildMainKeyboard() });
+        return;
+    }
+    if (cmdLower === '/referral') {
+        await handleReferralCommand(chatId);
         return;
     }
     if (cmdLower === '/limit') {
