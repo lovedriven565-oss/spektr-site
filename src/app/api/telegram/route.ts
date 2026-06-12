@@ -1161,7 +1161,9 @@ const COMPARE_START_MESSAGE = `⚖️ **Сравнение двух средст
 // exactly one daily-quota unit, at the comparison step, and refunds on failure.
 async function handleCompareStep(chatId: number, message: any, state: CompareState): Promise<void> {
     const text = typeof message?.text === 'string' ? message.text.trim() : '';
+    console.log(`[Compare] handleCompareStep chat ${chatId}, text: "${text}", stage: ${state.stage}`);
     if (text.endsWith('Отмена') || text.toLowerCase() === '/cancel') {
+        console.log(`[Compare] Cancel triggered for chat ${chatId}`);
         await clearCompareState(chatId);
         await sendMessage(chatId, 'Ок, отменил сравнение. Возвращаемся в меню 👇', { replyMarkup: buildMainKeyboard() });
         return;
@@ -1385,6 +1387,7 @@ async function handleUpdate(body: any): Promise<void> {
     }
     if (cmd === BTN_COMPARE || cmdLower === '/compare') {
         await setCompareState(chatId, { stage: 'first' });
+        console.log(`[Compare] Started compare flow for chat ${chatId}`);
         await sendMessage(chatId, COMPARE_START_MESSAGE, { replyMarkup: buildCancelKeyboard() });
         return;
     }
@@ -1458,7 +1461,9 @@ async function handleUpdate(body: any): Promise<void> {
     // photo never falls through to the single-photo analyzer or gets
     // double-charged. Checked after the rate limit so it stays abuse-safe.
     const compareState = await getCompareState(chatId);
+    console.log(`[Compare] Chat ${chatId} compareState:`, compareState);
     if (compareState) {
+        console.log(`[Compare] Calling handleCompareStep for chat ${chatId}, stage: ${compareState.stage}`);
         await handleCompareStep(chatId, message, compareState);
         return;
     }
