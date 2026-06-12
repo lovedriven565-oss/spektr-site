@@ -1161,7 +1161,7 @@ const COMPARE_START_MESSAGE = `⚖️ **Сравнение двух средст
 // exactly one daily-quota unit, at the comparison step, and refunds on failure.
 async function handleCompareStep(chatId: number, message: any, state: CompareState): Promise<void> {
     const text = typeof message?.text === 'string' ? message.text.trim() : '';
-    if (text === BTN_CANCEL || text.toLowerCase() === '/cancel') {
+    if (text.endsWith('Отмена') || text.toLowerCase() === '/cancel') {
         await clearCompareState(chatId);
         await sendMessage(chatId, 'Ок, отменил сравнение. Возвращаемся в меню 👇', { replyMarkup: buildMainKeyboard() });
         return;
