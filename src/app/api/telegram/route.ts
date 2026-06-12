@@ -313,7 +313,6 @@ function buildMainKeyboard() {
     return {
         keyboard: [
             [{ text: BTN_SCAN }, { text: BTN_STAIN }],
-            [{ text: BTN_COMPARE }],
             [{ text: BTN_CALL }],
         ],
         resize_keyboard: true,
@@ -560,7 +559,6 @@ async function setupBotCommands(): Promise<boolean> {
         { command: 'start', description: 'Начать заново' },
         { command: 'scan', description: 'Как проверить состав средства' },
         { command: 'stain', description: 'Как разобрать пятно' },
-        { command: 'compare', description: 'Сравнить два средства по составу' },
         { command: 'referral', description: 'Пригласить друга и получить бонусы' },
         { command: 'limit', description: 'Сколько разборов осталось сегодня' },
         { command: 'help', description: 'Помощь и возможности' },
@@ -1266,11 +1264,10 @@ const HELP_MESSAGE = `🤖 **CleanScan ИИ — что я умею:**
 
 🧴 **Проверить состав** — пришли фото этикетки бытовой химии или косметики, разложу на молекулы и найду риски.
 🧼 **Разобрать пятно** — пришли фото загрязнения, дам безопасный план чистки.
-⚖️ **Сравнить средства** — пришли фото составов двух средств, скажу, что безопаснее и почему.
 🎁 **Пригласить друга** — получи бонусные разборы за каждого приглашённого друга.
 📞 **Вызвать технолога** — если вещь дорога́, доверь профи.
 
-Команды: /scan, /stain, /compare, /referral, /limit, /start
+Команды: /scan, /stain, /referral, /limit, /start
 🔴 Все проверки конфиденциальны.`;
 
 async function handleReferralCommand(chatId: number): Promise<void> {
