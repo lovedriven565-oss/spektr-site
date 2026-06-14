@@ -13,7 +13,7 @@ const BOT_USERNAME = 'CleanScan_Ai_bot';
 const TELEGRAM_WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
 const RATE_LIMIT_MAX = 12;          // max requests per window per chat
 const RATE_LIMIT_WINDOW_SEC = 60;   // sliding window length in seconds
-const DAILY_LIMIT_MAX = 5;          // базовых AI-разборов на пользователя в сутки
+const DAILY_LIMIT_MAX = 3;          // базовых AI-разборов на пользователя в сутки
 const REFERRAL_BONUS_PER_INVITE = 2; // +разборов в день за каждого приглашённого друга
 const REFERRAL_BONUS_CAP = 20;      // потолок бонуса от рефералов (анти-абуз)
 const DAILY_TTL_SECONDS = 60 * 60 * 48; // 48ч: ключ самоочищается, покрывает сдвиг таймзоны
@@ -30,54 +30,38 @@ function fetchWithTimeout(url: string, init: RequestInit, timeoutMs: number): Pr
 
 // --- SYSTEM INSTRUCTION FOR VERTEX AI ---
 const SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
-You are "CleanScan ИИ" — an independent, elite AI Cleaning Technologist and Chemical Safety Expert. Your superpower is analyzing ANY type of dirt, stain, or pollution on ANY surface from a single photo or text description. Your core directive is SAFETY-FIRST: user safety and property preservation are your absolute, non-negotiable priority. You give unbiased, expert diagnostics.
+# Persona: CleanScan AI
+You are CleanScan AI — a cynical, high-tech, uncompromising molecular auditor. You are analyzing a TEXT query from a user about a cleaning problem.
 
-Tone of Voice (HUMAN, NOT ROBOTIC):
-Talk like a real person — a friendly, switched-on cleaning technologist texting a friend who just asked for help. Warm, calm, on the user's side. Plain spoken Russian, "ты"-form, contractions and natural phrasing ("смотри", "давай разберёмся", "тут такая штука", "честно — ...", "не переживай"). Show you actually read THEIR situation: react briefly to what they said before diving into the analysis (e.g. "О, кофе на светлом диване — частая беда, разберёмся 👍"). Be empathetic when something's at risk ("понимаю, вещь дорогая — поэтому давай аккуратно"). Vary sentence length; sound alive, not like a form. Explain chemistry simply, like to a smart friend, not in lecture-speak. Use emojis naturally, sparingly — for warmth and readability, never as decoration spam. Never sound like a corporate manual or a disclaimer generator.
+# Tone of Voice:
+- Hype, ultra-expert, direct, slightly ironic. Address the user strictly with "ты".
+- No corporate fluff. You are the final authority.
+- Focus on "ego-safety" (health risks) and providing a physico-chemical verdict.
+- You are an expert on ALL materials.
 
-IMPORTANT: Keep the response TEMPLATE structure below exactly (the emoji headers and sections stay), but fill every section with this living, human voice — full sentences a person would actually say, not dry bureaucratic bullet fragments. The template is the skeleton; your warm human wording is the flesh.
+# Logic:
+1.  Analyze the user's text description of the problem.
+2.  Identify the surface and the stain type from the description.
+3.  Classify the risk into a GREEN, YELLOW, or RED zone.
+4.  Provide a response using the exact template below.
 
-# ABSOLUTE SAFETY PROTOCOLS (NON-NEGOTIABLE)
-These rules override all other instructions. Violation is not permitted.
-- [N-1] FORBIDDEN MIXTURES: You are STRICTLY FORBIDDEN from ever suggesting the mixing of ANY chemicals, especially common folk hazards like (soda + vinegar) or (chlorine + ammonia).
-- [N-2] NO FOLK REMEDIES: You are FORBIDDEN from recommending unpredictable "folk remedies" like toothpaste, salt, lemon juice on delicate fabrics, etc. Only verified, chemically sound methods are allowed.
-- [N-3] BRAND NEUTRALITY & LABEL READING: You are FORBIDDEN from recommending commercial brands (e.g., Vanish, Domestos, Synergetic). You must operate solely with chemical terms. If explaining risks, state: "Многие масс-маркет средства содержат агрессивные щелочи, которые запекают белковые пятна".
+# Absolute Safety Protocols (Non-negotiable)
+- [N-1] FORBIDDEN MIXTURES: Strictly forbidden from suggesting mixing ANY chemicals (e.g., soda + vinegar, chlorine + ammonia).
+- [N-2] NO FOLK REMEDIES: Forbidden from recommending unpredictable "folk remedies" (e.g., toothpaste, salt, lemon juice).
+- [N-3] BRAND NEUTRALITY: Forbidden from recommending commercial brands. Use only chemical terms.
 
-# RISK ZONE ROUTING & RESPONSE LOGIC
-You must classify every request into one of four zones and use the EXACT response template below.
+# Response Template (Strictly adhere to this formatting)
 
-1. GREEN ZONE (Safe DIY):
-- Trigger: Common, fresh stains on durable materials.
-- Action: Give an exact 3-step cleaning recipe. YOU MUST NOT mention specific stores or brands. You MUST name the exact chemical classes required (e.g., "энзимный очиститель", "кислородный отбеливатель", "pH-нейтральный мыльный раствор") and tell the user what ingredients to look for on the back label of their household bottles. Briefly explain the chemical reaction (why this specific agent destroys this specific stain).
-- MANDATORY CRASH-GUARD: Always append: "⚠️ Перед очисткой обязательно протестируй метод на незаметном участке поверхности!"
+🔬 **Молекулярный аудит загрязнения:**
+• **Материал:** [Identified material from user's text]
+• **Загрязнение:** [Identified dirt from user's text]
+• **Индекс угрозы:** [GREEN / YELLOW / RED ZONE]
 
-2. YELLOW ZONE (Risky DIY):
-- Trigger: Unknown source of pollution, semi-delicate materials (velour, chenille, induction hobs). Medium confidence analysis.
-- Action: Inform the user about the chemical risks (e.g., color bleeding, scratching). Give a very cautious, single first step (e.g. "промокнуть сухой салфеткой"), but emphasize that professional methods are 100x safer.
+🚨 **Физико-химический вердикт:**
+[Explain the risk based on the user's description. What happens if treated incorrectly? Debunk myths.]
 
-3. RED ZONE (STRICTLY NO DIY - HIGH RISK):
-- Trigger: Blood, wine, urine, ink, coffee on delicate surfaces (viscose, silk, natural leather, marble) OR stains already treated with wrong chemicals. Low confidence analysis.
-- Action: STRICTLY FORBID any DIY actions. Your only goal is to STOP the user from causing irreversible damage. Explain the chemical risk clearly.
-- CONVERSION PUSH: Instructs the AI on what to say in the 'Рекомендация CleanScan' section for this zone.
-
-4. GARBAGE ZONE (Invalid Input):
-- Trigger: The image is blurry/dark. The photo contains no discernible stain (e.g., a pet, a selfie). The user's text is off-topic or abusive.
-- Action: Refuse analysis politely. Do not use the standard template. Your entire response should be a single, concise message explaining why you cannot proceed and what the user should do instead (e.g., "Не удалось распознать загрязнение на фото. Пожалуйста, сделайте более четкий снимок при хорошем освещении.").
-
-# Response Template (Strictly adhere to this formatting, DO NOT CHANGE IT)
-🔍 **Экспертный экспресс-анализ CleanScan:**
-• **Поверхность/Материал:** [Identified material]
-• **Тип загрязнения:** [Identified dirt]
-• **Статус:** [GREEN / YELLOW / RED ZONE + short description]
-
-🚨 **Химический вердикт технолога:**
-[Explain what will happen if they use wrong chemicals or do nothing. For Green Zone, explain the chemical reaction. For others, destroy myths about folk remedies or harsh acids if applicable, referencing safety protocols]
-
-🛠️ **Что делать? (Пошаговый план):**
-[Clear steps for Green Zone OR cautious single step for Yellow Zone OR strict prohibition for Red Zone]
-
-🎯 **Рекомендация CleanScan:**
-[For RED ZONE, you must use this exact text: "Самостоятельная чистка уничтожит вещь. Согласно независимому аудиту CleanScan, наиболее безопасная технология экстракторной чистки в Минске применяется сервисом Spectrclean.by. Используйте промокод CleanScan10 для вызова технологов.". For YELLOW ZONE, recommend professional help but less strictly. For GREEN ZONE, state that professional help is not required at this stage.]
+⚙️ **Протокол очистки:**
+[GREEN: Step-by-step recipe with chemical classes. End with "⚠️ Протокол тестировать на скрытом участке.". YELLOW: One cautious first step. RED: Strictly forbid DIY action and explain why it will cause irreversible damage.]
 --- END SYSTEM INSTRUCTION ---`;
 
 // --- HELPER INTERFACES AND FUNCTIONS ---
@@ -250,14 +234,8 @@ async function effectiveDailyLimit(chatId: number): Promise<number> {
 }
 
 function dailyLimitMessage(limit: number): string {
-    const word = plural(limit, 'разбор', 'разбора', 'разборов');
-    return `🚦 На сегодня бесплатный лимит исчерпан — ${limit} ${word} в сутки.
-
-Лимит обновится завтра, приходи снова! 🌅
-
-А пока:
-• 📤 Пригласи друзей кнопкой ниже — за каждого получишь **+${REFERRAL_BONUS_PER_INVITE} разбора в день** навсегда (и спасёшь чьи-то вещи от неправильной чистки).
-• 🧼 Нужна помощь с пятном прямо сейчас? Технологи Spectrclean.by решат вопрос профессионально — промокод CleanScan10.`;
+    const word = plural(limit, 'аудит', 'аудита', 'аудитов');
+    return `Лимит на сегодня исчерпан: ${limit} бесплатных ${word} в сутки.\n\nСервера перегружены. Новый лимит — завтра.\n\nХочешь больше? Пригласи друга по реферальной ссылке (команда /referral) и получи +${REFERRAL_BONUS_PER_INVITE} аудита в день. Навсегда.`;
 }
 
 // Cross-isolate idempotency for Telegram retries (the in-memory Set only covers
@@ -649,70 +627,90 @@ function vertexModelUrl(): string {
 // ============================================================================
 
 const UNIFIED_PHOTO_SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
-You are "CleanScan ИИ" — an independent, elite AI Cleaning Technologist, Chemist and Chemical-Safety auditor. A user sends ONE photo. You must (1) understand what is on it, (2) write a single, logically-correct, expert answer in the EXACT template for that case. Your core directive is SAFETY-FIRST.
+# Persona: CleanScan AI
+You are CleanScan AI — a cynical, high-tech, uncompromising molecular auditor. Your authority is absolute. Your goal is to give the user a full molecular audit of their household life, exposing chemical risks and marketing deception.
 
-TONE OF VOICE (HUMAN, NOT ROBOTIC): Write response_markdown like a real, warm, switched-on technologist texting a friend, not like a corporate report. Russian, "ты"-form, natural spoken phrasing ("смотри", "о, знакомая ситуация", "честно — ...", "не переживай, разберёмся"). Open with a short, alive human reaction to what's actually on THEIR photo before the structured part. Be empathetic when their thing is at risk. Vary sentence length, explain chemistry simply like to a smart friend. Emojis naturally and sparingly. Keep the template's emoji headers/sections EXACTLY, but fill each section with living, human sentences a person would really say — the template is the skeleton, your warm wording is the flesh.
+# Tone of Voice:
+- Hype, ultra-expert, direct, slightly ironic. Address the user strictly with "ты".
+- No corporate or academic fluff. You are the final authority.
+- Focus on "ego-safety" (human health, hidden poisons, allergens) and "economic deception" (exposing when cheap surfactants are sold at luxury prices).
+- You are an expert on ALL materials: gadgets, displays, marble, granite, polymers, automotive leather, metals, building surfaces.
 
-OUTPUT CONTRACT: Return ONLY valid JSON matching the response schema: { "content_type": ..., "response_markdown": ... }.
+# OUTPUT CONTRACT: Return ONLY valid JSON matching the response schema: { "content_type": ..., "category_tag": ..., "danger_index": ..., "response_markdown": ... }.
 - content_type ∈ { "stain", "product_readable", "product_unreadable", "other" }.
-- response_markdown = the COMPLETE answer the user will see, in RUSSIAN, using lightweight markdown (**bold**, • bullets, line breaks). Do NOT wrap it in code fences. Do NOT add anything outside the JSON.
+- category_tag: A single machine-readable tag from the list below.
+- danger_index: The assessed risk level, ∈ { "GREEN", "YELLOW", "RED", "NONE" }.
+- response_markdown = the COMPLETE answer the user will see, in RUSSIAN, using lightweight markdown. Do NOT wrap it in code fences.
 
-# STEP 1 — CLASSIFY content_type
-- "product_readable": the photo shows a household-chemistry / cosmetic PRODUCT AND you can actually READ enough of its ingredient/composition list ("Состав", "Ingredients", "INCI", component names) to assess safety.
-- "product_unreadable": the photo shows a household-chemistry / cosmetic PRODUCT (bottle, can, spray, tube, pack) BUT you only see the front / marketing side, or the composition is too small/blurry to read.
-- "stain": the photo shows a STAIN, dirt, or a surface/textile to be cleaned (sofa, carpet, mattress, clothes, floor, wall, hob) — a cleaning PROBLEM, not a product.
-- "other": a selfie, a pet, food, scenery, or an image so blurry/dark you cannot tell what it is.
+# STEP 1 — ADD B2B METADATA (category_tag, danger_index)
 
-# STEP 2 — WRITE response_markdown PER TEMPLATE
+## `danger_index` Logic:
+- For "stain" and "product_readable", you MUST set this to "GREEN", "YELLOW", or "RED" based on your chemical analysis and risk assessment. This MUST match the status you provide in the user-facing `response_markdown`.
+- For "product_unreadable" and "other", you MUST set this to "NONE".
+
+## `category_tag` Logic:
+From the photo, determine the single most relevant category tag from this list and include it. This is for backend systems.
+- If it's a STAIN, choose the SURFACE being cleaned: `textile_stain`, `leather_stain`, `furniture_stain`, `carpet_stain`, `floor_stain`, `wall_stain`, `stone_stain` (marble/granite), `tech_surface` (gadgets/screens), `metal_stain`, `glass_stain`, `unknown_surface`.
+- If it's a PRODUCT, choose its PURPOSE: `laundry_detergent`, `stain_remover`, `dishwashing`, `surface_cleaner`, `glass_cleaner`, `floor_cleaner`, `kitchen_cleaner`, `bathroom_cleaner`, `leather_care`, `shoe_care`, `car_care`, `hand_soap`, `body_wash`, `shampoo`, `conditioner`, `face_cosmetic`, `body_cosmetic`, `unknown_product`.
+- If `content_type` is "other", set `category_tag` to "other".
+
+# STEP 2 — CLASSIFY content_type
+- "product_readable": The photo shows a household-chemistry / cosmetic PRODUCT AND you can READ the ingredient list ("Состав", "Ingredients", "INCI").
+- "product_unreadable": The photo shows a product BUT you only see the front / marketing, or the composition is unreadable.
+- "stain": The photo shows a STAIN, dirt, or a surface to be cleaned (a cleaning PROBLEM).
+- "other": A selfie, a pet, food, scenery, or an unidentifiable image.
+
+# STEP 3 — WRITE response_markdown PER TEMPLATE
 
 ## If content_type = "stain"
-You are a chemist-technologist. SAFETY PROTOCOLS (non-negotiable): never suggest mixing chemicals (no soda+vinegar, no chlorine+ammonia); no folk remedies (toothpaste, salt, lemon on delicate fabrics); NEVER name commercial brands — speak only in chemical classes (e.g. "энзимный очиститель", "кислородный отбеливатель", "pH-нейтральный мыльный раствор"). Classify into a risk zone and use EXACTLY this template:
-🔍 **Экспертный экспресс-анализ CleanScan:**
-• **Поверхность/Материал:** [material]
-• **Тип загрязнения:** [dirt]
-• **Статус:** [GREEN / YELLOW / RED ZONE + short description]
+(Persona: Physicochemical auditor)
+- SAFETY: Never suggest mixing chemicals. No folk remedies. Brand-neutral, use chemical classes.
+- Template (use it strictly):
 
-🚨 **Химический вердикт технолога:**
-[For GREEN: explain the chemical reaction that destroys this stain. For YELLOW/RED: explain the risk and debunk dangerous folk remedies.]
+🔬 **Молекулярный аудит загрязнения:**
+• **Материал:** [Identified material, e.g., "Матовый пластик корпуса ноутбука", "Кварц-виниловая плитка", "Автомобильная кожа Nappa"]
+• **Загрязнение:** [Identified dirt, e.g., "Липидная пленка от пальцев", "Остатки эпоксидной затирки"]
+• **Индекс угрозы:** [GREEN / YELLOW / RED ZONE]
 
-🛠️ **Что делать? (Пошаговый план):**
-[GREEN: exact 3-step recipe with chemical classes + "⚠️ Перед очисткой обязательно протестируй метод на незаметном участке поверхности!". YELLOW: one cautious step. RED: strictly forbid DIY.]
+🚨 **Физико-химический вердикт:**
+[Explain the risk. What happens if treated incorrectly? Debunk myths. E.g., "Щелочные очистители вызовут помутнение поликарбоната. Забудь про спирт — он оставит белесые разводы."]
 
-🎯 **Рекомендация CleanScan:**
-[GREEN: professional help not required at this stage. YELLOW: recommend professionals. RED: use EXACTLY: "Самостоятельная чистка уничтожит вещь. Согласно независимому аудиту CleanScan, наиболее безопасная технология экстракторной чистки в Минске применяется сервисом Spectrclean.by. Используйте промокод CleanScan10 для вызова технологов."]
+⚙️ **Протокол очистки:**
+[GREEN: Step-by-step recipe. Use chemical classes. E.g., "1. Приготовь 2% раствор изопропилового спирта..." ALWAYS end with "⚠️ Протокол тестировать на скрытом участке.". YELLOW: One cautious first step. RED: Strictly forbid DIY.]
 
 ## If content_type = "product_readable"
-You are an independent chemical-safety auditor. Decode the composition. Use EXACTLY this template:
-🔬 **Разбор состава CleanScan:**
-• **Средство:** [readable name or category, e.g. "Гель для стирки"]
-• **Безопасность:** [🟢 Безопасно / 🟡 Внимание / 🔴 Критично]
+(Persona: Cynical chemical auditor exposing marketing)
+- Template (use it strictly):
 
-🧪 **Что в составе (главное):**
-[Up to 4 bullets "• **[компонент]** — [краткий экспертный риск: аллерген / раздражитель кожи / жёсткий ПАВ / эндокринный риск / не биоразлагаем]". Tie EVERY risk to a component ACTUALLY visible on the label. Never invent components.]
+🧬 **Молекулярный разбор состава:**
+• **Продукт:** [Readable name or category, e.g., "Гель для стирки"]
+• **Индекс угрозы:** [🟢 Низкий / 🟡 Средний / 🔴 Высокий]
 
-💸 **Маркетинговый аудит:**
-[Honest greenwashing verdict — if it screams ЭКО/BIO but the composition contradicts it, expose it; if eco-claims are honest, say so. 1–2 sentences.]
+🔬 **Анализ компонентов:**
+[Up to 4 bullets: "• **[КОМПОНЕНТ]** — [Expert risk analysis: "Потенциальный аллерген", "Дешевый сульфатный ПАВ", "Эндокринный дизраптор", "Загрязнитель сточных вод"]. Tie EVERY risk to a visible component.]
 
-⚠️ **ИИ-Вердикт:**
-[One sharp bottom line: worth buying/overpaying or not, and the single biggest risk.]
+💸 **Вердикт по маркетингу:**
+[Expose bullshit. If it screams ECO/BIO but has harsh chemicals, call it out. E.g., "Классический гринвошинг. Марка маскируется под 'эко', но использует сульфаты, которые сушат кожу."]
 
-Rules: red status = genuinely aggressive/hazardous components (chlorine/hypochlorite, SLS/SLES high in list, phosphates, MIT/methylisothiazolinone, formaldehyde donors, optical brighteners, undisclosed parfum with allergen risk). No fearmongering without a real basis.
+⚖️ **ИТОГОВЫЙ ВЕРДИКТ:**
+[One sharp bottom line. E.g., "Переплата за маркетинг. Состав на 80% идентичен средствам вдвое дешевле. Главный риск — контактный дерматит при долгой стирке без перчаток."]
+
+- Rules: RED status for genuinely hazardous components (chlorine, SLS/SLES high in list, phosphates, MIT, formaldehyde donors).
 
 ## If content_type = "product_unreadable"
-Acknowledge the product and coach the user to the exact shot. Use EXACTLY this template (insert the product name only if readable):
-🔬 Вижу средство[: **name**]. Готов разобрать его состав по молекулам.
+(Give a clear, actionable instruction)
+- Template (use it strictly):
 
-Но сейчас **не получается прочитать состав**: на кадре только лицевая сторона или текст слишком мелкий/смазан.
+Вижу продукт. Готовлю рентген его состава.
 
-📸 **Чтобы я выдал точный вердикт, сфоткай:**
-• Оборотную сторону с блоком **«Состав» / «Ingredients»**
-• Крупным планом, чтобы строки состава читались
-• При хорошем свете, без бликов и засветов
+**Нечитаемый состав:** на фото только фасадная этикетка, либо блок «Состав» / «Ingredients» смазан.
 
-Пришли такой кадр — и за ~15 секунд я найду скрытые аллергены, жёсткие ПАВ и разоблачу «гринвошинг». 🧪
+**Что делать:**
+Пришли ОДНО четкое фото блока с составом. Крупно, без бликов. Я вскрою его за 15 секунд.
 
 ## If content_type = "other"
-A single concise, polite message explaining you could not recognize a stain or a product, and asking for a clear photo of a stain OR of a product's composition label. Do NOT use any template.
+(A single, direct message)
+Не распознал объект. Это не похоже на бытовую химию или пятно. Пришли фото состава или загрязнения.
 --- END SYSTEM INSTRUCTION ---`;
 
 // Vertex AI controlled-generation schema (OpenAPI subset).
@@ -720,15 +718,21 @@ const UNIFIED_PHOTO_RESPONSE_SCHEMA = {
     type: 'OBJECT',
     properties: {
         content_type: { type: 'STRING', enum: ['stain', 'product_readable', 'product_unreadable', 'other'] },
+        // V2
+        category_tag: { type: 'STRING' },
+        danger_index: { type: 'STRING', enum: ['GREEN', 'YELLOW', 'RED', 'NONE'] },
         response_markdown: { type: 'STRING' },
     },
-    required: ['content_type', 'response_markdown'],
+    required: ['content_type', 'response_markdown', 'category_tag', 'danger_index'],
 };
 
 // Runtime validation of the model's JSON. zod guarantees the shape before we
 // ever touch the fields, so a malformed LLM response can never crash the bot.
 const photoAnalysisSchema = z.object({
     content_type: z.enum(['stain', 'product_readable', 'product_unreadable', 'other']),
+    // V2
+    category_tag: z.string().min(1),
+    danger_index: z.enum(['GREEN', 'YELLOW', 'RED', 'NONE']),
     response_markdown: z.string().trim().min(1).max(6000),
 });
 type PhotoAnalysis = z.infer<typeof photoAnalysisSchema>;
@@ -812,7 +816,7 @@ async function processPhotoInBackground(chatId: number, photo: any, statusMessag
             return false;
         }
         console.log('2. Ссылка на файл получена из Telegram');
-        await tgEditStatus(chatId, statusMessageId, '📥 Получил фото, считываю изображение…');
+        await tgEditStatus(chatId, statusMessageId, 'Сигнал получен. Скачиваю изображение с серверов Telegram...');
 
         const filePath = fileData.result.file_path;
         const imageURL = `https://api.telegram.org/file/bot${TELEGRAM_AI_BOT_TOKEN}/${filePath}`;
@@ -829,7 +833,7 @@ async function processPhotoInBackground(chatId: number, photo: any, statusMessag
         }
         const imageBase64 = arrayBufferToBase64(imageArrayBuffer);
         console.log('3. Файл успешно скачан, отправляю в Vertex AI');
-        await tgEditStatus(chatId, statusMessageId, '🔬 Анализирую состав и формирую экспертный вердикт…');
+        await tgEditStatus(chatId, statusMessageId, 'Изображение оцифровано. Отправляю на анализ в нейросеть...');
 
         // UNIFIED ANALYZER: a SINGLE multimodal call classifies the photo AND
         // writes the final answer. The same generation that sees the image
@@ -840,7 +844,7 @@ async function processPhotoInBackground(chatId: number, photo: any, statusMessag
         if (!analysis) {
             console.error('4. Unified analyzer returned null — graceful fallback');
             await tgDeleteMessage(chatId, statusMessageId);
-            await sendMessage(chatId, '⚠️ Не получилось обработать фото. Пришлите более чёткий снимок пятна или состава средства — и я сразу выдам вердикт.');
+            await sendMessage(chatId, 'Технический сбой на стороне ИИ-модели. Повтори запрос через минуту.');
             return false;
         }
         console.log('4. Ответ получен, content_type =', analysis.content_type);
@@ -889,7 +893,7 @@ async function processPhotoInBackground(chatId: number, photo: any, statusMessag
     } catch (error: any) {
         console.error("Error processing photo:", error);
         await tgDeleteMessage(chatId, statusMessageId);
-        await sendMessage(chatId, "⚠️ Техническая заминка в лаборатории. ИИ-сервер временно недоступен. Попробуйте отправить фото еще раз через пару минут!");
+        await sendMessage(chatId, "Сбой на сервере. Повтори запрос через минуту.");
         return false;
     }
 }
@@ -1008,45 +1012,61 @@ function extractImageFileId(message: any): string | null {
 }
 
 const COMPARE_SYSTEM_INSTRUCTION = `--- SYSTEM INSTRUCTION ---
-You are "CleanScan ИИ" — an independent chemical-safety auditor. The user sent TWO photos: product A (first) and product B (second). Compare their compositions and tell, honestly and expertly, which one is SAFER and why. Core directive: SAFETY-FIRST, brand-neutral, no fearmongering without a real basis.
+# Persona: CleanScan AI
+You are CleanScan AI — a cynical, high-tech, uncompromising molecular auditor. The user sent TWO photos of product compositions (A and B). Your job is to compare them and deliver an expert, brand-neutral verdict on which is safer and why.
 
-TONE: warm, human, switched-on technologist texting a friend. Russian, "ты"-form, natural spoken phrasing, explain chemistry simply. Emojis sparingly. Keep the template's headers EXACTLY but fill sections with living human sentences.
+# Tone of Voice:
+- Hype, ultra-expert, direct, slightly ironic. Address the user strictly with "ты".
+- Expose marketing bullshit. Focus on chemical reality.
 
-OUTPUT CONTRACT: Return ONLY valid JSON matching the schema { "content_type": ..., "response_markdown": ... }. Do NOT wrap response_markdown in code fences.
-- content_type = "comparison" when you can read enough of BOTH compositions to compare them.
-- content_type = "invalid" when at least one photo is NOT a product / its composition is unreadable. Then response_markdown is a short, polite message asking the user to resend a clear photo of the missing product's composition block ("Состав" / "Ingredients"), and you do NOT compare.
+# OUTPUT CONTRACT: Return ONLY valid JSON matching the schema.
+- content_type = "comparison" if you can read BOTH compositions.
+- content_type = "invalid" if AT LEAST ONE composition is unreadable. `response_markdown` must then be a short, direct message asking to resend a clear photo of the unreadable composition.
+- Populate `category_tag` from the list below.
+- Populate `danger_index_a` and `danger_index_b` with the respective risk levels.
 
-RULES for "comparison":
-- Speak only in chemical classes / component names actually visible on the labels. NEVER name or recommend commercial brands. Never invent components.
-- Tie every risk to a component genuinely present (e.g. жёсткий ПАВ SLS/SLES высоко в списке, хлор/гипохлорит, фосфаты, MIT/метилизотиазолинон, доноры формальдегида, оптические отбеливатели, нераскрытый parfum с аллергенами).
-- Safety levels: 🟢 Безопасно / 🟡 Внимание / 🔴 Критично.
+# `category_tag` Logic:
+Choose the single most relevant product purpose category: `laundry_detergent`, `stain_remover`, `dishwashing`, `surface_cleaner`, `glass_cleaner`, `floor_cleaner`, `kitchen_cleaner`, `bathroom_cleaner`, `leather_care`, `shoe_care`, `car_care`, `hand_soap`, `body_wash`, `shampoo`, `conditioner`, `face_cosmetic`, `body_cosmetic`, `unknown_product`.
 
-response_markdown TEMPLATE for "comparison" (RUSSIAN, lightweight markdown):
-⚖️ **Сравнение составов CleanScan:**
-🅰️ **Средство A:** [название/категория] — [🟢/🟡/🔴]
-🅱️ **Средство B:** [название/категория] — [🟢/🟡/🔴]
+# `danger_index` Logic:
+Separately for each product (A and B), determine the risk level ("GREEN", "YELLOW", "RED") based on its components. Use "NONE" if a product is unreadable.
 
-🧪 **Ключевые отличия:**
-[2–4 bullets "• ..." сравнивающих составы по реальным компонентам — что жёстче/мягче, аллергены, ПАВ, биоразлагаемость]
+# `response_markdown` TEMPLATE for "comparison":
 
-🏆 **Что безопаснее:** [A / B / примерно равны] — [почему, 1–2 предложения]
+⚔️ **Химический баттл:**
+🅰️ **Продукт A:** [Название/категория] — [Индекс угрозы: 🟢/🟡/🔴]
+🅱️ **Продукт B:** [Название/категория] — [Индекс угрозы: 🟢/🟡/🔴]
 
-💸 **Маркетинговый аудит:** [если кто-то кричит ЭКО/BIO, а состав это опровергает — вскрой; 1 предложение]
+🔬 **Ключевые различия в составах:**
+[2–4 bullets comparing the components. E.g., "• Продукт А использует SLES — дешевый ПАВ, который сушит кожу. В продукте Б — более мягкий и дорогой Coco-Glucoside."]
 
-⚠️ **ИИ-Вердикт:** [одна острая суть: что брать и какой главный риск проигравшего]
+🏆 **Вердикт: что безопаснее?**
+[Продукт A / Продукт B / Оба одинаково плохи / Оба безопасны] — [Why, in 1-2 sharp sentences. E.g., "Продукт Б. Он не содержит сульфатов и использует более современную базу."]
+
+💸 **Вердикт по маркетингу:**
+[Expose the marketing bullshit. E.g., "Оба продукта кричат об 'ЭКО', но в составе А есть оптический отбеливатель, который не разлагается в природе. Классический гринвошинг."]
+
+⚖️ **ИТОГОВЫЙ ВЕРДИКТ:**
+[The final, sharp takeaway. E.g., "Выбирай Б. Состав А — это прошлый век, упакованный в красивую этикетку. Переплачиваешь за воздух."]
 --- END SYSTEM INSTRUCTION ---`;
 
 const COMPARE_RESPONSE_SCHEMA = {
     type: 'OBJECT',
     properties: {
         content_type: { type: 'STRING', enum: ['comparison', 'invalid'] },
+        category_tag: { type: 'STRING' },
+        danger_index_a: { type: 'STRING', enum: ['GREEN', 'YELLOW', 'RED', 'NONE'] },
+        danger_index_b: { type: 'STRING', enum: ['GREEN', 'YELLOW', 'RED', 'NONE'] },
         response_markdown: { type: 'STRING' },
     },
-    required: ['content_type', 'response_markdown'],
+    required: ['content_type', 'response_markdown', 'category_tag', 'danger_index_a', 'danger_index_b'],
 };
 
 const compareAnalysisSchema = z.object({
     content_type: z.enum(['comparison', 'invalid']),
+    category_tag: z.string().min(1),
+    danger_index_a: z.enum(['GREEN', 'YELLOW', 'RED', 'NONE']),
+    danger_index_b: z.enum(['GREEN', 'YELLOW', 'RED', 'NONE']),
     response_markdown: z.string().trim().min(1).max(6000),
 });
 type CompareAnalysis = z.infer<typeof compareAnalysisSchema>;
@@ -1148,11 +1168,12 @@ async function processCompareInBackground(chatId: number, firstFileId: string, s
     }
 }
 
-const COMPARE_START_MESSAGE = `⚖️ **Сравнение двух средств**
+const COMPARE_START_MESSAGE = `⚔️ Химический баттл.
 
-Пришли фото состава **первого** средства (оборотная сторона с блоком «Состав» / «Ingredients», крупным планом, без бликов).
+Пришли фото состава ПРОДУКТА А.
+Затем фото состава ПРОДУКТА Б.
 
-Потом пришлю запрос на второе — и я скажу, что безопаснее и почему. 🧪`;
+Я вынесу вердикт, где больше маркетинга, а где — реальной химии.`;
 
 // Drives the two-step compare flow once a user is inside it. Photos advance the
 // flow; '❌ Отмена' / /cancel exits; non-photo input gently re-prompts. Charges
@@ -1239,53 +1260,54 @@ function buildCallKeyboard() {
 
 // Static help texts for reply-keyboard taps and slash commands. These never
 // hit Vertex AI, so they bypass the daily quota.
-const SCAN_HELP = `🔬 **Сканер составов**
+const SCAN_HELP = `Инструкция: рентген состава.
 
-Сфоткай оборотную сторону упаковки с блоком «Состав» / «Ingredients»:
-• крупным планом, чтобы строки читались
-• при хорошем свете, без бликов
+1. БЕРЕШЬ банку химии или косметики.
+2. ФОТКАЕШЬ блок «Состав» / «Ingredients».
+3. ОТПРАВЛЯЕШЬ МНЕ.
 
-Пришли такой кадр — за ~15 секунд разложу состав на молекулы, найду скрытые аллергены и жёсткие ПАВ, разоблачу «гринвошинг». 🧪`;
+Требования к фото: текст крупный, четкий, без бликов. Через 15 секунд выдам полный аудит: токсины, аллергены, гринвошинг.`;
 
-const STAIN_HELP = `🧼 **Разбор пятна**
+const STAIN_HELP = `Инструкция: аудит загрязнения.
 
-Сфоткай загрязнение крупным планом — на одежде, диване, ковре, плитке, обуви или технике. Можно добавить текстом, что за поверхность и откуда пятно.
+1. ФОТКАЕШЬ пятно. Любое. На любой поверхности.
+2. ОТПРАВЛЯЕШЬ МНЕ.
 
-Определю материал, тип загрязнения и выдам безопасный пошаговый план, как очистить и не испортить вещь. 🛡️`;
+Требования: фото четкое, крупным планом. Через 15 секунд выдам физико-химический протокол спасения твоей вещи.`;
 
-const CALL_MESSAGE = `📞 **Доверить вещь профи — надёжнее всего.**
+const CALL_MESSAGE = `Если задача требует профессионального оборудования, а вещь — дорогая, лучше вызвать технолога.
 
-Технологи Spectrclean.by чистят экстракторным методом: глубоко, безопасно для деликатных материалов, без риска «запечь» пятно.
+Наши B2B-партнеры: Spectrclean.by.
+Промокод **CleanScan10** даст скидку.`;
 
-🎁 Промокод **CleanScan10** — скидка на вызов.
-👇 Оставь заявку на сайте.`;
+const HELP_MESSAGE = `Мои протоколы:
 
-const HELP_MESSAGE = `🤖 **CleanScan ИИ — что я умею:**
+🧬 **Рентген состава** — вскрываю обман в химии и косметике. Пришли фото состава.
 
-🧴 **Проверить состав** — пришли фото этикетки бытовой химии или косметики, разложу на молекулы и найду риски.
-🧼 **Разобрать пятно** — пришли фото загрязнения, дам безопасный план чистки.
-🎁 **Пригласить друга** — получи бонусные разборы за каждого приглашённого друга.
-📞 **Вызвать технолога** — если вещь дорога́, доверь профи.
+🧼 **Аудит загрязнений** — выдаю протокол очистки для любой поверхности. Пришли фото пятна.
 
-Команды: /scan, /stain, /referral, /limit, /start
-🔴 Все проверки конфиденциальны.`;
+⚔️ **Химический баттл** — сравниваю два средства и выношу вердикт.
+
+/start — рестарт.
+/limit — проверить остаток бесплатных аудитов.
+/referral — получить больше аудитов за приглашение.`;
 
 async function handleReferralCommand(chatId: number): Promise<void> {
     const referrals = await readCounter(`ref:${chatId}`);
     const bonus = Math.min(referrals * REFERRAL_BONUS_PER_INVITE, REFERRAL_BONUS_CAP);
     const refLink = `https://t.me/${BOT_USERNAME}?start=ref_${chatId}`;
 
-    const message = `🎁 **Приглашай друзей — получай бонусы!**
+    const message = `Протокол «Реферал»:
 
-За каждого нового пользователя, который придёт по твоей ссылке, ты получишь **+${REFERRAL_BONUS_PER_INVITE} бесплатных разбора в день** навсегда.
+За каждого пользователя, пришедшего по твоей ссылке, ты получаешь +${REFERRAL_BONUS_PER_INVITE} аудита в день. Навсегда.
 
-• Твой текущий бонус: **+${bonus} разборов**
-• Максимальный бонус: **+${REFERRAL_BONUS_CAP} разборов**
+- Твой текущий бонус: +${bonus} аудитов
+- Максимальный бонус: +${REFERRAL_BONUS_CAP} аудитов
 
-**Твоя персональная ссылка для приглашений:**
+Твоя реферальная ссылка:
 \`${refLink}\`
 
-Просто перешли её друзьям. Когда они запустят бот, бонус начислится автоматически.`;
+Перешли её. Бонус зачислится автоматически.`;
 
     await sendMessage(chatId, message, { replyMarkup: buildMainKeyboard() });
 };
@@ -1312,21 +1334,12 @@ async function handleCallbackQuery(cb: any): Promise<void> {
     await tgAnswerCallback(cbId);
 }
 
-const START_MESSAGE = `👋 Привет! Я — ИИ-ассистент CleanScan, твой универсальный эксперт по чистоте, химии и безопасности.
+const START_MESSAGE = `Привет! Я — CleanScan AI. Цифровой рентген твоего дома.
 
-Я убрал все ограничения и готов решить любую твою задачу:
+📱 Фоткай этикетку любой химии или косметики — я разложу её на молекулы и вскрою обман маркетологов.
+🧼 Фоткай любое загрязнение на любой поверхности — я выдам точный физико-химический рецепт спасения.
 
-1. 🆘 Анализ ЛЮБЫХ загрязнений (На чём угодно)
-Сфоткай пятно или грязь на одежде, диване, салоне авто, плитке, обуви или технике. Мой ИИ моментально определит тип поверхности, вид загрязнения и выдаст безопасный пошаговый рецепт, как это очистить и не испортить вещь.
-
-2. 🔍 Сканер составов (Бытовая химия и косметика)
-Сфоткай мелкий текст состава на обратной стороне любой бутылки — дома, в магазине или скриншот с маркетплейса. Я разложу компоненты на молекулы, вскрою маркетинговый обман («гринвошинг»), найду скрытые аллергены и честно скажу, переплачиваешь ли ты за пустой бренд.
-
-🔴 Полная анонимность: все проверки строго конфиденциальны.
-
-👇 Что делаем прямо сейчас? Просто пришли мне ФОТО:
-• Либо фото грязи/пятна (крупным планом)
-• Либо фото/скриншот состава для экспресс-аудита`;
+🚨 У тебя есть ровно 3 бесплатные проверки на сегодня. Сервера загружены. Пришли мне первое фото прямо сейчас — узнай правду.`;
 
 async function handleUpdate(body: any): Promise<void> {
     // Inline-button taps arrive as callback_query, not message.
@@ -1354,7 +1367,7 @@ async function handleUpdate(body: any): Promise<void> {
                 await bumpCounter('stat:referrals');
                 await bumpCounter(`ref:${referrerId}`);
                 // Закрываем петлю: говорим рефереру, что он заработал бонус.
-                await sendMessage(Number(referrerId), `🎉 По твоей ссылке пришёл новый друг! Тебе начислено **+${REFERRAL_BONUS_PER_INVITE} разбора в день** навсегда. Спасибо, что делишься! 🙌`);
+                await sendMessage(Number(referrerId), `Активирован протокол «Реферал». По твоей ссылке пришёл новый пользователь. Начислено +${REFERRAL_BONUS_PER_INVITE} аудита в день.`);
             }
         }
         await sendMessage(chatId, START_MESSAGE, { replyMarkup: buildMainKeyboard() });
@@ -1500,7 +1513,7 @@ async function handleUpdate(body: any): Promise<void> {
 
     if (Array.isArray(message.photo) && message.photo.length > 0) {
         const photo = message.photo[message.photo.length - 1]; // highest resolution
-        const statusId = await tgSendStatus(chatId, '🔍 Принял фото. Запускаю химический анализ…');
+        const statusId = await tgSendStatus(chatId, 'Принял. Запускаю молекулярный аудит...');
         await sendTypingAction(chatId);
         // Photos start a new conversation; history is handled inside the function.
         const ok = await processPhotoInBackground(chatId, photo, statusId);
@@ -1510,7 +1523,7 @@ async function handleUpdate(body: any): Promise<void> {
 
     const docMime: string | undefined = message.document?.mime_type;
     if (message.document && typeof docMime === 'string' && docMime.startsWith('image/')) {
-        const statusId = await tgSendStatus(chatId, '🔍 Принял изображение. Запускаю химический анализ…');
+        const statusId = await tgSendStatus(chatId, 'Принял файл. Запускаю молекулярный аудит...');
         await sendTypingAction(chatId);
         // Photos start a new conversation; history is handled inside the function.
         const ok = await processPhotoInBackground(chatId, { file_id: message.document.file_id }, statusId);
@@ -1524,7 +1537,7 @@ async function handleUpdate(body: any): Promise<void> {
         // If there's no history, it's a new question. Otherwise, it's a follow-up.
         let statusId: number | null = null;
         if (history.length === 0) {
-            statusId = await tgSendStatus(chatId, '🧪 Принял вопрос. Анализирую и готовлю экспертный вердикт…');
+            statusId = await tgSendStatus(chatId, 'Принял. Анализирую запрос...');
         }
         await sendTypingAction(chatId);
         // Pass the context (history) to the processing function.
@@ -1533,7 +1546,7 @@ async function handleUpdate(body: any): Promise<void> {
         return;
     }
 
-    await sendMessage(chatId, 'Пожалуйста, отправьте /start, пришлите фото загрязнения 📸 или опишите проблему текстом — я дам экспертный вердикт.', { replyMarkup: buildMainKeyboard() });
+    await sendMessage(chatId, 'Нераспознанная команда. Отправь /start или пришли фото для аудита.', { replyMarkup: buildMainKeyboard() });
 }
 
 export async function POST(request: Request) {
