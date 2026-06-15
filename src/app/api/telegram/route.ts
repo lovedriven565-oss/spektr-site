@@ -644,15 +644,15 @@ OUTPUT CONTRACT: Return ONLY valid JSON matching the response schema: { "content
 
 STEP 1 — ADD B2B METADATA (category_tag, danger_index)
 
-`danger_index` Logic:
-- For "stain" and "product_readable", you MUST set this to "GREEN", "YELLOW", or "RED" based on your chemical analysis and risk assessment. This MUST match the status you provide in the user-facing `response_markdown`.
+\`danger_index\` Logic:
+- For "stain" and "product_readable", you MUST set this to "GREEN", "YELLOW", or "RED" based on your chemical analysis and risk assessment. This MUST match the status you provide in the user-facing \`response_markdown\`.
 - For "product_unreadable" and "other", you MUST set this to "NONE".
 
-`category_tag` Logic:
+\`category_tag\` Logic:
 From the photo, determine the single most relevant category tag from this list and include it. This is for backend systems.
-- If it's a STAIN, choose the SURFACE being cleaned: `textile_stain`, `leather_stain`, `furniture_stain`, `carpet_stain`, `floor_stain`, `wall_stain`, `stone_stain` (marble/granite), `tech_surface` (gadgets/screens), `metal_stain`, `glass_stain`, `unknown_surface`.
-- If it's a PRODUCT, choose its PURPOSE: `laundry_detergent`, `stain_remover`, `dishwashing`, `surface_cleaner`, `glass_cleaner`, `floor_cleaner`, `kitchen_cleaner`, `bathroom_cleaner`, `leather_care`, `shoe_care`, `car_care`, `hand_soap`, `body_wash`, `shampoo`, `conditioner`, `face_cosmetic`, `body_cosmetic`, `unknown_product`.
-- If `content_type` is "other", set `category_tag` to "other".
+- If it's a STAIN, choose the SURFACE being cleaned: \`textile_stain\`, \`leather_stain\`, \`furniture_stain\`, \`carpet_stain\`, \`floor_stain\`, \`wall_stain\`, \`stone_stain\` (marble/granite), \`tech_surface\` (gadgets/screens), \`metal_stain\`, \`glass_stain\`, \`unknown_surface\`.
+- If it's a PRODUCT, choose its PURPOSE: \`laundry_detergent\`, \`stain_remover\`, \`dishwashing\`, \`surface_cleaner\`, \`glass_cleaner\`, \`floor_cleaner\`, \`kitchen_cleaner\`, \`bathroom_cleaner\`, \`leather_care\`, \`shoe_care\`, \`car_care\`, \`hand_soap\`, \`body_wash\`, \`shampoo\`, \`conditioner\`, \`face_cosmetic\`, \`body_cosmetic\`, \`unknown_product\`.
+- If \`content_type\` is "other", set \`category_tag\` to "other".
 
 STEP 2 — CLASSIFY content_type
 - "product_readable": The photo shows a household-chemistry / cosmetic PRODUCT AND you can READ the ingredient list ("Состав", "Ingredients", "INCI").
@@ -1021,17 +1021,17 @@ Tone of Voice:
 
 OUTPUT CONTRACT: Return ONLY valid JSON matching the schema.
 - content_type = "comparison" if you can read BOTH compositions.
-- content_type = "invalid" if AT LEAST ONE composition is unreadable. `response_markdown` must then be a short, direct message asking to resend a clear photo of the unreadable composition.
-- Populate `category_tag` from the list below.
-- Populate `danger_index_a` and `danger_index_b` with the respective risk levels.
+- content_type = "invalid" if AT LEAST ONE composition is unreadable. \`response_markdown\` must then be a short, direct message asking to resend a clear photo of the unreadable composition.
+- Populate \`category_tag\` from the list below.
+- Populate \`danger_index_a\` and \`danger_index_b\` with the respective risk levels.
 
-`category_tag` Logic:
-Choose the single most relevant product purpose category: `laundry_detergent`, `stain_remover`, `dishwashing`, `surface_cleaner`, `glass_cleaner`, `floor_cleaner`, `kitchen_cleaner`, `bathroom_cleaner`, `leather_care`, `shoe_care`, `car_care`, `hand_soap`, `body_wash`, `shampoo`, `conditioner`, `face_cosmetic`, `body_cosmetic`, `unknown_product`.
+\`category_tag\` Logic:
+Choose the single most relevant product purpose category: \`laundry_detergent\`, \`stain_remover\`, \`dishwashing\`, \`surface_cleaner\`, \`glass_cleaner\`, \`floor_cleaner\`, \`kitchen_cleaner\`, \`bathroom_cleaner\`, \`leather_care\`, \`shoe_care\`, \`car_care\`, \`hand_soap\`, \`body_wash\`, \`shampoo\`, \`conditioner\`, \`face_cosmetic\`, \`body_cosmetic\`, \`unknown_product\`.
 
-`danger_index` Logic:
+\`danger_index\` Logic:
 Separately for each product (A and B), determine the risk level ("GREEN", "YELLOW", "RED") based on its components. Use "NONE" if a product is unreadable.
 
-`response_markdown` TEMPLATE for "comparison":
+\`response_markdown\` TEMPLATE for "comparison":
 
 ⚔️ **Химический баттл:**
 🅰️ **Продукт A:** [Название/категория] — [Индекс угрозы: 🟢/🟡/🔴]
