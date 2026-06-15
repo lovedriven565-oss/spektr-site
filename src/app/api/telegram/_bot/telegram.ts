@@ -97,7 +97,7 @@ export function buildMainKeyboard() {
     return {
         keyboard: [
             [{ text: BTN_SCAN }, { text: BTN_STAIN }],
-            [{ text: BTN_CALL }],
+            [{ text: BTN_COMPARE }, { text: BTN_CALL }],
         ],
         resize_keyboard: true,
         input_field_placeholder: 'Пришли фото или опиши проблему…',
@@ -229,6 +229,7 @@ export async function setupBotCommands(): Promise<boolean> {
         { command: 'start', description: 'Начать заново' },
         { command: 'scan', description: 'Как проверить состав средства' },
         { command: 'stain', description: 'Как разобрать пятно' },
+        { command: 'compare', description: 'Сравнить два средства' },
         { command: 'referral', description: 'Пригласить друга и получить бонусы' },
         { command: 'limit', description: 'Сколько разборов осталось сегодня' },
         { command: 'help', description: 'Помощь и возможности' },

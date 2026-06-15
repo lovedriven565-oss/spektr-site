@@ -1,0 +1,12 @@
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    container_name: spektr-cleaning-site-litellm-1
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./litellm-config.yaml:/config.yaml
+      - ./secrets/gcp-key.json:/app/vertex-key.json
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/vertex-key.json
+    command: ["--config", "/config.yaml", "--port", "4000", "--detailed_debug"]
