@@ -43,6 +43,7 @@ import {
     BTN_STAIN,
     BTN_COMPARE,
     BTN_CALL,
+    BTN_CANCEL,
 } from './telegram';
 import {
     getConversationHistory,
@@ -487,6 +488,14 @@ export async function handleUpdate(body: any): Promise<void> {
     if (cmdLower === '/setup' && chatId === ADMIN_CHAT_ID) {
         const ok = await setupBotCommands();
         await sendMessage(chatId, ok ? '✅ Меню команд зарегистрировано.' : '⚠️ Не удалось зарегистрировать меню команд.');
+        return;
+    }
+    // Global cancel: always returns to the main menu and clears any in-flight
+    // compare flow, even after a verdict (when the inline verdict keyboard left
+    // the '❌ Отмена' reply keyboard visible but the compare state was gone).
+    if (cmd === BTN_CANCEL || cmdLower === '/cancel') {
+        await clearCompareState(chatId);
+        await sendMessage(chatId, 'Ок, вернулись в меню 👇', { replyMarkup: buildMainKeyboard() });
         return;
     }
     if (cmd === BTN_SCAN || cmdLower === '/scan') {
