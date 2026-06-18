@@ -383,7 +383,10 @@
     overflow-wrap: break-word;
     white-space: normal;
   }
-  .v2-fork__bullets { color: var(--v2-ink-soft); }
+  .v2-fork__bullets {
+    color: var(--v2-ink-soft);
+    display: none;
+  }
 
   /* Always show reveal — no hover on touch */
   .v2-fork__reveal {
@@ -2464,7 +2467,7 @@
     margin-bottom: 20px;
   }
   .v2-world-hero__bullets {
-    margin-bottom: 28px;
+    display: none;
   }
 }
 
