@@ -1400,20 +1400,20 @@
   align-items: center;
   gap: 10px;
   padding: 10px 20px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.18);
+  background: var(--v2-surface);
+  border: 1px solid var(--v2-hairline-strong);
   border-radius: 999px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 12px rgba(20,24,29,0.06);
   margin-bottom: 28px;
   text-decoration: none;
-  color: #fff;
+  color: var(--v2-ink);
   transition: transform 0.4s var(--v2-ease), background 0.3s var(--v2-ease), border-color 0.3s var(--v2-ease);
 }
 .v2-promo-badge:hover {
   transform: translateY(-2px);
-  background: rgba(255,255,255,0.14);
-  border-color: rgba(255,255,255,0.32);
+  background: var(--v2-surface);
+  border-color: var(--v2-accent);
+  box-shadow: 0 6px 20px rgba(36,90,141,0.12);
 }
 .v2-promo-badge__pill {
   flex-shrink: 0;
@@ -1434,14 +1434,15 @@
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  color: rgba(255,255,255,0.92);
+  color: var(--v2-ink);
 }
 .v2-promo-badge__sub {
-  color: rgba(255,255,255,0.6);
+  color: var(--v2-muted);
 }
 .v2-promo-badge__arrow {
   flex-shrink: 0;
-  opacity: 0.5;
+  opacity: 0.4;
+  color: var(--v2-ink);
   transition: transform 0.3s var(--v2-ease), opacity 0.3s;
 }
 .v2-promo-badge:hover .v2-promo-badge__arrow {
