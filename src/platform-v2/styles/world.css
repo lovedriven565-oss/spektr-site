@@ -1606,6 +1606,9 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
+  .v2-chat-fab {
+    bottom: 80px !important;
+  }
 }
 
 /* Blog Page */

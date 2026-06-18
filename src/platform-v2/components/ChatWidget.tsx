@@ -81,7 +81,7 @@ const ChatWidget = () => {
   return (
     <div>
       <div
-        className={`fixed bottom-4 right-4 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center cursor-pointer z-50`}
+        className={`v2-chat-fab fixed bottom-4 right-4 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center cursor-pointer z-50`}
         onClick={() => setIsOpen(!isOpen)}
       >
         <svg
