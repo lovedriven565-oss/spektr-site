@@ -97,7 +97,7 @@ export const contact = contacts
 export const site = siteConfig
 
 /** Telegram bot URL for direct client messages (deeplink with ?text=) */
-export const telegramBotUrl = 'https://t.me/Spectr_Cleaning_Bot'
+export const telegramBotUrl = 'https://t.me/Gushchenskov'
 
 /** Process — reused from content/site.ts */
 export const process = {
