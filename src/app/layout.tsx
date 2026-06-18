@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Manrope } from 'next/font/google'
 import { Suspense } from 'react'
+import Script from 'next/script'
 import './globals.css'
 import '@/platform-v2/styles/world.css'
 import Analytics from '@/platform-v2/components/Analytics'
@@ -55,6 +56,21 @@ export default function RootLayout({
   return (
     <html lang="ru" className={manrope.variable}>
       <body>
+        {/* Google Ads */}
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18247472491"
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-config" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-18247472491');
+          `}
+        </Script>
+
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
