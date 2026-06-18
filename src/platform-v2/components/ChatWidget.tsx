@@ -26,7 +26,7 @@ const ChatWidget = () => {
         setMessages([
           {
             role: 'assistant',
-            content: 'Здравствуйте! Я — ваш личный консультант по чистоте. Рассчитаю стоимость уборки, химчистки дивана, матраса или ковра. Пришлёте фото — подготовлю точную смету за 15 минут. Что будем чистить?'
+            content: 'Здравствуйте! Я — чат-бот «Спектр клининг». Помогу рассчитать стоимость уборки, химчистки дивана, матраса или ковра. Оставьте номер телефона — наш технолог свяжется и подготовит расчёт. Что будем чистить?'
           }
         ]);
       }
@@ -102,7 +102,7 @@ const ChatWidget = () => {
       {isOpen && (
         <div className="fixed bottom-[90px] right-4 w-80 h-96 bg-white rounded-lg shadow-lg flex flex-col z-50">
           <div className="p-4 border-b flex justify-between items-center">
-            <span className="font-semibold">Наш консультант</span>
+            <span className="font-semibold">Чат-бот</span>
             <button onClick={() => setIsOpen(false)} className="text-gray-500 hover:text-gray-800 focus:outline-none">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
