@@ -2458,7 +2458,7 @@
 @media (max-width: 900px) {
   .v2-world-hero {
     min-height: 60vh;
-    padding-block: calc(76px + 40px) 48px;
+    padding-block: calc(76px + 40px) 72px;
   }
   .v2-world-hero__title {
     margin-bottom: 16px;
