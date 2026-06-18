@@ -46,8 +46,11 @@ export default function PromoPopup() {
       const scrollTimer = setTimeout(() => {
         window.addEventListener('scroll', onScroll, { passive: true })
       }, 2000)
+      // Fallback: show after 15s if exit-intent hasn't fired
+      const fallback = setTimeout(trigger, 15000)
       return () => {
         clearTimeout(scrollTimer)
+        clearTimeout(fallback)
         window.removeEventListener('scroll', onScroll, true)
       }
     } else {
@@ -59,7 +62,12 @@ export default function PromoPopup() {
         }
       }
       document.addEventListener('mouseout', onMouseOut)
-      return () => document.removeEventListener('mouseout', onMouseOut)
+      // Fallback: show after 15s if exit-intent hasn't fired
+      const fallback = setTimeout(trigger, 15000)
+      return () => {
+        clearTimeout(fallback)
+        document.removeEventListener('mouseout', onMouseOut)
+      }
     }
   }, [])
 
