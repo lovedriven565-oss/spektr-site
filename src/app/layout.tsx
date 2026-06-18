@@ -10,6 +10,7 @@ import MobileCTABar from '@/platform-v2/components/MobileCTABar'
 import dynamic from 'next/dynamic'
 
 const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidgetWrapper'), { ssr: false })
+const PromoPopup = dynamic(() => import('@/platform-v2/components/PromoPopup'), { ssr: false })
 import { siteConfig } from '@/content/site'
 
 const manrope = Manrope({
@@ -94,6 +95,7 @@ export default function RootLayout({
           {children}
           <MobileCTABar />
           <ChatWidget />
+          <PromoPopup />
         </div>
       </body>
     </html>
