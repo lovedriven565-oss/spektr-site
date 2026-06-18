@@ -1,16 +1,32 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check } from 'lucide-react'
-import { worlds, stats } from '../data/home'
+import { ArrowUpRight, Check, ArrowRight } from 'lucide-react'
+import { worlds, stats, contact } from '../data/home'
 
 const MotionLink = motion(Link)
 
+const DEADLINE = new Date('2026-07-02T00:00:00+03:00')
+
 export default function ForkHero() {
   const [active, setActive] = useState<string | null>(null)
+  const [promoVisible, setPromoVisible] = useState(false)
+
+  useEffect(() => {
+    const now = new Date()
+    if (now < DEADLINE) setPromoVisible(true)
+  }, [])
+
+  const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
+
+  const handlePromoClick = () => {
+    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+      (window as any).gtag_report_conversion()
+    }
+  }
 
   return (
     <section className="v2-fork" aria-label="Выбор направления: бизнес или дом">
@@ -23,6 +39,22 @@ export default function ForkHero() {
         >
           Vision 2026 · Клининг в Минске
         </motion.p>
+        {promoVisible && (
+          <motion.a
+            href={tel}
+            className="v2-promo-badge"
+            onClick={handlePromoClick}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+          >
+            <span className="v2-promo-badge__pill">−10%</span>
+            <span className="v2-promo-badge__text">
+              Скидка новым клиентам<span className="v2-promo-badge__sub"> · первый заказ до 1 июля</span>
+            </span>
+            <ArrowRight size={15} className="v2-promo-badge__arrow" />
+          </motion.a>
+        )}
         <motion.h1
           className="v2-display v2-fork__lead"
           initial={{ opacity: 0, y: 22 }}

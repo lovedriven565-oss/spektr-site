@@ -17,7 +17,6 @@ export default function MobileCTABar() {
       <a href={tel} className="v2-mbar__btn v2-mbar__btn--call" onClick={handlePhoneClick}>
         <Phone size={18} strokeWidth={2.2} />
         Позвонить
-        <span className="v2-mbar__promo">−10%</span>
       </a>
       <a
         href={telegramBotUrl}
