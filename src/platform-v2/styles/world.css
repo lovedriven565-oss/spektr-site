@@ -332,8 +332,9 @@
 
   /* Card shell */
   .v2-fork__panel {
-    display: block;
-    height: auto;
+    display: block !important;
+    flex: none !important;
+    height: auto !important;
     min-height: 0;
     padding-block: 0;
     border-radius: var(--v2-radius-lg);
@@ -343,6 +344,7 @@
   .v2-fork__panel-inner {
     display: block;
     height: auto;
+    width: 100%;
   }
 
   /* Photo zone: in-flow (not absolute) — this is the core fix */
@@ -365,6 +367,7 @@
     color: var(--v2-ink);
     padding-block: 28px 48px;
     padding-inline: 24px;
+    width: 100%;
   }
   .v2-fork__index { color: var(--v2-faint); }
   .v2-fork__eyebrow { color: var(--v2-muted); }
@@ -374,7 +377,12 @@
     word-break: break-word;
     overflow-wrap: break-word;
   }
-  .v2-fork__sub { color: var(--v2-ink-soft); }
+  .v2-fork__sub {
+    color: var(--v2-ink-soft);
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+  }
   .v2-fork__bullets { color: var(--v2-ink-soft); }
 
   /* Always show reveal — no hover on touch */
@@ -1606,8 +1614,9 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
-  .v2-chat-fab {
-    bottom: 80px !important;
+  .v2-mbar__btn {
+    font-size: 14px;
+    gap: 6px;
   }
 }
 

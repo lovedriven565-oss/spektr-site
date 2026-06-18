@@ -81,7 +81,7 @@ const ChatWidget = () => {
   return (
     <div>
       <div
-        className={`v2-chat-fab fixed bottom-4 right-4 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center cursor-pointer z-50`}
+        className={`v2-chat-fab fixed bottom-[90px] right-4 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center cursor-pointer z-50`}
         onClick={() => setIsOpen(!isOpen)}
       >
         <svg
@@ -100,7 +100,7 @@ const ChatWidget = () => {
         </svg>
       </div>
       {isOpen && (
-        <div className="fixed bottom-20 right-4 w-80 h-96 bg-white rounded-lg shadow-lg flex flex-col z-50">
+        <div className="fixed bottom-[90px] right-4 w-80 h-96 bg-white rounded-lg shadow-lg flex flex-col z-50">
           <div className="p-4 border-b flex justify-between items-center">
             <span className="font-semibold">Наш консультант</span>
             <button onClick={() => setIsOpen(false)} className="text-gray-500 hover:text-gray-800 focus:outline-none">
