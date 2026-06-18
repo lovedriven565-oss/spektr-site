@@ -7,10 +7,19 @@ import { contact } from '../data/home'
 const STORAGE_KEY = 'promo_dismissed_v1'
 const PROMO_H = '48px'
 
+// Promo deadline: Minsk time, end of July 1st 2026
+const DEADLINE = new Date('2026-07-02T00:00:00+03:00')
+
 export default function PromoBar() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
+    const now = new Date()
+    if (now >= DEADLINE) {
+      // Auto-hide after deadline
+      document.documentElement.style.setProperty('--promo-h', '0px')
+      return
+    }
     if (!sessionStorage.getItem(STORAGE_KEY)) {
       setVisible(true)
       document.documentElement.style.setProperty('--promo-h', PROMO_H)
@@ -38,7 +47,7 @@ export default function PromoBar() {
       <div className="v2-promo-bar__inner v2-container">
         <span className="v2-promo-bar__badge">−10%</span>
         <p className="v2-promo-bar__text">
-          Скидка новым клиентам<span className="v2-promo-bar__sub"> · первый заказ</span>
+          Скидка новым клиентам<span className="v2-promo-bar__sub"> · первый заказ до 1 июля</span>
         </p>
         <a href={tel} className="v2-promo-bar__cta" onClick={handlePhoneClick}>
           <Phone size={13} strokeWidth={2.5} />
