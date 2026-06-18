@@ -5,7 +5,8 @@ import { X, Phone } from 'lucide-react'
 import { contact } from '../data/home'
 
 const STORAGE_KEY = 'promo_dismissed_v1'
-const PROMO_H = '48px'
+const PROMO_H_DESKTOP = '48px'
+const PROMO_H_MOBILE = '56px'
 
 // Promo deadline: Minsk time, end of July 1st 2026
 const DEADLINE = new Date('2026-07-02T00:00:00+03:00')
@@ -22,7 +23,8 @@ export default function PromoBar() {
     }
     if (!sessionStorage.getItem(STORAGE_KEY)) {
       setVisible(true)
-      document.documentElement.style.setProperty('--promo-h', PROMO_H)
+      const h = window.innerWidth <= 600 ? PROMO_H_MOBILE : PROMO_H_DESKTOP
+      document.documentElement.style.setProperty('--promo-h', h)
     }
   }, [])
 
@@ -49,6 +51,7 @@ export default function PromoBar() {
         <p className="v2-promo-bar__text">
           Скидка новым клиентам<span className="v2-promo-bar__sub"> · первый заказ до 1 июля</span>
         </p>
+        <p className="v2-promo-bar__mobile-text">до 1 июля</p>
         <a href={tel} className="v2-promo-bar__cta" onClick={handlePhoneClick}>
           <Phone size={13} strokeWidth={2.5} />
           <span className="v2-promo-bar__cta-full">{contact.phone}</span>
