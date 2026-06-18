@@ -10,6 +10,7 @@ import MobileCTABar from '@/platform-v2/components/MobileCTABar'
 import dynamic from 'next/dynamic'
 
 const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidgetWrapper'), { ssr: false })
+const PromoBar = dynamic(() => import('@/platform-v2/components/PromoBar'), { ssr: false })
 import { siteConfig } from '@/content/site'
 
 const manrope = Manrope({
@@ -68,6 +69,21 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'AW-18247472491');
+
+            function gtag_report_conversion(url) {
+              var callback = function () {
+                if (typeof(url) != 'undefined') {
+                  window.location = url;
+                }
+              };
+              gtag('event', 'conversion', {
+                  'send_to': 'AW-18247472491/KUllCIqZx8EcEOuqif1D',
+                  'value': 1.0,
+                  'currency': 'USD',
+                  'event_callback': callback
+              });
+              return false;
+            }
           `}
         </Script>
 
@@ -75,6 +91,7 @@ export default function RootLayout({
           <Analytics />
         </Suspense>
         <div className="v2-root">
+          <PromoBar />
           <V2Header />
           {children}
           <MobileCTABar />

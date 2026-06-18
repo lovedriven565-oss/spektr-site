@@ -25,6 +25,12 @@ export default function V2Header() {
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
   const close = () => setMenuOpen(false)
 
+  const handlePhoneClick = () => {
+    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+      (window as any).gtag_report_conversion()
+    }
+  }
+
   return (
     <header className="v2-head" data-scrolled={scrolled} data-mopen={menuOpen}>
       <div className="v2-container v2-head__bar">
@@ -41,7 +47,7 @@ export default function V2Header() {
         </nav>
 
         <div className="v2-head__actions">
-          <a href={tel} className="v2-head__phone">
+          <a href={tel} className="v2-head__phone" onClick={handlePhoneClick}>
             <Phone size={15} strokeWidth={2.2} />
             <span>{contact.phone}</span>
           </a>
@@ -78,7 +84,7 @@ export default function V2Header() {
           <ArrowUpRight size={16} />
         </Link>
         <div className="v2-head__mdivider" />
-        <a href={tel} className="v2-head__mphone" onClick={close}>
+        <a href={tel} className="v2-head__mphone" onClick={(e) => { close(); handlePhoneClick(); }}>
           <Phone size={16} strokeWidth={2.2} />
           <span>{contact.phone}</span>
         </a>
