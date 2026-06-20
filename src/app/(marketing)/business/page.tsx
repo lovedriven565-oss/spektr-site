@@ -11,7 +11,7 @@ import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
 import { worlds, faq as faqData, businessTestimonials } from '@/platform-v2/data/home'
-import { generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo'
+import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Клининг для бизнеса в Минске | Спектр Клининг',
@@ -24,19 +24,15 @@ const world = worlds.find((w) => w.id === 'business')!
 
 export default function V2BusinessPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: 'Главная', url: 'https://spectrclean.by/business' },
+    { name: 'Главная', url: 'https://spectrclean.by' },
+    { name: 'Для бизнеса', url: 'https://spectrclean.by/business' },
   ])
-  const faqSchema = generateFAQSchema(faqData)
 
   return (
     <div className="v2-business">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <WorldHero world={world} />
       <Reveal>

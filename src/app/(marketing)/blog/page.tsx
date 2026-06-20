@@ -5,6 +5,7 @@ import BlogFilter from '@/platform-v2/components/BlogFilter'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
+import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Блог о клининге | Спектр Клининг — экспертные статьи с 2019 года',
@@ -16,8 +17,17 @@ export const metadata: Metadata = {
 const categories = ['Все', ...Array.from(new Set(blogPosts.map((p) => p.category)))]
 
 export default function V2BlogPage() {
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: 'Главная', url: 'https://spectrclean.by' },
+    { name: 'Блог', url: 'https://spectrclean.by/blog' },
+  ])
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <section className="v2-blog-hero v2-section">
         <div className="v2-container">
           <div className="v2-blog-hero__inner">

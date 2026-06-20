@@ -227,7 +227,8 @@ const world = worlds.find((w) => w.id === 'home')!
 
 export default function V2HomePage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: 'Главная', url: 'https://spectrclean.by/home' },
+    { name: 'Главная', url: 'https://spectrclean.by' },
+    { name: 'Для дома', url: 'https://spectrclean.by/home' },
   ])
 
   return (
