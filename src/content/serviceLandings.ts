@@ -269,6 +269,26 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Ежеквартальная генеральная (контракт)', unit: 'м²', price: 'от 5.00', note: 'Скидка при регулярности' },
       { service: 'Дезинфекция в комплексе', unit: 'м²', price: '+1.50', note: 'Опционально' },
     ],
+    beforeAfter: [
+      {
+        before: '/images/Uborka-generalnaya-before.webp',
+        after: '/images/Uborka-generalnaya-after.webp',
+        alt: 'Генеральная уборка — до и после',
+      },
+    ],
+    contentBlocks: [
+      { type: 'ServiceHero', layout: { colSpan: 3 } },
+      { type: 'ServiceBenefits', layout: { colSpan: 2 } },
+      { type: 'ServiceIncludes', layout: { colSpan: 1 } },
+      { type: 'ServicePricingTable', layout: { colSpan: 3 } },
+      { type: 'CostCalculator', layout: { colSpan: 3 } },
+      { type: 'ServiceBeforeAfter', layout: { colSpan: 3 } },
+      { type: 'ServiceCases', layout: { colSpan: 2 } },
+      { type: 'ServiceFAQ', layout: { colSpan: 1 } },
+      { type: 'ReviewsSection', layout: { colSpan: 3 } },
+      { type: 'ServiceCrossLinks', layout: { colSpan: 3 } },
+      { type: 'ServiceCTA', layout: { colSpan: 3 } },
+    ],
   },
 
   {
