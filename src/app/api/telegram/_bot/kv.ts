@@ -163,8 +163,39 @@ export async function getConversationHistory(chatId: number): Promise<Message[]>
     }
 }
 
+// COST GUARD ("context tax"): the history we persist to KV must stay strictly
+// TEXTUAL. If any media part (inline_data / inlineData / file_data / fileData)
+// ever leaks into a saved message, every subsequent turn would re-ship that
+// base64 blob to Gemini as context — paying for the same image again and again
+// and eventually blowing the context window. Images are meant to be sent to the
+// model EXACTLY ONCE (attached to the live message), never replayed from memory.
+//
+// We strip media at the single KV write boundary so no current/future handler
+// can reintroduce the leak. A message left with no text parts is collapsed to a
+// neutral placeholder so the user/model turn structure (and alternation) stays
+// intact for the next Gemini call.
+const MEDIA_PART_KEYS = ['inline_data', 'inlineData', 'file_data', 'fileData'] as const;
+
+function sanitizeHistoryForStorage(history: Message[]): Message[] {
+    return history.map((message) => {
+        const parts = Array.isArray(message.parts) ? message.parts : [];
+        const textParts = parts.filter((part) => {
+            if (!part || typeof part !== 'object') return false;
+            // Drop anything carrying a media payload, keep only real text parts.
+            const hasMedia = MEDIA_PART_KEYS.some((key) => key in part);
+            return !hasMedia && typeof part.text === 'string';
+        });
+        return {
+            role: message.role,
+            parts: textParts.length > 0 ? textParts : [{ text: '[вложение]' }],
+        };
+    });
+}
+
 export async function saveConversationHistory(chatId: number, history: Message[]): Promise<void> {
-    // Prune history to avoid growing indefinitely
+    // 1) Strip media so we never persist (and later re-ship) heavy base64 blobs.
+    history = sanitizeHistoryForStorage(history);
+    // 2) Prune history to avoid growing indefinitely
     if (history.length > MAX_HISTORY_LENGTH) {
         history = history.slice(history.length - MAX_HISTORY_LENGTH);
     }
