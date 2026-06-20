@@ -1,0 +1,34 @@
+/* LeadCTA — lead form section, used on every page */
+.v2-lead { background: var(--v2-accent-soft); }
+.v2-lead__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 8vw, 120px); align-items: center; }
+.v2-lead__eyebrow { color: var(--v2-accent); margin-bottom: 16px; }
+.v2-lead__title { color: var(--v2-ink); margin-bottom: 32px; }
+.v2-lead__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; font-size: 16px; font-weight: 500; color: var(--v2-ink-soft); }
+.v2-lead__trust li { display: flex; align-items: center; gap: 12px; }
+.v2-lead__trust svg { color: var(--v2-accent); }
+.v2-lead__form, .v2-lead__success { background: var(--v2-surface); border-radius: var(--v2-radius-lg); padding: 40px; }
+.v2-lead__form { display: grid; gap: 20px; }
+.v2-lead__seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--v2-canvas); padding: 4px; border-radius: var(--v2-radius); }
+.v2-lead__segbtn { border: none; background: transparent; height: 44px; border-radius: 11px; font-size: 15px; font-weight: 600; color: var(--v2-ink-soft); cursor: pointer; transition: background 0.3s var(--v2-ease), color 0.3s var(--v2-ease); }
+.v2-lead__segbtn[data-active='true'] { background: var(--v2-surface); color: var(--v2-ink); box-shadow: 0 1px 3px rgba(20,24,29,0.04); }
+.v2-lead__field { display: grid; gap: 8px; }
+.v2-lead__field span { font-size: 14px; font-weight: 500; color: var(--v2-ink-soft); }
+.v2-lead__field input { width: 100%; height: 52px; border-radius: var(--v2-radius); border: 1px solid var(--v2-hairline-strong); padding-inline: 16px; background: var(--v2-canvas); font-size: 16px; font-weight: 500; color: var(--v2-ink); transition: border-color 0.3s var(--v2-ease), box-shadow 0.3s var(--v2-ease); }
+.v2-lead__field input:focus { outline: none; border-color: var(--v2-accent); box-shadow: 0 0 0 3px var(--v2-accent-soft); }
+.v2-lead__submit { display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; width: 100%; border-radius: var(--v2-radius); border: none; background: var(--v2-accent); color: var(--v2-accent-ink); font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s var(--v2-ease); }
+.v2-lead__submit:hover { background: var(--v2-ink); }
+.v2-lead__submit:disabled { background: var(--v2-faint); cursor: not-allowed; }
+.v2-lead__spinner { animation: v2-spin 1.2s linear infinite; }
+.v2-lead__call { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 600; text-decoration: none; color: var(--v2-ink-soft); }
+.v2-lead__legal { font-size: 12px; color: var(--v2-muted); text-align: center; }
+.v2-lead__legal a { color: inherit; text-decoration: underline; }
+.v2-lead__success { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.v2-lead__success svg { color: var(--v2-accent); margin-bottom: 16px; }
+.v2-lead__success-title { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+.v2-lead__success-sub { font-size: 15px; color: var(--v2-ink-soft); max-width: 380px; margin-bottom: 24px; line-height: 1.6; }
+.v2-lead__success-reset { font-size: 14px; font-weight: 600; color: var(--v2-accent); background: none; border: none; cursor: pointer; }
+.v2-lead__error { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #c0392b; background: rgba(192, 57, 43, 0.08); border: 1px solid rgba(192, 57, 43, 0.2); border-radius: var(--v2-radius); padding: 12px 16px; }
+
+@keyframes v2-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) { .v2-lead__inner { grid-template-columns: 1fr; } }

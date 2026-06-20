@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/Faq.css'
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import type { ServiceFAQ } from '@/content/serviceLandings'
@@ -11,22 +12,8 @@ interface ServiceFaqSectionProps {
 export default function ServiceFaqSection({ faq }: ServiceFaqSectionProps) {
   const [open, setOpen] = useState<number | null>(0)
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  }
-
   return (
     <section className="v2-faq v2-section">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <div className="v2-container v2-faq__inner">
         <header className="v2-faq__head">
           <p className="v2-eyebrow">Часто спрашивают</p>

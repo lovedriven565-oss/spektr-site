@@ -6,6 +6,15 @@ const nextConfig = {
     // This is required for Next.js on Cloudflare to work correctly with SSR
   },
 
+  compress: true,
+  poweredByHeader: false,
+
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [390, 640, 828, 1080, 1200, 1920],
+    minimumCacheTTL: 2592000,
+  },
+
   // ──────────────────────────────────────────────────────────────────────────
   // ABSOLUTE LAW: the backend must never sink the frontend build.
   //

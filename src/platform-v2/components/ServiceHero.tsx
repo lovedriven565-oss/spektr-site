@@ -1,3 +1,4 @@
+import '../styles/ServicePage.css'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle, Clock, ShieldCheck, FileCheck, Phone } from 'lucide-react'
 import type { ServiceLanding } from '@/content/serviceLandings'

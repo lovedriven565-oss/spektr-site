@@ -1,3 +1,4 @@
+import '../styles/V2Footer.css'
 import Link from 'next/link'
 import { contact, site, telegramBotUrl } from '../data/home'
 

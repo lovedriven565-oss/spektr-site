@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/V2Header.css'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Phone, ArrowUpRight, Menu, X } from 'lucide-react'

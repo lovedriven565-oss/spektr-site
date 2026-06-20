@@ -1,0 +1,9 @@
+/* Principles */
+.v2-principles__head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+.v2-principles__head .v2-eyebrow { margin-bottom: 12px; }
+.v2-principles__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+.v2-principles__item { background: var(--v2-surface); border: 1px solid var(--v2-hairline); border-radius: var(--v2-radius-lg); padding: 32px; position: relative; }
+.v2-principles__icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: var(--v2-accent-soft); color: var(--v2-accent); margin-bottom: 24px; }
+.v2-principles__num { position: absolute; top: 32px; right: 32px; font-size: 16px; font-weight: 700; color: var(--v2-faint); }
+.v2-principles__title { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; }
+.v2-principles__text { font-size: 16px; line-height: 1.6; color: var(--v2-ink-soft); }

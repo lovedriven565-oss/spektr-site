@@ -1,4 +1,14 @@
-'use client'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import {
+  ArrowUpRight,
+  Sparkles,
+  Hammer,
+  AppWindow,
+  Brush,
+  Check,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import WorldHero from '@/platform-v2/components/WorldHero'
 import Principles from '@/platform-v2/components/Principles'
 import Process from '@/platform-v2/components/Process'
@@ -10,19 +20,14 @@ import PriceCalculator from '@/platform-v2/components/PriceCalculator'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
 import { worlds, faq as faqData, testimonials as homeTestimonials } from '@/platform-v2/data/home'
-import { locations } from '@/content/locations'
-import { generateLocalBusinessSchema, generateBreadcrumbSchema } from '@/lib/seo'
+import { generateBreadcrumbSchema } from '@/lib/seo'
+import '@/platform-v2/styles/HomePricingGrid.css'
 
-import Link from 'next/link'
-import {
-  ArrowUpRight,
-  Sparkles,
-  Hammer,
-  AppWindow,
-  Brush,
-  Check,
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+export const metadata: Metadata = {
+  title: 'Клининг для дома в Минске | Спектр Клининг',
+  description: 'Генеральная уборка квартир и домов в Минске. Химчистка мебели, мойка окон, уборка после ремонта. Проверенные бригады, безопасная химия, гарантия результата.',
+  alternates: { canonical: 'https://spectrclean.by/home' },
+}
 
 // --- Data specific to this page ---
 const homePageData = {
@@ -221,21 +226,12 @@ function NewHomeServices() {
 const world = worlds.find((w) => w.id === 'home')!
 
 export default function V2HomePage() {
-  const minskLocation = locations.find((loc) => loc.slug === 'minsk')
-  const localBusinessSchema =
-    minskLocation ? generateLocalBusinessSchema(minskLocation) : null
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by/home' },
   ])
 
   return (
     <div className="v2-home">
-      {localBusinessSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

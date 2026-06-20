@@ -3,7 +3,7 @@ import { Manrope } from 'next/font/google'
 import { Suspense } from 'react'
 import Script from 'next/script'
 import './globals.css'
-import '@/platform-v2/styles/world.css'
+import '@/platform-v2/styles/base.css'
 import Analytics from '@/platform-v2/components/Analytics'
 import V2Header from '@/platform-v2/components/V2Header'
 import MobileCTABar from '@/platform-v2/components/MobileCTABar'
@@ -12,6 +12,7 @@ import dynamic from 'next/dynamic'
 const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidgetWrapper'), { ssr: false })
 const PromoPopup = dynamic(() => import('@/platform-v2/components/PromoPopup'), { ssr: false })
 import { siteConfig } from '@/content/site'
+import { generateOrganizationSchema } from '@/lib/seo'
 
 const manrope = Manrope({
   subsets: ['latin', 'cyrillic'],
@@ -49,6 +50,8 @@ export const metadata: Metadata = {
   },
 }
 
+const orgSchema = generateOrganizationSchema()
+
 export default function RootLayout({
   children,
 }: {
@@ -57,33 +60,35 @@ export default function RootLayout({
   return (
     <html lang="ru" className={manrope.variable}>
       <body>
-        {/* Google Ads */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+        />
+        {/* Google tag — single gtag.js load for Ads + GA */}
         <Script
-          async
           src="https://www.googletagmanager.com/gtag/js?id=AW-18247472491"
           strategy="afterInteractive"
         />
-        <Script id="google-ads-config" strategy="afterInteractive">
+        <Script id="google-tag-config" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'AW-18247472491');
+            ${process.env.NEXT_PUBLIC_GA_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');` : ''}
 
-            function gtag_report_conversion(url) {
+            window.gtag_report_conversion = function(url) {
               var callback = function () {
-                if (typeof(url) != 'undefined') {
-                  window.location = url;
-                }
+                if (typeof(url) != 'undefined') { window.location = url; }
               };
               gtag('event', 'conversion', {
-                  'send_to': 'AW-18247472491/KUllCIqZx8EcEOuqif1D',
-                  'value': 1.0,
-                  'currency': 'USD',
-                  'event_callback': callback
+                'send_to': 'AW-18247472491/KUllCIqZx8EcEOuqif1D',
+                'value': 1.0,
+                'currency': 'USD',
+                'event_callback': callback
               });
               return false;
-            }
+            };
           `}
         </Script>
 

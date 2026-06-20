@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/LeadCTA.css'
 import { useState } from 'react'
 import Link from 'next/link'
 import { Send, Phone, Clock, ShieldCheck, FileCheck, CheckCircle, Loader2, AlertTriangle } from 'lucide-react'

@@ -1,3 +1,4 @@
+import '../styles/Process.css'
 import { PhoneCall, ClipboardCheck, Sparkles, BadgeCheck, Check } from 'lucide-react'
 import { process } from '../data/home'
 

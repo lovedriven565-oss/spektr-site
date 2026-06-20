@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/MobileCTABar.css'
 import { Phone, Send } from 'lucide-react'
 import { contact, telegramBotUrl } from '../data/home'
 

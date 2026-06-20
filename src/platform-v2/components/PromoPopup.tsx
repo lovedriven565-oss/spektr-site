@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/PromoPopup.css'
 import { useState, useEffect, useRef } from 'react'
 import { X, Phone, Sparkles } from 'lucide-react'
 import { contact } from '../data/home'

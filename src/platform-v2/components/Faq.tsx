@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/Faq.css'
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { faq } from '../data/home'

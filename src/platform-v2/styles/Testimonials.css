@@ -1,0 +1,15 @@
+/* Testimonials (Reviews) */
+.v2-reviews__head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+.v2-reviews__head .v2-eyebrow { margin-bottom: 12px; }
+.v2-reviews__grid { column-count: 3; column-gap: 24px; }
+.v2-reviews__card { display: inline-block; width: 100%; margin-bottom: 24px; padding: 32px; break-inside: avoid; }
+.v2-reviews__mark { color: var(--v2-accent-line); }
+.v2-reviews__stars { display: flex; gap: 3px; color: var(--v2-accent); margin-top: 16px; }
+.v2-reviews__text { font-size: 17px; line-height: 1.65; color: var(--v2-ink-soft); margin: 12px 0 20px; }
+.v2-reviews__author { font-size: 15px; }
+.v2-reviews__name { font-weight: 600; }
+.v2-reviews__role { color: var(--v2-muted); }
+.v2-reviews__role::before { content: ' / '; }
+
+@media (max-width: 1024px) { .v2-reviews__grid { column-count: 2; } }
+@media (max-width: 640px) { .v2-reviews__grid { column-count: 1; } }

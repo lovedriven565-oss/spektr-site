@@ -1,3 +1,4 @@
+import '../styles/ProofBar.css'
 import Image from 'next/image'
 import { proofClients } from '../data/home'
 

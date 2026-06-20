@@ -45,15 +45,6 @@ export interface ServiceLanding {
   prices?: ServicePrice[]
   beforeAfter?: BeforeAfterPair[]
   gallery?: GalleryImage[]
-  contentBlocks?: {
-    type: string
-    props?: any
-    layout?: {
-      colSpan?: number
-      rowSpan?: number
-      order?: number
-    }
-  }[]
 }
 
 export const serviceLandings: ServiceLanding[] = [
@@ -193,19 +184,6 @@ export const serviceLandings: ServiceLanding[] = [
         alt: 'Уборка после ремонта — квартира под ключ',
       },
     ],
-    contentBlocks: [
-      { type: 'ServiceHero', layout: { colSpan: 3 } },
-      { type: 'ServiceBenefits', layout: { colSpan: 2 } },
-      { type: 'ServiceIncludes', layout: { colSpan: 1 } },
-      { type: 'ServicePricingTable', layout: { colSpan: 3 } },
-      { type: 'CostCalculator', layout: { colSpan: 3 } },
-      { type: 'ServiceBeforeAfter', layout: { colSpan: 3 } },
-      { type: 'ServiceCases', layout: { colSpan: 2 } },
-      { type: 'ServiceFAQ', layout: { colSpan: 1 } },
-      { type: 'ReviewsSection', layout: { colSpan: 3 } },
-      { type: 'ServiceCrossLinks', layout: { colSpan: 3 } },
-      { type: 'ServiceCTA', layout: { colSpan: 3 } },
-    ],
   },
 
   {
@@ -275,19 +253,6 @@ export const serviceLandings: ServiceLanding[] = [
         after: '/images/Uborka-generalnaya-after.webp',
         alt: 'Генеральная уборка — до и после',
       },
-    ],
-    contentBlocks: [
-      { type: 'ServiceHero', layout: { colSpan: 3 } },
-      { type: 'ServiceBenefits', layout: { colSpan: 2 } },
-      { type: 'ServiceIncludes', layout: { colSpan: 1 } },
-      { type: 'ServicePricingTable', layout: { colSpan: 3 } },
-      { type: 'CostCalculator', layout: { colSpan: 3 } },
-      { type: 'ServiceBeforeAfter', layout: { colSpan: 3 } },
-      { type: 'ServiceCases', layout: { colSpan: 2 } },
-      { type: 'ServiceFAQ', layout: { colSpan: 1 } },
-      { type: 'ReviewsSection', layout: { colSpan: 3 } },
-      { type: 'ServiceCrossLinks', layout: { colSpan: 3 } },
-      { type: 'ServiceCTA', layout: { colSpan: 3 } },
     ],
   },
 
@@ -746,15 +711,6 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Матрас двуспальный', unit: 'шт.', price: 'от 60' },
       { service: 'B2B партия (от 10 ед.)', unit: 'шт.', price: 'от 15', note: 'Договор без НДС' },
     ],
-    contentBlocks: [
-      { type: 'ServiceHero', layout: { colSpan: 3 } },
-      { type: 'ServiceBenefits', layout: { colSpan: 2 } },
-      { type: 'ServiceIncludes', layout: { colSpan: 1 } },
-      { type: 'ServicePricingTable', layout: { colSpan: 3 } },
-      { type: 'ServiceCases', layout: { colSpan: 2 } },
-      { type: 'ServiceFAQ', layout: { colSpan: 1 } },
-      { type: 'ServiceCTA', layout: { colSpan: 3 } },
-    ],
   },
 
   {
@@ -820,15 +776,6 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Длинноворсовый / шерстяной ковёр', unit: 'м²', price: '+20%', note: 'К базовой цене' },
       { service: 'Ковролин B2B (от 100 м²)', unit: 'м²', price: 'от 4.50', note: 'Договор без НДС' },
       { service: 'Ковролин B2B (от 300 м²)', unit: 'м²', price: 'от 3.50', note: 'Контракт, закрывающие документы' },
-    ],
-    contentBlocks: [
-      { type: 'ServiceHero', layout: { colSpan: 3 } },
-      { type: 'ServiceBenefits', layout: { colSpan: 2 } },
-      { type: 'ServiceIncludes', layout: { colSpan: 1 } },
-      { type: 'ServicePricingTable', layout: { colSpan: 3 } },
-      { type: 'ServiceCases', layout: { colSpan: 2 } },
-      { type: 'ServiceFAQ', layout: { colSpan: 1 } },
-      { type: 'ServiceCTA', layout: { colSpan: 3 } },
     ],
   },
 ]

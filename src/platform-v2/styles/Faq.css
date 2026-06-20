@@ -1,0 +1,13 @@
+/* FAQ — shared by Faq.tsx and ServiceFaqSection.tsx */
+.v2-faq__inner { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(32px, 5vw, 64px); }
+.v2-faq__head .v2-eyebrow { margin-bottom: 12px; }
+.v2-faq__list { border-top: 1px solid var(--v2-hairline); }
+.v2-faq__item { border-bottom: 1px solid var(--v2-hairline); }
+.v2-faq__q { display: flex; justify-content: space-between; align-items: center; gap: 32px; width: 100%; padding: 24px 0; background: none; border: none; cursor: pointer; text-align: left; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--v2-ink); transition: color 0.3s var(--v2-ease); }
+.v2-faq__item[data-open='true'] .v2-faq__q { color: var(--v2-accent); }
+.v2-faq__icon { flex-shrink: 0; color: var(--v2-accent); transition: transform 0.4s var(--v2-ease); }
+.v2-faq__item[data-open='true'] .v2-faq__icon { transform: rotate(45deg); }
+.v2-faq__a { padding-bottom: 24px; }
+.v2-faq__a p { font-size: 16px; line-height: 1.6; color: var(--v2-ink-soft); max-width: 90%; }
+
+@media (max-width: 900px) { .v2-faq__inner { grid-template-columns: 1fr; } }

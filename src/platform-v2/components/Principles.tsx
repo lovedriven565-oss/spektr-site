@@ -1,3 +1,4 @@
+import '../styles/Principles.css'
 import { FileSignature, Leaf, ClipboardCheck } from 'lucide-react'
 import { principles } from '../data/home'
 

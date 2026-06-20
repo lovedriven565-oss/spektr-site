@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/PriceCalculator.css'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Sparkles, Hammer, AppWindow, Minus, Plus, ChevronRight } from 'lucide-react'

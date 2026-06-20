@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/BeforeAfter.css'
 import { useState, useRef, useCallback, useEffect } from 'react'
 import Image from 'next/image'
 import { cases } from '../data/home'

@@ -6,11 +6,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
+        disallow: ['/api/', '/private/'],
       },
       {
         userAgent: ['GPTBot', 'ChatGPT-User', 'PerplexityBot', 'claudebot'],
         allow: '/',
-      }
+        disallow: ['/api/', '/private/'],
+      },
     ],
     sitemap: 'https://spectrclean.by/sitemap.xml',
   }

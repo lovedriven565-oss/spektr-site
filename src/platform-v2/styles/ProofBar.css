@@ -1,0 +1,6 @@
+/* ProofBar — client logos strip */
+.v2-proof { padding-block: clamp(50px, 6vw, 80px); background: var(--v2-surface); border-top: 1px solid var(--v2-hairline); border-bottom: 1px solid var(--v2-hairline); }
+.v2-proof__eyebrow { text-align: center; margin-bottom: 32px; }
+.v2-proof__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(40px, 6vw, 80px); }
+.v2-proof__img { filter: grayscale(1) opacity(0.7); transition: filter 0.4s var(--v2-ease); object-fit: contain; max-width: 132px; height: 40px; }
+.v2-proof__logo:hover .v2-proof__img { filter: grayscale(0) opacity(1); }

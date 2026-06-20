@@ -1,3 +1,4 @@
+import '../styles/Testimonials.css'
 import { Star, Quote } from 'lucide-react';
 import { testimonials as siteTestimonials } from '../data/home';
 

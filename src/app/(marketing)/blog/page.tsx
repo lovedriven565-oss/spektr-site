@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import '@/platform-v2/styles/Blog.css'
 import { blogPosts } from '@/content/blog'
 import BlogFilter from '@/platform-v2/components/BlogFilter'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Блог о клининге | Спектр Клининг — экспертные статьи с 2019 года',
   description:
     'Профессиональные статьи о технологиях клининга, уборке после ремонта, химчистке мебели и мойке окон. ИП Гущенков Иван Александрович, УНП 193209523, работаем с 2019 года.',
+  alternates: { canonical: 'https://spectrclean.by/blog' },
 }
 
 const categories = ['Все', ...Array.from(new Set(blogPosts.map((p) => p.category)))]

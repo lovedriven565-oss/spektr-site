@@ -1,3 +1,4 @@
+import '../styles/WorldHero.css'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Check, ArrowUpRight } from 'lucide-react'

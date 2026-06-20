@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
+import '@/platform-v2/styles/Article.css'
+import '@/platform-v2/styles/Blog.css'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Calendar, Clock, User, Phone, ArrowRight } from 'lucide-react'
 import { blogPosts } from '@/content/blog'
 import { contact, telegramBotUrl } from '@/platform-v2/data/home'
+import { generateBreadcrumbSchema } from '@/lib/seo'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
@@ -23,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.metaTitle + ' | Спектр Клининг',
     description: post.metaDescription,
+    alternates: { canonical: `https://spectrclean.by/blog/${post.slug}` },
     openGraph: {
       title: post.metaTitle,
       description: post.metaDescription,
@@ -57,6 +61,7 @@ export default function V2BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
+    dateModified: post.date,
     image: `https://spectrclean.by${post.imageUrl}`,
     author: { '@type': 'Person', name: post.author },
     publisher: {
@@ -69,15 +74,11 @@ export default function V2BlogPostPage({ params }: Props) {
     },
   }
 
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://spectrclean.by' },
-      { '@type': 'ListItem', position: 2, name: 'Блог', item: 'https://spectrclean.by/blog' },
-      { '@type': 'ListItem', position: 3, name: post.title },
-    ],
-  }
+  const breadcrumbJsonLd = generateBreadcrumbSchema([
+    { name: 'Главная', url: 'https://spectrclean.by' },
+    { name: 'Блог', url: 'https://spectrclean.by/blog' },
+    { name: post.title, url: `https://spectrclean.by/blog/${post.slug}` },
+  ])
 
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
 

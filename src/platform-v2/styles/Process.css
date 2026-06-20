@@ -1,0 +1,21 @@
+/* Process */
+.v2-process__head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+.v2-process__head .v2-eyebrow { margin-bottom: 12px; }
+.v2-process__layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.v2-process__steps { grid-column: span 2 / span 2; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 32px; }
+.v2-process__step { position: relative; padding-left: 48px; padding-bottom: 32px; border-left: 1px solid var(--v2-hairline); }
+.v2-process__step:last-child { border-left-color: transparent; padding-bottom: 0; }
+.v2-process__stepicon { position: absolute; left: -22px; top: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: var(--v2-surface); border: 1px solid var(--v2-hairline); color: var(--v2-accent); }
+.v2-process__stepnum { position: absolute; top: 8px; right: 0; font-size: 16px; font-weight: 700; color: var(--v2-faint); }
+.v2-process__steptitle { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+.v2-process__steptext { font-size: 16px; line-height: 1.6; color: var(--v2-ink-soft); max-width: 90%; }
+.v2-process__standards { grid-column: span 1 / span 1; background: var(--v2-accent-soft); border-radius: var(--v2-radius-lg); padding: 32px; align-self: flex-start; }
+.v2-process__standlabel { margin-bottom: 16px; }
+.v2-process__standlist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; font-weight: 500; }
+.v2-process__standlist li { display: flex; align-items: center; gap: 10px; }
+.v2-process__standlist svg { color: var(--v2-accent); }
+
+@media (max-width: 900px) {
+  .v2-process__layout { grid-template-columns: 1fr; }
+  .v2-process__steps, .v2-process__standards { grid-column: span 1 / span 1; }
+}

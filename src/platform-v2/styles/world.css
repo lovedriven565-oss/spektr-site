@@ -1,4 +1,12 @@
-/* Platform V2 - Surgical Calm design system. Scoped under .v2-root */
+/*
+ * world.css — DEPRECATED
+ *
+ * All styles have been split into per-component CSS files.
+ * Global base tokens are in base.css (imported in layout.tsx).
+ * Each component imports its own CSS file directly.
+ *
+ * This file is kept empty for historical reference.
+ */
 .v2-root {
   --v2-canvas: #fafafb; --v2-surface: #ffffff; --v2-ink: #14181d; --v2-ink-soft: #3a404a;
   --v2-muted: #6b7280; --v2-faint: #9aa1ab; --v2-hairline: rgba(20,24,29,0.08); --v2-hairline-strong: rgba(20,24,29,0.14);

@@ -1,0 +1,10 @@
+/* MobileCTABar — fixed bottom bar, shown only on mobile */
+.v2-mbar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--v2-surface); border-top: 1px solid var(--v2-hairline-strong); box-shadow: 0 -2px 24px rgba(20,24,29,0.05); }
+.v2-mbar__btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 64px; font-size: 16px; font-weight: 600; text-decoration: none; }
+.v2-mbar__btn--call { color: var(--v2-accent); }
+.v2-mbar__btn--tg { background: var(--v2-accent); color: var(--v2-accent-ink); }
+
+@media (max-width: 820px) {
+  .v2-mbar { display: grid; grid-template-columns: 1fr 1fr; }
+  .v2-mbar__btn { font-size: 14px; gap: 6px; }
+}
