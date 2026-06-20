@@ -30,7 +30,7 @@ const ChatWidget = () => {
           }
         ]);
       }
-    }, 3000); // 3-second delay
+    }, 25000); // 25-second delay
 
     return () => clearTimeout(timer);
   }, []); // Empty dependency array ensures this runs only once
