@@ -461,6 +461,15 @@ export const portfolio = [
     after: '/images/uborka-podezda-posle.webp',
     description: 'Комплексная уборка входной группы и лестничных клеток',
   },
+  {
+    id: 'windows-1',
+    title: 'Мойка окон',
+    category: 'windows',
+    tags: ['Окна', 'Фасад'],
+    before: '/images/moika-okon-do.webp',
+    after: '/images/moika-okon-posle.webp',
+    description: 'Профессиональная мойка остекления без разводов',
+  },
 ]
 
 export const calculatorConfig = {
