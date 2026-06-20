@@ -5,8 +5,8 @@ import { useState, useEffect, useRef } from 'react'
 import { X, Phone, Sparkles } from 'lucide-react'
 import { contact } from '../data/home'
 
-const STORAGE_KEY = 'promo_popup_shown_v1'
-const DEADLINE = new Date('2026-07-02T00:00:00+03:00')
+const STORAGE_KEY = 'promo_popup_shown_v2'
+const DEADLINE = new Date('2026-09-01T00:00:00+03:00')
 
 export default function PromoPopup() {
   const [open, setOpen] = useState(false)
@@ -105,7 +105,7 @@ export default function PromoPopup() {
 
           <h3 className="v2-promo-sheet__title">Скидка новым клиентам</h3>
           <p className="v2-promo-sheet__subtitle">
-            На первый заказ до 1 июля
+            На первый заказ этим летом
           </p>
 
           <a href={tel} className="v2-promo-sheet__cta" onClick={handleCallClick}>

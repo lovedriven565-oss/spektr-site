@@ -9,6 +9,9 @@
 .v2-fork__kicker { margin-bottom: 24px; }
 .v2-fork__lead { margin-bottom: 20px; }
 .v2-fork__leadsub { max-width: 680px; margin: 0 auto 40px; }
+.v2-fork__trust { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 36px; }
+.v2-fork__trust-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--v2-ink-soft); background: var(--v2-surface); border: 1px solid var(--v2-hairline-strong); border-radius: 999px; padding: 6px 14px; animation: v2-fork-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s both; }
+.v2-fork__trust-icon { color: var(--v2-accent); flex-shrink: 0; }
 .v2-fork__cue { display: flex; align-items: center; gap: 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--v2-muted); justify-content: center; margin-bottom: 60px; }
 .v2-fork__cueline { width: 40px; height: 1px; background: var(--v2-hairline-strong); }
 .v2-fork__grid { display: flex; height: 70vh; min-height: 600px; max-height: 800px; margin-bottom: var(--v2-section); }
@@ -38,7 +41,9 @@
 
 @media (max-width: 900px) {
   .v2-fork { padding-top: 104px; }
-  .v2-fork__leadsub { margin-bottom: 24px; }
+  .v2-fork__trust { gap: 6px 12px; margin-bottom: 24px; }
+  .v2-fork__trust-item { font-size: 12px; padding: 5px 11px; }
+  .v2-fork__leadsub { margin-bottom: 20px; }
   .v2-fork__cue { margin-bottom: 32px; }
   .v2-fork__grid { flex-direction: column; height: auto; min-height: initial; margin-bottom: 48px; gap: 16px; padding-inline: clamp(16px, 4vw, 24px); }
   .v2-fork__panel { display: block !important; flex: none !important; height: auto !important; min-height: 0; padding-block: 0; border-radius: var(--v2-radius-lg); overflow: hidden; box-shadow: 0 4px 28px rgba(0, 0, 0, 0.08); }
@@ -65,6 +70,6 @@
 .v2-fork__cue { animation: v2-fork-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .v2-fork__kicker, .v2-fork__leadsub, .v2-fork__cue { animation: none; }
+  .v2-fork__kicker, .v2-fork__leadsub, .v2-fork__cue, .v2-fork__trust-item { animation: none; }
   .v2-fork__reveal { transition: none !important; }
 }

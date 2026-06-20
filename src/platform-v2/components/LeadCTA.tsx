@@ -3,7 +3,7 @@
 import '../styles/LeadCTA.css'
 import { useState } from 'react'
 import Link from 'next/link'
-import { Send, Phone, Clock, ShieldCheck, FileCheck, CheckCircle, Loader2, AlertTriangle } from 'lucide-react'
+import { Send, Phone, Clock, ShieldCheck, FileCheck, CheckCircle, Loader2, AlertTriangle, Check } from 'lucide-react'
 import { generateTelegramMessage } from '@/lib/quote-formatters'
 import { contact, telegramBotUrl } from '../data/home'
 
@@ -32,8 +32,12 @@ export default function LeadCTA({ source }: { source?: string }) {
   const [status, setStatus] = useState<Status>('idle')
   const [apiDetails, setApiDetails] = useState<ApiDetails | null>(null)
   const [apiChannels, setApiChannels] = useState<{ telegram?: boolean; email?: boolean }>({})
+  const [nameTouched, setNameTouched] = useState(false)
+  const [phoneTouched, setPhoneTouched] = useState(false)
 
-  const valid = name.trim().length >= 2 && phone.replace(/\D/g, '').length >= 9
+  const nameValid = name.trim().length >= 2
+  const phoneValid = phone.replace(/\D/g, '').length >= 9
+  const valid = nameValid && phoneValid
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -126,7 +130,7 @@ export default function LeadCTA({ source }: { source?: string }) {
               </a>
               <button
                 className="v2-lead__success-reset"
-                onClick={() => { setName(''); setPhone(''); setStatus('idle'); setApiDetails(null); setApiChannels({}) }}
+                onClick={() => { setName(''); setPhone(''); setStatus('idle'); setApiDetails(null); setApiChannels({}); setNameTouched(false); setPhoneTouched(false) }}
               >
                 Отправить ещё одну заявку
               </button>
@@ -147,23 +151,32 @@ export default function LeadCTA({ source }: { source?: string }) {
                 ))}
               </div>
 
-              <label className="v2-lead__field">
-                <span>Ваше имя</span>
+              <label className="v2-lead__field" data-valid={nameTouched ? nameValid : undefined} data-error={nameTouched && !nameValid}>
+                <span>
+                  Ваше имя
+                  {nameTouched && nameValid && <span className="v2-lead__field-ok" aria-hidden="true"><Check size={13} strokeWidth={3} /></span>}
+                </span>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
+                  onBlur={() => setNameTouched(true)}
                   placeholder="Иван"
                   autoComplete="name"
                 />
               </label>
 
-              <label className="v2-lead__field">
-                <span>Телефон</span>
+              <label className="v2-lead__field" data-valid={phoneTouched ? phoneValid : undefined} data-error={phoneTouched && !phoneValid}>
+                <span>
+                  Телефон
+                  {phoneTouched && phoneValid && <span className="v2-lead__field-ok" aria-hidden="true"><Check size={13} strokeWidth={3} /></span>}
+                </span>
                 <input
                   type="tel"
+                  inputMode="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  onBlur={() => setPhoneTouched(true)}
                   placeholder="+375 29 ..."
                   autoComplete="tel"
                 />
@@ -191,13 +204,19 @@ export default function LeadCTA({ source }: { source?: string }) {
                 </>
               )}
 
+              {!valid && (nameTouched || phoneTouched) && (
+                <p className="v2-lead__hint">
+                  {!nameValid ? 'Укажите имя' : 'Введите номер телефона'}
+                </p>
+              )}
+
               <button type="submit" className="v2-lead__submit" disabled={!valid || status === 'loading'}>
                 {status === 'loading' ? (
                   <><Loader2 size={18} className="v2-lead__spinner" />Отправляем…</>
                 ) : status === 'error' ? (
                   <><Send size={18} />Повторить отправку</>
                 ) : (
-                  <><Send size={18} />Отправить заявку</>
+                  <><Send size={18} />Получить расчёт бесплатно</>
                 )}
               </button>
 

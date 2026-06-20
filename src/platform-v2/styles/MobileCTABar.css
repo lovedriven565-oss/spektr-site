@@ -1,10 +1,22 @@
 /* MobileCTABar — fixed bottom bar, shown only on mobile */
-.v2-mbar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--v2-surface); border-top: 1px solid var(--v2-hairline-strong); box-shadow: 0 -2px 24px rgba(20,24,29,0.05); }
-.v2-mbar__btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 64px; font-size: 16px; font-weight: 600; text-decoration: none; }
-.v2-mbar__btn--call { color: var(--v2-accent); }
-.v2-mbar__btn--tg { background: var(--v2-accent); color: var(--v2-accent-ink); }
+.v2-mbar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--v2-surface); border-top: 1px solid var(--v2-hairline-strong); box-shadow: 0 -4px 32px rgba(20,24,29,0.08); }
+.v2-mbar__btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 64px; font-size: 15px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; background: transparent; -webkit-tap-highlight-color: transparent; user-select: none; transition: opacity 0.15s, transform 0.15s; }
+.v2-mbar__btn:active { opacity: 0.8; transform: scale(0.97); }
+.v2-mbar__btn--call { color: var(--v2-accent); flex: 1; border-right: 1px solid var(--v2-hairline); }
+.v2-mbar__btn--cta { flex: 1.2; background: var(--v2-accent); color: var(--v2-accent-ink); position: relative; overflow: hidden; }
+.v2-mbar__btn--cta::after { content: ''; position: absolute; inset: 0; border-radius: 0; background: rgba(255,255,255,0.18); opacity: 0; animation: v2-mbar-pulse 2.8s ease-in-out 3s 4 forwards; }
+
+@keyframes v2-mbar-pulse {
+  0%, 100% { opacity: 0; transform: scaleX(1); }
+  40% { opacity: 1; transform: scaleX(1.04); }
+  60% { opacity: 0.6; transform: scaleX(1); }
+}
 
 @media (max-width: 820px) {
-  .v2-mbar { display: grid; grid-template-columns: 1fr 1fr; }
+  .v2-mbar { display: grid; grid-template-columns: 1fr 1.2fr; }
   .v2-mbar__btn { font-size: 14px; gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-mbar__btn--cta::after { animation: none; }
 }

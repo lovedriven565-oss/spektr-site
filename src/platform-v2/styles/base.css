@@ -18,8 +18,9 @@
 .v2-display { font-size: clamp(40px,7vw,84px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 700; color: var(--v2-ink); }
 .v2-h2 { font-size: clamp(28px,4vw,46px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; }
 .v2-lede { font-size: clamp(17px,1.6vw,20px); line-height: 1.6; color: var(--v2-ink-soft); }
-.v2-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding-inline: 28px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: transform 0.4s var(--v2-ease), background 0.3s var(--v2-ease), border-color 0.3s var(--v2-ease), color 0.3s var(--v2-ease); will-change: transform; }
+.v2-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding-inline: 28px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: transform 0.4s var(--v2-ease), background 0.3s var(--v2-ease), border-color 0.3s var(--v2-ease), color 0.3s var(--v2-ease), box-shadow 0.3s var(--v2-ease); will-change: transform; user-select: none; -webkit-tap-highlight-color: transparent; }
 .v2-btn:hover { transform: translateY(-2px); }
+.v2-btn:active { transform: scale(0.96) translateY(0); transition-duration: 0.1s; }
 .v2-btn--solid { background: var(--v2-ink); color: #fff; }
 .v2-btn--solid:hover { background: var(--v2-accent); }
 .v2-btn--accent { background: var(--v2-accent); color: var(--v2-accent-ink); }

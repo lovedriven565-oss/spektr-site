@@ -1,8 +1,15 @@
 import '../styles/ForkHero.css'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowUpRight, Check, Star, Clock, ShieldCheck, FileCheck } from 'lucide-react'
 import { worlds, stats } from '../data/home'
+
+const trustItems = [
+  { icon: Star, label: '4.9 · 120+ отзывов' },
+  { icon: Clock, label: 'Перезвоним за 15 мин' },
+  { icon: ShieldCheck, label: 'Бесплатный выезд' },
+  { icon: FileCheck, label: 'Цена в договоре' },
+]
 
 export default function ForkHero() {
   return (
@@ -20,6 +27,16 @@ export default function ForkHero() {
           Один бренд — два сценария. Выберите контекст: строгий контроль и
           договор для бизнеса или забота и безопасность для дома.
         </p>
+
+        <div className="v2-fork__trust" aria-label="Ключевые гарантии">
+          {trustItems.map((t) => (
+            <div key={t.label} className="v2-fork__trust-item">
+              <t.icon size={15} strokeWidth={2} className="v2-fork__trust-icon" />
+              <span>{t.label}</span>
+            </div>
+          ))}
+        </div>
+
         <div className="v2-fork__cue">
           <span className="v2-fork__cueline" />
           Выберите ваш мир
