@@ -16,8 +16,10 @@ import { generateOrganizationSchema } from '@/lib/seo'
 
 const manrope = Manrope({
   subsets: ['latin', 'cyrillic'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--v2-font',
+  preload: true,
 })
 
 export const metadata: Metadata = {
@@ -59,6 +61,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru" className={manrope.variable}>
+      <head>
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://mc.yandex.ru" />
+      </head>
       <body>
         <script
           type="application/ld+json"
@@ -67,9 +73,9 @@ export default function RootLayout({
         {/* Google tag — single gtag.js load for Ads + GA */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-18247472491"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-tag-config" strategy="afterInteractive">
+        <Script id="google-tag-config" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

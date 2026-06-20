@@ -31,9 +31,7 @@ export default function HomePage() {
       />
 
       <ForkHero />
-      <Reveal>
-        <ProofBar />
-      </Reveal>
+      <ProofBar />
       <Reveal>
         <Principles />
       </Reveal>

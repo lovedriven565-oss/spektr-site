@@ -32,7 +32,7 @@ export default function Analytics() {
       {/* Yandex Metrika */}
       {ymId && (
         <>
-          <Script id="yandex-metrika" strategy="afterInteractive">
+          <Script id="yandex-metrika" strategy="lazyOnload">
             {`
               (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
               m[i].l=1*new Date();
@@ -43,8 +43,7 @@ export default function Analytics() {
               ym(${ymId}, "init", {
                 clickmap:true,
                 trackLinks:true,
-                accurateTrackBounce:true,
-                webvisor:true
+                accurateTrackBounce:true
               });
             `}
           </Script>
