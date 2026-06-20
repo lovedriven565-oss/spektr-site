@@ -452,6 +452,15 @@ export const portfolio = [
     after: '/images/posle-stroyki-2-after.webp',
     description: 'Полная очистка квартиры после отделочных работ',
   },
+  {
+    id: 'entrance-1',
+    title: 'Уборка подъезда',
+    category: 'general',
+    tags: ['Подъезд', 'Жилой фонд'],
+    before: '/images/uborka-podezda-do.webp',
+    after: '/images/uborka-podezda-posle.webp',
+    description: 'Комплексная уборка входной группы и лестничных клеток',
+  },
 ]
 
 export const calculatorConfig = {
