@@ -412,7 +412,7 @@ export const portfolio = [
     title: 'Уборка после ремонта',
     category: 'post-construction',
     tags: ['Послестроительная', 'Проект'],
-    before: '/images/uborka-posle-remonta-before.webp',
+    before: '/images/uborka-posle-remonta-foto-before.webp',
     after: '/images/uborka-posle-remonta-foto-after.webp',
     description: 'Удаление строительной пыли и следов ремонта',
   },
