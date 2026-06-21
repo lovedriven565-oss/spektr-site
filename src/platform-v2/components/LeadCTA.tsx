@@ -70,6 +70,14 @@ export default function LeadCTA({ source }: { source?: string }) {
         throw new Error(data.error ?? `API ${res.status}`)
       }
 
+      if (typeof window !== 'undefined' && (window as any).gtag) {
+        ;(window as any).gtag('event', 'conversion', {
+          send_to: 'AW-18247472491/7JAMCLW9nsMcEOuqif1D',
+          value: 1.0,
+          currency: 'USD',
+        })
+      }
+
       setStatus('success')
     } catch {
       setStatus('error')
