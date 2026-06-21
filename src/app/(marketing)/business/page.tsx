@@ -4,6 +4,7 @@ import ProofBar from '@/platform-v2/components/ProofBar'
 import Principles from '@/platform-v2/components/Principles'
 import Process from '@/platform-v2/components/Process'
 import SeoServiceHub from '@/platform-v2/components/SeoServiceHub'
+import B2BPriceCalculator from '@/platform-v2/components/B2BPriceCalculator'
 import BeforeAfter from '@/platform-v2/components/BeforeAfter'
 import Testimonials from '@/platform-v2/components/Testimonials'
 import Faq from '@/platform-v2/components/Faq'
@@ -49,6 +50,9 @@ export default function V2BusinessPage() {
           <SeoServiceHub />
         </Reveal>
       </section>
+      <Reveal>
+        <B2BPriceCalculator />
+      </Reveal>
       <Reveal>
         <BeforeAfter />
       </Reveal>

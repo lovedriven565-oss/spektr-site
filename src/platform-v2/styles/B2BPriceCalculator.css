@@ -1,0 +1,199 @@
+/* B2BPriceCalculator — reuses v2-calc__* base classes from PriceCalculator.css */
+
+/* ── Service grid: 4-column ── */
+.v2-b2bcalc__svc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* ── Area block ── */
+.v2-b2bcalc__area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.v2-b2bcalc__area-wrap {
+  position: relative;
+}
+
+.v2-b2bcalc__area-input {
+  width: 100%;
+  height: 60px;
+  border-radius: var(--v2-radius);
+  border: 1.5px solid var(--v2-hairline-strong);
+  padding-inline: 18px 70px;
+  background: var(--v2-canvas);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--v2-ink);
+  font-variant-numeric: tabular-nums;
+  transition: border-color .25s var(--v2-ease), box-shadow .25s var(--v2-ease);
+}
+.v2-b2bcalc__area-input:focus {
+  outline: none;
+  border-color: var(--v2-accent);
+  box-shadow: 0 0 0 3px var(--v2-accent-soft);
+}
+.v2-b2bcalc__area-input::-webkit-inner-spin-button,
+.v2-b2bcalc__area-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+.v2-b2bcalc__area-unit {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--v2-muted);
+  pointer-events: none;
+}
+
+/* ── Object-type grid: 4-column ── */
+.v2-b2bcalc__obj-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.v2-b2bcalc__obj-btn {
+  min-height: 48px;
+  padding: 10px 10px;
+  border-radius: var(--v2-radius);
+  border: 1.5px solid var(--v2-hairline);
+  background: var(--v2-canvas);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v2-ink-soft);
+  cursor: pointer;
+  transition: all .25s var(--v2-ease);
+  text-align: center;
+  line-height: 1.35;
+  -webkit-tap-highlight-color: transparent;
+}
+.v2-b2bcalc__obj-btn:hover { border-color: var(--v2-accent-line); color: var(--v2-ink); }
+.v2-b2bcalc__obj-btn[data-active='true'] { border-color: var(--v2-accent); background: var(--v2-accent-soft); color: var(--v2-ink); }
+
+/* ── Urgency grid: 4-column ── */
+.v2-b2bcalc__urgency-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.v2-b2bcalc__urgency-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 14px 8px;
+  border-radius: var(--v2-radius);
+  border: 1.5px solid var(--v2-hairline);
+  background: var(--v2-canvas);
+  cursor: pointer;
+  transition: all .25s var(--v2-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.v2-b2bcalc__urgency-btn:hover { border-color: var(--v2-accent-line); }
+.v2-b2bcalc__urgency-btn[data-active='true'] { border-color: var(--v2-accent); background: var(--v2-accent-soft); }
+.v2-b2bcalc__urgency-name { font-size: 13px; font-weight: 700; color: var(--v2-ink); }
+.v2-b2bcalc__urgency-sub  { font-size: 11px; font-weight: 500; color: var(--v2-muted); }
+.v2-b2bcalc__urgency-coef { font-size: 11px; font-weight: 700; color: var(--v2-accent); margin-top: 1px; }
+
+/* ── Periodicity grid: 3-column ── */
+.v2-b2bcalc__period-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.v2-b2bcalc__period-btn {
+  min-height: 50px;
+  padding: 10px 10px;
+  border-radius: var(--v2-radius);
+  border: 1.5px solid var(--v2-hairline);
+  background: var(--v2-canvas);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v2-ink-soft);
+  cursor: pointer;
+  transition: all .25s var(--v2-ease);
+  text-align: center;
+  line-height: 1.35;
+  -webkit-tap-highlight-color: transparent;
+}
+.v2-b2bcalc__period-btn:hover { border-color: var(--v2-accent-line); color: var(--v2-ink); }
+.v2-b2bcalc__period-btn[data-active='true'] { border-color: var(--v2-accent); background: var(--v2-accent-soft); color: var(--v2-ink); }
+
+/* ── City selector inside dark result panel ── */
+.v2-b2bcalc__city-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+.v2-b2bcalc__city-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.42);
+}
+.v2-b2bcalc__city-select {
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.20);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+  appearance: auto;
+}
+.v2-b2bcalc__city-select option { background: #14181d; color: #fff; }
+
+/* ── Breakdown rows ── */
+.v2-b2bcalc__res-divider {
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,.10);
+  margin: 8px 0;
+}
+.v2-b2bcalc__res-row--highlight {
+  color: rgba(255,255,255,.75) !important;
+  font-weight: 600 !important;
+}
+
+/* ── Disclaimer box ── */
+.v2-b2bcalc__disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+}
+.v2-b2bcalc__disclaimer svg { color: rgba(255,255,255,.45); flex-shrink: 0; margin-top: 1px; }
+.v2-b2bcalc__disclaimer p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: rgba(255,255,255,.45);
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .v2-b2bcalc__svc-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 900px) {
+  .v2-b2bcalc__svc-grid      { grid-template-columns: repeat(2, 1fr); }
+  .v2-b2bcalc__obj-grid      { grid-template-columns: repeat(2, 1fr); }
+  .v2-b2bcalc__urgency-grid  { grid-template-columns: repeat(2, 1fr); }
+  .v2-b2bcalc__period-grid   { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .v2-b2bcalc__area-input { font-size: 22px; }
+  .v2-b2bcalc__period-grid { grid-template-columns: 1fr 1fr; }
+}
