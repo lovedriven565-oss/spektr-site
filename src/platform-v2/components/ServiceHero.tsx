@@ -14,7 +14,21 @@ export default function ServiceHero({ service }: { service: ServiceLanding }) {
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
 
   return (
-    <section className="v2-svc-hero">
+    <section className={`v2-svc-hero${service.heroVideoMp4 ? ' v2-svc-hero--video' : ''}`}>
+      {service.heroVideoMp4 && (
+        <>
+          <video
+            className="v2-svc-hero__bg-video"
+            src={service.heroVideoMp4}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+          <div className="v2-svc-hero__bg-overlay" aria-hidden="true" />
+        </>
+      )}
       <div className="v2-container">
         <nav className="v2-svc-hero__breadcrumb" aria-label="Навигация">
           <Link href="/">Главная</Link>

@@ -2,6 +2,20 @@
 
 /* Service Hero */
 .v2-svc-hero { padding-top: calc(76px + clamp(24px, 3vw, 48px)); padding-bottom: var(--v2-section); background: var(--v2-canvas); border-bottom: 1px solid var(--v2-hairline); }
+
+/* Video hero variant */
+.v2-svc-hero--video { position: relative; overflow: hidden; background: #0a0f1e; border-bottom: none; }
+.v2-svc-hero__bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.v2-svc-hero__bg-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(8,12,28,0.80) 0%, rgba(8,12,28,0.55) 100%); z-index: 1; }
+.v2-svc-hero--video .v2-container { position: relative; z-index: 2; }
+.v2-svc-hero--video .v2-svc-hero__h1 { color: #fff; }
+.v2-svc-hero--video .v2-lede { color: rgba(255,255,255,0.85); }
+.v2-svc-hero--video .v2-svc-hero__bullets { color: rgba(255,255,255,0.9); }
+.v2-svc-hero--video .v2-svc-hero__breadcrumb a { color: rgba(255,255,255,0.55); }
+.v2-svc-hero--video .v2-svc-hero__breadcrumb a:hover { color: #fff; }
+.v2-svc-hero--video .v2-svc-hero__breadcrumb span:not(.v2-svc-hero__sep) { color: rgba(255,255,255,0.75); }
+.v2-svc-hero--video .v2-svc-hero__sep { color: rgba(255,255,255,0.25); }
+.v2-svc-hero--video .v2-svc-hero__card { background: #fff; }
 .v2-svc-hero__breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; margin-bottom: 48px; }
 .v2-svc-hero__breadcrumb a { color: var(--v2-muted); text-decoration: none; }
 .v2-svc-hero__breadcrumb a:hover { color: var(--v2-accent); }

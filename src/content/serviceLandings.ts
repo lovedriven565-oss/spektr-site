@@ -45,6 +45,7 @@ export interface ServiceLanding {
   prices?: ServicePrice[]
   beforeAfter?: BeforeAfterPair[]
   gallery?: GalleryImage[]
+  heroVideoMp4?: string
 }
 
 export const serviceLandings: ServiceLanding[] = [
@@ -254,6 +255,7 @@ export const serviceLandings: ServiceLanding[] = [
         alt: 'Генеральная уборка — до и после',
       },
     ],
+    heroVideoMp4: 'https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/hero-general.mp4',
   },
 
   {
@@ -318,6 +320,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Мойка вывесок и рекламы', unit: 'шт.', price: 'от 85' },
       { service: 'Мойка фасадов (альпинизм)', unit: 'м²', price: 'от 8.00' },
     ],
+    heroVideoMp4: 'https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/Dynamic_macro_close_up_shot_fr.mp4',
   },
 
   {
