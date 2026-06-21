@@ -8,14 +8,26 @@ export default function WorldHero({ world }: { world: WorldDef }) {
   return (
     <section className="v2-world-hero" aria-label={world.eyebrow}>
       <div className="v2-world-hero__media">
-        <Image
-          src={world.cover}
-          alt={world.title}
-          fill
-          priority
-          sizes="100vw"
-          className="v2-world-hero__img"
-        />
+        {world.heroVideoMp4 ? (
+          <video
+            className="v2-world-hero__bg-video"
+            src={world.heroVideoMp4}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+        ) : (
+          <Image
+            src={world.cover}
+            alt={world.title}
+            fill
+            priority
+            sizes="100vw"
+            className="v2-world-hero__img"
+          />
+        )}
         <span className="v2-world-hero__veil" />
       </div>
       <div className="v2-container v2-world-hero__content">
