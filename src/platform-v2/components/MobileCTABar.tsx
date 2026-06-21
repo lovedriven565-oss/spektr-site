@@ -7,12 +7,6 @@ import { contact } from '../data/home'
 export default function MobileCTABar() {
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
 
-  const handlePhoneClick = () => {
-    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
-      (window as any).gtag_report_conversion()
-    }
-  }
-
   const handleCtaClick = () => {
     const el = document.getElementById('cta')
     if (el) {
@@ -24,7 +18,7 @@ export default function MobileCTABar() {
 
   return (
     <div className="v2-mbar">
-      <a href={tel} className="v2-mbar__btn v2-mbar__btn--call" onClick={handlePhoneClick}>
+      <a href={tel} className="v2-mbar__btn v2-mbar__btn--call">
         <Phone size={18} strokeWidth={2.2} />
         Позвонить
       </a>

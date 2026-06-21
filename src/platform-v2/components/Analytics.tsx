@@ -27,6 +27,19 @@ export default function Analytics() {
     })
   }, [pathname, searchParams, gaId])
 
+  // Global tel: click listener — fires Google Ads phone conversion for ALL tel: links
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const handler = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest('a[href^="tel:"]') as HTMLAnchorElement | null
+      if (target && typeof (window as any).gtag_report_conversion === 'function') {
+        ;(window as any).gtag_report_conversion()
+      }
+    }
+    document.addEventListener('click', handler)
+    return () => document.removeEventListener('click', handler)
+  }, [])
+
   return (
     <>
       {/* Yandex Metrika */}

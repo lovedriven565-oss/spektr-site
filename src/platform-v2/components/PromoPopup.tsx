@@ -78,12 +78,6 @@ export default function PromoPopup() {
 
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
 
-  const handleCallClick = () => {
-    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
-      (window as any).gtag_report_conversion()
-    }
-  }
-
   return (
     <div className="v2-promo-overlay" onClick={close}>
       <div
@@ -108,7 +102,7 @@ export default function PromoPopup() {
             На первый заказ этим летом
           </p>
 
-          <a href={tel} className="v2-promo-sheet__cta" onClick={handleCallClick}>
+          <a href={tel} className="v2-promo-sheet__cta">
             <Phone size={17} strokeWidth={2.4} />
             <span>{contact.phone}</span>
           </a>
