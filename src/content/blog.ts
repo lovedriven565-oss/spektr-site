@@ -1,3 +1,5 @@
+import { regionalBlogPosts } from './blog-regional'
+
 export interface BlogPost {
   id: string;
   slug: string;
@@ -559,5 +561,6 @@ export const blogPosts: BlogPost[] = [
         <p class="text-indigo-800">По данным исследований ритейла, магазины с грязными витринами теряют до 20% случайных покупателей. При среднем чеке 50 BYN и проходимости 200 человек в день это — 2000 BYN недополученной выручки ежедневно. Мойка витрин стоит гораздо дешевле.</p>
       </div>
     `
-  }
+  },
+  ...regionalBlogPosts
 ];
