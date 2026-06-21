@@ -20,6 +20,7 @@ export default function ServiceHero({ service }: { service: ServiceLanding }) {
           <video
             className="v2-svc-hero__bg-video"
             src={service.heroVideoMp4}
+            poster={service.heroPoster}
             autoPlay
             muted
             loop

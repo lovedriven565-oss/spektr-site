@@ -12,6 +12,7 @@ export default function WorldHero({ world }: { world: WorldDef }) {
           <video
             className="v2-world-hero__bg-video"
             src={world.heroVideoMp4}
+            poster={world.heroPoster}
             autoPlay
             muted
             loop

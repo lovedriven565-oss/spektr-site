@@ -46,6 +46,7 @@ export interface ServiceLanding {
   beforeAfter?: BeforeAfterPair[]
   gallery?: GalleryImage[]
   heroVideoMp4?: string
+  heroPoster?: string
 }
 
 export const serviceLandings: ServiceLanding[] = [
@@ -256,6 +257,7 @@ export const serviceLandings: ServiceLanding[] = [
       },
     ],
     heroVideoMp4: 'https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/hero-general1.mp4',
+    heroPoster: '/images/Uborka-generalnaya-after.webp',
   },
 
   {

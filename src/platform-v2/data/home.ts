@@ -31,6 +31,7 @@ export interface WorldDef {
   bullets: string[]
   cover: string
   heroVideoMp4?: string
+  heroPoster?: string
 }
 
 export const worlds: WorldDef[] = [
@@ -49,6 +50,7 @@ export const worlds: WorldDef[] = [
     ],
     cover: '/images/covers/b2b-header.webp',
     heroVideoMp4: 'https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/B2bcleaning.mp4',
+    heroPoster: '/images/covers/b2b-header.webp',
   },
   {
     id: 'home',
