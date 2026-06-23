@@ -1,4 +1,5 @@
 import '../styles/ServicePage.css'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle, Clock, ShieldCheck, FileCheck, Phone } from 'lucide-react'
 import type { ServiceLanding } from '@/content/serviceLandings'
@@ -17,6 +18,17 @@ export default function ServiceHero({ service }: { service: ServiceLanding }) {
     <section className={`v2-svc-hero${service.heroVideoMp4 ? ' v2-svc-hero--video' : ''}`}>
       {service.heroVideoMp4 && (
         <>
+          {service.heroPoster && (
+            <Image
+              src={service.heroPoster}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="v2-svc-hero__bg-poster"
+              aria-hidden="true"
+            />
+          )}
           <video
             className="v2-svc-hero__bg-video"
             src={service.heroVideoMp4}

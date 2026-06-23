@@ -62,7 +62,10 @@ export default function RootLayout({
   return (
     <html lang="ru" className={manrope.variable}>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://mc.yandex.ru" />
       </head>
       <body>

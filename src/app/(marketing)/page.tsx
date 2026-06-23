@@ -10,6 +10,7 @@ import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
+import AIScannerBanner from '@/platform-v2/components/AIScannerBanner'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default function HomePage() {
       />
 
       <ForkHero />
+      <AIScannerBanner />
       <ProofBar />
       <Reveal>
         <Principles />

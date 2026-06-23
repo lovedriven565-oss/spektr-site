@@ -1,4 +1,5 @@
 import '../styles/AIScannerBanner.css'
+import Image from 'next/image'
 import { Camera, ArrowUpRight, ScanLine } from 'lucide-react'
 
 const BOT_URL = 'https://t.me/CleanScan_Ai_bot'
@@ -49,10 +50,13 @@ export default function AIScannerBanner() {
 
         <div className="v2-aiscan__visual">
           <div className="v2-aiscan__scan-line" />
-          <img
+          <Image
             src="/images/bot-tg-primer.png"
             alt="ИИ-сканер анализирует фото пятна"
-            loading="lazy"
+            fill
+            sizes="(max-width: 820px) 360px, 420px"
+            className="v2-aiscan__img"
+            style={{ objectFit: 'contain' }}
           />
           <div className="v2-aiscan__scan-badge">
             <span className="v2-aiscan__scan-dot" />

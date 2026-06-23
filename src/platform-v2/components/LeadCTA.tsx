@@ -152,6 +152,7 @@ export default function LeadCTA({ source }: { source?: string }) {
                     type="button"
                     className="v2-lead__segbtn"
                     data-active={segment === s.id}
+                    aria-pressed={segment === s.id}
                     onClick={() => setSegment(s.id)}
                   >
                     {s.label}

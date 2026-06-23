@@ -10,16 +10,27 @@ export default function WorldHero({ world, showSlots = true }: { world: WorldDef
     <section className="v2-world-hero" aria-label={world.eyebrow}>
       <div className="v2-world-hero__media">
         {world.heroVideoMp4 ? (
-          <video
-            className="v2-world-hero__bg-video"
-            src={world.heroVideoMp4}
-            poster={world.heroPoster}
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
+          <>
+            <Image
+              src={world.heroPoster ?? world.cover}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="v2-world-hero__img"
+              aria-hidden="true"
+            />
+            <video
+              className="v2-world-hero__bg-video"
+              src={world.heroVideoMp4}
+              poster={world.heroPoster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-hidden="true"
+            />
+          </>
         ) : (
           <Image
             src={world.cover}
