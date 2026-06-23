@@ -11,7 +11,6 @@ import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
-import AIScannerBanner from '@/platform-v2/components/AIScannerBanner'
 import { worlds, faq as faqData, businessTestimonials } from '@/platform-v2/data/home'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 
@@ -37,7 +36,6 @@ export default function V2BusinessPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <WorldHero world={world} />
-      <AIScannerBanner />
       <Reveal>
         <ProofBar />
       </Reveal>
