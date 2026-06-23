@@ -19,6 +19,7 @@ import LeadCTA from '@/platform-v2/components/LeadCTA'
 import PriceCalculator from '@/platform-v2/components/PriceCalculator'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
+import AIScannerBanner from '@/platform-v2/components/AIScannerBanner'
 import { worlds, faq as faqData, testimonials as homeTestimonials } from '@/platform-v2/data/home'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 import '@/platform-v2/styles/HomePricingGrid.css'
@@ -239,6 +240,7 @@ export default function V2HomePage() {
       />
 
       <WorldHero world={world} />
+      <AIScannerBanner />
       {/* ProofBar is removed */}
       <Reveal>
         <Principles />

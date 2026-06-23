@@ -1,0 +1,18 @@
+/* SlotsCounter — FOMO-триггер: оставшиеся слоты на неделе */
+
+.v2-slots { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 10px 16px; backdrop-filter: blur(8px); }
+.v2-slots__dot { width: 8px; height: 8px; border-radius: 999px; background: #4ade80; animation: v2-slots-pulse 1.8s ease-in-out infinite; flex-shrink: 0; }
+@keyframes v2-slots-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+.v2-slots__text { font-size: 13.5px; font-weight: 500; color: rgba(255, 255, 255, 0.88); line-height: 1.3; white-space: nowrap; }
+.v2-slots__num { font-weight: 800; color: #ffc94d; font-size: 15px; }
+.v2-slots__bar { display: flex; gap: 3px; margin-left: 4px; flex-shrink: 0; }
+.v2-slots__bar-cell { width: 16px; height: 6px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
+.v2-slots__bar-cell--filled { background: #4ade80; }
+
+.v2-slots--dark { background: rgba(20, 24, 29, 0.04); border-color: rgba(20, 24, 29, 0.08); }
+.v2-slots--dark .v2-slots__text { color: var(--v2-ink-soft); }
+.v2-slots--dark .v2-slots__bar-cell { background: rgba(20, 24, 29, 0.08); }
+
+@media (max-width: 520px) {
+  .v2-slots__bar { display: none; }
+}

@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Check, ArrowUpRight } from 'lucide-react'
 import type { WorldDef } from '../data/home'
+import SlotsCounter from './SlotsCounter'
 
 export default function WorldHero({ world }: { world: WorldDef }) {
   return (
@@ -47,6 +48,9 @@ export default function WorldHero({ world }: { world: WorldDef }) {
           {world.cta}
           <ArrowUpRight size={18} />
         </Link>
+        <div className="v2-world-hero__slots">
+          <SlotsCounter />
+        </div>
       </div>
     </section>
   )

@@ -12,6 +12,7 @@
 .v2-world-hero__bullets li { display: flex; align-items: center; gap: 10px; }
 .v2-world-hero__bullets svg { color: var(--v2-accent); }
 .v2-world-hero__cta { align-self: flex-start; }
+.v2-world-hero__slots { margin-top: 20px; }
 
 @media (max-width: 900px) {
   .v2-world-hero { min-height: 60vh; padding-block: calc(76px + 40px) 72px; }

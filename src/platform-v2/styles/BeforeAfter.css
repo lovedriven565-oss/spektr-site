@@ -15,5 +15,8 @@
 .v2-cases__caption { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
 .v2-cases__title { font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
 .v2-cases__desc { font-size: 15px; color: var(--v2-ink-soft); text-align: right; }
+.v2-cases__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.v2-cases__cta { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding-inline: 16px; border-radius: 999px; background: var(--v2-ink); color: #fff; font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform 0.25s var(--v2-ease), background 0.25s var(--v2-ease); cursor: pointer; border: none; font-family: inherit; }
+.v2-cases__cta:hover { transform: translateY(-1px); background: var(--v2-accent); }
 
 @media (max-width: 768px) { .v2-cases__head { grid-template-columns: 1fr; } }

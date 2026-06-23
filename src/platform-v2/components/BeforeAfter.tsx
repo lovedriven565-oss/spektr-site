@@ -81,6 +81,17 @@ function SliderCard({ c }: { c: (typeof cases)[number] }) {
       <figcaption className="v2-cases__caption">
         <span className="v2-cases__title">{c.title}</span>
         <span className="v2-cases__desc">{c.description}</span>
+        <div className="v2-cases__actions">
+          <button
+            className="v2-cases__cta"
+            onClick={() => {
+              const el = document.getElementById('cta')
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }}
+          >
+            Хочу такой же результат →
+          </button>
+        </div>
       </figcaption>
     </figure>
   )
