@@ -55,6 +55,7 @@ export const baseRates: Record<string, { label: string; price: number; unit: str
   industrial: { label: 'Industrial Heavy', price: 1.10, unit: 'м²', isContract: false },
   warehouse: { label: 'Уборка складов', price: 1.10, unit: 'м²', isContract: false },
   carpets: { label: 'Химчистка ковров', price: 4.00, unit: 'м²', isContract: false },
+  parking: { label: 'Уборка паркингов', price: 0.80, unit: 'м²', isContract: false },
 }
 
 // Коэффициенты сложности β (complexity)

@@ -4,7 +4,7 @@ import '../styles/B2BPriceCalculator.css'
 import { useState, useEffect, useRef } from 'react'
 import {
   Building2, Hammer, AppWindow, Warehouse, Store,
-  Sparkles, Utensils, Package, ChevronRight, Info, Sofa, Layers,
+  Sparkles, Utensils, Package, ChevronRight, Info, Sofa, Layers, ParkingSquare,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { calculatePrice } from '@/lib/pricing'
@@ -21,8 +21,9 @@ const B2B_SERVICES: B2BSvc[] = [
   { id: 'windows',           Icon: AppWindow,  title: 'Мойка окон',           sub: 'Витрины · от 3.00 BYN/м²' },
   { id: 'industrial',        Icon: Warehouse,  title: 'Пром. клининг',        sub: 'Цехи · от 1.10 BYN/м²' },
   { id: 'warehouse',         Icon: Package,    title: 'Уборка складов',       sub: 'Большие площади · от 1.10 BYN/м²' },
-  { id: 'shops',             Icon: Store,      title: 'Мойка магазинов',      sub: 'Торговые залы · от 1.50 BYN/м²' },
-  { id: 'food',              Icon: Utensils,   title: 'Пищ. производство',    sub: 'HACCP · от 4.50 BYN/м²' },
+  { id: 'shops',             Icon: Store,         title: 'Мойка магазинов',      sub: 'Торговые залы · от 1.50 BYN/м²' },
+  { id: 'parking',           Icon: ParkingSquare, title: 'Уборка паркингов',     sub: 'Паркинги · от 0.80 BYN/м²' },
+  { id: 'food',              Icon: Utensils,      title: 'Пищ. производство',    sub: 'HACCP · от 4.50 BYN/м²' },
   { id: 'furniture',         Icon: Sofa,       title: 'Химчистка мебели',     sub: 'B2B · от 8.00 BYN/шт.' },
   { id: 'carpets',           Icon: Layers,     title: 'Химчистка ковров',     sub: 'Ковролин · от 4.00 BYN/м²' },
 ]
