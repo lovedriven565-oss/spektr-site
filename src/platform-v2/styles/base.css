@@ -28,4 +28,4 @@
 .v2-btn--ghost:hover { border-color: var(--v2-accent); color: var(--v2-accent); }
 .v2-card { background: var(--v2-surface); border: 1px solid var(--v2-hairline); border-radius: var(--v2-radius-lg); transition: border-color 0.4s var(--v2-ease), transform 0.4s var(--v2-ease); }
 .v2-card:hover { border-color: var(--v2-accent-line); }
-.v2-root section[id] { scroll-margin-top: 92px; }
+.v2-root section[id] { scroll-margin-top: calc(92px + var(--v2-banner-h, 0px)); }
