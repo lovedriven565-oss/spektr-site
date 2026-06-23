@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import V2Header from '@/platform-v2/components/V2Header'
 import { prices } from '@/content/site'
+import PriceCalcTabs from '@/platform-v2/components/PriceCalcTabs'
 
 export const metadata: Metadata = {
   title: 'Цены — Спектр Клининг',
@@ -43,6 +44,7 @@ export default function PricesPage() {
           </table>
         </div>
       </main>
+      <PriceCalcTabs />
       <V2Footer />
     </div>
   )

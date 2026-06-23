@@ -52,6 +52,47 @@
 .v2-calc__res-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .v2-calc__res-chips span { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.38); background: rgba(255,255,255,.07); border-radius: 999px; padding: 4px 10px; letter-spacing: .02em; }
 
+/* ── PriceCalcTabs (prices page tab switcher) ── */
+.v2-price-tabs__nav { display: flex; justify-content: center; gap: 8px; padding: 32px var(--v2-gutter) 0; }
+.v2-price-tabs__btn { height: 48px; padding-inline: 32px; border-radius: 999px; border: 2px solid var(--v2-hairline-strong); background: transparent; font-size: 15px; font-weight: 700; color: var(--v2-ink-soft); cursor: pointer; transition: all .25s var(--v2-ease); }
+.v2-price-tabs__btn:hover { border-color: var(--v2-accent-line); color: var(--v2-ink); }
+.v2-price-tabs__btn[data-active='true'] { border-color: var(--v2-accent); background: var(--v2-accent); color: var(--v2-accent-ink); }
+
+/* ── 5-service grid ── */
+.v2-calc__svc-grid--5 { grid-template-columns: repeat(5, 1fr); }
+
+/* ── Window types layout ── */
+.v2-calc__win-types { display: flex; flex-direction: column; gap: 12px; }
+.v2-calc__win-type  { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--v2-canvas); border: 1.5px solid var(--v2-hairline); border-radius: var(--v2-radius); }
+.v2-calc__win-type-label { display: flex; flex-direction: column; gap: 3px; }
+.v2-calc__win-type-label span { font-size: 14px; font-weight: 600; color: var(--v2-ink); }
+.v2-calc__win-type-label small { font-size: 12px; color: var(--v2-muted); }
+
+/* ── Furniture grid ── */
+.v2-calc__fur-grid { display: flex; flex-direction: column; gap: 10px; }
+.v2-calc__fur-row  { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--v2-canvas); border: 1.5px solid var(--v2-hairline); border-radius: var(--v2-radius); }
+.v2-calc__fur-label { display: flex; flex-direction: column; gap: 3px; }
+.v2-calc__fur-label span  { font-size: 14px; font-weight: 600; color: var(--v2-ink); }
+.v2-calc__fur-label small { font-size: 12px; color: var(--v2-accent); font-weight: 500; }
+
+/* ── Carpet / house area blocks ── */
+.v2-calc__carpet-area,
+.v2-calc__house-area  { display: flex; flex-direction: column; gap: 14px; }
+.v2-calc__carpet-rate { font-size: 13px; font-weight: 500; color: var(--v2-muted); }
+
+/* ── Phone field (inside dark result panel) ── */
+.v2-calc__phone-row   { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.v2-calc__phone-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.42); }
+.v2-calc__phone-input { height: 48px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; font-size: 15px; font-weight: 500; padding: 0 16px; outline: none; transition: border-color .2s; }
+.v2-calc__phone-input::placeholder { color: rgba(255,255,255,.3); }
+.v2-calc__phone-input:focus { border-color: var(--v2-accent); }
+
+/* ── Min order warning ── */
+.v2-calc__min-warn { background: rgba(255,180,0,.12); border: 1px solid rgba(255,180,0,.3); border-radius: 10px; padding: 10px 14px; font-size: 12px; line-height: 1.55; color: rgba(255,210,80,.9); margin-bottom: 16px; }
+
+/* ── CTA disabled state ── */
+.v2-calc__res-cta:disabled { opacity: .7; cursor: default; transform: none !important; box-shadow: none !important; }
+
 @media (max-width: 1100px) { .v2-calc__layout { grid-template-columns: 1fr 310px; } }
 @media (max-width: 900px) {
   .v2-calc__head { grid-template-columns: 1fr; }
@@ -61,7 +102,8 @@
   .v2-calc__res-inner { padding: 28px 24px; }
 }
 @media (max-width: 640px) {
-  .v2-calc__svc-grid { grid-template-columns: 1fr; }
+  .v2-calc__svc-grid { grid-template-columns: repeat(2, 1fr); }
+  .v2-calc__svc-grid--5 { grid-template-columns: repeat(2, 1fr); }
   .v2-calc__extras { grid-template-columns: 1fr; }
   .v2-calc__block { padding: 22px 20px; }
   .v2-calc__res-chips { gap: 5px; }

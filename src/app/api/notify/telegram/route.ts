@@ -19,14 +19,17 @@ export async function POST(req: NextRequest) {
     const calculationData = await req.json() as Record<string, string | undefined>;
 
     // 3. Форматируем сообщение для отправки
+    const phoneStr = calculationData.phone && calculationData.phone !== 'не указан'
+      ? `*📱 Телефон:* ${calculationData.phone}\n`
+      : ''
     const message = `
 🔔 *Новый предварительный расчет на сайте!* 🔔
 
 *Услуга:* ${calculationData.service || 'Не указана'}
-*Площадь:* ${calculationData.area || 'Не указана'} м²
+*Площадь:* ${calculationData.area || 'Не указана'}
 *Тип объекта:* ${calculationData.objectType || 'Не указан'}
 *Город:* ${calculationData.location || 'Не указан'}
------------------------------------
+${phoneStr}-----------------------------------
 *💰 Ориентировочная стоимость:* *${calculationData.price || 'Не рассчитана'} BYN*
 -----------------------------------
     `;

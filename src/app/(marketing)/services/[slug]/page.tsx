@@ -9,6 +9,24 @@ import ServiceFaqSection from '@/platform-v2/components/ServiceFaqSection'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
+import PriceCalculator from '@/platform-v2/components/PriceCalculator'
+import B2BPriceCalculator from '@/platform-v2/components/B2BPriceCalculator'
+
+type B2CSvc = 'general' | 'renovation' | 'windows' | 'furniture' | 'carpet'
+
+const SLUG_CALC: Record<string, { type: 'b2c'; svc: B2CSvc } | { type: 'b2b'; svc: string }> = {
+  'generalnaya-uborka':          { type: 'b2c', svc: 'general' },
+  'uborka-posle-stroitelstva':   { type: 'b2c', svc: 'renovation' },
+  'myte-okon-i-vitrin':          { type: 'b2c', svc: 'windows' },
+  'himchistka-mebeli':           { type: 'b2c', svc: 'furniture' },
+  'himchistka-kovrov':           { type: 'b2c', svc: 'carpet' },
+  'uborka-ofisov-na-kontrakte':  { type: 'b2b', svc: 'contract' },
+  'uborka-skladov':              { type: 'b2b', svc: 'warehouse' },
+  'moyka-magazinov':             { type: 'b2b', svc: 'shops' },
+  'uborka-parkingov':            { type: 'b2b', svc: 'industrial' },
+  'mehanizirovannaya-uborka-polov': { type: 'b2b', svc: 'industrial' },
+  'chistka-basseinov':           { type: 'b2b', svc: 'general' },
+}
 
 interface Props {
   params: { slug: string }
@@ -96,6 +114,14 @@ export default function ServicePage({ params }: Props) {
 
       <ServiceHero service={service} />
       <ServiceBody service={service} />
+      {SLUG_CALC[params.slug] && (
+        <Reveal>
+          {SLUG_CALC[params.slug].type === 'b2c'
+            ? <PriceCalculator defaultService={(SLUG_CALC[params.slug] as { type: 'b2c'; svc: B2CSvc }).svc} />
+            : <B2BPriceCalculator defaultService={(SLUG_CALC[params.slug] as { type: 'b2b'; svc: string }).svc} />
+          }
+        </Reveal>
+      )}
       <Reveal>
         <ServiceFaqSection faq={service.faq} />
       </Reveal>

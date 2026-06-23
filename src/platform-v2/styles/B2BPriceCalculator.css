@@ -164,6 +164,24 @@
   font-weight: 600 !important;
 }
 
+/* ── Min order always-visible badge ── */
+.v2-b2bcalc__min-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,.45);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.v2-b2bcalc__min-badge span:last-child { color: rgba(255,255,255,.7); }
+
 /* ── Disclaimer box ── */
 .v2-b2bcalc__disclaimer {
   display: flex;

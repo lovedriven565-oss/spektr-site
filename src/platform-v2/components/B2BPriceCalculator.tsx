@@ -4,7 +4,7 @@ import '../styles/B2BPriceCalculator.css'
 import { useState, useEffect, useRef } from 'react'
 import {
   Building2, Hammer, AppWindow, Warehouse, Store,
-  Sparkles, Utensils, Package, ChevronRight, Info,
+  Sparkles, Utensils, Package, ChevronRight, Info, Sofa, Layers,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { calculatePrice } from '@/lib/pricing'
@@ -23,6 +23,8 @@ const B2B_SERVICES: B2BSvc[] = [
   { id: 'warehouse',         Icon: Package,    title: 'Уборка складов',       sub: 'Большие площади · от 1.10 BYN/м²' },
   { id: 'shops',             Icon: Store,      title: 'Мойка магазинов',      sub: 'Торговые залы · от 1.50 BYN/м²' },
   { id: 'food',              Icon: Utensils,   title: 'Пищ. производство',    sub: 'HACCP · от 4.50 BYN/м²' },
+  { id: 'furniture',         Icon: Sofa,       title: 'Химчистка мебели',     sub: 'B2B · от 8.00 BYN/шт.' },
+  { id: 'carpets',           Icon: Layers,     title: 'Химчистка ковров',     sub: 'Ковролин · от 4.00 BYN/м²' },
 ]
 
 const OBJECT_TYPES = [
@@ -43,6 +45,7 @@ const URGENCIES = [
   { id: 'express',  label: 'Экспресс',    sub: '1–2 дня',     alpha: 1.15 },
   { id: 'urgent',   label: 'Срочно',      sub: 'В день',      alpha: 1.35 },
   { id: 'night',    label: 'Ночная смена', sub: '22:00–06:00', alpha: 1.5 },
+  { id: 'holiday',  label: 'Выходной / праздник', sub: 'Праздничный выезд', alpha: 1.6 },
 ]
 
 const PERIODICITIES = [
@@ -50,6 +53,7 @@ const PERIODICITIES = [
   { id: 'monthly',     label: '1× в месяц (−5%)' },
   { id: 'weekly',      label: '1–2× в неделю (−12%)' },
   { id: '5days',       label: '5 раз в нед. (−18%)' },
+  { id: '7days',       label: '7 раз в нед. (−22%)' },
   { id: 'contract3m',  label: 'Контракт 3 мес. (−15%)' },
   { id: 'contract6m',  label: 'Контракт 6 мес. (−25%)' },
   { id: 'contract12m', label: 'Контракт 12 мес. (−32%)' },
@@ -91,14 +95,18 @@ function useCountUp(target: number) {
 
 /* ── Component ────────────────────────────────────────────────────────────── */
 
-export default function B2BPriceCalculator() {
-  const [svcId,        setSvcId]        = useState('contract')
+interface B2BProps { defaultService?: string }
+
+export default function B2BPriceCalculator({ defaultService }: B2BProps) {
+  const [svcId,        setSvcId]        = useState(defaultService ?? 'contract')
   const [area,         setArea]         = useState(300)
   const [areaInput,    setAreaInput]    = useState('300')
   const [objectTypeId, setObjectTypeId] = useState('office')
   const [urgencyId,    setUrgencyId]    = useState('standard')
   const [periodicityId,setPeriodicityId]= useState('once')
   const [locationId,   setLocationId]   = useState('minsk')
+  const [phone,        setPhone]        = useState('')
+  const [sent,         setSent]         = useState(false)
 
   const safeArea = Math.max(1, area)
 
@@ -125,7 +133,18 @@ export default function B2BPriceCalculator() {
     if (!isNaN(n) && n >= 1 && n <= 999999) setArea(n)
   }
 
-  const handleGetQuote = () => {
+  const handleGetQuote = async () => {
+    const svcLabel = B2B_SERVICES.find(s => s.id === svcId)?.title ?? svcId
+    const objLabel = OBJECT_TYPES.find(o => o.id === objectTypeId)?.label ?? objectTypeId
+    const cityLabel = CITIES.find(c => c.slug === locationId)?.name ?? locationId
+    try {
+      await fetch('/api/notify/telegram', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ service: svcLabel, area: `${safeArea} м²`, objectType: objLabel, location: cityLabel, price: total, phone: phone || 'не указан' }),
+      })
+    } catch { /* silent */ }
+    setSent(true)
     const el = document.getElementById('cta')
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     else window.location.hash = 'cta'
@@ -355,6 +374,12 @@ export default function B2BPriceCalculator() {
                 </div>
               )}
 
+              {/* Min order always-visible badge */}
+              <div className="v2-b2bcalc__min-badge">
+                <span>Мин. заказ</span>
+                <span>{breakdown?.minOrder ?? 200} BYN</span>
+              </div>
+
               {/* Disclaimer */}
               <div className="v2-b2bcalc__disclaimer">
                 <Info size={14} strokeWidth={2} />
@@ -363,9 +388,17 @@ export default function B2BPriceCalculator() {
                 </p>
               </div>
 
-              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta">
-                Получить точный расчёт
-                <ChevronRight size={16} strokeWidth={2.5} />
+              {/* Phone field */}
+              <div className="v2-calc__phone-row">
+                <label className="v2-calc__phone-label" htmlFor="b2b-calc-phone">Ваш телефон</label>
+                <input id="b2b-calc-phone" type="tel" className="v2-calc__phone-input"
+                  placeholder="+375 (__)  ___-__-__" value={phone}
+                  onChange={e => setPhone(e.target.value)} />
+              </div>
+
+              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta" disabled={sent}>
+                {sent ? 'Заявка отправлена ✓' : 'Получить точный расчёт'}
+                {!sent && <ChevronRight size={16} strokeWidth={2.5} />}
               </button>
 
               <div className="v2-calc__res-chips">

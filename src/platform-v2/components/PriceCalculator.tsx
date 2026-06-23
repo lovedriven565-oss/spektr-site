@@ -2,29 +2,20 @@
 
 import '../styles/PriceCalculator.css'
 import { useState, useEffect, useRef } from 'react'
-import Link from 'next/link'
-import { Sparkles, Hammer, AppWindow, Minus, Plus, ChevronRight } from 'lucide-react'
+import { Sparkles, Hammer, AppWindow, Minus, Plus, ChevronRight, Sofa, Layers } from 'lucide-react'
 
-type ServiceId = 'general' | 'renovation' | 'windows'
+type ServiceId = 'general' | 'renovation' | 'windows' | 'furniture' | 'carpet'
 
-type Addon = {
-  id: string;
-  label: string;
-  price: number;
-  note?: string;
-};
-
-type WindowType = {
-  id: 'std' | 'balc' | 'pano';
-  label: string;
-  price: number;
-  note: string;
-};
+type Addon = { id: string; label: string; price: number; note?: string }
+type WindowType = { id: 'std' | 'balc' | 'pano'; label: string; price: number; note: string }
+type FurItem = { id: string; label: string; note: string; price: number }
 
 const SERVICES = [
-  { id: 'general' as ServiceId, Icon: Sparkles, title: 'Генеральная уборка', sub: 'Квартира или дом' },
-  { id: 'renovation' as ServiceId, Icon: Hammer, title: 'После ремонта', sub: 'Строительная пыль' },
-  { id: 'windows' as ServiceId, Icon: AppWindow, title: 'Мойка окон', sub: 'Окна и балконы' },
+  { id: 'general' as ServiceId,   Icon: Sparkles, title: 'Генеральная уборка',   sub: 'Квартира или дом' },
+  { id: 'renovation' as ServiceId,Icon: Hammer,   title: 'После ремонта',         sub: 'Строительная пыль' },
+  { id: 'windows' as ServiceId,   Icon: AppWindow,title: 'Мойка окон',            sub: 'Окна и балконы' },
+  { id: 'furniture' as ServiceId, Icon: Sofa,     title: 'Химчистка мебели',      sub: 'Диваны, кресла, матрасы' },
+  { id: 'carpet' as ServiceId,    Icon: Layers,   title: 'Химчистка ковров',      sub: 'Любые виды ковров' },
 ]
 
 const ROOMS = [
@@ -32,7 +23,9 @@ const ROOMS = [
   { label: '2-комн.', base: { general: 250, renovation: 330 } },
   { label: '3-комн.', base: { general: 300, renovation: 400 } },
   { label: '4+ комн.', base: { general: 390, renovation: 510 } },
+  { label: 'Дом / м²', base: { general: -1, renovation: -1 } },
 ]
+const HOUSE_RATE: Record<'general' | 'renovation', number> = { general: 6, renovation: 7 }
 
 const ADDONS: Addon[] = [
   { id: 'fridge',     label: 'Холодильник',  price: 35 },
@@ -42,109 +35,139 @@ const ADDONS: Addon[] = [
 ]
 
 const WINDOW_TYPES: WindowType[] = [
-  { id: 'std',   label: 'Стандартное окно', price: 15, note: '2-3 створки' },
-  { id: 'balc',  label: 'Балконный блок', price: 25, note: 'Дверь + окно' },
-  { id: 'pano',  label: 'Панорамное окно', price: 40, note: 'Большое / в пол' },
+  { id: 'std',  label: 'Стандартное окно', price: 15, note: '2-3 створки' },
+  { id: 'balc', label: 'Балконный блок',   price: 25, note: 'Дверь + окно' },
+  { id: 'pano', label: 'Панорамное окно',  price: 40, note: 'Большое / в пол' },
 ]
-
 const WINDOW_ADDONS: Addon[] = [
-  { id: 'nets',  label: 'Москитные сетки', price: 5,  note: 'за шт.' },
-  { id: 'deep_frames', label: 'Глубокая чистка рам', price: 10, note: 'за окно' },
-  { id: 'two_sides', label: 'Мойка с 2-х сторон', price: 1.5, note: 'коэф.' },
+  { id: 'nets',       label: 'Москитные сетки',      price: 5,   note: 'за шт.' },
+  { id: 'deep_frames',label: 'Глубокая чистка рам',  price: 10,  note: 'за окно' },
+  { id: 'two_sides',  label: 'Мойка с 2-х сторон',   price: 1.5, note: 'коэф.' },
 ]
 
+const FUR_ITEMS: FurItem[] = [
+  { id: 'sofa2',     label: 'Диван 2-местный',  note: 'шт.',  price: 50 },
+  { id: 'sofa3',     label: 'Диван 3-местный',  note: 'шт.',  price: 70 },
+  { id: 'sofaCorner',label: 'Угловой диван',    note: 'шт.',  price: 90 },
+  { id: 'chair',     label: 'Кресло / пуф',     note: 'шт.',  price: 25 },
+  { id: 'mat1',      label: 'Матрас 1-сп.',     note: 'шт.',  price: 40 },
+  { id: 'mat2',      label: 'Матрас 2-сп.',     note: 'шт.',  price: 60 },
+]
+
+const CARPET_PRESETS = [4, 9, 15, 20, 30, 50]
+const MIN_ORDER_B2C = 150
+
+function carpetRate(area: number) {
+  if (area < 10) return 8
+  if (area < 30) return 7
+  return 6
+}
 
 function useCountUp(target: number) {
   const [val, setVal] = useState(target)
-  const currentVal = useRef(target)
+  const cur = useRef(target)
   const raf = useRef<number | null>(null)
-
   useEffect(() => {
     if (raf.current != null) cancelAnimationFrame(raf.current)
-    const start = currentVal.current
-    const end = target
+    const start = cur.current; const end = target
     if (start === end) return
-    const t0 = performance.now()
-    const dur = 360
+    const t0 = performance.now(); const dur = 360
     const tick = (now: number) => {
       const p = Math.min((now - t0) / dur, 1)
-      const e = 1 - (1 - p) * (1 - p) * (1 - p)
+      const e = 1 - (1 - p) ** 3
       const next = Math.round(start + (end - start) * e)
-      currentVal.current = next
-      setVal(next)
+      cur.current = next; setVal(next)
       if (p < 1) raf.current = requestAnimationFrame(tick)
-      else { currentVal.current = end; raf.current = null }
+      else { cur.current = end; raf.current = null }
     }
     raf.current = requestAnimationFrame(tick)
     return () => { if (raf.current != null) cancelAnimationFrame(raf.current) }
   }, [target])
-
   return val
 }
 
-export default function PriceCalculator() {
-  const [svc, setSvc] = useState<ServiceId>('general')
-  const [roomIdx, setRoomIdx] = useState(1)
-  const [winCounts, setWinCounts] = useState({ std: 2, balc: 0, pano: 0 })
-  const [extras, setExtras] = useState<Set<string>>(new Set())
+interface Props { defaultService?: ServiceId }
 
-  const isWin = svc === 'windows'
+export default function PriceCalculator({ defaultService }: Props) {
+  const [svc,          setSvc]         = useState<ServiceId>(defaultService ?? 'general')
+  const [roomIdx,      setRoomIdx]     = useState(1)
+  const [houseArea,    setHouseArea]   = useState(100)
+  const [houseInput,   setHouseInput]  = useState('100')
+  const [winCounts,    setWinCounts]   = useState({ std: 2, balc: 0, pano: 0 })
+  const [furCounts,    setFurCounts]   = useState<Record<string,number>>({ sofa2:1, sofa3:0, sofaCorner:0, chair:0, mat1:0, mat2:0 })
+  const [carpetArea,   setCarpetArea]  = useState(10)
+  const [carpetInput,  setCarpetInput] = useState('10')
+  const [extras,       setExtras]      = useState<Set<string>>(new Set())
+  const [phone,        setPhone]       = useState('')
+  const [sent,         setSent]        = useState(false)
 
-  const winBase = WINDOW_TYPES.reduce((sum, type) => sum + winCounts[type.id as keyof typeof winCounts] * type.price, 0)
-  
-  const extrasSource = isWin ? WINDOW_ADDONS : ADDONS;
+  const isWin  = svc === 'windows'
+  const isFur  = svc === 'furniture'
+  const isCar  = svc === 'carpet'
+  const isRoom = svc === 'general' || svc === 'renovation'
+  const isHouseMode = isRoom && roomIdx === 4
 
+  // price calc
+  const winBase     = WINDOW_TYPES.reduce((s, t) => s + winCounts[t.id] * t.price, 0)
+  const extSrc      = isWin ? WINDOW_ADDONS : ADDONS
   const extrasTotal = [...extras].reduce((s, id) => {
-    const addon = extrasSource.find(a => a.id === id);
-    if (!addon) return s;
-    if (id === 'two_sides') return s; // Will be used as a multiplier
-    const count = id === 'nets' ? Object.values(winCounts).reduce((a,b) => a + b, 0) : undefined;
-    const price = count ? addon.price * count : addon.price;
-    return s + price;
+    const a = extSrc.find(x => x.id === id); if (!a) return s
+    if (id === 'two_sides') return s
+    const cnt = id === 'nets' ? Object.values(winCounts).reduce((a,b)=>a+b,0) : undefined
+    return s + (cnt ? a.price * cnt : a.price)
   }, 0)
+  const furTotal = FUR_ITEMS.reduce((s, f) => s + (furCounts[f.id] ?? 0) * f.price, 0)
+  const carpetTotal = Math.round(carpetArea * carpetRate(carpetArea))
 
-  const base = isWin
-    ? winBase
-    : ROOMS[roomIdx].base[svc as 'general' | 'renovation']
+  let base = 0
+  if (isWin)           base = winBase
+  else if (isFur)      base = furTotal
+  else if (isCar)      base = carpetTotal
+  else if (isHouseMode) base = Math.round(houseArea * HOUSE_RATE[svc as 'general'|'renovation'])
+  else                 base = ROOMS[roomIdx].base[svc as 'general'|'renovation']
 
-  const totalMultiplier = (isWin && extras.has('two_sides')) ? 1.5 : 1;
-  const total = (base + extrasTotal) * totalMultiplier;
+  const totalRaw = isWin ? (base + extrasTotal) * (extras.has('two_sides') ? 1.5 : 1) : base + extrasTotal
+  const total    = (isFur || isCar) && totalRaw > 0 ? Math.max(totalRaw, MIN_ORDER_B2C) : totalRaw
+  const hitMin   = (isFur || isCar) && totalRaw > 0 && totalRaw < MIN_ORDER_B2C
+
   const animTotal = useCountUp(total)
 
-  const toggle = (id: string) =>
-    setExtras(p => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n })
+  const toggle   = (id: string) => setExtras(p => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n })
+  const changeSvc = (id: ServiceId) => { setSvc(id); setExtras(new Set()); setSent(false) }
 
-  const changeSvc = (id: ServiceId) => { setSvc(id); setExtras(new Set()) }
+  const handleHouseInput = (v: string) => {
+    setHouseInput(v)
+    const n = parseInt(v, 10)
+    if (!isNaN(n) && n >= 1 && n <= 9999) setHouseArea(n)
+  }
+  const handleCarpetInput = (v: string) => {
+    setCarpetInput(v)
+    const n = parseInt(v, 10)
+    if (!isNaN(n) && n >= 1 && n <= 9999) setCarpetArea(n)
+  }
 
   const handleGetQuote = async () => {
-    const serviceName = SERVICES.find(s => s.id === svc)?.title;
-    const objectDetails = isWin 
-      ? WINDOW_TYPES.map(w => `${w.label}: ${winCounts[w.id as keyof typeof winCounts]}` ).join(', ')
-      : ROOMS[roomIdx].label;
-    const extrasList = [...extras].map(id => (isWin ? WINDOW_ADDONS : ADDONS).find(a => a.id === id)?.label).join(', ') || 'Нет';
-
-    const notificationData = {
-        service: `${serviceName} (${objectDetails})`,
-        area: 'N/A',
-        objectType: `Доп. услуги: ${extrasList}`,
-        location: 'Расчет с калькулятора (дом/квартира)',
-        price: total,
-    };
+    let serviceLabel = SERVICES.find(s => s.id === svc)?.title ?? svc
+    let details = ''
+    if (isWin)       details = WINDOW_TYPES.map(w=>`${w.label}: ${winCounts[w.id]}`).join(', ')
+    else if (isFur)  details = FUR_ITEMS.filter(f=>(furCounts[f.id]??0)>0).map(f=>`${f.label}×${furCounts[f.id]}`).join(', ') || 'не указано'
+    else if (isCar)  details = `${carpetArea} м²`
+    else if (isHouseMode) details = `Дом ${houseArea} м²`
+    else             details = ROOMS[roomIdx].label
 
     try {
-        await fetch('/api/notify/telegram', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(notificationData),
-        });
-    } catch (error) {
-        console.error('Failed to send Telegram notification:', error);
-    }
+      await fetch('/api/notify/telegram', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ service: `${serviceLabel} (${details})`, area: 'N/A', objectType: 'Расчёт с калькулятора (дом/квартира)', location: '-', price: total, phone: phone || 'не указан' }),
+      })
+    } catch { /* silent */ }
+    setSent(true)
+    window.location.hash = 'cta'
+  }
 
-    window.location.hash = "cta";
-  };
+  const stepFur = (id: string, delta: number) =>
+    setFurCounts(p => ({ ...p, [id]: Math.max(0, Math.min(20, (p[id] ?? 0) + delta)) }))
 
   return (
     <section className="v2-calc v2-section" id="calculator">
@@ -155,28 +178,19 @@ export default function PriceCalculator() {
             <h2 className="v2-h2">Узнайте стоимость за&nbsp;10&nbsp;секунд</h2>
           </div>
           <p className="v2-lede v2-calc__lede">
-            Выберите услугу и параметры объекта — ориентировочная цена обновляется мгновенно.
+            Выберите услугу и параметры — ориентировочная цена обновляется мгновенно.
           </p>
         </header>
 
         <div className="v2-calc__layout">
-          {/* ── Config ── */}
           <div className="v2-calc__config">
 
+            {/* 01 — Услуга */}
             <div className="v2-calc__block">
-              <p className="v2-calc__blk-hd">
-                <span className="v2-calc__blk-n">01</span>
-                Тип услуги
-              </p>
-              <div className="v2-calc__svc-grid">
+              <p className="v2-calc__blk-hd"><span className="v2-calc__blk-n">01</span>Тип услуги</p>
+              <div className="v2-calc__svc-grid v2-calc__svc-grid--5">
                 {SERVICES.map(({ id, Icon, title, sub }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className="v2-calc__svc-card"
-                    data-active={svc === id}
-                    onClick={() => changeSvc(id)}
-                  >
+                  <button key={id} type="button" className="v2-calc__svc-card" data-active={svc === id} onClick={() => changeSvc(id)}>
                     <span className="v2-calc__svc-ico"><Icon size={18} strokeWidth={1.8} /></span>
                     <span className="v2-calc__svc-name">{title}</span>
                     <span className="v2-calc__svc-sub">{sub}</span>
@@ -185,89 +199,116 @@ export default function PriceCalculator() {
               </div>
             </div>
 
+            {/* 02 — Параметры */}
             <div className="v2-calc__block">
               <p className="v2-calc__blk-hd">
                 <span className="v2-calc__blk-n">02</span>
-                {isWin ? 'Количество и тип окон' : 'Размер объекта'}
+                {isWin ? 'Тип и количество окон' : isFur ? 'Состав мебели' : isCar ? 'Площадь ковра' : 'Размер объекта'}
               </p>
-              {
-                isWin ? (
-                  <div className="v2-calc__win-types">
-                    {WINDOW_TYPES.map(w => (
-                      <div key={w.id} className="v2-calc__win-type">
-                        <div className="v2-calc__win-type-label">
-                          <span>{w.label}</span>
-                          <small>{w.note}</small>
-                        </div>
-                        <div className="v2-calc__stepper">
-                          <button
-                            className="v2-calc__stp-btn"
-                            type="button"
-                            onClick={() => setWinCounts(p => ({ ...p, [w.id]: Math.max(0, p[w.id as keyof typeof p] - 1) }))}
-                            disabled={winCounts[w.id as keyof typeof winCounts] <= 0}
-                            aria-label="Уменьшить"
-                          >
-                            <Minus size={14} strokeWidth={2.5} />
-                          </button>
-                          <span className="v2-calc__stp-val">
-                            {winCounts[w.id as keyof typeof winCounts]}
-                          </span>
-                          <button
-                            className="v2-calc__stp-btn"
-                            type="button"
-                            onClick={() => setWinCounts(p => ({ ...p, [w.id]: Math.min(30, p[w.id as keyof typeof p] + 1) }))}
-                            disabled={winCounts[w.id as keyof typeof winCounts] >= 30}
-                            aria-label="Увеличить"
-                          >
-                            <Plus size={14} strokeWidth={2.5} />
-                          </button>
-                        </div>
+
+              {/* Windows */}
+              {isWin && (
+                <div className="v2-calc__win-types">
+                  {WINDOW_TYPES.map(w => (
+                    <div key={w.id} className="v2-calc__win-type">
+                      <div className="v2-calc__win-type-label"><span>{w.label}</span><small>{w.note}</small></div>
+                      <div className="v2-calc__stepper">
+                        <button className="v2-calc__stp-btn" type="button" onClick={() => setWinCounts(p=>({...p,[w.id]:Math.max(0,p[w.id]-1)}))} disabled={winCounts[w.id]<=0} aria-label="−"><Minus size={14} strokeWidth={2.5}/></button>
+                        <span className="v2-calc__stp-val">{winCounts[w.id]}</span>
+                        <button className="v2-calc__stp-btn" type="button" onClick={() => setWinCounts(p=>({...p,[w.id]:Math.min(30,p[w.id]+1)}))} disabled={winCounts[w.id]>=30} aria-label="+"><Plus size={14} strokeWidth={2.5}/></button>
                       </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Furniture */}
+              {isFur && (
+                <div className="v2-calc__fur-grid">
+                  {FUR_ITEMS.map(f => (
+                    <div key={f.id} className="v2-calc__fur-row">
+                      <div className="v2-calc__fur-label">
+                        <span>{f.label}</span>
+                        <small>от {f.price} BYN/{f.note}</small>
+                      </div>
+                      <div className="v2-calc__stepper">
+                        <button className="v2-calc__stp-btn" type="button" onClick={() => stepFur(f.id,-1)} disabled={(furCounts[f.id]??0)<=0} aria-label="−"><Minus size={14} strokeWidth={2.5}/></button>
+                        <span className="v2-calc__stp-val" style={{fontSize:'24px'}}>{furCounts[f.id]??0}</span>
+                        <button className="v2-calc__stp-btn" type="button" onClick={() => stepFur(f.id,1)} disabled={(furCounts[f.id]??0)>=20} aria-label="+"><Plus size={14} strokeWidth={2.5}/></button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Carpet */}
+              {isCar && (
+                <div className="v2-calc__carpet-area">
+                  <div className="v2-b2bcalc__area-wrap">
+                    <input type="number" inputMode="numeric" className="v2-b2bcalc__area-input" value={carpetInput} min={1} max={9999}
+                      onChange={e => handleCarpetInput(e.target.value)} aria-label="Площадь ковра" />
+                    <span className="v2-b2bcalc__area-unit">м²</span>
+                  </div>
+                  <div className="v2-calc__pills">
+                    {CARPET_PRESETS.map(p => (
+                      <button key={p} type="button" className="v2-calc__pill" data-active={carpetArea===p}
+                        onClick={() => { setCarpetArea(p); setCarpetInput(String(p)) }}>{p}</button>
                     ))}
                   </div>
-                ) : (
+                  <p className="v2-calc__carpet-rate">
+                    Ставка: {carpetRate(carpetArea)} BYN/м²
+                    {carpetArea<10?' (до 10 м²)':carpetArea<30?' (10–30 м²)':' (от 30 м²)'}
+                  </p>
+                </div>
+              )}
+
+              {/* Room / House */}
+              {isRoom && (
+                <>
                   <div className="v2-calc__pills">
                     {ROOMS.map((r, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        className="v2-calc__pill"
-                        data-active={roomIdx === i}
-                        onClick={() => setRoomIdx(i)}
-                      >
-                        {r.label}
-                      </button>
+                      <button key={i} type="button" className="v2-calc__pill" data-active={roomIdx===i} onClick={() => setRoomIdx(i)}>{r.label}</button>
                     ))}
                   </div>
-                )
-              }
+                  {isHouseMode && (
+                    <div className="v2-calc__house-area">
+                      <div className="v2-b2bcalc__area-wrap">
+                        <input type="number" inputMode="numeric" className="v2-b2bcalc__area-input" value={houseInput} min={1} max={9999}
+                          onChange={e => handleHouseInput(e.target.value)} aria-label="Площадь дома" />
+                        <span className="v2-b2bcalc__area-unit">м²</span>
+                      </div>
+                      <p className="v2-calc__carpet-rate">Ставка: {HOUSE_RATE[svc as 'general'|'renovation']} BYN/м²</p>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
 
-            <div className="v2-calc__block v2-calc__block--last">
-              <p className="v2-calc__blk-hd">
-                <span className="v2-calc__blk-n">03</span>
-                Дополнительные услуги
-                <span className="v2-calc__blk-opt">Опционально</span>
-              </p>
-              <div className="v2-calc__extras">
-                {(isWin ? WINDOW_ADDONS : ADDONS).map(a => (
-                  <button
-                    key={a.id}
-                    type="button"
-                    className="v2-calc__extra"
-                    data-active={extras.has(a.id)}
-                    onClick={() => toggle(a.id)}
-                  >
-                    <span className="v2-calc__extra-cb" />
-                    <span className="v2-calc__extra-lbl">{a.label}</span>
-                    <span className="v2-calc__extra-prc">
-                      {a.id === 'two_sides' ? `x${a.price}` : `+${a.price} BYN`}
-                      {a.note && <small style={{ display: 'block', opacity: 0.7 }}>{a.note}</small>}
-                    </span>
-                  </button>
-                ))}
+            {/* 03 — Доп. услуги (windows / general / renovation) */}
+            {(isWin || isRoom) && (
+              <div className="v2-calc__block v2-calc__block--last">
+                <p className="v2-calc__blk-hd">
+                  <span className="v2-calc__blk-n">03</span>
+                  Дополнительные услуги
+                  <span className="v2-calc__blk-opt">Опционально</span>
+                </p>
+                <div className="v2-calc__extras">
+                  {(isWin ? WINDOW_ADDONS : ADDONS).map(a => (
+                    <button key={a.id} type="button" className="v2-calc__extra" data-active={extras.has(a.id)} onClick={() => toggle(a.id)}>
+                      <span className="v2-calc__extra-cb" />
+                      <span className="v2-calc__extra-lbl">{a.label}</span>
+                      <span className="v2-calc__extra-prc">
+                        {a.id==='two_sides' ? `×${a.price}` : `+${a.price} BYN`}
+                        {a.note && <small style={{display:'block',opacity:.7}}>{a.note}</small>}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
+
+            {/* Last block spacer for furniture / carpet */}
+            {(isFur || isCar) && <div className="v2-calc__block v2-calc__block--last" style={{padding:'0'}} />}
           </div>
 
           {/* ── Result panel ── */}
@@ -280,16 +321,27 @@ export default function PriceCalculator() {
                 <span className="v2-calc__res-cur">BYN</span>
               </div>
 
-              {extrasTotal > 0 && (
+              {hitMin && (
+                <div className="v2-calc__min-warn">
+                  Мин. заказ — {MIN_ORDER_B2C} BYN. Добавьте позиции или совместите с другой услугой.
+                </div>
+              )}
+
+              {(extrasTotal > 0 || isHouseMode) && !isFur && !isCar && (
                 <div className="v2-calc__res-rows">
-                  <div className="v2-calc__res-row">
-                    <span>Основная услуга</span>
-                    <span>от {base} BYN</span>
-                  </div>
-                  <div className="v2-calc__res-row v2-calc__res-row--sub">
-                    <span>Доп. услуги</span>
-                    <span>+{extrasTotal} BYN</span>
-                  </div>
+                  <div className="v2-calc__res-row"><span>Основная услуга</span><span>от {base} BYN</span></div>
+                  {extrasTotal > 0 && <div className="v2-calc__res-row v2-calc__res-row--sub"><span>Доп. услуги</span><span>+{extrasTotal} BYN</span></div>}
+                </div>
+              )}
+
+              {isFur && furTotal > 0 && (
+                <div className="v2-calc__res-rows">
+                  {FUR_ITEMS.filter(f=>(furCounts[f.id]??0)>0).map(f=>(
+                    <div key={f.id} className="v2-calc__res-row v2-calc__res-row--sub">
+                      <span>{f.label} ×{furCounts[f.id]}</span>
+                      <span>{(furCounts[f.id]??0)*f.price} BYN</span>
+                    </div>
+                  ))}
                 </div>
               )}
 
@@ -297,9 +349,17 @@ export default function PriceCalculator() {
                 Точную цену назовём после бесплатного выезда. Стоимость фиксируется в договоре.
               </p>
 
-              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta">
-                Получить точный расчёт
-                <ChevronRight size={16} strokeWidth={2.5} />
+              {/* Phone field */}
+              <div className="v2-calc__phone-row">
+                <label className="v2-calc__phone-label" htmlFor="calc-phone">Ваш телефон</label>
+                <input id="calc-phone" type="tel" className="v2-calc__phone-input"
+                  placeholder="+375 (__)  ___-__-__" value={phone}
+                  onChange={e => setPhone(e.target.value)} />
+              </div>
+
+              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta" disabled={sent}>
+                {sent ? 'Заявка отправлена ✓' : 'Получить точный расчёт'}
+                {!sent && <ChevronRight size={16} strokeWidth={2.5} />}
               </button>
 
               <div className="v2-calc__res-chips">
