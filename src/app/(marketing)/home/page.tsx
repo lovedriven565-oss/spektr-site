@@ -240,7 +240,6 @@ export default function V2HomePage() {
       />
 
       <WorldHero world={world} />
-      <AIScannerBanner />
       {/* ProofBar is removed */}
       <Reveal>
         <Principles />
@@ -256,6 +255,7 @@ export default function V2HomePage() {
       <Reveal>
         <BeforeAfter />
       </Reveal>
+      <AIScannerBanner />
       <Reveal>
         <Testimonials testimonials={homeTestimonials} />
       </Reveal>

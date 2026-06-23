@@ -32,7 +32,6 @@ export default function HomePage() {
       />
 
       <ForkHero />
-      <AIScannerBanner />
       <ProofBar />
       <Reveal>
         <Principles />
@@ -48,6 +47,7 @@ export default function HomePage() {
       <Reveal>
         <BeforeAfter />
       </Reveal>
+      <AIScannerBanner />
       <Reveal>
         <Testimonials />
       </Reveal>

@@ -37,7 +37,6 @@ export default function V2BusinessPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <WorldHero world={world} showSlots={false} />
-      <AIScannerBanner />
       <Reveal>
         <ProofBar />
       </Reveal>
@@ -58,6 +57,7 @@ export default function V2BusinessPage() {
       <Reveal>
         <BeforeAfter />
       </Reveal>
+      <AIScannerBanner />
       <Reveal>
         <Testimonials testimonials={businessTestimonials} />
       </Reveal>
