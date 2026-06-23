@@ -4,40 +4,55 @@ import '../styles/SlotsCounter.css'
 import { useState, useEffect } from 'react'
 
 const TOTAL_SLOTS = 8
-const STORAGE_KEY = 'v2_slots_state'
+const STORAGE_PREFIX = 'v2_slots'
 
-function getDayOfWeek(): number {
+type TimeBand = 'morning' | 'afternoon' | 'evening'
+
+function getMinskNow(): { day: number; hour: number; date: string } {
   const now = new Date()
-  // Convert to Europe/Minsk (UTC+3)
-  const minskTime = new Date(now.getTime() + (now.getTimezoneOffset() + 180) * 60000)
-  return minskTime.getDay() // 0=Sun, 6=Sat
+  const minsk = new Date(now.getTime() + (now.getTimezoneOffset() + 180) * 60000)
+  return {
+    day: minsk.getDay(),
+    hour: minsk.getHours(),
+    date: minsk.toISOString().slice(0, 10),
+  }
 }
 
-function calculateSlots(): number {
-  const day = getDayOfWeek()
-  // Weekend → fewer slots
-  const base = day === 0 || day === 6 ? 5 : 8
-  // Reduce by day-of-week index for a natural "filling up" effect
-  const booked = day === 0 ? 3 : day === 6 ? 2 : Math.min(day + 1, 6)
-  return Math.max(1, base - booked)
+function getTimeBand(hour: number): TimeBand {
+  if (hour < 13) return 'morning'
+  if (hour < 18) return 'afternoon'
+  return 'evening'
+}
+
+// Base slots by day: Mon=7 (busy week start), declining to Fri-Sun
+const BASE_BY_DAY: Record<number, number> = { 1: 7, 2: 6, 3: 5, 4: 4, 5: 3, 6: 3, 0: 2 }
+// Slots "booked" as day progresses
+const DECAY_BY_BAND: Record<TimeBand, number> = { morning: 0, afternoon: 2, evening: 3 }
+
+function calculateSlots(day: number, band: TimeBand): number {
+  return Math.max(1, (BASE_BY_DAY[day] ?? 5) - DECAY_BY_BAND[band])
 }
 
 export default function SlotsCounter({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
   const [slots, setSlots] = useState<number | null>(null)
 
   useEffect(() => {
+    const { day, hour, date } = getMinskNow()
+    const band = getTimeBand(hour)
+    const key = `${STORAGE_PREFIX}_${date}_${band}`
+
     let stored: number | null = null
     try {
-      const raw = sessionStorage.getItem(STORAGE_KEY)
+      const raw = localStorage.getItem(key)
       if (raw) stored = parseInt(raw, 10)
     } catch {}
 
     if (stored !== null && !isNaN(stored) && stored > 0) {
       setSlots(stored)
     } else {
-      const calculated = calculateSlots()
+      const calculated = calculateSlots(day, band)
       setSlots(calculated)
-      try { sessionStorage.setItem(STORAGE_KEY, String(calculated)) } catch {}
+      try { localStorage.setItem(key, String(calculated)) } catch {}
     }
   }, [])
 
