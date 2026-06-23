@@ -78,7 +78,7 @@ export default function PromoBanner() {
         <div className="v2-pbanner__left">
           <Sparkles size={14} className="v2-pbanner__spark" aria-hidden="true" />
           <span className="v2-pbanner__text">
-            <span className="v2-pbanner__badge">−15%</span>
+            <span className="v2-pbanner__badge">−10%</span>
             на первый заказ
             <span className="v2-pbanner__sep">·</span>
             <span className="v2-pbanner__deadline">Только до 31 июля</span>
