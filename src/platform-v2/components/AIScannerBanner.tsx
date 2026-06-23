@@ -50,7 +50,7 @@ export default function AIScannerBanner() {
         <div className="v2-aiscan__visual">
           <div className="v2-aiscan__scan-line" />
           <img
-            src="/images/covers/hero-main.webp"
+            src="/images/bot-tg-primer.png"
             alt="ИИ-сканер анализирует фото пятна"
             loading="lazy"
           />
