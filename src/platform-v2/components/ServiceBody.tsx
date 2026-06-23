@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import {
   Check,
   CheckCircle,
@@ -159,6 +160,49 @@ export default function ServiceBody({ service }: { service: ServiceLanding }) {
                       <p className="v2-svc-cases__result-text">{c.result}</p>
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </Reveal>
+      )}
+
+      {/* Before / After */}
+      {service.beforeAfter && service.beforeAfter.length > 0 && (
+        <Reveal>
+          <section className="v2-svc-ba v2-section">
+            <div className="v2-container">
+              <header className="v2-svc-ba__head">
+                <p className="v2-eyebrow">Результат</p>
+                <h2 className="v2-h2">До и после уборки</h2>
+              </header>
+              <div className="v2-svc-ba__grid">
+                {service.beforeAfter.map((pair, i) => (
+                  <figure key={i} className="v2-svc-ba__card">
+                    <div className="v2-svc-ba__images">
+                      <div className="v2-svc-ba__image v2-svc-ba__image--before">
+                        <Image
+                          src={pair.before}
+                          alt={`${pair.alt} — до`}
+                          fill
+                          sizes="(max-width: 900px) 50vw, 25vw"
+                          className="v2-svc-ba__img"
+                        />
+                        <span className="v2-svc-ba__label">До</span>
+                      </div>
+                      <div className="v2-svc-ba__image v2-svc-ba__image--after">
+                        <Image
+                          src={pair.after}
+                          alt={`${pair.alt} — после`}
+                          fill
+                          sizes="(max-width: 900px) 50vw, 25vw"
+                          className="v2-svc-ba__img"
+                        />
+                        <span className="v2-svc-ba__label">После</span>
+                      </div>
+                    </div>
+                    <figcaption className="v2-svc-ba__caption">{pair.alt}</figcaption>
+                  </figure>
                 ))}
               </div>
             </div>

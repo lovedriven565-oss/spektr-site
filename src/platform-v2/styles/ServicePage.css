@@ -88,6 +88,20 @@
 .v2-svc-cases__result-label { font-size: 14px; font-weight: 600; color: var(--v2-accent); margin-bottom: 8px; }
 .v2-svc-cases__result-text { font-size: 17px; line-height: 1.6; font-weight: 500; color: var(--v2-ink-soft); }
 
+/* Before / After */
+.v2-svc-ba { background: var(--v2-bg); }
+.v2-svc-ba__head { text-align: center; margin-bottom: 64px; }
+.v2-svc-ba__head .v2-eyebrow { margin-bottom: 12px; }
+.v2-svc-ba__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; }
+.v2-svc-ba__card { background: var(--v2-canvas); border-radius: var(--v2-radius-lg); overflow: hidden; border: 1px solid var(--v2-hairline); }
+.v2-svc-ba__images { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 16/9; position: relative; }
+.v2-svc-ba__image { position: relative; overflow: hidden; }
+.v2-svc-ba__image--before { border-right: 2px solid var(--v2-accent); }
+.v2-svc-ba__img { object-fit: cover !important; }
+.v2-svc-ba__label { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.v2-svc-ba__image--after .v2-svc-ba__label { left: auto; right: 12px; }
+.v2-svc-ba__caption { padding: 16px 20px; font-size: 15px; font-weight: 500; color: var(--v2-ink-soft); text-align: center; }
+
 @media (max-width: 900px) {
   .v2-svc-hero__layout { grid-template-columns: 1fr; }
   .v2-svc-hero__card { position: static; }
