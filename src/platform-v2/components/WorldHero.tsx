@@ -5,7 +5,7 @@ import { Check, ArrowUpRight } from 'lucide-react'
 import type { WorldDef } from '../data/home'
 import SlotsCounter from './SlotsCounter'
 
-export default function WorldHero({ world }: { world: WorldDef }) {
+export default function WorldHero({ world, showSlots = true }: { world: WorldDef; showSlots?: boolean }) {
   return (
     <section className="v2-world-hero" aria-label={world.eyebrow}>
       <div className="v2-world-hero__media">
@@ -48,9 +48,11 @@ export default function WorldHero({ world }: { world: WorldDef }) {
           {world.cta}
           <ArrowUpRight size={18} />
         </Link>
-        <div className="v2-world-hero__slots">
-          <SlotsCounter />
-        </div>
+        {showSlots && (
+          <div className="v2-world-hero__slots">
+            <SlotsCounter />
+          </div>
+        )}
       </div>
     </section>
   )
