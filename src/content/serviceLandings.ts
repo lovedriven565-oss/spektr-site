@@ -183,7 +183,7 @@ export const serviceLandings: ServiceLanding[] = [
       {
         before: '/images/posle-stroyki-do.webp',
         after: '/images/posle-stroyki-2-after.webp',
-        alt: 'Уборка после ремонта — квартира под ключ 85 м²',
+        alt: 'Уборка после ремонта',
       },
       {
         before: '/images/uborka-posle-remonta-before.webp',
