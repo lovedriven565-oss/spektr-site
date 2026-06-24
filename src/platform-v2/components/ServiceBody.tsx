@@ -11,7 +11,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import type { ServiceLanding } from '@/content/serviceLandings'
 import Reveal from './Reveal'
-import ServiceBeforeAfter from './ServiceBeforeAfter'
+import BeforeAfter from './BeforeAfter'
 
 const benefitIcons: LucideIcon[] = [
   CheckCircle,
@@ -170,7 +170,14 @@ export default function ServiceBody({ service }: { service: ServiceLanding }) {
       {/* Before / After */}
       {service.beforeAfter && service.beforeAfter.length > 0 && (
         <Reveal>
-          <ServiceBeforeAfter pairs={service.beforeAfter} />
+          <BeforeAfter
+            items={service.beforeAfter.map((pair, i) => ({
+              id: `${service.slug}-${i}`,
+              before: pair.before,
+              after: pair.after,
+              title: pair.alt,
+            }))}
+          />
         </Reveal>
       )}
     </>

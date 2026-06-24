@@ -3,9 +3,17 @@
 import '../styles/BeforeAfter.css'
 import { useState, useRef, useCallback, useEffect } from 'react'
 import Image from 'next/image'
-import { cases } from '../data/home'
+import { cases as homeCases } from '../data/home'
 
-function SliderCard({ c }: { c: (typeof cases)[number] }) {
+interface SliderItem {
+  id?: string
+  before: string
+  after: string
+  title: string
+  description?: string
+}
+
+function SliderCard({ c }: { c: SliderItem }) {
   const [pos, setPos] = useState(50)
   const containerRef = useRef<HTMLDivElement>(null)
   const dragging = useRef(false)
@@ -97,7 +105,9 @@ function SliderCard({ c }: { c: (typeof cases)[number] }) {
   )
 }
 
-export default function BeforeAfter() {
+export default function BeforeAfter({ items }: { items?: SliderItem[] }) {
+  const sliderItems = items && items.length > 0 ? items : homeCases
+
   return (
     <section className="v2-cases v2-section">
       <div className="v2-container">
@@ -112,8 +122,8 @@ export default function BeforeAfter() {
         </header>
 
         <div className="v2-cases__grid">
-          {cases.map((c) => (
-            <SliderCard key={c.id} c={c} />
+          {sliderItems.map((c, i) => (
+            <SliderCard key={c.id ?? i} c={c} />
           ))}
         </div>
       </div>
