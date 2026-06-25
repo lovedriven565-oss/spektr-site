@@ -98,8 +98,9 @@ export default function PriceCalculator({ defaultService }: Props) {
   const [carpetArea,   setCarpetArea]  = useState(10)
   const [carpetInput,  setCarpetInput] = useState('10')
   const [extras,       setExtras]      = useState<Set<string>>(new Set())
+  const [name,         setName]        = useState('')
   const [phone,        setPhone]       = useState('')
-  const [sent,         setSent]        = useState(false)
+  const [status,       setStatus]      = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
   const isWin  = svc === 'windows'
   const isFur  = svc === 'furniture'
@@ -133,7 +134,7 @@ export default function PriceCalculator({ defaultService }: Props) {
   const animTotal = useCountUp(total)
 
   const toggle   = (id: string) => setExtras(p => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n })
-  const changeSvc = (id: ServiceId) => { setSvc(id); setExtras(new Set()); setSent(false) }
+  const changeSvc = (id: ServiceId) => { setSvc(id); setExtras(new Set()); setStatus('idle') }
 
   const handleHouseInput = (v: string) => {
     setHouseInput(v)
@@ -146,7 +147,14 @@ export default function PriceCalculator({ defaultService }: Props) {
     if (!isNaN(n) && n >= 1 && n <= 9999) setCarpetArea(n)
   }
 
+  const nameValid = name.trim().length >= 2
+  const phoneDigits = phone.replace(/\D/g, '')
+  const phoneValid = phoneDigits.length >= 9
+  const canSubmit = nameValid && phoneValid
+
   const handleGetQuote = async () => {
+    if (!canSubmit || status === 'loading') return
+
     let serviceLabel = SERVICES.find(s => s.id === svc)?.title ?? svc
     let details = ''
     if (isWin)       details = WINDOW_TYPES.map(w=>`${w.label}: ${winCounts[w.id]}`).join(', ')
@@ -155,15 +163,27 @@ export default function PriceCalculator({ defaultService }: Props) {
     else if (isHouseMode) details = `Дом ${houseArea} м²`
     else             details = ROOMS[roomIdx].label
 
+    const source = typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by'
+    const segment = 'Для дома'
+
+    setStatus('loading')
     try {
-      await fetch('/api/notify/telegram', {
+      const res = await fetch('/api/v2-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ service: `${serviceLabel} (${details})`, area: 'N/A', objectType: 'Расчёт с калькулятора (дом/квартира)', location: '-', price: total, phone: phone || 'не указан' }),
+        body: JSON.stringify({
+          name,
+          phone,
+          segment,
+          source: `${source} (калькулятор: ${serviceLabel} — ${details}, ~${total} BYN)`,
+        }),
       })
-    } catch { /* silent */ }
-    setSent(true)
-    window.location.hash = 'cta'
+      const data = await res.json().catch(() => ({ ok: false }))
+      if (!res.ok || !data.ok) throw new Error(data.error ?? 'request failed')
+      setStatus('success')
+    } catch {
+      setStatus('error')
+    }
   }
 
   const stepFur = (id: string, delta: number) =>
@@ -349,17 +369,29 @@ export default function PriceCalculator({ defaultService }: Props) {
                 Точную цену назовём после бесплатного выезда. Стоимость фиксируется в договоре.
               </p>
 
-              {/* Phone field */}
+              {/* Name + phone fields */}
               <div className="v2-calc__phone-row">
-                <label className="v2-calc__phone-label" htmlFor="calc-phone">Ваш телефон</label>
+                <label className="v2-calc__phone-label" htmlFor="calc-name">Ваше имя</label>
+                <input id="calc-name" type="text" className="v2-calc__phone-input"
+                  placeholder="Иван" value={name}
+                  onChange={e => setName(e.target.value)} autoComplete="name" />
+              </div>
+              <div className="v2-calc__phone-row">
+                <label className="v2-calc__phone-label" htmlFor="calc-phone">Телефон</label>
                 <input id="calc-phone" type="tel" className="v2-calc__phone-input"
                   placeholder="+375 (__)  ___-__-__" value={phone}
-                  onChange={e => setPhone(e.target.value)} />
+                  onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" />
               </div>
 
-              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta" disabled={sent}>
-                {sent ? 'Заявка отправлена ✓' : 'Получить точный расчёт'}
-                {!sent && <ChevronRight size={16} strokeWidth={2.5} />}
+              {status === 'error' && (
+                <p className="v2-calc__res-note" style={{ color: 'var(--v2-error, #c53030)' }}>
+                  Не удалось отправить. Попробуйте ещё раз или позвоните нам.
+                </p>
+              )}
+
+              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta" disabled={!canSubmit || status === 'loading' || status === 'success'}>
+                {status === 'loading' ? 'Отправляем…' : status === 'success' ? 'Заявка отправлена ✓' : 'Получить точный расчёт'}
+                {status === 'idle' && <ChevronRight size={16} strokeWidth={2.5} />}
               </button>
 
               <div className="v2-calc__res-chips">

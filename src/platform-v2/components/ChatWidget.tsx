@@ -19,21 +19,9 @@ const ChatWidget = () => {
     scrollToBottom();
   }, [messages]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (messages.length === 0) {
-        setIsOpen(true);
-        setMessages([
-          {
-            role: 'assistant',
-            content: 'Здравствуйте! Я — чат-бот «Спектр клининг». Помогу рассчитать стоимость уборки, химчистки дивана, матраса или ковра. Оставьте номер телефона — наш технолог свяжется и подготовит расчёт. Что будем чистить?'
-          }
-        ]);
-      }
-    }, 30000); // 30-second delay
-
-    return () => clearTimeout(timer);
-  }, []); // Empty dependency array ensures this runs only once
+  // Auto-open disabled: chat opens only when the user clicks the FAB.
+  // Previous 30-second auto-open was likely suppressing conversions on
+  // service pages by covering the main CTA.
 
   const handleSendMessage = async () => {
     if (input.trim() === '' || isLoading) return;
