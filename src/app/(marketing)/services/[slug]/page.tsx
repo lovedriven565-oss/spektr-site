@@ -11,6 +11,7 @@ import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
 import PriceCalculator from '@/platform-v2/components/PriceCalculator'
 import B2BPriceCalculator from '@/platform-v2/components/B2BPriceCalculator'
+import ServiceStickyBar from '@/platform-v2/components/ServiceStickyBar'
 
 type B2CSvc = 'general' | 'renovation' | 'windows' | 'furniture' | 'carpet'
 
@@ -112,6 +113,7 @@ export default function ServicePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
+      <ServiceStickyBar title={service.title} priceFrom={service.priceFrom} />
       <ServiceHero service={service} />
       <ServiceBody service={service} />
       {SLUG_CALC[params.slug] && (
