@@ -261,8 +261,8 @@ export const serviceLandings: ServiceLanding[] = [
         alt: 'Генеральная уборка — до и после',
       },
     ],
-    heroVideoMp4: 'https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/hero-general1.mp4',
     heroPoster: '/images/Generalnaya-glavnaya.webp',
+    heroVideoMp4: undefined,
   },
 
   {

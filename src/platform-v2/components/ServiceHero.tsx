@@ -14,9 +14,12 @@ const heroTrust = [
 export default function ServiceHero({ service }: { service: ServiceLanding }) {
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
 
+  const hasVideo = !!service.heroVideoMp4
+  const hasPosterOnly = !hasVideo && !!service.heroPoster
+
   return (
-    <section className={`v2-svc-hero${service.heroVideoMp4 ? ' v2-svc-hero--video' : ''}`}>
-      {service.heroVideoMp4 && (
+    <section className={`v2-svc-hero${hasVideo ? ' v2-svc-hero--video' : ''}${hasPosterOnly ? ' v2-svc-hero--photo' : ''}`}>
+      {hasVideo && (
         <>
           {service.heroPoster && (
             <Image
@@ -37,6 +40,20 @@ export default function ServiceHero({ service }: { service: ServiceLanding }) {
             muted
             loop
             playsInline
+            aria-hidden="true"
+          />
+          <div className="v2-svc-hero__bg-overlay" aria-hidden="true" />
+        </>
+      )}
+      {hasPosterOnly && (
+        <>
+          <Image
+            src={service.heroPoster!}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="v2-svc-hero__bg-poster"
             aria-hidden="true"
           />
           <div className="v2-svc-hero__bg-overlay" aria-hidden="true" />

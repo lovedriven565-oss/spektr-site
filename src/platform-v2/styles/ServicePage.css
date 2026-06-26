@@ -5,6 +5,17 @@
 
 /* Video hero variant */
 .v2-svc-hero--video { position: relative; overflow: hidden; background: #0a0f1e; border-bottom: none; }
+/* Photo hero variant (static poster, no video) */
+.v2-svc-hero--photo { position: relative; overflow: hidden; background: #0a0f1e; border-bottom: none; }
+.v2-svc-hero--photo .v2-container { position: relative; z-index: 2; }
+.v2-svc-hero--photo .v2-svc-hero__h1 { color: #fff; }
+.v2-svc-hero--photo .v2-lede { color: rgba(255,255,255,0.85); }
+.v2-svc-hero--photo .v2-svc-hero__bullets { color: rgba(255,255,255,0.9); }
+.v2-svc-hero--photo .v2-svc-hero__breadcrumb a { color: rgba(255,255,255,0.55); }
+.v2-svc-hero--photo .v2-svc-hero__breadcrumb a:hover { color: #fff; }
+.v2-svc-hero--photo .v2-svc-hero__breadcrumb span:not(.v2-svc-hero__sep) { color: rgba(255,255,255,0.75); }
+.v2-svc-hero--photo .v2-svc-hero__sep { color: rgba(255,255,255,0.25); }
+.v2-svc-hero--photo .v2-svc-hero__card { background: #fff; }
 .v2-svc-hero__bg-poster { object-fit: cover !important; z-index: 0; }
 .v2-svc-hero__bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .v2-svc-hero__bg-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(8,12,28,0.80) 0%, rgba(8,12,28,0.55) 100%); z-index: 1; }
@@ -98,4 +109,20 @@
   .v2-svc-pricing__head { flex-direction: column; align-items: flex-start; gap: 16px; }
   .v2-svc-pricing__table { font-size: 14px; }
   .v2-svc-pricing__name, .v2-svc-pricing__price { font-size: 15px; }
+  .v2-svc-hero--photo { padding-top: calc(72px + 24px); padding-bottom: 40px; }
+  .v2-svc-hero__bg-poster { object-position: top center !important; }
+}
+
+/* Inline video section (below hero, slug-specific) */
+.v2-svc-video { background: #0a0f1e; overflow: hidden; }
+.v2-svc-video__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.v2-svc-video__copy .v2-eyebrow { margin-bottom: 12px; color: rgba(255,255,255,0.55); }
+.v2-svc-video__copy .v2-h2 { color: #fff; margin-bottom: 16px; }
+.v2-svc-video__copy p { color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.7; }
+.v2-svc-video__player { border-radius: var(--v2-radius-lg); overflow: hidden; aspect-ratio: 16/9; background: #000; }
+.v2-svc-video__player video { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 768px) {
+  .v2-svc-video__inner { grid-template-columns: 1fr; }
+  .v2-svc-video__copy { order: 2; }
+  .v2-svc-video__player { order: 1; }
 }

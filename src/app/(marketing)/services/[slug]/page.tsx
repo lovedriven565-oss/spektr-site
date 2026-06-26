@@ -124,6 +124,31 @@ export default function ServicePage({ params }: Props) {
           }
         </Reveal>
       )}
+      {params.slug === 'generalnaya-uborka' && (
+        <Reveal>
+          <section className="v2-svc-video v2-section">
+            <div className="v2-container">
+              <div className="v2-svc-video__inner">
+                <div className="v2-svc-video__copy">
+                  <p className="v2-eyebrow">Смотрите в деле</p>
+                  <h2 className="v2-h2">Генеральная уборка — как это выглядит</h2>
+                  <p>Профессиональная бригада с оборудованием справляется с любым объектом — от квартиры до бизнес-центра. Убедитесь сами.</p>
+                </div>
+                <div className="v2-svc-video__player">
+                  <video
+                    src="https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/hero-general1.mp4"
+                    poster="/images/Generalnaya-glavnaya.webp"
+                    controls
+                    muted
+                    loop
+                    playsInline
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+        </Reveal>
+      )}
       <Reveal>
         <ServiceFaqSection faq={service.faq} />
       </Reveal>
