@@ -66,7 +66,6 @@ export const worlds: WorldDef[] = [
       'Привозим всю технику с собой',
     ],
     cover: '/images/covers/private-header.webp',
-    heroVideoMp4: 'https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/hero-home.mp4',
   },
 ]
 
