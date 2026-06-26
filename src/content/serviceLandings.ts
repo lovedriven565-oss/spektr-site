@@ -181,9 +181,9 @@ export const serviceLandings: ServiceLanding[] = [
         alt: 'Уборка после ремонта — офисное помещение 1 200 м²',
       },
       {
-        before: '/images/posle-stroyki-do.webp',
-        after: '/images/posle-stroyki-2-after.webp',
-        alt: 'Уборка после ремонта',
+        before: '/images/moika-okon-do.webp',
+        after: '/images/moika-okon-posle.webp',
+        alt: 'Мойка окон после ремонта — снятие строительных плёнок и очистка стёкол',
       },
       {
         before: '/images/uborka-posle-remonta-before.webp',
