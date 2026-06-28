@@ -32,16 +32,17 @@ const ADDONS: Addon[] = [
   { id: 'oven',       label: 'Духовка',       price: 30 },
   { id: 'microwave',  label: 'Микроволновка', price: 20 },
   { id: 'chandelier', label: 'Люстры',        price: 25 },
+  { id: 'hood',       label: 'Мойка вытяжки внутри', price: 25 },
 ]
 
 const WINDOW_TYPES: WindowType[] = [
-  { id: 'std',  label: 'Стандартное окно', price: 15, note: '2-3 створки' },
-  { id: 'balc', label: 'Балконный блок',   price: 25, note: 'Дверь + окно' },
-  { id: 'pano', label: 'Панорамное окно',  price: 40, note: 'Большое / в пол' },
+  { id: 'std',  label: 'Стандартная створка',       price: 7,  note: 'Обычное остекление (за шт.)' },
+  { id: 'balc', label: 'Балконная створка / дверь', price: 10, note: 'Высокое остекление (за шт.)' },
+  { id: 'pano', label: 'Панорамная створка',        price: 15, note: 'В пол / витринная (за шт.)' },
 ]
 const WINDOW_ADDONS: Addon[] = [
   { id: 'nets',       label: 'Москитные сетки',      price: 5,   note: 'за шт.' },
-  { id: 'deep_frames',label: 'Глубокая чистка рам',  price: 10,  note: 'за окно' },
+  { id: 'deep_frames',label: 'Глубокая чистка рам',  price: 5,   note: 'за створку' },
   { id: 'two_sides',  label: 'Мойка с 2-х сторон',   price: 1.5, note: 'коэф.' },
 ]
 
@@ -93,7 +94,7 @@ export default function PriceCalculator({ defaultService }: Props) {
   const [roomIdx,      setRoomIdx]     = useState(1)
   const [houseArea,    setHouseArea]   = useState(100)
   const [houseInput,   setHouseInput]  = useState('100')
-  const [winCounts,    setWinCounts]   = useState({ std: 2, balc: 0, pano: 0 })
+  const [winCounts,    setWinCounts]   = useState({ std: 4, balc: 0, pano: 0 })
   const [furCounts,    setFurCounts]   = useState<Record<string,number>>({ sofa2:1, sofa3:0, sofaCorner:0, chair:0, mat1:0, mat2:0 })
   const [carpetArea,   setCarpetArea]  = useState(10)
   const [carpetInput,  setCarpetInput] = useState('10')
@@ -127,7 +128,7 @@ export default function PriceCalculator({ defaultService }: Props) {
   const extrasTotal = [...extras].reduce((s, id) => {
     const a = extSrc.find(x => x.id === id); if (!a) return s
     if (id === 'two_sides') return s
-    const cnt = id === 'nets' ? Object.values(winCounts).reduce((a,b)=>a+b,0) : undefined
+    const cnt = (id === 'nets' || id === 'deep_frames') ? Object.values(winCounts).reduce((a,b)=>a+b,0) : undefined
     return s + (cnt ? a.price * cnt : a.price)
   }, 0)
   const furTotal = FUR_ITEMS.reduce((s, f) => s + (furCounts[f.id] ?? 0) * f.price, 0)
