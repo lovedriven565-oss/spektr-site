@@ -6,7 +6,7 @@ import './globals.css'
 import '@/platform-v2/styles/base.css'
 import Analytics from '@/platform-v2/components/Analytics'
 import V2Header from '@/platform-v2/components/V2Header'
-import MobileCTABar from '@/platform-v2/components/MobileCTABar'
+import MobileNavBar from '@/platform-v2/components/MobileNavBar'
 import dynamic from 'next/dynamic'
 
 const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidgetWrapper'), { ssr: false })
@@ -110,7 +110,7 @@ export default function RootLayout({
           <PromoBanner />
           <V2Header />
           {children}
-          <MobileCTABar />
+          <MobileNavBar />
           <ChatWidget />
         </div>
       </body>
