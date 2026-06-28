@@ -102,19 +102,23 @@ export default function PriceCalculator({ defaultService }: Props) {
   const [name,         setName]        = useState('')
   const [phone,        setPhone]       = useState('')
   const [status,       setStatus]      = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const [barVisible,   setBarVisible]  = useState(false)
+  const [hasInteracted, setHasInteracted] = useState(false)
+  const [headerVisible, setHeaderVisible] = useState(true)
   const headRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const el = headRef.current
     if (!el) return
     const obs = new IntersectionObserver(
-      ([entry]) => setBarVisible(!entry.isIntersecting),
+      ([entry]) => setHeaderVisible(entry.isIntersecting),
       { threshold: 0 }
     )
     obs.observe(el)
     return () => obs.disconnect()
   }, [])
+
+  const interact = () => { if (!hasInteracted) setHasInteracted(true) }
+  const showBar  = hasInteracted && !headerVisible
 
   const isWin  = svc === 'windows'
   const isFur  = svc === 'furniture'
@@ -147,15 +151,17 @@ export default function PriceCalculator({ defaultService }: Props) {
 
   const animTotal = useCountUp(total)
 
-  const toggle   = (id: string) => setExtras(p => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n })
-  const changeSvc = (id: ServiceId) => { setSvc(id); setExtras(new Set()); setStatus('idle') }
+  const toggle   = (id: string) => { interact(); setExtras(p => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n }) }
+  const changeSvc = (id: ServiceId) => { interact(); setSvc(id); setExtras(new Set()); setStatus('idle') }
 
   const handleHouseInput = (v: string) => {
+    interact()
     setHouseInput(v)
     const n = parseInt(v, 10)
     if (!isNaN(n) && n >= 1 && n <= 9999) setHouseArea(n)
   }
   const handleCarpetInput = (v: string) => {
+    interact()
     setCarpetInput(v)
     const n = parseInt(v, 10)
     if (!isNaN(n) && n >= 1 && n <= 9999) setCarpetArea(n)
@@ -201,19 +207,19 @@ export default function PriceCalculator({ defaultService }: Props) {
   }
 
   const stepFur = (id: string, delta: number) =>
-    setFurCounts(p => ({ ...p, [id]: Math.max(0, Math.min(20, (p[id] ?? 0) + delta)) }))
+    { interact(); setFurCounts(p => ({ ...p, [id]: Math.max(0, Math.min(20, (p[id] ?? 0) + delta)) })) }
 
   return (
     <section className="v2-calc v2-section" id="calculator">
       {/* ── Sticky mobile price bar ── */}
-      <div className="v2-calc__mob-bar" data-visible={barVisible} aria-live="polite">
+      <div className="v2-calc__mob-bar" data-visible={showBar} aria-live="polite">
         <div className="v2-calc__mob-bar-left">
           <Calculator size={16} strokeWidth={2} className="v2-calc__mob-bar-ico" />
           <span className="v2-calc__mob-bar-label">Стоимость</span>
         </div>
         <div className="v2-calc__mob-bar-price">
-          <span className="v2-calc__mob-bar-from">от</span>
-          <span className="v2-calc__mob-bar-num">{animTotal.toLocaleString('ru')}</span>
+          <span className="v2-calc__mob-bar-from">{hasInteracted ? 'от' : ''}</span>
+          <span className="v2-calc__mob-bar-num">{hasInteracted ? animTotal.toLocaleString('ru') : '—'}</span>
           <span className="v2-calc__mob-bar-cur">BYN</span>
         </div>
         {hitMin && <span className="v2-calc__mob-bar-min">мин. {MIN_ORDER_B2C} BYN</span>}
@@ -261,9 +267,9 @@ export default function PriceCalculator({ defaultService }: Props) {
                     <div key={w.id} className="v2-calc__win-type">
                       <div className="v2-calc__win-type-label"><span>{w.label}</span><small>{w.note}</small></div>
                       <div className="v2-calc__stepper">
-                        <button className="v2-calc__stp-btn" type="button" onClick={() => setWinCounts(p=>({...p,[w.id]:Math.max(0,p[w.id]-1)}))} disabled={winCounts[w.id]<=0} aria-label="−"><Minus size={14} strokeWidth={2.5}/></button>
+                        <button className="v2-calc__stp-btn" type="button" onClick={() => { interact(); setWinCounts(p=>({...p,[w.id]:Math.max(0,p[w.id]-1)})) }} disabled={winCounts[w.id]<=0} aria-label="−"><Minus size={14} strokeWidth={2.5}/></button>
                         <span className="v2-calc__stp-val">{winCounts[w.id]}</span>
-                        <button className="v2-calc__stp-btn" type="button" onClick={() => setWinCounts(p=>({...p,[w.id]:Math.min(30,p[w.id]+1)}))} disabled={winCounts[w.id]>=30} aria-label="+"><Plus size={14} strokeWidth={2.5}/></button>
+                        <button className="v2-calc__stp-btn" type="button" onClick={() => { interact(); setWinCounts(p=>({...p,[w.id]:Math.min(30,p[w.id]+1)})) }} disabled={winCounts[w.id]>=30} aria-label="+"><Plus size={14} strokeWidth={2.5}/></button>
                       </div>
                     </div>
                   ))}
@@ -300,7 +306,7 @@ export default function PriceCalculator({ defaultService }: Props) {
                   <div className="v2-calc__pills">
                     {CARPET_PRESETS.map(p => (
                       <button key={p} type="button" className="v2-calc__pill" data-active={carpetArea===p}
-                        onClick={() => { setCarpetArea(p); setCarpetInput(String(p)) }}>{p}</button>
+                        onClick={() => { interact(); setCarpetArea(p); setCarpetInput(String(p)) }}>{p}</button>
                     ))}
                   </div>
                   <p className="v2-calc__carpet-rate">
@@ -315,7 +321,7 @@ export default function PriceCalculator({ defaultService }: Props) {
                 <>
                   <div className="v2-calc__pills">
                     {ROOMS.map((r, i) => (
-                      <button key={i} type="button" className="v2-calc__pill" data-active={roomIdx===i} onClick={() => setRoomIdx(i)}>{r.label}</button>
+                      <button key={i} type="button" className="v2-calc__pill" data-active={roomIdx===i} onClick={() => { interact(); setRoomIdx(i) }}>{r.label}</button>
                     ))}
                   </div>
                   {isHouseMode && (
@@ -367,8 +373,8 @@ export default function PriceCalculator({ defaultService }: Props) {
               <div className="v2-calc__mob-form-price">
                 <span className="v2-calc__mob-form-cap">Итого</span>
                 <div className="v2-calc__mob-form-total">
-                  <span className="v2-calc__mob-form-from">от</span>
-                  <span className="v2-calc__mob-form-num">{animTotal.toLocaleString('ru')}</span>
+                  <span className="v2-calc__mob-form-from">{hasInteracted ? 'от' : ''}</span>
+                  <span className="v2-calc__mob-form-num">{hasInteracted ? animTotal.toLocaleString('ru') : '—'}</span>
                   <span className="v2-calc__mob-form-cur">BYN</span>
                 </div>
                 {hitMin && (
@@ -407,8 +413,8 @@ export default function PriceCalculator({ defaultService }: Props) {
             <div className="v2-calc__res-inner">
               <p className="v2-calc__res-cap">Ориентировочная стоимость</p>
               <div className="v2-calc__res-price" aria-live="polite">
-                <span className="v2-calc__res-from">от</span>
-                <span className="v2-calc__res-num">{animTotal.toLocaleString('ru')}</span>
+                <span className="v2-calc__res-from">{hasInteracted ? 'от' : ''}</span>
+                <span className="v2-calc__res-num">{hasInteracted ? animTotal.toLocaleString('ru') : '—'}</span>
                 <span className="v2-calc__res-cur">BYN</span>
               </div>
 
