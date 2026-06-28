@@ -1,6 +1,6 @@
 import '../styles/V2Footer.css'
 import Link from 'next/link'
-import { contact, site, telegramBotUrl } from '../data/home'
+import { contact, site, telegramBotUrl, viberUrl } from '../data/home'
 
 export default function V2Footer() {
   return (
@@ -42,6 +42,14 @@ export default function V2Footer() {
             target="_blank"
           >
             Telegram
+          </a>
+          <a
+            href={viberUrl}
+            className="v2-foot__link"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Viber
           </a>
         </div>
       </div>

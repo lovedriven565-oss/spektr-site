@@ -8,6 +8,7 @@ export const siteConfig = {
     clients: '350+',
   },
   Telegram: 'https://t.me/Gushchenskov',
+  viber: 'https://viber.me/375291869888',
 }
 
 export const contacts = {

@@ -103,6 +103,9 @@ export const site = siteConfig
 /** Telegram bot URL for direct client messages (deeplink with ?text=) */
 export const telegramBotUrl = 'https://t.me/Gushchenskov'
 
+/** Viber direct chat URL */
+export const viberUrl = 'https://viber.me/375291869888'
+
 /** Process — reused from content/site.ts */
 export const process = {
   steps: siteWorkProcess.steps.map((s) => ({

@@ -15,6 +15,7 @@ a.contacts-card:hover { border-color: var(--v2-accent-line); transform: translat
 .contacts-card__icon { width: 46px; height: 46px; border-radius: 12px; background: var(--v2-accent-soft); color: var(--v2-accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .contacts-card--phone .contacts-card__icon { background: rgba(36,90,141,0.1); color: var(--v2-accent); }
 .contacts-card--tg .contacts-card__icon { background: rgba(0,136,204,0.1); color: #0088cc; }
+.contacts-card--viber .contacts-card__icon { background: rgba(142,36,170,0.1); color: #8e24aa; }
 .contacts-card--geo .contacts-card__icon { background: rgba(107,114,128,0.1); color: var(--v2-muted); }
 .contacts-card__body { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .contacts-card__label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--v2-faint); }
