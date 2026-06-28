@@ -32,6 +32,10 @@ export default function V2Header() {
         <Link href="/" className="v2-head__brand" onClick={close}>
           {site.name}
           <span className="v2-head__brandmark" />
+          <span className="v2-head__live-badge">
+            <span className="v2-head__live-dot" />
+            Онлайн
+          </span>
         </Link>
 
         <nav className="v2-head__nav" aria-label="Основная навигация">

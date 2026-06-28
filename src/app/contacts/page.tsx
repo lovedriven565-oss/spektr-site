@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import '@/platform-v2/styles/ContactsPage.css'
 import V2Footer from '@/platform-v2/components/V2Footer'
-import { contacts, siteConfig } from '@/content/site'
-import { generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo'
+import { contacts } from '@/content/site'
+import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Контакты — Спектр Клининг | Минск',
@@ -51,17 +52,10 @@ export default function ContactsPage() {
     },
   }
 
-  const faqItems = [
-    { q: 'В каком районе Минска вы работаете?', a: 'Мы работаем по всему Минску и Минскому району. Область — по согласованию. Выезд специалиста на объект бесплатный.' },
-    { q: 'Как быстро вы приезжаете на объект?', a: 'Менеджер перезванивает в течение 15 минут после заявки. Выезд на объект для оценки — в течение 24 часов.' },
-    { q: 'Работаете ли вы с юридическими лицами?', a: 'Да, мы работаем по договору с юридическими лицами и ИП. Предоставляем все закрывающие документы (без НДС).' },
-    { q: 'Можно ли заказать уборку на выходных?', a: 'Да, мы работаем по договорённости в выходные дни. Ночные смены — для коммерческих объектов, чтобы не мешать работе.' },
-  ]
-
-  const faqSchema = generateFAQSchema(faqItems)
+  const tel = contacts.phone.replace(/[^+\d]/g, '')
 
   return (
-    <div className="v2-page">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -70,47 +64,105 @@ export default function ContactsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <main className="v2-container v2-section">
-        <h1 className="v2-h1">Контакты</h1>
-        <div className="v2-content">
-          <h2 className="v2-h2">{siteConfig.name}</h2>
-          <p><strong>Телефон:</strong> <a href={`tel:${contacts.phone.replace(/[^+\d]/g, '')}`}>{contacts.phone}</a></p>
-          <p><strong>Email:</strong> <a href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
-          <p><strong>Локация:</strong> {contacts.location}</p>
-          <p><strong>Telegram:</strong> <a href={siteConfig.Telegram} target="_blank" rel="noopener noreferrer">@Spektr_clean</a></p>
+      <main className="contacts-page">
+        <div className="v2-container contacts-page__inner">
 
-          <h2 className="v2-h2">Режим работы</h2>
-          <p>Пн-Пт: 9:00 - 18:00</p>
-          <p>Сб-Вс: по договоренности</p>
+          <div className="contacts-page__hero">
+            <p className="v2-eyebrow">Связаться с нами</p>
+            <h1 className="contacts-page__title">Контакты</h1>
+            <p className="contacts-page__sub">Ответим в течение 15 минут в рабочее время</p>
+          </div>
 
-          <h2 className="v2-h2">Реквизиты</h2>
-          <p><strong>ИП Гущенков Иван Александрович</strong></p>
-          <p>УНП 193209523</p>
-          <p>Работаем с 2019 года</p>
+          <div className="contacts-page__grid">
 
-          <h2 className="v2-h2">Как заказать</h2>
-          <p>Оставьте заявку на сайте или позвоните нам. Менеджер перезвонит в течение 15 минут, уточнит площадь и детали объекта. Выезд специалиста для оценки — бесплатно в течение 24 часов.</p>
-          <p>Также вы можете оформить заявку через <Link href="/quote">форму расчёта стоимости</Link> или выбрать нужную <Link href="/services">услугу</Link> из нашего прайс-листа.</p>
-
-          <h2 className="v2-h2">Кому мы помогаем</h2>
-          <p>Мы обслуживаем офисы, торговые центры, склады, производственные помещения, а также частные квартиры и дома. Подробнее смотрите на страницах <Link href="/business">клининг для бизнеса</Link> и <Link href="/home">клининг для дома</Link>.</p>
-
-          <h2 className="v2-h2">Частые вопросы</h2>
-          <div className="v2-faq">
-            {faqItems.map((item, i) => (
-              <div key={i} className="v2-faq__item">
-                <h3 className="v2-faq__q">{item.q}</h3>
-                <p className="v2-faq__a">{item.a}</p>
+            <a href={`tel:${tel}`} className="contacts-card contacts-card--phone">
+              <div className="contacts-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </div>
-            ))}
+              <div className="contacts-card__body">
+                <span className="contacts-card__label">Телефон</span>
+                <span className="contacts-card__value">{contacts.phone}</span>
+              </div>
+              <div className="contacts-card__arrow">→</div>
+            </a>
+
+            <a href={`mailto:${contacts.email}`} className="contacts-card">
+              <div className="contacts-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div className="contacts-card__body">
+                <span className="contacts-card__label">Email</span>
+                <span className="contacts-card__value">{contacts.email}</span>
+              </div>
+              <div className="contacts-card__arrow">→</div>
+            </a>
+
+            <a href="https://t.me/Gushchenskov" target="_blank" rel="noopener noreferrer" className="contacts-card contacts-card--tg">
+              <div className="contacts-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.526l-2.965-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.983.033z"/></svg>
+              </div>
+              <div className="contacts-card__body">
+                <span className="contacts-card__label">Telegram (личный)</span>
+                <span className="contacts-card__value">@Gushchenskov</span>
+              </div>
+              <div className="contacts-card__arrow">→</div>
+            </a>
+
+            <div className="contacts-card contacts-card--geo">
+              <div className="contacts-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div className="contacts-card__body">
+                <span className="contacts-card__label">Локация</span>
+                <span className="contacts-card__value">{contacts.location}</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div className="contacts-page__bottom">
+
+            <div className="contacts-info-card">
+              <h2 className="contacts-info-card__title">Режим работы</h2>
+              <div className="contacts-info-card__rows">
+                <div className="contacts-info-card__row">
+                  <span>Пн — Пт</span>
+                  <span className="contacts-info-card__val">9:00 — 18:00</span>
+                </div>
+                <div className="contacts-info-card__row">
+                  <span>Сб — Вс</span>
+                  <span className="contacts-info-card__val">по договорённости</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="contacts-info-card">
+              <h2 className="contacts-info-card__title">Реквизиты</h2>
+              <div className="contacts-info-card__rows">
+                <div className="contacts-info-card__row">
+                  <span>Компания</span>
+                  <span className="contacts-info-card__val">ИП Гущенков И.А.</span>
+                </div>
+                <div className="contacts-info-card__row">
+                  <span>УНП</span>
+                  <span className="contacts-info-card__val">193209523</span>
+                </div>
+                <div className="contacts-info-card__row">
+                  <span>На рынке</span>
+                  <span className="contacts-info-card__val">с 2019 года</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="contacts-cta-card">
+              <p className="contacts-cta-card__text">Нужна уборка? Рассчитаем стоимость за 15 минут</p>
+              <Link href="/quote" className="v2-btn v2-btn--accent contacts-cta-card__btn">Получить расчёт</Link>
+            </div>
+
           </div>
         </div>
       </main>
       <V2Footer />
-    </div>
+    </>
   )
 }
