@@ -20,6 +20,7 @@ import {
   START_MESSAGE,
   CONFIRM_MESSAGE,
   RATE_LIMIT_MESSAGE,
+  REPLY_HINT,
   SERVICES_MESSAGE,
   PRICES_MESSAGE,
   QUOTE_MESSAGE,
@@ -153,14 +154,14 @@ async function handleManagerReply(msg: TgMessage): Promise<void> {
 
   if (copied !== null) {
     console.log(`[fb:handlers] reply relayed to user ${userChatId} (group msg ${msg.message_id})`);
-    // Send specialist name as a follow-up so the user knows who replied
+    // Send specialist name + reply hint so the user knows who replied and can continue
     if (msg.from) {
-      const nameLine = `— ${escapeHtml(managerName(msg.from))}, Спектр Клининг`;
+      const nameLine = `— ${escapeHtml(managerName(msg.from))}, Спектр Клининг${REPLY_HINT}`;
       await tgSend(userChatId, nameLine);
     }
   } else {
     const body = msg.text ?? msg.caption ?? '(медиафайл)';
-    const nameSuffix = msg.from ? `\n\n— ${escapeHtml(managerName(msg.from))}, Спектр Клининг` : '';
+    const nameSuffix = msg.from ? `\n\n— ${escapeHtml(managerName(msg.from))}, Спектр Клининг${REPLY_HINT}` : REPLY_HINT;
     await tgSend(userChatId, escapeHtml(body) + nameSuffix);
     console.warn(`[fb:handlers] copyMessage failed, sent plain text fallback to ${userChatId}`);
   }
