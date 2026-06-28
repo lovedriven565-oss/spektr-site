@@ -24,7 +24,7 @@ a.contacts-card:hover { border-color: var(--v2-accent-line); transform: translat
 a.contacts-card:hover .contacts-card__arrow { opacity: 1; transform: translateX(0); }
 
 /* Bottom section */
-.contacts-page__bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 8px; }
+.contacts-page__bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
 .contacts-info-card { background: var(--v2-surface); border: 1px solid var(--v2-hairline); border-radius: var(--v2-radius-lg); padding: 28px; }
 .contacts-info-card__title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--v2-ink); margin-bottom: 20px; }
 .contacts-info-card__rows { display: flex; flex-direction: column; gap: 12px; }
