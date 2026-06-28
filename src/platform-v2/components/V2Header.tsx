@@ -4,7 +4,7 @@ import '../styles/V2Header.css'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Phone, ArrowUpRight, Menu, X } from 'lucide-react'
-import { contact, site } from '../data/home'
+import { contact, site, viberUrl } from '../data/home'
 
 export default function V2Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -52,6 +52,10 @@ export default function V2Header() {
             <Phone size={15} strokeWidth={2.2} />
             <span>{contact.phone}</span>
           </a>
+          <a href={viberUrl} className="v2-head__viber" target="_blank" rel="noopener noreferrer" aria-label="Написать в Viber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.977 0C5.489 0 .187 4.93.187 11.19c0 2.91 1.324 5.674 3.675 7.722-.2.72-.755 2.57-.971 3.43a.38.38 0 0 0 .55.41c1.49-.72 3.52-1.73 4.5-2.23.89.23 1.83.36 2.79.36h.04c6.43 0 11.67-4.93 11.67-11.19C22.45 4.93 17.21 0 10.77 0h-.02zm.04 2.08h.02c5.21 0 9.45 4.07 9.45 9.08 0 5.02-4.22 9.11-9.41 9.11h-.04c-.85 0-1.68-.12-2.47-.35a.41.41 0 0 0-.34.04c-.74.37-2.25 1.16-3.38 1.7.27-.99.59-2.06.73-2.55a.38.38 0 0 0-.13-.41c-2.04-1.72-3.23-4.09-3.23-6.64 0-5.01 4.24-9.08 9.45-9.08h.38z"/></svg>
+            <span>Viber</span>
+          </a>
           <a href="#cta" className="v2-head__cta" onClick={close}>
             Рассчитать
             <ArrowUpRight size={16} />
@@ -97,6 +101,10 @@ export default function V2Header() {
           <ArrowUpRight size={16} />
         </Link>
         <div className="v2-head__mdivider" />
+        <a href={viberUrl} className="v2-head__mlink" onClick={close} target="_blank" rel="noopener noreferrer">
+          <span>Viber</span>
+          <ArrowUpRight size={16} />
+        </a>
         <a href={tel} className="v2-head__mphone" onClick={close}>
           <Phone size={16} strokeWidth={2.2} />
           <span>{contact.phone}</span>
