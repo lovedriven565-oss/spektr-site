@@ -70,7 +70,7 @@ export default function PricesPage() {
               </svg>
             </span>
             <p className="v2-prices-notice__text">
-              <strong>Минимальный выезд — от 200 BYN.</strong> Ночные работы и работы на высоте рассчитываются индивидуально.
+              {prices.disclaimer}
             </p>
           </div>
         </div>
