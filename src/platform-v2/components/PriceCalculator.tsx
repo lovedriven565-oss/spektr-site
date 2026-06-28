@@ -101,6 +101,19 @@ export default function PriceCalculator({ defaultService }: Props) {
   const [name,         setName]        = useState('')
   const [phone,        setPhone]       = useState('')
   const [status,       setStatus]      = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [barVisible,   setBarVisible]  = useState(false)
+  const headRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = headRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([entry]) => setBarVisible(!entry.isIntersecting),
+      { threshold: 0 }
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
 
   const isWin  = svc === 'windows'
   const isFur  = svc === 'furniture'
@@ -192,7 +205,7 @@ export default function PriceCalculator({ defaultService }: Props) {
   return (
     <section className="v2-calc v2-section" id="calculator">
       {/* ── Sticky mobile price bar ── */}
-      <div className="v2-calc__mob-bar" aria-live="polite">
+      <div className="v2-calc__mob-bar" data-visible={barVisible} aria-live="polite">
         <div className="v2-calc__mob-bar-left">
           <Calculator size={16} strokeWidth={2} className="v2-calc__mob-bar-ico" />
           <span className="v2-calc__mob-bar-label">Стоимость</span>
@@ -206,7 +219,7 @@ export default function PriceCalculator({ defaultService }: Props) {
       </div>
 
       <div className="v2-container">
-        <header className="v2-calc__head">
+        <header ref={headRef} className="v2-calc__head">
           <div>
             <p className="v2-eyebrow">Онлайн-калькулятор</p>
             <h2 className="v2-h2">Узнайте стоимость за&nbsp;10&nbsp;секунд</h2>

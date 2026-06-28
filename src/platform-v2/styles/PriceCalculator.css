@@ -135,7 +135,7 @@
 .v2-calc__mob-bar-min { font-size: 11px; font-weight: 600; color: rgba(255,210,80,.85); background: rgba(255,180,0,.15); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
 
 @media (max-width: 900px) {
-  .v2-calc__mob-bar { display: flex; }
+  .v2-calc__mob-bar[data-visible='true'] { display: flex; }
   .v2-calc__mob-form { display: block; }
   .v2-calc__head { grid-template-columns: 1fr; }
   .v2-calc__layout { grid-template-columns: 1fr; gap: 16px; }
