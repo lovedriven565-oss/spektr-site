@@ -9,7 +9,7 @@
 // ============================================================================
 
 import { NextRequest, NextResponse } from 'next/server';
-import { FEEDBACK_BOT_TOKEN, FEEDBACK_WEBHOOK_SECRET, TG_TIMEOUT_MS, fetchWithTimeout } from '../_bot/config';
+import { FEEDBACK_BOT_TOKEN, FEEDBACK_WEBHOOK_SECRET, TG_TIMEOUT_MS, BOT_COMMANDS, fetchWithTimeout } from '../_bot/config';
 
 export const runtime = 'edge';
 
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   try {
     const body: Record<string, unknown> = {
       url: webhookUrl,
-      allowed_updates: ['message', 'edited_message'],
+      allowed_updates: ['message', 'edited_message', 'callback_query'],
       drop_pending_updates: true,
     };
     if (FEEDBACK_WEBHOOK_SECRET) body.secret_token = FEEDBACK_WEBHOOK_SECRET;
@@ -56,6 +56,23 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     }
 
     console.log('[fb:setup] webhook registered:', webhookUrl);
+
+    // Register bot commands so they show up in Telegram's menu
+    try {
+      await fetchWithTimeout(
+        `https://api.telegram.org/bot${FEEDBACK_BOT_TOKEN}/setMyCommands`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ commands: BOT_COMMANDS }),
+        },
+        TG_TIMEOUT_MS,
+      );
+      console.log('[fb:setup] bot commands registered');
+    } catch (e) {
+      console.warn('[fb:setup] setMyCommands failed (non-critical):', e);
+    }
+
     return NextResponse.json({ ok: true, webhookUrl, description: data.description });
   } catch (e) {
     console.error('[fb:setup] fetch error:', e);
