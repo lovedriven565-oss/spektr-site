@@ -31,12 +31,11 @@ export default function V2Header() {
       <div className="v2-container v2-head__bar">
         <Link href="/" className="v2-head__brand" onClick={close}>
           {site.name}
-          <span className="v2-head__brandmark" />
-          <span className="v2-head__live-badge">
-            <span className="v2-head__live-dot" />
-            Онлайн
-          </span>
         </Link>
+        <a href={telegramBotUrl} className="v2-head__live-badge" target="_blank" rel="noopener noreferrer">
+          <span className="v2-head__live-dot" />
+          Онлайн-консультант
+        </a>
 
         <nav className="v2-head__nav" aria-label="Основная навигация">
           <Link href="/business">Для бизнеса</Link>
