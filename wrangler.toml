@@ -1,0 +1,14 @@
+# Cloudflare Pages configuration for Spectr Clean site
+# Used by @cloudflare/next-on-pages build and wrangler dev
+
+name = "spectr-clean-site"
+compatibility_date = "2024-01-01"
+
+# KV namespace binding — shared between CleanScan AI bot and Feedback bot
+# Both bots use the same CONVERSATIONS_KV but with different key prefixes:
+#   - CleanScan: user:, daily:, rate:, compare:, etc.
+#   - Feedback:  fb:msg:, fb:rate:
+[[kv_namespaces]]
+binding = "CONVERSATIONS_KV"
+id = "YOUR_KV_NAMESPACE_ID"  # Replace with actual KV namespace ID from Cloudflare dashboard
+preview_id = "YOUR_PREVIEW_KV_NAMESPACE_ID"  # Optional: separate namespace for preview deployments
