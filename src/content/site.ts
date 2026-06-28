@@ -7,7 +7,7 @@ export const siteConfig = {
     experience: '7+',
     clients: '350+',
   },
-  Telegram: 'https://t.me/Gushchenskov',
+  Telegram: 'https://t.me/Spectr_Cleaning_Bot',
   viber: 'https://viber.me/375291869888',
 }
 
