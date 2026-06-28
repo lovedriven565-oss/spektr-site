@@ -103,7 +103,6 @@ export default function ContactsPage() {
               </div>
               <div className="contacts-card__body">
                 <span className="contacts-card__label">Telegram</span>
-                <span className="contacts-card__value">@Gushchenskov</span>
               </div>
               <div className="contacts-card__arrow">→</div>
             </a>
