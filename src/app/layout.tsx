@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     template: '%s | Спектр Клининг',
   },
   description: siteConfig.description,
+  keywords: ['клининг Минск', 'уборка офисов', 'генеральная уборка Минск', 'уборка после ремонта', 'мойка окон', 'химчистка мебели', 'клининг для бизнеса', 'контрактный клининг', 'профессиональная уборка'],
 
   robots: { index: true, follow: true },
   openGraph: {
@@ -62,6 +63,7 @@ export default function RootLayout({
   return (
     <html lang="ru" className={manrope.variable}>
       <head>
+        <link rel="manifest" href="/site.webmanifest" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />

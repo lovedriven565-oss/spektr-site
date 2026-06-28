@@ -1,0 +1,22 @@
+{
+  "name": "Спектр Клининг",
+  "short_name": "Спектр",
+  "description": "Профессиональный клининг в Минске для бизнеса и дома",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f1e",
+  "theme_color": "#0a0f1e",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/icon",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

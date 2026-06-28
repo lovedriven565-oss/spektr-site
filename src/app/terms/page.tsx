@@ -1,16 +1,38 @@
 import type { Metadata } from 'next'
 import V2Footer from '@/platform-v2/components/V2Footer'
-import V2Header from '@/platform-v2/components/V2Header'
+import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Условия использования — Спектр Клининг',
-  description: 'Условия использования сайта и услуг Спектр Клининг.',
+  description: 'Условия использования сайта и услуг Спектр Клининг. Правила оказания услуг, оплата, гарантии, ответственность.',
+  alternates: { canonical: 'https://spectrclean.by/terms' },
+  openGraph: {
+    title: 'Условия использования — Спектр Клининг',
+    description: 'Условия использования сайта и услуг Спектр Клининг.',
+    type: 'website',
+    locale: 'ru_BY',
+    siteName: 'Спектр Клининг',
+    url: 'https://spectrclean.by/terms',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Условия использования — Спектр Клининг',
+    description: 'Условия использования сайта и услуг Спектр Клининг.',
+  },
 }
 
 export default function TermsPage() {
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: 'Главная', url: 'https://spectrclean.by' },
+    { name: 'Условия использования', url: 'https://spectrclean.by/terms' },
+  ])
+
   return (
     <div className="v2-page">
-      <V2Header />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <main className="v2-container v2-section">
         <h1 className="v2-h1">Условия использования</h1>
         <div className="v2-content">

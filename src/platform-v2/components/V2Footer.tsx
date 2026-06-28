@@ -17,6 +17,16 @@ export default function V2Footer() {
           </p>
         </div>
 
+        <nav className="v2-foot__nav" aria-label="Навигация по сайту">
+          <Link href="/services" className="v2-foot__link">Услуги</Link>
+          <Link href="/prices" className="v2-foot__link">Цены</Link>
+          <Link href="/portfolio" className="v2-foot__link">Портфолио</Link>
+          <Link href="/specialization" className="v2-foot__link">Специализации</Link>
+          <Link href="/how" className="v2-foot__link">Как мы работаем</Link>
+          <Link href="/blog" className="v2-foot__link">Блог</Link>
+          <Link href="/contacts" className="v2-foot__link">Контакты</Link>
+        </nav>
+
         <div className="v2-foot__contacts">
           <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`} className="v2-foot__phone">
             {contact.phone}

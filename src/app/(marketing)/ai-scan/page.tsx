@@ -6,7 +6,7 @@ import V2Footer from '@/platform-v2/components/V2Footer'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'CleanScan AI — ИИ-сканер пятен и составов | SPEKTR',
+  title: 'CleanScan AI — ИИ-сканер пятен и составов | Спектр Клининг',
   description: 'Бесплатный Telegram-бот определяет тип пятна по фото и расшифровывает состав любого чистящего средства за 30 секунд. Без регистрации.',
   alternates: { canonical: 'https://spectrclean.by/ai-scan' },
   openGraph: {

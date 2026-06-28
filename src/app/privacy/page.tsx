@@ -1,16 +1,38 @@
 import type { Metadata } from 'next'
 import V2Footer from '@/platform-v2/components/V2Footer'
-import V2Header from '@/platform-v2/components/V2Header'
+import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Политика конфиденциальности — Спектр Клининг',
-  description: 'Политика конфиденциальности Спектр Клининг. Как мы обрабатываем ваши персональные данные.',
+  description: 'Политика конфиденциальности Спектр Клининг. Как мы обрабатываем и защищаем ваши персональные данные.',
+  alternates: { canonical: 'https://spectrclean.by/privacy' },
+  openGraph: {
+    title: 'Политика конфиденциальности — Спектр Клининг',
+    description: 'Как мы обрабатываем и защищаем ваши персональные данные.',
+    type: 'website',
+    locale: 'ru_BY',
+    siteName: 'Спектр Клининг',
+    url: 'https://spectrclean.by/privacy',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Политика конфиденциальности — Спектр Клининг',
+    description: 'Как мы обрабатываем и защищаем ваши персональные данные.',
+  },
 }
 
 export default function PrivacyPage() {
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: 'Главная', url: 'https://spectrclean.by' },
+    { name: 'Политика конфиденциальности', url: 'https://spectrclean.by/privacy' },
+  ])
+
   return (
     <div className="v2-page">
-      <V2Header />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <main className="v2-container v2-section">
         <h1 className="v2-h1">Политика конфиденциальности</h1>
         <div className="v2-content">

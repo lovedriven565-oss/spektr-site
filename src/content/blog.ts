@@ -563,7 +563,7 @@ export const blogPosts: BlogPost[] = [
     `
   },
   {
-    id: '9',
+    id: '15',
     slug: 'cleanscan-ai-bot-skanyer-pyaten-i-sostavov',
     title: 'CleanScan AI: Telegram-бот, который определяет пятна и расшифровывает состав любого чистящего средства',
     metaTitle: 'CleanScan AI — бот для определения пятен и состава средств | Бесплатно в Telegram',
