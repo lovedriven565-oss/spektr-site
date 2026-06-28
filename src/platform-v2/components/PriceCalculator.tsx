@@ -2,7 +2,7 @@
 
 import '../styles/PriceCalculator.css'
 import { useState, useEffect, useRef } from 'react'
-import { Sparkles, Hammer, AppWindow, Minus, Plus, ChevronRight, Sofa, Layers } from 'lucide-react'
+import { Sparkles, Hammer, AppWindow, Minus, Plus, ChevronRight, Sofa, Layers, Calculator } from 'lucide-react'
 
 type ServiceId = 'general' | 'renovation' | 'windows' | 'furniture' | 'carpet'
 
@@ -191,6 +191,20 @@ export default function PriceCalculator({ defaultService }: Props) {
 
   return (
     <section className="v2-calc v2-section" id="calculator">
+      {/* ── Sticky mobile price bar ── */}
+      <div className="v2-calc__mob-bar" aria-live="polite">
+        <div className="v2-calc__mob-bar-left">
+          <Calculator size={16} strokeWidth={2} className="v2-calc__mob-bar-ico" />
+          <span className="v2-calc__mob-bar-label">Стоимость</span>
+        </div>
+        <div className="v2-calc__mob-bar-price">
+          <span className="v2-calc__mob-bar-from">от</span>
+          <span className="v2-calc__mob-bar-num">{animTotal.toLocaleString('ru')}</span>
+          <span className="v2-calc__mob-bar-cur">BYN</span>
+        </div>
+        {hitMin && <span className="v2-calc__mob-bar-min">мин. {MIN_ORDER_B2C} BYN</span>}
+      </div>
+
       <div className="v2-container">
         <header className="v2-calc__head">
           <div>
@@ -329,13 +343,56 @@ export default function PriceCalculator({ defaultService }: Props) {
 
             {/* Last block spacer for furniture / carpet */}
             {(isFur || isCar) && <div className="v2-calc__block v2-calc__block--last" style={{padding:'0'}} />}
+
+            {/* ── Mobile-only form block ── */}
+            <div className="v2-calc__block v2-calc__block--last v2-calc__mob-form">
+              <p className="v2-calc__blk-hd">
+                <span className="v2-calc__blk-n">0{(isWin || isRoom) ? '4' : '3'}</span>
+                Получить расчёт
+              </p>
+              <div className="v2-calc__mob-form-price">
+                <span className="v2-calc__mob-form-cap">Итого</span>
+                <div className="v2-calc__mob-form-total">
+                  <span className="v2-calc__mob-form-from">от</span>
+                  <span className="v2-calc__mob-form-num">{animTotal.toLocaleString('ru')}</span>
+                  <span className="v2-calc__mob-form-cur">BYN</span>
+                </div>
+                {hitMin && (
+                  <p className="v2-calc__mob-form-min">Мин. заказ — {MIN_ORDER_B2C} BYN</p>
+                )}
+              </div>
+              <div className="v2-calc__phone-row v2-calc__phone-row--light">
+                <label className="v2-calc__phone-label v2-calc__phone-label--dark" htmlFor="calc-name-m">Ваше имя</label>
+                <input id="calc-name-m" type="text" className="v2-calc__phone-input v2-calc__phone-input--light"
+                  placeholder="Иван" value={name}
+                  onChange={e => setName(e.target.value)} autoComplete="name" />
+              </div>
+              <div className="v2-calc__phone-row v2-calc__phone-row--light">
+                <label className="v2-calc__phone-label v2-calc__phone-label--dark" htmlFor="calc-phone-m">Телефон</label>
+                <input id="calc-phone-m" type="tel" className="v2-calc__phone-input v2-calc__phone-input--light"
+                  placeholder="+375 (__)  ___-__-__" value={phone}
+                  onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" />
+              </div>
+              {status === 'error' && (
+                <p style={{ fontSize: '13px', color: 'var(--v2-error, #c53030)', marginBottom: '8px' }}>
+                  Не удалось отправить. Попробуйте ещё раз или позвоните нам.
+                </p>
+              )}
+              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta v2-calc__res-cta--light" disabled={!canSubmit || status === 'loading' || status === 'success'}>
+                {status === 'loading' ? 'Отправляем…' : status === 'success' ? 'Заявка отправлена ✓' : 'Получить точный расчёт'}
+                {status === 'idle' && <ChevronRight size={16} strokeWidth={2.5} />}
+              </button>
+              <p style={{ fontSize: '12px', color: 'var(--v2-muted)', marginTop: '10px', lineHeight: '1.5' }}>
+                Точную цену назовём после бесплатного выезда. Стоимость фиксируется в договоре.
+              </p>
+            </div>
           </div>
 
           {/* ── Result panel ── */}
           <aside className="v2-calc__result">
             <div className="v2-calc__res-inner">
               <p className="v2-calc__res-cap">Ориентировочная стоимость</p>
-              <div className="v2-calc__res-price">
+              <div className="v2-calc__res-price" aria-live="polite">
                 <span className="v2-calc__res-from">от</span>
                 <span className="v2-calc__res-num">{animTotal.toLocaleString('ru')}</span>
                 <span className="v2-calc__res-cur">BYN</span>
