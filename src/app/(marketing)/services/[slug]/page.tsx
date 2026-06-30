@@ -42,12 +42,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {}
 
   const DEFAULT_OG_IMAGE = 'https://spectrclean.by/images/covers/hero-main.webp'
-  const images =
+  const images: { url: string; alt: string }[] =
     service.gallery && service.gallery.length > 0
-      ? service.gallery.map((image) => `https://spectrclean.by${image.src}`)
+      ? service.gallery.map((image) => ({ url: `https://spectrclean.by${image.src}`, alt: image.alt }))
       : service.beforeAfter && service.beforeAfter.length > 0
-        ? service.beforeAfter.map((pair) => `https://spectrclean.by${pair.after}`)
-        : [DEFAULT_OG_IMAGE]
+        ? service.beforeAfter.map((pair) => ({ url: `https://spectrclean.by${pair.after}`, alt: pair.alt }))
+        : [{ url: DEFAULT_OG_IMAGE, alt: service.title }]
 
   const canonicalUrl = `https://spectrclean.by/services/${service.slug}`
 
@@ -64,13 +64,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: 'ru_BY',
       siteName: 'Спектр Клининг',
       url: canonicalUrl,
-      images: images.map((img) => ({ url: img, alt: service.title })),
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title: `${service.title} в Минске — Спектр Клининг`,
       description: service.metaDescription,
-      images,
+      images: images.map((img) => img.url),
     },
   }
 }
@@ -90,7 +90,7 @@ export default function ServicePage({ params }: Props) {
         }
       : undefined
 
-  const serviceSchema = generateServiceSchema(service, undefined, aggregateRating)
+  const serviceSchema = generateServiceSchema(service, { name: 'Минск' }, aggregateRating)
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by' },
     { name: 'Услуги', url: 'https://spectrclean.by/#services' },

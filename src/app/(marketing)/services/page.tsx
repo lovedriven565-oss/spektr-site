@@ -16,11 +16,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/services',
+    images: [{ url: 'https://spectrclean.by/images/covers/hero-main.webp', width: 1200, height: 630, alt: 'Услуги клининга Спектр' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Услуги клининга в Минске — полный список | Спектр Клининг',
     description: 'Все услуги клининга в одном месте: регулярная уборка, генеральная уборка, мойка окон, химчистка и более.',
+    images: ['https://spectrclean.by/images/covers/hero-main.webp'],
   },
 }
 

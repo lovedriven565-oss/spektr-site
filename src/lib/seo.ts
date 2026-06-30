@@ -1,10 +1,13 @@
 import { siteConfig } from '@/content/site'
 import type { ServiceLanding, ServiceFAQ } from '@/content/serviceLandings'
 
+export const ORGANIZATION_ID = 'https://spectrclean.by/#organization'
+
 export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
+    '@id': ORGANIZATION_ID,
     name: siteConfig.name,
     url: 'https://spectrclean.by',
     description: siteConfig.description,
@@ -18,7 +21,7 @@ export function generateOrganizationSchema() {
       addressCountry: 'BY',
     },
     areaServed: { '@type': 'City', name: 'Минск' },
-    priceRange: 'от 1.10 BYN/м²',
+    priceRange: '$$',
     openingHours: 'Mo-Su 00:00-24:00',
     image: 'https://spectrclean.by/images/covers/hero-main.webp',
     serviceType: [
@@ -59,6 +62,7 @@ export function generateServiceSchema(
     url: `https://spectrclean.by/services/${service.slug}`,
     provider: {
       '@type': 'LocalBusiness',
+      '@id': ORGANIZATION_ID,
       name: siteConfig.name,
       url: 'https://spectrclean.by',
     },

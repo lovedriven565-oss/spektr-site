@@ -11,7 +11,7 @@ import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
 import AIScannerTeaser from '@/platform-v2/components/AIScannerTeaser'
-import { generateBreadcrumbSchema } from '@/lib/seo'
+import { generateBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/seo'
 import { testimonials } from '@/content/site'
 
 export const metadata: Metadata = {
@@ -36,8 +36,7 @@ export default function HomePage() {
     worstRating: '1',
     itemReviewed: {
       '@type': 'LocalBusiness',
-      name: 'Спектр Клининг',
-      url: 'https://spectrclean.by',
+      '@id': ORGANIZATION_ID,
     },
   }
 
