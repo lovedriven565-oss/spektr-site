@@ -32,11 +32,6 @@ export default function V2Header() {
         <Link href="/" className="v2-head__brand" onClick={close}>
           {site.name}
         </Link>
-        <a href={telegramBotUrl} className="v2-head__live-badge" target="_blank" rel="noopener noreferrer">
-          <span className="v2-head__live-dot" />
-          Онлайн-консультант
-        </a>
-
         <nav className="v2-head__nav" aria-label="Основная навигация">
           <Link href="/business">Для бизнеса</Link>
           <Link href="/home">Для дома</Link>
@@ -53,11 +48,9 @@ export default function V2Header() {
           </a>
           <a href={telegramBotUrl} className="v2-head__tg" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.526l-2.965-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.983.033z"/></svg>
-            <span>Telegram</span>
           </a>
           <a href={viberUrl} className="v2-head__viber" target="_blank" rel="noopener noreferrer" aria-label="Написать в Viber">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M11.977 0C5.489 0 .187 4.93.187 11.19c0 2.91 1.324 5.674 3.675 7.722-.2.72-.755 2.57-.971 3.43a.38.38 0 0 0 .55.41c1.49-.72 3.52-1.73 4.5-2.23.89.23 1.83.36 2.79.36h.04c6.43 0 11.67-4.93 11.67-11.19C22.45 4.93 17.21 0 10.77 0h-.02zm.04 2.08h.02c5.21 0 9.45 4.07 9.45 9.08 0 5.02-4.22 9.11-9.41 9.11h-.04c-.85 0-1.68-.12-2.47-.35a.41.41 0 0 0-.34.04c-.74.37-2.25 1.16-3.38 1.7.27-.99.59-2.06.73-2.55a.38.38 0 0 0-.13-.41c-2.04-1.72-3.23-4.09-3.23-6.64 0-5.01 4.24-9.08 9.45-9.08h.38z"/></svg>
-            <span>Viber</span>
           </a>
           <a href="#cta" className="v2-head__cta" onClick={close}>
             Рассчитать

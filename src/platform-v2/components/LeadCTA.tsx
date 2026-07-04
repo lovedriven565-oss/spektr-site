@@ -113,6 +113,10 @@ export default function LeadCTA({ source }: { source?: string }) {
                 </li>
               ))}
             </ul>
+            <a href={telegramBotUrl} className="v2-lead__consult" target="_blank" rel="noopener noreferrer">
+              <span className="v2-lead__consult-dot" />
+              Онлайн-консультант — ответим за пару минут
+            </a>
           </div>
 
           {status === 'success' ? (

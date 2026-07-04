@@ -6,6 +6,10 @@
 .v2-lead__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; font-size: 16px; font-weight: 500; color: var(--v2-ink-soft); }
 .v2-lead__trust li { display: flex; align-items: center; gap: 12px; }
 .v2-lead__trust svg { color: var(--v2-accent); }
+.v2-lead__consult { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding: 8px 16px; border-radius: 999px; background: rgba(34,197,94,0.10); border: 1px solid rgba(34,197,94,0.25); color: #15803d; font-size: 14px; font-weight: 600; text-decoration: none; transition: background 0.3s var(--v2-ease), border-color 0.3s var(--v2-ease); }
+.v2-lead__consult:hover { background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.4); }
+.v2-lead__consult-dot { width: 8px; height: 8px; border-radius: 999px; background: #22c55e; flex-shrink: 0; animation: v2-consult-pulse 2s ease-in-out infinite; }
+@keyframes v2-consult-pulse { 0%,100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(34,197,94,0.55); } 50% { opacity: 0.85; transform: scale(1.2); box-shadow: 0 0 0 5px rgba(34,197,94,0); } }
 .v2-lead__form, .v2-lead__success { background: var(--v2-surface); border-radius: var(--v2-radius-lg); padding: 40px; }
 .v2-lead__form { display: grid; gap: 20px; }
 .v2-lead__seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--v2-canvas); padding: 4px; border-radius: var(--v2-radius); }
