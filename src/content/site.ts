@@ -534,6 +534,42 @@ export const portfolio = [
     after: '/images/moika-okon-posle.webp',
     description: 'Профессиональная мойка остекления без разводов',
   },
+  {
+    id: 'windows-2',
+    title: 'Мойка панорамных окон',
+    category: 'windows',
+    tags: ['Окна', 'Фасад', 'Панорамное остекление'],
+    before: '/images/window-cleaning-do15.png',
+    after: '/images/window-cleaning-after15.png',
+    description: 'Мойка больших панорамных окон в частном доме',
+  },
+  {
+    id: 'windows-3',
+    title: 'Мойка окон после стройки',
+    category: 'windows',
+    tags: ['Окна', 'После ремонта'],
+    before: '/images/window-post-construction-do15.jpg',
+    after: '/images/window-post-construction-after15.png',
+    description: 'Удаление защитной пленки и строительной пыли со стекол',
+  },
+  {
+    id: 'bank-1',
+    title: 'Мойка фасада банка',
+    category: 'shops',
+    tags: ['Фасад', 'Витрины', 'Банк'],
+    before: '/images/bank-facade-do.jpg',
+    after: '/images/bank-facade-after.png',
+    description: 'Мойка витрин и фасада банка до и после',
+  },
+  {
+    id: 'construction-5',
+    title: 'Уборка помещения после ремонта',
+    category: 'post-construction',
+    tags: ['Послестроительная', 'Помещение'],
+    before: '/images/post-renovation-room-do15.jpg',
+    after: '/images/post-renovation-room-after15.jpg',
+    description: 'Полная уборка помещения после отделочных работ',
+  },
 ]
 
 export const calculatorConfig = {
