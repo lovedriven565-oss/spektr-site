@@ -101,7 +101,7 @@ export default function AIScanPage() {
 
             <div style={{ position: 'relative', aspectRatio: '3/4', borderRadius: 'var(--v2-radius-lg)', overflow: 'hidden', background: '#0a0f1e', maxHeight: 420 }}>
               <Image
-                src="/images/bot-tg-primer.png"
+                src="/images/bot-tg-primer.webp"
                 alt="Пример работы CleanScan AI в Telegram"
                 fill
                 sizes="(max-width: 768px) 100vw, 400px"

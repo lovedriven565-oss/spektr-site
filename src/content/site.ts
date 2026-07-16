@@ -539,8 +539,8 @@ export const portfolio = [
     title: 'Мойка панорамных окон',
     category: 'windows',
     tags: ['Окна', 'Фасад', 'Панорамное остекление'],
-    before: '/images/window-cleaning-do15.png',
-    after: '/images/window-cleaning-after15.png',
+    before: '/images/window-cleaning-do15.webp',
+    after: '/images/window-cleaning-after15.webp',
     description: 'Мойка больших панорамных окон в частном доме',
   },
   {
@@ -548,8 +548,8 @@ export const portfolio = [
     title: 'Мойка окон после стройки',
     category: 'windows',
     tags: ['Окна', 'После ремонта'],
-    before: '/images/window-dirty-do15.png',
-    after: '/images/window-post-construction-after15.png',
+    before: '/images/window-dirty-do15.webp',
+    after: '/images/window-post-construction-after15.webp',
     description: 'Удаление защитной пленки и строительной пыли со стекол',
   },
   {
@@ -558,7 +558,7 @@ export const portfolio = [
     category: 'post-construction',
     tags: ['Послестроительная', 'Банк'],
     before: '/images/bank-facade-do.jpg',
-    after: '/images/bank-facade-after.png',
+    after: '/images/bank-facade-after.webp',
     description: 'Уборка после ремонта в банке',
   },
   {
@@ -566,8 +566,8 @@ export const portfolio = [
     title: 'Уборка помещения после ремонта',
     category: 'post-construction',
     tags: ['Послестроительная', 'Помещение'],
-    before: '/images/Posle_stroiki.png',
-    after: '/images/post-renovation-room-after15.jpg',
+    before: '/images/Posle_stroyki_do.jpg',
+    after: '/images/Posle_stroiki.webp',
     description: 'Полная уборка помещения после отделочных работ',
   },
 ]
