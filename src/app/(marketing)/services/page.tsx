@@ -3,7 +3,9 @@ import SeoServiceHub from '@/platform-v2/components/SeoServiceHub'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
-import { generateBreadcrumbSchema } from '@/lib/seo'
+import { generateBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/seo'
+import { serviceLandings } from '@/content/serviceLandings'
+import { testimonials } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'Услуги клининга в Минске — полный список | Спектр Клининг',
@@ -32,11 +34,48 @@ export default function ServicesPage() {
     { name: 'Услуги', url: 'https://spectrclean.by/services' },
   ])
 
+  const avgRating = (testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length).toFixed(1)
+
+  const itemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Услуги клининга в Минске — Спектр Клининг',
+    itemListElement: serviceLandings.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: s.title,
+      url: `https://spectrclean.by/services/${s.slug}`,
+    })),
+  }
+
+  const servicesAggregateRating = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: 'Клининговые услуги',
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: { '@type': 'City', name: 'Минск' },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: avgRating,
+      reviewCount: testimonials.length,
+      bestRating: '5',
+      worstRating: '1',
+    },
+  }
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesAggregateRating) }}
       />
       <section className="v2-section" style={{ paddingTop: 'calc(76px + clamp(40px, 5vw, 80px))' }}>
         <div className="v2-container">

@@ -31,6 +31,21 @@ export default function PortfolioPage() {
     { name: 'Портфолио', url: 'https://spectrclean.by/portfolio' },
   ])
 
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Портфолио работ — Спектр Клининг',
+    description: 'Реальные кейсы клининговых работ Спектр Клининг в Минске: уборка после ремонта, мойка окон, чистка бассейнов, мойка магазинов и складов.',
+    url: 'https://spectrclean.by/portfolio',
+    isPartOf: { '@id': 'https://spectrclean.by/#website' },
+    hasPart: portfolio.map((p) => ({
+      '@type': 'ImageObject',
+      name: p.title,
+      description: p.description,
+      contentUrl: `https://spectrclean.by${p.after}`,
+    })),
+  }
+
   const portfolioItems = portfolio.map((p) => ({
     id: p.id,
     title: p.title,
@@ -44,6 +59,10 @@ export default function PortfolioPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
       <section className="v2-section" style={{ paddingTop: 'calc(76px + clamp(40px, 5vw, 80px))' }}>
         <div className="v2-container">

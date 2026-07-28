@@ -13,13 +13,14 @@ import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
 import AIScannerTeaser from '@/platform-v2/components/AIScannerTeaser'
 import { worlds, faq as faqData, businessTestimonials } from '@/platform-v2/data/home'
-import { generateBreadcrumbSchema } from '@/lib/seo'
+import { generateBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/seo'
+import { testimonials } from '@/content/site'
 
 export const metadata: Metadata = {
-  title: 'Клининг для бизнеса в Минске | Спектр Клининг',
+  title: 'Клининг для бизнеса в Минске — от 3.80 BYN/м² | Спектр Клининг',
   description:
-    'Контрактный клининг для офисов, складов, торговых залов в Минске. Договор, фиксированная цена, фото-отчёты.',
-  keywords: ['клининг для бизнеса Минск', 'уборка офисов по договору', 'клининг складов', 'мойка магазинов', 'контрактный клининг'],
+    'Контрактный клининг для офисов, складов, торговых залов в Минске. Уборка от 3.80 BYN/м². Договор, фиксированная цена, фото-отчёты, закрывающие документы без НДС.',
+  keywords: ['клининг для бизнеса Минск', 'уборка офисов по договору', 'клининг складов', 'мойка магазинов', 'контрактный клининг', 'уборка офисов Минск цена', 'B2B клининг'],
   alternates: { canonical: 'https://spectrclean.by/business' },
   openGraph: {
     title: 'Клининг для бизнеса в Минске | Спектр Клининг',
@@ -44,11 +45,32 @@ export default function V2BusinessPage() {
     { name: 'Для бизнеса', url: 'https://spectrclean.by/business' },
   ])
 
+  const avgRating = (testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length).toFixed(1)
+
+  const businessRatingSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: 'Клининг для бизнеса в Минске',
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: { '@type': 'City', name: 'Минск' },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: avgRating,
+      reviewCount: testimonials.length,
+      bestRating: '5',
+      worstRating: '1',
+    },
+  }
+
   return (
     <div className="v2-business">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessRatingSchema) }}
       />
       <WorldHero world={world} showSlots={false} />
       <Reveal>

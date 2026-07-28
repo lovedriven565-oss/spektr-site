@@ -1,29 +1,91 @@
 import { siteConfig } from '@/content/site'
+import { testimonials } from '@/content/site'
 import type { ServiceLanding, ServiceFAQ } from '@/content/serviceLandings'
 
 export const ORGANIZATION_ID = 'https://spectrclean.by/#organization'
+export const WEBSITE_ID = 'https://spectrclean.by/#website'
 
 export function generateOrganizationSchema() {
+  const avgRating = (testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length).toFixed(1)
+
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': ORGANIZATION_ID,
     name: siteConfig.name,
+    legalName: 'ИП Гущенков Иван Александрович',
+    taxID: '193209523',
+    foundingDate: '2019',
+    founder: {
+      '@type': 'Person',
+      name: 'Гущенков Иван Александрович',
+    },
     url: 'https://spectrclean.by',
     description: siteConfig.description,
     telephone: '+375291869888',
     email: 'info@spectrclean.by',
-    sameAs: [siteConfig.Telegram],
+    sameAs: [
+      siteConfig.Telegram,
+      siteConfig.viber,
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Минск',
       addressRegion: 'Минская область',
       addressCountry: 'BY',
     },
-    areaServed: { '@type': 'City', name: 'Минск' },
+    areaServed: [
+      { '@type': 'City', name: 'Минск' },
+      { '@type': 'City', name: 'Гомель' },
+      { '@type': 'City', name: 'Брест' },
+      { '@type': 'City', name: 'Гродно' },
+      { '@type': 'City', name: 'Витебск' },
+      { '@type': 'City', name: 'Могилев' },
+    ],
     priceRange: '$$',
     openingHours: 'Mo-Su 00:00-24:00',
     image: 'https://spectrclean.by/images/covers/hero-main.webp',
+    logo: 'https://spectrclean.by/images/covers/hero-main.webp',
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: '53.9006',
+      longitude: '27.5590',
+    },
+    hasMap: 'https://maps.google.com/?q=Минск+Спектр+Клининг',
+    currenciesAccepted: 'BYN',
+    paymentAccepted: 'Наличные, Безналичный расчет, ЕРИП',
+    knowsAbout: [
+      'Клининг коммерческой недвижимости',
+      'Уборка офисов по договору',
+      'Генеральная уборка',
+      'Послестроительная уборка',
+      'Мойка окон и витрин',
+      'Химчистка мягкой мебели',
+      'Химчистка ковров и ковролина',
+      'Механизированная уборка полов',
+      'Клининг пищевых производств (HACCP)',
+      'Уборка серверных и IT-помещений',
+      'Промышленный клининг',
+      'Уборка складов и логистических центров',
+    ],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: avgRating,
+      reviewCount: testimonials.length,
+      bestRating: '5',
+      worstRating: '1',
+    },
+    review: testimonials.slice(0, 5).map((t) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: t.name },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: String(t.rating),
+        bestRating: '5',
+        worstRating: '1',
+      },
+      reviewBody: t.text,
+    })),
     serviceType: [
       'Регулярная уборка по договору',
       'Генеральная уборка',
@@ -35,6 +97,19 @@ export function generateOrganizationSchema() {
       'Уборка серверных и IT-помещений',
       'Промышленный клининг',
     ],
+  }
+}
+
+export function generateWebsiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    name: siteConfig.name,
+    url: 'https://spectrclean.by',
+    description: siteConfig.description,
+    inLanguage: 'ru-BY',
+    publisher: { '@id': ORGANIZATION_ID },
   }
 }
 

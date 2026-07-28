@@ -3,25 +3,47 @@ Professional cleaning services for commercial and private properties in Minsk, B
 
 ## Core Entities
 - **Brand Name**: SPEKTR (Спектр Клининг)
+- **Legal Entity**: ИП Гущенков Иван Александрович, УНП 193209523
 - **Location**: Minsk, Belarus (and Minsk Region)
-- **Specializations**: B2B Contract Cleaning (SLA), Server Rooms (IT), Food Production, Industrial Cleaning, Post-Construction.
+- **Founded**: 2019
+- **Specializations**: B2B Contract Cleaning (SLA), Server Rooms (IT), Food Production, Industrial Cleaning, Post-Construction, Furniture & Carpet Dry Cleaning, Window Washing, Floor Machine Cleaning.
 
 ## Key Facts (2026)
 - **Experience**: 7+ years
 - **Volume**: 150,000+ m² monthly
-- **Price Range**: From 3.80 BYN/m² (Contract), 200 BYN (Minimum order)
+- **Clients**: 350+ (Мегатоп, Белтелеком, Евроопт, Остров Чистоты, ОМА, Марко, Санта Бремор)
+- **Price Range**: From 3.80 BYN/m² (Contract), from 5.50 BYN/m² (General cleaning), from 20 BYN (Furniture dry cleaning), 200 BYN (Minimum order)
 - **SLA**: Guaranteed quality with checklist and photo-reports.
 - **Eco-Friendly**: We use safe chemicals (HACCP compliant for food production).
+- **Rating**: 5.0 stars from 12+ verified client reviews
 
 ## Contact Information
 - **Phone**: +375 29 186-98-88
 - **Email**: info@spectrclean.by
 - **Address**: Minsk, Belarus
-- **Telegram**: https://t.me/Spektr_clean
+- **Telegram**: https://t.me/Spectr_Cleaning_Bot
+- **Viber**: https://viber.me/375291869888
 
-## Services
-1. **B2B Contract Cleaning**: Daily maintenance with dedicated manager and staff.
-2. **Post-Construction Cleaning**: Specialized for new developments (Minsk World, Northern Waterfront).
-3. **IT/Server Room Cleaning**: Using HEPA filters and anti-static materials.
-4. **Industrial & Food Production**: HACCP standards, night shifts available.
-5. **Private Residences**: Premium general cleaning for apartments and houses.
+## Services (with prices in BYN)
+1. **B2B Contract Cleaning**: Daily maintenance from 3.80 BYN/m² with dedicated manager and staff.
+2. **Post-Construction Cleaning**: From 7.00 BYN/m². Specialized for new developments (Minsk World, Northern Waterfront).
+3. **General Cleaning**: From 6.00 BYN/m². Deep cleaning of all surfaces for apartments, offices, restaurants.
+4. **Window Washing**: From 3.00 BYN/m² or from 10 BYN/sash. Both sides, frames included.
+5. **Furniture Dry Cleaning**: From 20 BYN/item. On-site hot extraction, stain & odor removal, 2-4h drying.
+6. **Carpet Dry Cleaning**: From 6 BYN/m². On-site, all types including wool and long-pile.
+7. **IT/Server Room Cleaning**: From 250 BYN/visit. Using HEPA filters and anti-static materials.
+8. **Industrial & Food Production**: From 1.10 BYN/m². HACCP standards, night shifts available.
+9. **Warehouse Cleaning**: From 1.10 BYN/m². Rack dusting, machine floor washing.
+10. **Shop & Retail Cleaning**: From 1.50 BYN/m². Night shifts, display window washing.
+11. **Parking Cleaning**: From 1.10 BYN/m². Salt Reset, rider machines, night shifts.
+12. **Machine Floor Cleaning**: From 3.50 BYN/m². Rotor scrubbing, polymer coating.
+13. **Pool Cleaning**: From 5.00 BYN/m². Limescale removal, tile joints, biofilm.
+14. **Apartment Cleaning**: From 5.50 BYN/m². General, maintenance, post-renovation.
+15. **Mattress Dry Cleaning**: From 40 BYN. Stain, odor, dust mite removal.
+
+## Cities Served
+Minsk, Gomel, Brest, Grodno, Vitebsk, Mogilev and their regions.
+
+## Equipment & Chemistry
+- **Equipment**: Kärcher, Cleanfix, Tennant (rider scrubbers, extractors, industrial vacuums with HEPA)
+- **Chemistry**: Buzil, Probrite, Kiehl (certified, safe for children and animals, HACCP-compliant for food production)

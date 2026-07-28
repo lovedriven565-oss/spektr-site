@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { serviceLandings } from '@/content/serviceLandings'
 import { getReviews } from '@/content/reviews'
-import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo'
+import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema, ORGANIZATION_ID } from '@/lib/seo'
 import ServiceHero from '@/platform-v2/components/ServiceHero'
 import ServiceBody from '@/platform-v2/components/ServiceBody'
 import ServiceFaqSection from '@/platform-v2/components/ServiceFaqSection'
@@ -21,11 +21,16 @@ const SLUG_CALC: Record<string, { type: 'b2c'; svc: B2CSvc } | { type: 'b2b'; sv
   'myte-okon-i-vitrin':          { type: 'b2c', svc: 'windows' },
   'himchistka-mebeli':           { type: 'b2c', svc: 'furniture' },
   'himchistka-kovrov':           { type: 'b2c', svc: 'carpet' },
+  'uborka-kvartir':              { type: 'b2c', svc: 'general' },
+  'himchistka-divanov':          { type: 'b2c', svc: 'furniture' },
+  'himchistka-matrasov':         { type: 'b2c', svc: 'furniture' },
+  'uborka-kottedzhej':           { type: 'b2c', svc: 'general' },
   'uborka-ofisov-na-kontrakte':  { type: 'b2b', svc: 'contract' },
   'uborka-skladov':              { type: 'b2b', svc: 'warehouse' },
   'moyka-magazinov':             { type: 'b2b', svc: 'shops' },
   'uborka-parkingov':            { type: 'b2b', svc: 'industrial' },
   'mehanizirovannaya-uborka-polov': { type: 'b2b', svc: 'industrial' },
+  'promyshlennyj-klining':       { type: 'b2b', svc: 'industrial' },
   'chistka-basseinov':           { type: 'b2b', svc: 'general' },
 }
 
@@ -52,13 +57,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `https://spectrclean.by/services/${service.slug}`
 
   return {
-    title: `${service.title} в Минске — Спектр Клининг`,
+    title: `${service.title} в Минске — ${service.priceFrom} | Спектр Клининг`,
     description: service.metaDescription,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${service.title} в Минске — Спектр Клининг`,
+      title: `${service.title} в Минске — ${service.priceFrom} | Спектр Клининг`,
       description: service.metaDescription,
       type: 'website',
       locale: 'ru_BY',
@@ -68,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${service.title} в Минске — Спектр Клининг`,
+      title: `${service.title} в Минске — ${service.priceFrom} | Спектр Клининг`,
       description: service.metaDescription,
       images: images.map((img) => img.url),
     },
@@ -98,6 +103,25 @@ export default function ServicePage({ params }: Props) {
   ])
   const faqSchema = generateFAQSchema(service.faq)
 
+  const reviewSchema = serviceReviews.length > 0 ? {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    provider: { '@id': ORGANIZATION_ID },
+    review: serviceReviews.map((r) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: r.author },
+      datePublished: r.datePublished,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: String(r.ratingValue),
+        bestRating: '5',
+        worstRating: '1',
+      },
+      reviewBody: r.reviewBody,
+    })),
+  } : null
+
   return (
     <>
       <script
@@ -112,6 +136,12 @@ export default function ServicePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      {reviewSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
+        />
+      )}
 
       <ServiceStickyBar title={service.title} priceFrom={service.priceFrom} />
       <ServiceHero service={service} />

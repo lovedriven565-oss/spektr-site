@@ -4,8 +4,9 @@ import '@/platform-v2/styles/Blog.css'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Calendar, Clock, User, Phone, ArrowRight } from 'lucide-react'
+import { Calendar, Clock, User, Phone, ArrowRight, MapPin, Sparkles } from 'lucide-react'
 import { blogPosts } from '@/content/blog'
+import { serviceLandings } from '@/content/serviceLandings'
 import { contact, telegramBotUrl } from '@/platform-v2/data/home'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
@@ -14,6 +15,62 @@ import Reveal from '@/platform-v2/components/Reveal'
 
 interface Props {
   params: { slug: string }
+}
+
+const categoryToServices: Record<string, string[]> = {
+  'Спецработы': ['uborka-parkingov', 'promyshlennyj-klining', 'mehanizirovannaya-uborka-polov'],
+  'Послестроек': ['uborka-posle-stroitelstva', 'uborka-kvartir', 'myte-okon-i-vitrin'],
+  'Химчистка': ['himchistka-mebeli', 'himchistka-kovrov', 'himchistka-divanov', 'himchistka-matrasov'],
+  'Окна': ['myte-okon-i-vitrin', 'moyka-fasadov'],
+  'B2B': ['uborka-ofisov-na-kontrakte', 'uborka-skladov', 'promyshlennyj-klining'],
+}
+
+const defaultServices = ['generalnaya-uborka', 'uborka-kvartir', 'himchistka-mebeli']
+
+function linkifyArticle(html: string): string {
+  const replacements: { from: RegExp; to: string }[] = [
+    {
+      from: /<strong>уборка квартир цена<\/strong>/g,
+      to: '<strong><a href="/services/uborka-kvartir" style="color:#4f46e5;text-decoration:underline;">уборка квартир цена</a></strong>',
+    },
+    {
+      from: /<strong>клининг в Минске<\/strong>/g,
+      to: '<strong><a href="/locations/minsk" style="color:#4f46e5;text-decoration:underline;">клининг в Минске</a></strong>',
+    },
+    {
+      from: /<strong>химчистка дивана<\/strong>/g,
+      to: '<strong><a href="/services/himchistka-divanov" style="color:#4f46e5;text-decoration:underline;">химчистка дивана</a></strong>',
+    },
+    {
+      from: /<strong>химчистка ковров<\/strong>/g,
+      to: '<strong><a href="/services/himchistka-kovrov" style="color:#4f46e5;text-decoration:underline;">химчистка ковров</a></strong>',
+    },
+    {
+      from: /<strong>химчистка мебели<\/strong>/g,
+      to: '<strong><a href="/services/himchistka-mebeli" style="color:#4f46e5;text-decoration:underline;">химчистка мебели</a></strong>',
+    },
+    {
+      from: /<strong>уборка после ремонта<\/strong>/g,
+      to: '<strong><a href="/services/uborka-posle-stroitelstva" style="color:#4f46e5;text-decoration:underline;">уборка после ремонта</a></strong>',
+    },
+    {
+      from: /<strong>генеральная уборка<\/strong>/g,
+      to: '<strong><a href="/services/generalnaya-uborka" style="color:#4f46e5;text-decoration:underline;">генеральная уборка</a></strong>',
+    },
+    {
+      from: /<strong>мойка окон<\/strong>/g,
+      to: '<strong><a href="/services/myte-okon-i-vitrin" style="color:#4f46e5;text-decoration:underline;">мойка окон</a></strong>',
+    },
+    {
+      from: /<strong>уборка офисов по договору<\/strong>/g,
+      to: '<strong><a href="/services/uborka-ofisov-na-kontrakte" style="color:#4f46e5;text-decoration:underline;">уборка офисов по договору</a></strong>',
+    },
+    {
+      from: /<strong>уборка склада<\/strong>/g,
+      to: '<strong><a href="/services/uborka-skladov" style="color:#4f46e5;text-decoration:underline;">уборка склада</a></strong>',
+    },
+  ]
+  return replacements.reduce((acc, { from, to }) => acc.replace(from, to), html)
 }
 
 export async function generateStaticParams() {
@@ -146,7 +203,7 @@ export default function V2BlogPostPage({ params }: Props) {
 
             {/* Main article */}
             <article className="v2-art-body">
-              <div dangerouslySetInnerHTML={{ __html: post.content }} />
+              <div dangerouslySetInnerHTML={{ __html: linkifyArticle(post.content) }} />
             </article>
 
             {/* Sidebar */}
@@ -191,6 +248,23 @@ export default function V2BlogPostPage({ params }: Props) {
                 </div>
               </div>
 
+              {/* Related services */}
+              <div className="v2-art-catcard v2-card">
+                <p className="v2-eyebrow" style={{ marginBottom: 14 }}><Sparkles size={13} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />Услуги по теме</p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                  {serviceLandings
+                    .filter((s) => (categoryToServices[post.category] || defaultServices).includes(s.slug))
+                    .slice(0, 6)
+                    .map((service) => (
+                      <li key={service.slug} style={{ marginBottom: 10 }}>
+                        <Link href={`/services/${service.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline', display: 'inline-flex', alignItems: 'center' }}>
+                          {service.title} <ArrowRight size={12} style={{ marginLeft: 4 }} />
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+
               {/* Category nav */}
               <div className="v2-art-catcard v2-card">
                 <p className="v2-eyebrow" style={{ marginBottom: 14 }}>Категория</p>
@@ -206,8 +280,12 @@ export default function V2BlogPostPage({ params }: Props) {
                 <p className="v2-art-ctacard__text">
                   Выезд специалиста и расчёт бесплатно — за 24 часа.
                 </p>
-                <a href="/#cta" className="v2-art-ctacard__btn">
+                <a href="/quote" className="v2-art-ctacard__btn">
                   Рассчитать стоимость
+                </a>
+                <a href="/locations/minsk" className="v2-art-ctacard__link" style={{ display: 'inline-flex', alignItems: 'center', marginTop: 10, color: 'inherit' }}>
+                  <MapPin size={13} style={{ marginRight: 6 }} />
+                  Клининг в Минске
                 </a>
               </div>
 

@@ -1,8 +1,11 @@
 import '../styles/V2Footer.css'
 import Link from 'next/link'
 import { contact, site, telegramBotUrl, viberUrl } from '../data/home'
+import { locations } from '../../content/locations'
 
 export default function V2Footer() {
+  const cityLocations = locations.filter((l) => l.type === 'city').slice(0, 8)
+
   return (
     <footer className="v2-foot">
       <div className="v2-container v2-foot__inner">
@@ -15,6 +18,9 @@ export default function V2Footer() {
           <p className="v2-foot__tag" style={{ marginTop: 10, fontSize: 13 }}>
             ИП Гущенков Иван Александрович &middot; УНП 193209523
           </p>
+          <p className="v2-foot__tag" style={{ marginTop: 4, fontSize: 13 }}>
+            Гарантия качества: устраним недочёты бесплатно в течение 24 часов после приёмки.
+          </p>
         </div>
 
         <nav className="v2-foot__nav" aria-label="Навигация по сайту">
@@ -23,6 +29,7 @@ export default function V2Footer() {
           <Link href="/portfolio" className="v2-foot__link">Портфолио</Link>
           <Link href="/specialization" className="v2-foot__link">Специализации</Link>
           <Link href="/how" className="v2-foot__link">Как мы работаем</Link>
+          <Link href="/locations" className="v2-foot__link">Локации</Link>
           <Link href="/blog" className="v2-foot__link">Блог</Link>
           <Link href="/contacts" className="v2-foot__link">Контакты</Link>
         </nav>
@@ -53,6 +60,19 @@ export default function V2Footer() {
           </a>
         </div>
       </div>
+
+      {cityLocations.length > 0 && (
+        <div className="v2-container v2-foot__locations">
+          <p className="v2-foot__loc-title">Регионы обслуживания:</p>
+          <nav aria-label="Локации">
+            {cityLocations.map((loc) => (
+              <Link key={loc.slug} href={`/locations/${loc.slug}`} className="v2-foot__link v2-foot__loc-link">
+            {loc.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
 
       <div className="v2-container v2-foot__bottom">
         <span>

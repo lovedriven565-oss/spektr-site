@@ -12,7 +12,7 @@ import dynamic from 'next/dynamic'
 const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidgetWrapper'), { ssr: false })
 const PromoBanner = dynamic(() => import('@/platform-v2/components/PromoBanner'), { ssr: false })
 import { siteConfig } from '@/content/site'
-import { generateOrganizationSchema } from '@/lib/seo'
+import { generateOrganizationSchema, generateWebsiteSchema } from '@/lib/seo'
 
 const manrope = Manrope({
   subsets: ['latin', 'cyrillic'],
@@ -54,6 +54,7 @@ export const metadata: Metadata = {
 }
 
 const orgSchema = generateOrganizationSchema()
+const websiteSchema = generateWebsiteSchema()
 
 export default function RootLayout({
   children,
@@ -69,11 +70,19 @@ export default function RootLayout({
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://mc.yandex.ru" />
+        <meta name="geo.region" content="BY-MI" />
+        <meta name="geo.placename" content="Минск" />
+        <meta name="geo.position" content="53.9006;27.5590" />
+        <meta name="ICBM" content="53.9006, 27.5590" />
       </head>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         {/* Google tag — single gtag.js load for Ads + GA */}
         <Script
