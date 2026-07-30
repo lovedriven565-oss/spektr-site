@@ -260,6 +260,21 @@ export const serviceLandings: ServiceLanding[] = [
         after: '/images/Uborka-generalnaya-after.webp',
         alt: 'Генеральная уборка — до и после',
       },
+      {
+        before: '/images/vanna-zelyonaya-do.webp',
+        after: '/images/vanna-zelyonaya-posle.webp',
+        alt: 'Ванная с зелёной плиткой: сложный налёт и жир — до и после чистки',
+      },
+      {
+        before: '/images/dushevaya-kabina-do.webp',
+        after: '/images/dushevaya-kabina-posle.webp',
+        alt: 'Стеклянная душевая кабина: очистка от водного камня — до и после',
+      },
+      {
+        before: '/images/rakovina-belaya-do.webp',
+        after: '/images/rakovina-belaya-posle.webp',
+        alt: 'Белая раковина и зеркало: мойка без разводов — до и после',
+      },
     ],
     heroPoster: '/images/Generalnaya-glavnaya.webp',
     heroVideoMp4: undefined,

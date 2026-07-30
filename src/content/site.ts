@@ -570,6 +570,33 @@ export const portfolio = [
     after: '/images/Posle_stroiki.webp',
     description: 'Полная уборка помещения после отделочных работ',
   },
+  {
+    id: 'bathroom-1',
+    title: 'Генеральная уборка ванной комнаты',
+    category: 'general',
+    tags: ['Генеральная', 'Ванная', 'До и после'],
+    before: '/images/vanna-zelyonaya-do.webp',
+    after: '/images/vanna-zelyonaya-posle.webp',
+    description: 'Удаление налёта и жира с ванны, плитки и сантехники',
+  },
+  {
+    id: 'bathroom-2',
+    title: 'Мойка стеклянной душевой кабины',
+    category: 'general',
+    tags: ['Генеральная', 'Душевая', 'Стекло'],
+    before: '/images/dushevaya-kabina-do.webp',
+    after: '/images/dushevaya-kabina-posle.webp',
+    description: 'Очистка стекла от водного камня и известкового налёта',
+  },
+  {
+    id: 'bathroom-3',
+    title: 'Уборка санузла с раковиной и зеркалом',
+    category: 'general',
+    tags: ['Генеральная', 'Санузел', 'Раковина'],
+    before: '/images/rakovina-belaya-do.webp',
+    after: '/images/rakovina-belaya-posle.webp',
+    description: 'Мойка раковины, смесителя и зеркала без разводов',
+  },
 ]
 
 export const calculatorConfig = {
