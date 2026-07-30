@@ -154,7 +154,7 @@ export default function ServicePage({ params }: Props) {
           }
         </Reveal>
       )}
-      {params.slug === 'generalnaya-uborka' && (
+      {false && (
         <Reveal>
           <section className="v2-svc-video v2-section">
             <div className="v2-container">
