@@ -191,6 +191,7 @@ export const serviceLandings: ServiceLanding[] = [
         alt: 'Уборка после ремонта — квартира: строительная пыль и финальная чистка',
       },
     ],
+    heroPoster: '/images/Poslestroy.webp',
   },
 
   {
@@ -880,7 +881,7 @@ export const serviceLandings: ServiceLanding[] = [
         alt: 'Уборка квартиры в Минске — до и после',
       },
     ],
-    heroPoster: '/images/Uborka-generalnaya-after.webp',
+    heroPoster: '/images/Heder-uborka-generalnaya.webp',
   },
 
   {
