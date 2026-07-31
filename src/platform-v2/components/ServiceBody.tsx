@@ -12,6 +12,7 @@ import type { LucideIcon } from 'lucide-react'
 import type { ServiceLanding } from '@/content/serviceLandings'
 import Reveal from './Reveal'
 import BeforeAfter from './BeforeAfter'
+import InteractiveProcessMap from './InteractiveProcessMap'
 
 const benefitIcons: LucideIcon[] = [
   CheckCircle,
@@ -77,6 +78,13 @@ export default function ServiceBody({ service }: { service: ServiceLanding }) {
           </div>
         </section>
       </Reveal>
+
+      {/* Process Map */}
+      {service.processMap && (
+        <Reveal>
+          <InteractiveProcessMap data={service.processMap} />
+        </Reveal>
+      )}
 
       {/* Pricing */}
       {service.prices && service.prices.length > 0 && (

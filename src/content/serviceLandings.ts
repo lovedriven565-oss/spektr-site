@@ -47,6 +47,10 @@ export interface ServiceLanding {
   gallery?: GalleryImage[]
   heroVideoMp4?: string
   heroPoster?: string
+  processMap?: {
+    image: string
+    hotspots: { x: number; y: number; title: string; description: string }[]
+  }
 }
 
 export const serviceLandings: ServiceLanding[] = [
@@ -192,6 +196,17 @@ export const serviceLandings: ServiceLanding[] = [
       },
     ],
     heroPoster: '/images/Poslestroy.webp',
+    processMap: {
+      image: '/images/Interaktivnaya_karta_poslestroy.png',
+      hotspots: [
+        { x: 14, y: 46, title: 'Мойка окон с двух сторон', description: 'Моем стёкла, рамы и подоконники с внутренней и наружной стороны, удаляем строительную пыль и пятна.' },
+        { x: 20, y: 78, title: 'Очистка радиаторов и решёток вентиляции', description: 'Прочищаем радиаторы, решётки и вентиляционные каналы от пыли и строительного мусора.' },
+        { x: 54, y: 68, title: 'Обеспыливание', description: 'Сухая уборка пылесосом: стены, потолки, пол, щели и труднодоступные места.' },
+        { x: 84, y: 40, title: 'Удаление цемента и штукатурки', description: 'Убираем остатки цемента, штукатурки, затирки и герметика со стен и пола.' },
+        { x: 92, y: 82, title: 'Снятие защитных плёнок и скотча', description: 'Аккуратно снимаем защитные плёнки, малярный скотч и следы клея с окон и поверхностей.' },
+        { x: 48, y: 88, title: 'Финальная влажная уборка', description: 'Влажная протирка всех поверхностей и мойка пола — объект готов к сдаче.' },
+      ],
+    },
   },
 
   {
@@ -277,7 +292,7 @@ export const serviceLandings: ServiceLanding[] = [
         alt: 'Белая раковина и зеркало: мойка без разводов — до и после',
       },
     ],
-    heroPoster: '/images/Generalnaya-glavnaya.webp',
+    heroPoster: '/images/Heder-uborka-generalnaya.webp',
     heroVideoMp4: undefined,
   },
 

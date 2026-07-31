@@ -1,0 +1,137 @@
+/* Interactive process map — animated hotspots over service photo */
+
+.v2-svc-map { background: var(--v2-canvas); }
+.v2-svc-map__head { text-align: center; margin-bottom: 48px; }
+.v2-svc-map__head .v2-eyebrow { margin-bottom: 12px; }
+.v2-svc-map__sub { font-size: 16px; line-height: 1.6; color: var(--v2-ink-soft); margin-top: 16px; }
+
+.v2-svc-map__inner { position: relative; }
+
+.v2-svc-map__figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 57 / 26;
+  border-radius: var(--v2-radius-lg);
+  overflow: hidden;
+  background: #0a0f1e;
+}
+
+.v2-svc-map__img { border-radius: var(--v2-radius-lg); }
+
+/* Hotspot dot */
+.v2-svc-map__dot {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
+
+.v2-svc-map__dot-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  background: var(--v2-accent);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  transition: transform 0.25s var(--v2-ease), background 0.25s;
+}
+
+.v2-svc-map__dot--active .v2-svc-map__dot-core {
+  background: var(--v2-ink);
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.v2-svc-map__dot-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--v2-accent);
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: v2-svc-map-pulse 2s ease-out infinite;
+}
+
+.v2-svc-map__dot--active .v2-svc-map__dot-ring {
+  border-color: var(--v2-ink);
+  animation-duration: 1.2s;
+}
+
+@keyframes v2-svc-map-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.7; }
+  70% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+/* Tooltip card */
+.v2-svc-map__card {
+  position: absolute;
+  width: 280px;
+  padding: 18px;
+  background: var(--v2-surface);
+  border: 1px solid var(--v2-hairline);
+  border-radius: var(--v2-radius);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+  pointer-events: none;
+  z-index: 10;
+  transition: left 0.3s var(--v2-ease), top 0.3s var(--v2-ease), opacity 0.3s, transform 0.3s;
+}
+
+.v2-svc-map__card-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--v2-ink);
+  margin: 0 0 8px;
+}
+
+.v2-svc-map__card-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v2-ink-soft);
+  margin: 0;
+}
+
+/* Card positioning by quadrant */
+.v2-svc-map__card[data-position="right-middle"] { transform: translate(20px, -50%); }
+.v2-svc-map__card[data-position="right-bottom"] { transform: translate(20px, 16px); }
+.v2-svc-map__card[data-position="right-top"] { transform: translate(20px, calc(-100% - 16px)); }
+
+.v2-svc-map__card[data-position="left-middle"] { transform: translate(calc(-100% - 20px), -50%); }
+.v2-svc-map__card[data-position="left-bottom"] { transform: translate(calc(-100% - 20px), 16px); }
+.v2-svc-map__card[data-position="left-top"] { transform: translate(calc(-100% - 20px), calc(-100% - 16px)); }
+
+@media (max-width: 768px) {
+  .v2-svc-map__head { margin-bottom: 32px; }
+  .v2-svc-map__head .v2-h2 { font-size: 28px; }
+
+  .v2-svc-map__figure { aspect-ratio: 16 / 9; }
+
+  .v2-svc-map__dot { width: 44px; height: 44px; }
+  .v2-svc-map__dot-core { width: 16px; height: 16px; }
+  .v2-svc-map__dot-ring { width: 36px; height: 36px; }
+
+  .v2-svc-map__card {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100%;
+    margin-top: 16px;
+    pointer-events: auto;
+  }
+
+  .v2-svc-map__card-title { font-size: 15px; }
+  .v2-svc-map__card-text { font-size: 13px; }
+}
