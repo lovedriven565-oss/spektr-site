@@ -6,6 +6,9 @@ import '../styles/ProcessMap.css'
 
 export interface ProcessMapData {
   image: string
+  title: string
+  alt: string
+  subtitle?: string
   hotspots: { x: number; y: number; title: string; description: string }[]
 }
 
@@ -49,9 +52,9 @@ export default function InteractiveProcessMap({ data }: { data: ProcessMapData }
       <div className="v2-container">
         <header className="v2-svc-map__head">
           <p className="v2-eyebrow">Как мы работаем</p>
-          <h2 className="v2-h2">Этапы уборки после ремонта</h2>
+          <h2 className="v2-h2">{data.title}</h2>
           <p className="v2-svc-map__sub">
-            Наведите курсор или нажмите на точку, чтобы увидеть, что входит в каждый этап.
+            {data.subtitle ?? 'Наведите курсор или нажмите на точку, чтобы увидеть, что входит в каждый этап.'}
           </p>
         </header>
 
@@ -59,7 +62,7 @@ export default function InteractiveProcessMap({ data }: { data: ProcessMapData }
           <div className="v2-svc-map__figure">
             <Image
               src={data.image}
-              alt="Этапы уборки после ремонта"
+              alt={data.alt}
               fill
               sizes="(max-width: 768px) 100vw, 1200px"
               className="v2-svc-map__img"

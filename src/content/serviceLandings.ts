@@ -49,6 +49,9 @@ export interface ServiceLanding {
   heroPoster?: string
   processMap?: {
     image: string
+    title: string
+    alt: string
+    subtitle?: string
     hotspots: { x: number; y: number; title: string; description: string }[]
   }
 }
@@ -198,6 +201,8 @@ export const serviceLandings: ServiceLanding[] = [
     heroPoster: '/images/Poslestroy.webp',
     processMap: {
       image: '/images/Interaktivnaya_karta_poslestroy.webp',
+      title: 'Этапы уборки после ремонта',
+      alt: 'Этапы уборки после ремонта',
       hotspots: [
         { x: 14, y: 46, title: 'Мойка окон с двух сторон', description: 'Моем стёкла, рамы и подоконники с внутренней и наружной стороны, удаляем строительную пыль и пятна.' },
         { x: 20, y: 78, title: 'Очистка радиаторов и решёток вентиляции', description: 'Прочищаем радиаторы, решётки и вентиляционные каналы от пыли и строительного мусора.' },
@@ -224,7 +229,7 @@ export const serviceLandings: ServiceLanding[] = [
       'Даем гарантию на уборку 24 часа',
     ],
     includes: [
-      'Мойка стен, потолков и плинтусов',
+      'Обеспыливание потолков, мойка стен и плинтусов',
       'Глубокая чистка санузлов с удалением налёта',
       'Мойка и дезинфекция кухонных зон',
       'Протирка всех горизонтальных поверхностей',
@@ -294,6 +299,19 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     heroPoster: '/images/Heder-uborka-generalnaya.webp',
     heroVideoMp4: undefined,
+    processMap: {
+      image: '/images/Generalnaya-glavnaya.webp',
+      title: 'Этапы генеральной уборки',
+      alt: 'Этапы генеральной уборки квартиры',
+      hotspots: [
+        { x: 12, y: 28, title: 'Обеспыливание потолка и светильников', description: 'Снимаем паутину с углов, протираем люстры и бра — удаляем пыль с труднодоступных верхних зон.' },
+        { x: 38, y: 22, title: 'Мойка окон изнутри', description: 'Моем стёкла, рамы и подоконники изнутри — без разводов, с профессиональным сквиджи.' },
+        { x: 68, y: 35, title: 'Чистка кухонных поверхностей', description: 'Дезинфекция столешниц, фасадов и фартука. Удаляем жир и налёт, моем плиту и раковину.' },
+        { x: 25, y: 72, title: 'Глубокая чистка мягкой мебели', description: 'Чистим диван и кресла: удаляем пятна, пыль и аллергены. Нанесение → extraction → сушка.' },
+        { x: 55, y: 85, title: 'Мойка пола и плинтусов', description: 'Глубокая чистка напольного покрытия + мойка плинтусов по всему периметру. Удаляем следы и пятна.' },
+        { x: 85, y: 75, title: 'Глубокая чистка санузла', description: 'Удаляем известковый налёт и мыльный осадок. Чистим сантехнику, стены и пол — до блеска.' },
+      ],
+    },
   },
 
   {
