@@ -197,7 +197,7 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     heroPoster: '/images/Poslestroy.webp',
     processMap: {
-      image: '/images/Interaktivnaya_karta_poslestroy.png',
+      image: '/images/Interaktivnaya_karta_poslestroy.webp',
       hotspots: [
         { x: 14, y: 46, title: 'Мойка окон с двух сторон', description: 'Моем стёкла, рамы и подоконники с внутренней и наружной стороны, удаляем строительную пыль и пятна.' },
         { x: 20, y: 78, title: 'Очистка радиаторов и решёток вентиляции', description: 'Прочищаем радиаторы, решётки и вентиляционные каналы от пыли и строительного мусора.' },
