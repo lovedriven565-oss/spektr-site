@@ -3,6 +3,7 @@ import V2Footer from '@/platform-v2/components/V2Footer'
 import { prices, contacts } from '@/content/site'
 import PriceCalcTabs from '@/platform-v2/components/PriceCalcTabs'
 import { generateBreadcrumbSchema } from '@/lib/seo'
+import PricesView from './PricesView'
 import '@/platform-v2/styles/PricesPage.css'
 
 export const metadata: Metadata = {
@@ -25,30 +26,11 @@ export const metadata: Metadata = {
   },
 }
 
-const CATEGORY_ICONS: Record<string, string> = {
-  'B2B Контракт': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>`,
-  'Разовые работы': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
-  'Специализация': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-  'Окна и фасады': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>`,
-  'Полы и мебель': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h3"/><path d="M14 15h8"/><path d="M14 19h8"/><path d="M14 11h8"/></svg>`,
-}
-
-function groupByCategory(items: typeof prices.items) {
-  const map = new Map<string, typeof prices.items>()
-  for (const item of items) {
-    if (!map.has(item.category)) map.set(item.category, [])
-    map.get(item.category)!.push(item)
-  }
-  return map
-}
-
 export default function PricesPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by' },
     { name: 'Цены', url: 'https://spectrclean.by/prices' },
   ])
-
-  const grouped = groupByCategory(prices.items)
 
   return (
     <div className="v2-page">
@@ -79,37 +61,7 @@ export default function PricesPage() {
       {/* Price categories */}
       <main className="v2-prices-body">
         <div className="v2-container">
-          <div className="v2-prices-categories">
-            {Array.from(grouped.entries()).map(([category, items]) => (
-              <section key={category}>
-                <div className="v2-prices-cat__head">
-                  <span
-                    className="v2-prices-cat__icon"
-                    dangerouslySetInnerHTML={{ __html: CATEGORY_ICONS[category] ?? CATEGORY_ICONS['Разовые работы'] }}
-                  />
-                  <h2 className="v2-prices-cat__title">{category}</h2>
-                </div>
-
-                <div className="v2-prices-list">
-                  <div className="v2-prices-list__header">
-                    <span className="v2-prices-list__col">Услуга</span>
-                    <span className="v2-prices-list__col v2-prices-list__col--unit">Единица</span>
-                    <span className="v2-prices-list__col v2-prices-list__col--price">Цена, BYN</span>
-                  </div>
-                  {items.map((item, i) => (
-                    <div className="v2-prices-row" key={i}>
-                      <div className="v2-prices-row__info">
-                        <span className="v2-prices-row__name">{item.service}</span>
-                        {item.note && <span className="v2-prices-row__note">{item.note}</span>}
-                      </div>
-                      <span className="v2-prices-row__unit">{item.unit}</span>
-                      <span className="v2-prices-row__price">{item.price}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
+          <PricesView />
 
           {/* Bottom note */}
           <div style={{ marginTop: '32px' }}>

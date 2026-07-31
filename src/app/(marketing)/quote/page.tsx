@@ -30,11 +30,24 @@ const trust = [
   { icon: FileCheck, text: 'Фиксируем цену в договоре' },
 ]
 
-export default function QuotePage() {
+export default function QuotePage({
+  searchParams,
+}: {
+  searchParams?: { service?: string; segment?: string }
+}) {
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by' },
     { name: 'Расчёт стоимости', url: 'https://spectrclean.by/quote' },
   ])
+
+  const prefillService = typeof searchParams?.service === 'string'
+    ? decodeURIComponent(searchParams.service)
+    : undefined
+
+  const defaultSegment =
+    searchParams?.segment === 'home' || searchParams?.segment === 'business'
+      ? searchParams.segment
+      : undefined
 
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
 
@@ -74,7 +87,7 @@ export default function QuotePage() {
           </div>
         </div>
       </section>
-      <LeadCTA source="quote-page" />
+      <LeadCTA source="quote-page" defaultSegment={defaultSegment} prefillService={prefillService} />
       <V2Footer />
     </>
   )

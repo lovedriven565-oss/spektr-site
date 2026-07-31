@@ -25,10 +25,18 @@ interface ApiDetails {
   email?: string
 }
 
-export default function LeadCTA({ source }: { source?: string }) {
+interface LeadCTAProps {
+  source?: string
+  defaultSegment?: string
+  prefillService?: string
+}
+
+export default function LeadCTA({ source, defaultSegment, prefillService }: LeadCTAProps) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
-  const [segment, setSegment] = useState('business')
+  const [segment, setSegment] = useState(
+    defaultSegment === 'home' ? 'home' : 'business'
+  )
   const [status, setStatus] = useState<Status>('idle')
   const [apiDetails, setApiDetails] = useState<ApiDetails | null>(null)
   const [apiChannels, setApiChannels] = useState<{ telegram?: boolean; email?: boolean }>({})
@@ -48,7 +56,8 @@ export default function LeadCTA({ source }: { source?: string }) {
     setApiDetails(null)
     setApiChannels({})
     const objectType = segments.find((s) => s.id === segment)?.label ?? ''
-    const pageSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
+    const baseSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
+    const pageSource = prefillService ? `${baseSource} — услуга: ${prefillService}` : baseSource
 
     try {
       const res = await fetch('/api/v2-lead', {
@@ -86,12 +95,13 @@ export default function LeadCTA({ source }: { source?: string }) {
 
   const openTelegram = () => {
     const objectType = segments.find((s) => s.id === segment)?.label ?? ''
-    const pageSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
+    const baseSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
     const text = generateTelegramMessage({
       name,
       phone,
       objectType,
-      comment: `Заявка с ${pageSource} (Vision 2026)`,
+      service: prefillService,
+      comment: `Заявка с ${baseSource} (Vision 2026)`,
     })
     window.open(`${telegramBotUrl}?text=${text}`, '_blank', 'noopener,noreferrer')
   }
@@ -102,6 +112,11 @@ export default function LeadCTA({ source }: { source?: string }) {
         <div className="v2-lead__inner">
           <div className="v2-lead__intro">
             <p className="v2-eyebrow v2-lead__eyebrow">Расчёт за 15 минут</p>
+            {prefillService && (
+              <p className="v2-lead__prefill">
+                Выбрана услуга: <strong>{prefillService}</strong>
+              </p>
+            )}
             <h2 className="v2-h2 v2-lead__title">
               Оставьте номер — посчитаем стоимость и забронируем дату
             </h2>
