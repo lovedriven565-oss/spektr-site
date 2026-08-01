@@ -13,6 +13,7 @@ import type { ServiceLanding } from '@/content/serviceLandings'
 import Reveal from './Reveal'
 import BeforeAfter from './BeforeAfter'
 import InteractiveProcessMap from './InteractiveProcessMap'
+import PriceTable from './PriceTable'
 
 const benefitIcons: LucideIcon[] = [
   CheckCircle,
@@ -102,23 +103,12 @@ export default function ServiceBody({ service }: { service: ServiceLanding }) {
                 </p>
               </header>
 
-              <div className="v2-svc-pricing__table">
-                <div className="v2-svc-pricing__header">
-                  <span>Услуга</span>
-                  <span style={{ textAlign: 'center' }}>Единица</span>
-                  <span style={{ textAlign: 'right' }}>Цена</span>
-                </div>
-                {service.prices.map((p) => (
-                  <div key={p.service} className="v2-svc-pricing__row">
-                    <div>
-                      <p className="v2-svc-pricing__name">{p.service}</p>
-                      {p.note && <p className="v2-svc-pricing__rownote">{p.note}</p>}
-                    </div>
-                    <span className="v2-svc-pricing__unit">{p.unit}</span>
-                    <span className="v2-svc-pricing__price">{p.price}</span>
-                  </div>
-                ))}
-              </div>
+              <PriceTable
+                prices={service.prices}
+                audienceSegment={service.audienceSegment}
+                minOrderText={service.minOrderText}
+                serviceTitle={service.title}
+              />
 
               {service.priceFactors && service.priceFactors.length > 0 && (
                 <div className="v2-svc-pricing__factors">
