@@ -5,6 +5,8 @@ import { contact, telegramBotUrl } from '@/platform-v2/data/home'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 import { Phone, MessageCircle, Clock, ShieldCheck, FileCheck } from 'lucide-react'
 
+export const runtime = 'edge'
+
 export const metadata: Metadata = {
   title: 'Рассчитать стоимость клининга — Спектр Клининг',
   description: 'Бесплатный расчёт стоимости клининга в Минске. Оставьте заявку — перезвоним за 15 минут, выезд специалиста бесплатно. Фиксируем цену в договоре.',
