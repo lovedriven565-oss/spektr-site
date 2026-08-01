@@ -100,20 +100,20 @@ export default function PriceTable({
         ))}
       </div>
 
-      {(minOrderText || currentSegment === 'b2c') && (
+      {currentSegment === 'b2c' && (
         <div className="v2-pricetable-footer-notice">
           <Info size={16} />
           <span>
             {minOrderText || (
               <>
-                Минимальная стоимость выезда: <strong>150 BYN</strong> (на химчистку) / <strong>200 BYN</strong> (на уборку). Окончательная цена фиксируется до начала работ.
+                Минимальная стоимость выезда: <strong>150 BYN</strong> (на химчистку) / <strong>200 BYN</strong> (на уборку и мойку окон). Окончательная цена фиксируется до начала работ.
               </>
             )}
           </span>
         </div>
       )}
 
-      {currentSegment === 'b2b' && !minOrderText && (
+      {currentSegment === 'b2b' && (
         <div className="v2-pricetable-footer-notice">
           <Info size={16} />
           <span>

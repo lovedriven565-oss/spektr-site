@@ -379,6 +379,7 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     priceFrom: 'от 3.00 BYN/м²',
     audienceSegment: 'mixed',
+    minOrderText: 'Минимальный выезд на мойку окон — от 200 BYN.',
     prices: [
       { service: 'Мойка окон (сезонная)', unit: 'м²', price: 'от 3.00', segment: 'b2c', note: 'С двух сторон' },
       { service: 'Обычная створка (квартиры)', unit: 'створка', price: 'от 10.00', segment: 'b2c', note: 'С двух сторон' },
