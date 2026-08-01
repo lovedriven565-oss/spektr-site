@@ -7,17 +7,19 @@ import type { ServiceFAQ } from '@/content/serviceLandings'
 
 interface ServiceFaqSectionProps {
   faq: ServiceFAQ[]
+  eyebrow?: string
+  title?: string
 }
 
-export default function ServiceFaqSection({ faq }: ServiceFaqSectionProps) {
+export default function ServiceFaqSection({ faq, eyebrow = 'Часто спрашивают', title = 'Вопросы об услуге' }: ServiceFaqSectionProps) {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
     <section className="v2-faq v2-section">
       <div className="v2-container v2-faq__inner">
         <header className="v2-faq__head">
-          <p className="v2-eyebrow">Часто спрашивают</p>
-          <h2 className="v2-h2">Вопросы об услуге</h2>
+          <p className="v2-eyebrow">{eyebrow}</p>
+          <h2 className="v2-h2">{title}</h2>
         </header>
 
         <div className="v2-faq__list">

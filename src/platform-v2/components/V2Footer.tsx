@@ -26,6 +26,7 @@ export default function V2Footer() {
         <nav className="v2-foot__nav" aria-label="Навигация по сайту">
           <Link href="/services" className="v2-foot__link">Услуги</Link>
           <Link href="/prices" className="v2-foot__link">Цены</Link>
+          <Link href="/promotions" className="v2-foot__link">Акции</Link>
           <Link href="/portfolio" className="v2-foot__link">Портфолио</Link>
           <Link href="/specialization" className="v2-foot__link">Специализации</Link>
           <Link href="/how" className="v2-foot__link">Как мы работаем</Link>

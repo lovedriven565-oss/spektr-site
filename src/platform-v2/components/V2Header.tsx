@@ -37,6 +37,7 @@ export default function V2Header() {
           <Link href="/home">Для дома</Link>
           <Link href="/services">Услуги</Link>
           <Link href="/prices">Цены</Link>
+          <Link href="/promotions">Акции</Link>
           <Link href="/blog">Блог</Link>
           <Link href="/contacts">Контакты</Link>
         </nav>
@@ -82,6 +83,10 @@ export default function V2Header() {
         </Link>
         <Link href="/prices" className="v2-head__mlink" onClick={close}>
           <span>Цены</span>
+          <ArrowUpRight size={16} />
+        </Link>
+        <Link href="/promotions" className="v2-head__mlink" onClick={close}>
+          <span>Акции</span>
           <ArrowUpRight size={16} />
         </Link>
         <Link href="/portfolio" className="v2-head__mlink" onClick={close}>
