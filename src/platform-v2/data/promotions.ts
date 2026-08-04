@@ -20,6 +20,9 @@ export interface Promotion {
   ctaLabel: string
   /** Links the offer to a real service slug for /services/[slug] and LeadCTA prefill */
   serviceSlug: string
+  /** Promotional cover image — should be a WebP from /public/images */
+  imageUrl: string
+  imageAlt: string
 }
 
 export const promoTags: { id: 'all' | PromoTag; label: string }[] = [
@@ -41,6 +44,8 @@ export const promotions: Promotion[] = [
     terms: 'Действует при первом заказе. Не суммируется с другими акциями.',
     ctaLabel: 'Получить скидку',
     serviceSlug: 'generalnaya-uborka',
+    imageUrl: '/images/covers/private-header.webp',
+    imageAlt: 'Генеральная уборка квартиры — чистая комната после уборки',
   },
   {
     id: 'renovation-cleanup',
@@ -53,6 +58,8 @@ export const promotions: Promotion[] = [
     terms: 'Скидка при заказе от 50 м². Укажите площадь объекта в заявке.',
     ctaLabel: 'Рассчитать со скидкой',
     serviceSlug: 'uborka-posle-stroitelstva',
+    imageUrl: '/images/posle-stroyki-after.webp',
+    imageAlt: 'Уборка после ремонта — чистая квартира после строительной пыли',
   },
   {
     id: 'sofa-chemcleaning',
@@ -65,6 +72,8 @@ export const promotions: Promotion[] = [
     terms: 'Действует при уборке от 80 м². Один диван на заказ.',
     ctaLabel: 'Заказать уборку',
     serviceSlug: 'himchistka-divanov',
+    imageUrl: '/images/covers/blog-sofa.webp',
+    imageAlt: 'Химчистка дивана — чистый мягкий диван в интерьере',
   },
   {
     id: 'windows-addon',
@@ -77,6 +86,8 @@ export const promotions: Promotion[] = [
     terms: 'Скидка действует только при комплексном заказе.',
     ctaLabel: 'Заказать со скидкой',
     serviceSlug: 'myte-okon-i-vitrin',
+    imageUrl: '/images/covers/service-windows.webp',
+    imageAlt: 'Мойка окон — блестящие окна после профессиональной мойки',
   },
 ]
 
