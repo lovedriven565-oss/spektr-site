@@ -400,6 +400,16 @@ export const serviceLandings: ServiceLanding[] = [
         after: '/images/moika-okon-after-1.webp',
         alt: 'Мойка окон в квартире — до и после чистки',
       },
+      {
+        before: '/images/window-dirty-do15.webp',
+        after: '/images/window-post-construction-after15.webp',
+        alt: 'Мойка окон после стройки — снятие строительной пыли и грязи',
+      },
+      {
+        before: '/images/window-cleaning-do15.webp',
+        after: '/images/window-cleaning-after15.webp',
+        alt: 'Мойка панорамных окон — до и после мойки',
+      },
     ],
     heroVideoMp4: 'https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/Dynamic_macro_close_up_shot_fr.mp4',
     heroPoster: '/images/Moika-okon-glavnaya.webp',
