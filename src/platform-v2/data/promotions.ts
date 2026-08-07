@@ -86,8 +86,8 @@ export const promotions: Promotion[] = [
     terms: 'Скидка действует только при комплексном заказе.',
     ctaLabel: 'Заказать со скидкой',
     serviceSlug: 'myte-okon-i-vitrin',
-    imageUrl: '/images/covers/service-windows.webp',
-    imageAlt: 'Мойка окон — блестящие окна после профессиональной мойки',
+    imageUrl: '/images/moika-okon-posle.webp',
+    imageAlt: 'Мойка окон — чистые окна после профессиональной мойки',
   },
 ]
 

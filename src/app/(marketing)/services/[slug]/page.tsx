@@ -6,6 +6,7 @@ import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema, ORG
 import ServiceHero from '@/platform-v2/components/ServiceHero'
 import ServiceBody from '@/platform-v2/components/ServiceBody'
 import ServiceFaqSection from '@/platform-v2/components/ServiceFaqSection'
+import Testimonials from '@/platform-v2/components/Testimonials'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
@@ -86,6 +87,15 @@ export default function ServicePage({ params }: Props) {
   if (!service) notFound()
 
   const serviceReviews = getReviews({ serviceSlug: service.slug })
+  const serviceTestimonials = serviceReviews.map((r) => {
+    const [name, ...roleParts] = r.author.split(',')
+    return {
+      name: name.trim(),
+      role: roleParts.length > 0 ? roleParts.join(',').trim() : r.location,
+      text: r.reviewBody,
+      rating: r.ratingValue,
+    }
+  })
   const aggregateRating =
     serviceReviews.length > 0
       ? {
@@ -187,11 +197,14 @@ export default function ServicePage({ params }: Props) {
         </Reveal>
       )}
       <Reveal>
+        <Testimonials testimonials={serviceTestimonials.length > 0 ? serviceTestimonials : undefined} />
+      </Reveal>
+      <Reveal>
         <ServiceFaqSection faq={service.faq} />
       </Reveal>
       <section id="cta">
         <Reveal>
-          <LeadCTA />
+          <LeadCTA source={`/services/${service.slug}`} prefillService={service.title} />
         </Reveal>
       </section>
       <V2Footer />

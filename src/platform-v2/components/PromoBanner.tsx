@@ -3,33 +3,24 @@
 import '../styles/PromoBanner.css'
 import { useState, useEffect, useCallback } from 'react'
 import { X, Sparkles, ArrowUpRight } from 'lucide-react'
+import { promotions } from '../data/promotions'
 
-const STORAGE_KEY = 'promo_banner_v3'
+// v4: banner content now comes from promotions.ts (single source of truth for
+// /promotions) instead of a hardcoded expiry date, so it can never silently
+// stop rendering again once a fixed deadline passes.
+const STORAGE_KEY = 'promo_banner_v4'
 const BANNER_H = 44
-const DEADLINE = new Date('2026-07-31T23:59:00+03:00')
 
-interface Countdown {
-  d: number
-  h: number
-  m: number
-  s: number
+function discountValue(discount: string): number {
+  const n = parseInt(discount.replace(/\D/g, ''), 10)
+  return Number.isNaN(n) ? 0 : n
 }
 
-function getCountdown(deadline: Date): Countdown | null {
-  const diff = deadline.getTime() - Date.now()
-  if (diff <= 0) return null
-  const total = Math.floor(diff / 1000)
-  return {
-    d: Math.floor(total / 86400),
-    h: Math.floor((total % 86400) / 3600),
-    m: Math.floor((total % 3600) / 60),
-    s: total % 60,
-  }
-}
-
-function pad(n: number) {
-  return String(n).padStart(2, '0')
-}
+// Highlight the deepest current discount from the real promotions list
+const featured = promotions.reduce(
+  (best, p) => (discountValue(p.discount) > discountValue(best.discount) ? p : best),
+  promotions[0],
+)
 
 function setBannerHeight(px: number) {
   document.documentElement.style.setProperty('--v2-banner-h', `${px}px`)
@@ -37,7 +28,6 @@ function setBannerHeight(px: number) {
 
 export default function PromoBanner() {
   const [visible, setVisible] = useState(false)
-  const [time, setTime] = useState<Countdown | null>(null)
 
   const dismiss = useCallback(() => {
     setVisible(false)
@@ -46,74 +36,38 @@ export default function PromoBanner() {
   }, [])
 
   useEffect(() => {
+    if (!featured) return
     try { if (localStorage.getItem(STORAGE_KEY)) return } catch {}
-    const t = getCountdown(DEADLINE)
-    if (!t) return
-    setTime(t)
     setVisible(true)
     setBannerHeight(BANNER_H)
+  }, [])
 
-    const id = setInterval(() => {
-      const next = getCountdown(DEADLINE)
-      if (!next) { dismiss(); clearInterval(id); return }
-      setTime(next)
-    }, 1000)
-
-    return () => clearInterval(id)
-  }, [dismiss])
-
-  const handleCta = (e: React.MouseEvent) => {
-    e.preventDefault()
+  const handleCta = () => {
     dismiss()
-    const el = document.getElementById('cta')
-    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120)
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      ;(window as any).gtag('event', 'promo_banner_cta_click', { promo_id: featured.id })
+    }
   }
 
-  if (!visible || !time) return null
+  if (!visible || !featured) return null
 
   return (
-    <div className="v2-pbanner" role="banner" aria-label="Акция: скидка на первый заказ">
+    <div className="v2-pbanner" role="banner" aria-label="Акции и спецпредложения">
       <div className="v2-pbanner__inner">
 
         <div className="v2-pbanner__left">
           <Sparkles size={14} className="v2-pbanner__spark" aria-hidden="true" />
           <span className="v2-pbanner__text">
-            <span className="v2-pbanner__badge">−10%</span>
-            на первый заказ
+            <span className="v2-pbanner__badge">{featured.discount}</span>
+            {featured.title}
             <span className="v2-pbanner__sep">·</span>
-            <span className="v2-pbanner__deadline">Только до 31 июля</span>
-          </span>
-        </div>
-
-        <div
-          className="v2-pbanner__cd"
-          aria-live="polite"
-          aria-label={`До конца акции: ${time.d} дн ${time.h} ч ${time.m} мин`}
-        >
-          <span className="v2-pbanner__unit">
-            <span className="v2-pbanner__num">{pad(time.d)}</span>
-            <span className="v2-pbanner__lbl">дн</span>
-          </span>
-          <span className="v2-pbanner__colon">:</span>
-          <span className="v2-pbanner__unit">
-            <span className="v2-pbanner__num">{pad(time.h)}</span>
-            <span className="v2-pbanner__lbl">ч</span>
-          </span>
-          <span className="v2-pbanner__colon">:</span>
-          <span className="v2-pbanner__unit">
-            <span className="v2-pbanner__num">{pad(time.m)}</span>
-            <span className="v2-pbanner__lbl">мин</span>
-          </span>
-          <span className="v2-pbanner__colon">:</span>
-          <span className="v2-pbanner__unit">
-            <span className="v2-pbanner__num">{pad(time.s)}</span>
-            <span className="v2-pbanner__lbl">сек</span>
+            <span className="v2-pbanner__deadline">и другие акции на сайте</span>
           </span>
         </div>
 
         <div className="v2-pbanner__right">
-          <a href="#cta" className="v2-pbanner__cta" onClick={handleCta}>
-            Записаться
+          <a href="/promotions" className="v2-pbanner__cta" onClick={handleCta}>
+            Смотреть акции
             <ArrowUpRight size={13} aria-hidden="true" />
           </a>
           <button

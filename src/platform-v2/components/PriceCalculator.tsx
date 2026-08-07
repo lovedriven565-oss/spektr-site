@@ -57,6 +57,8 @@ const FUR_ITEMS: FurItem[] = [
 
 const CARPET_PRESETS = [4, 9, 15, 20, 30, 50]
 const MIN_ORDER_B2C = 150
+// Keep in sync with `minOrderText` on the 'myte-okon-i-vitrin' entry in serviceLandings.ts
+const MIN_ORDER_WINDOWS = 200
 
 function carpetRate(area: number) {
   if (area < 10) return 8
@@ -146,8 +148,9 @@ export default function PriceCalculator({ defaultService }: Props) {
   else                 base = ROOMS[roomIdx].base[svc as 'general'|'renovation']
 
   const totalRaw = isWin ? (base + extrasTotal) * (extras.has('two_sides') ? 1.5 : 1) : base + extrasTotal
-  const total    = (isFur || isCar) && totalRaw > 0 ? Math.max(totalRaw, MIN_ORDER_B2C) : totalRaw
-  const hitMin   = (isFur || isCar) && totalRaw > 0 && totalRaw < MIN_ORDER_B2C
+  const minOrder = isWin ? MIN_ORDER_WINDOWS : MIN_ORDER_B2C
+  const total    = (isFur || isCar || isWin) && totalRaw > 0 ? Math.max(totalRaw, minOrder) : totalRaw
+  const hitMin   = (isFur || isCar || isWin) && totalRaw > 0 && totalRaw < minOrder
 
   const animTotal = useCountUp(total)
 
@@ -222,7 +225,7 @@ export default function PriceCalculator({ defaultService }: Props) {
           <span className="v2-calc__mob-bar-num">{hasInteracted ? animTotal.toLocaleString('ru') : '—'}</span>
           <span className="v2-calc__mob-bar-cur">BYN</span>
         </div>
-        {hitMin && <span className="v2-calc__mob-bar-min">мин. {MIN_ORDER_B2C} BYN</span>}
+        {hitMin && <span className="v2-calc__mob-bar-min">мин. {minOrder} BYN</span>}
       </div>
 
       <div className="v2-container">
@@ -378,7 +381,7 @@ export default function PriceCalculator({ defaultService }: Props) {
                   <span className="v2-calc__mob-form-cur">BYN</span>
                 </div>
                 {hitMin && (
-                  <p className="v2-calc__mob-form-min">Мин. заказ — {MIN_ORDER_B2C} BYN</p>
+                  <p className="v2-calc__mob-form-min">Мин. заказ — {minOrder} BYN</p>
                 )}
               </div>
               <div className="v2-calc__phone-row v2-calc__phone-row--light">
@@ -420,7 +423,7 @@ export default function PriceCalculator({ defaultService }: Props) {
 
               {hitMin && (
                 <div className="v2-calc__min-warn">
-                  Мин. заказ — {MIN_ORDER_B2C} BYN. Добавьте позиции или совместите с другой услугой.
+                  Мин. заказ — {minOrder} BYN. Добавьте позиции или совместите с другой услугой.
                 </div>
               )}
 
