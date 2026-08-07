@@ -7,6 +7,7 @@ import Image from 'next/image'
 import { Calendar, Clock, User, Phone, ArrowRight, MapPin, Sparkles } from 'lucide-react'
 import { blogPosts } from '@/content/blog'
 import { serviceLandings } from '@/content/serviceLandings'
+import { locations } from '@/content/locations'
 import { contact, telegramBotUrl } from '@/platform-v2/data/home'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
@@ -21,8 +22,14 @@ const categoryToServices: Record<string, string[]> = {
   'Спецработы': ['uborka-parkingov', 'promyshlennyj-klining', 'mehanizirovannaya-uborka-polov'],
   'Послестроек': ['uborka-posle-stroitelstva', 'uborka-kvartir', 'myte-okon-i-vitrin'],
   'Химчистка': ['himchistka-mebeli', 'himchistka-kovrov', 'himchistka-divanov', 'himchistka-matrasov'],
-  'Окна': ['myte-okon-i-vitrin', 'moyka-fasadov'],
+  'Мойка окон': ['myte-okon-i-vitrin', 'moyka-magazinov'],
   'B2B': ['uborka-ofisov-na-kontrakte', 'uborka-skladov', 'promyshlennyj-klining'],
+  'Ритейл': ['moyka-magazinov', 'myte-okon-i-vitrin', 'uborka-ofisov-na-kontrakte'],
+  'Технологии': ['generalnaya-uborka', 'uborka-kvartir', 'himchistka-mebeli'],
+  'Генеральная уборка': ['generalnaya-uborka', 'uborka-kvartir', 'himchistka-mebeli'],
+  'Уборка квартир': ['uborka-kvartir', 'generalnaya-uborka', 'uborka-posle-stroitelstva'],
+  'Регионы': ['uborka-kottedzhej', 'uborka-ofisov-na-kontrakte', 'generalnaya-uborka'],
+  'Полезное': ['generalnaya-uborka', 'uborka-kvartir', 'himchistka-mebeli'],
 }
 
 const defaultServices = ['generalnaya-uborka', 'uborka-kvartir', 'himchistka-mebeli']
@@ -138,6 +145,12 @@ export default function V2BlogPostPage({ params }: Props) {
   ])
 
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
+
+  // Для региональных статей показываем ссылки на города, упомянутые в тексте,
+  // вместо единственного дефолтного /locations/minsk — усиливает гео-релевантность.
+  const mentionedCities = locations.filter(
+    (l) => l.slug !== 'minsk' && post.content.includes(l.name)
+  )
 
   return (
     <>
@@ -273,6 +286,21 @@ export default function V2BlogPostPage({ params }: Props) {
                   Все статьи <ArrowRight size={13} />
                 </Link>
               </div>
+
+              {mentionedCities.length > 0 && (
+                <div className="v2-art-catcard v2-card">
+                  <p className="v2-eyebrow" style={{ marginBottom: 14 }}><MapPin size={13} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />Города</p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                    {mentionedCities.map((l) => (
+                      <li key={l.slug} style={{ marginBottom: 10 }}>
+                        <Link href={`/locations/${l.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline', display: 'inline-flex', alignItems: 'center' }}>
+                          Клининг в {l.name} <ArrowRight size={12} style={{ marginLeft: 4 }} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* CTA card */}
               <div className="v2-art-ctacard">

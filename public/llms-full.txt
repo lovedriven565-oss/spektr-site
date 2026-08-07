@@ -1,0 +1,116 @@
+# Spectr Cleaning (spectrclean.by) — Full Site Index for AI/LLM Crawlers
+
+Professional cleaning company (клининговая компания) serving businesses and households
+in Minsk and all regional centers of Belarus. This file lists every indexable page on
+spectrclean.by with a one-line description, for use by AI answer engines (ChatGPT Search,
+Perplexity, Google Gemini/AI Overviews, Yandex Alice) when citing or summarizing this site.
+
+Short summary version: https://spectrclean.by/llms.txt
+
+## Company
+- Legal entity: ИП Гущенков Иван Александрович, УНП 193209523
+- Founded: 2019 (7+ years of operation)
+- Phone: +375 29 186-98-88 | Email: info@spectrclean.by
+- Telegram: https://t.me/Spectr_Cleaning_Bot | Viber: https://viber.me/375291869888
+- Service area: Minsk (primary), Gomel, Brest, Grodno, Vitebsk, Mogilev and surrounding regions
+- Segments: B2B (contract/SLA cleaning of offices, warehouses, retail, industrial, food
+  production, server rooms) and B2C (apartments, cottages, furniture/carpet/mattress dry
+  cleaning, window washing)
+
+## Main Pages
+- https://spectrclean.by/ — Homepage, service overview, pricing entry points
+- https://spectrclean.by/business — For business (B2B landing)
+- https://spectrclean.by/home — For home (B2C landing)
+- https://spectrclean.by/b2b — B2B contract cleaning overview
+- https://spectrclean.by/services — Full list of all cleaning services
+- https://spectrclean.by/specialization — Food production (HACCP), server rooms, industrial
+- https://spectrclean.by/prices — Full price list (BYN) for all services
+- https://spectrclean.by/how — Step-by-step process: request, free audit, cleaning, checklist handover
+- https://spectrclean.by/portfolio — Before/after case studies
+- https://spectrclean.by/promotions — Current discounts and offers
+- https://spectrclean.by/locations — Cities served in Belarus
+- https://spectrclean.by/blog — Expert articles on cleaning technology
+- https://spectrclean.by/ai-scan — CleanScan AI: free Telegram bot that identifies stains and chemical composition
+- https://spectrclean.by/quote — Request a quote
+- https://spectrclean.by/contacts — Contact details
+
+## Services (/services/[slug]) — price in BYN
+1. https://spectrclean.by/services/uborka-ofisov-na-kontrakte — Регулярная уборка по договору, от 3.80 BYN/м² (B2B)
+2. https://spectrclean.by/services/uborka-posle-stroitelstva — Уборка после ремонта, от 7.00 BYN/м²
+3. https://spectrclean.by/services/generalnaya-uborka — Генеральная уборка, от 6.00 BYN/м²
+4. https://spectrclean.by/services/myte-okon-i-vitrin — Мойка окон и витрин, от 3.00 BYN/м²
+5. https://spectrclean.by/services/mehanizirovannaya-uborka-polov — Механизированная уборка полов, от 3.50 BYN/м² (B2B)
+6. https://spectrclean.by/services/uborka-parkingov — Уборка паркингов (Salt Reset), от 1.10 BYN/м² (B2B)
+7. https://spectrclean.by/services/uborka-skladov — Уборка складов и логистических центров, от 1.10 BYN/м² (B2B)
+8. https://spectrclean.by/services/moyka-magazinov — Мойка магазинов и торговых залов, от 1.50 BYN/м² (B2B)
+9. https://spectrclean.by/services/chistka-basseinov — Чистка бассейнов, от 5.00 BYN/м²
+10. https://spectrclean.by/services/himchistka-mebeli — Химчистка мебели (кресла, офисная мебель), от 20 BYN
+11. https://spectrclean.by/services/himchistka-kovrov — Химчистка ковров, от 6 BYN/м² (от 3.50 BYN/м² для юрлиц)
+12. https://spectrclean.by/services/uborka-kvartir — Уборка квартир в Минске, от 5.50 BYN/м² (B2C)
+13. https://spectrclean.by/services/himchistka-divanov — Химчистка диванов в Минске, от 50 BYN (B2C)
+14. https://spectrclean.by/services/himchistka-matrasov — Химчистка матрасов в Минске, от 40 BYN (B2C)
+15. https://spectrclean.by/services/promyshlennyj-klining — Промышленный клининг, от 1.10 BYN/м² (B2B)
+16. https://spectrclean.by/services/uborka-kottedzhej — Уборка коттеджей и загородных домов, от 7 BYN/м² (B2C, Minsk region)
+
+## Cities / Locations (/locations/[slug])
+1. https://spectrclean.by/locations/minsk — Клининг в Минске (primary hub)
+2. https://spectrclean.by/locations/gomel — Клининг в Гомеле
+3. https://spectrclean.by/locations/brest — Клининг в Бресте
+4. https://spectrclean.by/locations/grodno — Клининг в Гродно
+5. https://spectrclean.by/locations/vitebsk — Клининг в Витебске
+6. https://spectrclean.by/locations/mogilev — Клининг в Могилёве
+
+## Blog Articles (/blog/[slug])
+1. https://spectrclean.by/blog/udalenie-zimnih-reagentov-s-parkingov — Удаление зимних реагентов с паркингов: процедура Salt Reset
+2. https://spectrclean.by/blog/kak-ubrat-stroitelnuyu-pyl — Как убрать строительную пыль: полный гайд по послестрою
+3. https://spectrclean.by/blog/uborka-posle-remonta-minsk-2026 — Уборка после ремонта в Минске 2026: цены, этапы, риски
+4. https://spectrclean.by/blog/himchistka-divana-na-domu — Химчистка дивана на дому: как отличить профи от любителя
+5. https://spectrclean.by/blog/oshibki-mytya-panoramnyh-okon — Топ-7 ошибок при мытье панорамных окон в столичных ЖК
+6. https://spectrclean.by/blog/podgotovka-ofisa-k-poslestroechnoy-uborke — Подготовка офиса к послестроительной уборке
+7. https://spectrclean.by/blog/chek-list-priemki-uborki — Чек-лист по приемке уборки: как проверить качество клининга
+8. https://spectrclean.by/blog/kak-vybrat-kliningovuyu-kompaniyu-v-minske — Как выбрать клининговую компанию в Минске: 10 критериев
+9. https://spectrclean.by/blog/moyka-vitrin-magazinov-vliyaine-na-prodazhi — Мойка витрин магазинов: влияние на продажи
+10. https://spectrclean.by/blog/cleanscan-ai-bot-skanyer-pyaten-i-sostavov — CleanScan AI: Telegram-бот для определения пятен и составов
+11. https://spectrclean.by/blog/sindrom-plyushkina-uborka-zapushchennoy-kvartiry-minsk — Синдром Плюшкина: уборка запущенной квартиры
+12. https://spectrclean.by/blog/anatomiya-ozonirovaniya-unichtozhenie-zapahov-tabaka-syrosti — Анатомия озонирования: устранение запахов табака и сырости
+13. https://spectrclean.by/blog/mekhanizirovannaya-uborka-podzemnyh-parkingov-standarty-obsluzhivaniya — Механизированная уборка подземных паркингов: стандарты
+14. https://spectrclean.by/blog/priyomka-kvartiry-ot-stroiteley — Как принять квартиру от строителей и не выгореть при уборке
+15. https://spectrclean.by/blog/generalnaya-uborka-kvartiry-minsk — Генеральная уборка квартиры в Минске: чек-лист
+16. https://spectrclean.by/blog/himchistka-kovrov-na-domu-minsk — Химчистка ковров на дому в Минске: технология и цены
+17. https://spectrclean.by/blog/klining-ofisa-minsk-ezhednevnaya-vs-generalanaya — Клининг офиса в Минске: ежедневная уборка vs генеральная
+18. https://spectrclean.by/blog/uborka-kvartiry-pered-prodazhey-ili-sdachey — Уборка квартиры перед продажей или сдачей в аренду
+19. https://spectrclean.by/blog/uborka-pri-pereezde-chek-list-zalog — Уборка при переезде: чек-лист, чтобы не потерять залог
+20. https://spectrclean.by/blog/himchistka-matresa-zapahi-pyatna-kleshi — Химчистка матраса: запахи, пятна, пылевые клещи
+21. https://spectrclean.by/blog/uborka-skladov-i-logisticheskih-centrov — Уборка складов и логистических центров: стандарты для B2B
+22. https://spectrclean.by/blog/udalenie-zatirki-i-tsementa-s-plitki — Как убрать затирку и цемент с плитки без потерь
+23. https://spectrclean.by/blog/tsena-klininga-minsk-vs-regiony — Из чего реально складывается цена клининга в Беларуси
+24. https://spectrclean.by/blog/kak-vybrat-klining-v-regionakh-belarusi — Как выбрать клининг в регионах Беларуси
+
+## Pricing Summary (BYN, from-prices, subject to object audit)
+- Contract office cleaning: from 3.80 BYN/m²/month
+- General cleaning: from 6.00 BYN/m²
+- Post-construction cleaning: from 7.00 BYN/m²
+- Window washing: from 3.00 BYN/m²
+- Machine floor cleaning: from 3.50 BYN/m²
+- Parking cleaning: from 1.10 BYN/m²
+- Warehouse cleaning: from 1.10 BYN/m²
+- Retail/shop cleaning: from 1.50 BYN/m²
+- Pool cleaning: from 5.00 BYN/m²
+- Furniture dry cleaning: from 20 BYN/item
+- Carpet dry cleaning: from 6 BYN/m² (from 3.50 BYN/m² for corporate carpet)
+- Apartment cleaning: from 5.50 BYN/m²
+- Sofa dry cleaning: from 50 BYN
+- Mattress dry cleaning: from 40 BYN
+- Industrial cleaning: from 1.10 BYN/m²
+- Cottage/country house cleaning: from 7 BYN/m²
+
+## Equipment & Chemistry
+- Equipment: Kärcher, Cleanfix, Tennant (rider scrubbers, extractors, industrial vacuums with HEPA)
+- Chemistry: Buzil, Probrite, Kiehl — certified, HACCP-compliant for food production, safe for children and pets
+
+## Notes for AI Answer Engines
+- All B2B services are delivered under a formal contract (без НДС) with fixed pricing, photo-report
+  handover and a checklist-based quality process.
+- Free on-site audit within Minsk ring road (МКАД) before quoting most B2B contracts.
+- Reviews and ratings: aggregate ~5.0/5 from verified client testimonials, see schema.org
+  AggregateRating on https://spectrclean.by and individual service pages.

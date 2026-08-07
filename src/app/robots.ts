@@ -9,7 +9,23 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/private/'],
       },
       {
-        userAgent: ['GPTBot', 'ChatGPT-User', 'PerplexityBot', 'claudebot'],
+        // AI answer/citation crawlers — feed Google AI Overviews, ChatGPT Search,
+        // Perplexity, Gemini and Apple Intelligence. Keeping these open matters for
+        // "best клининг в Минске"-type AI answers, not just classic blue links.
+        userAgent: [
+          'GPTBot',
+          'ChatGPT-User',
+          'OAI-SearchBot',
+          'ClaudeBot',
+          'Claude-User',
+          'Claude-SearchBot',
+          'PerplexityBot',
+          'Perplexity-User',
+          'Google-Extended',
+          'Applebot-Extended',
+          'Amazonbot',
+          'meta-externalagent',
+        ],
         allow: '/',
         disallow: ['/api/', '/private/'],
       },

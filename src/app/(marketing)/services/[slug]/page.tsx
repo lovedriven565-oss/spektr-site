@@ -1,7 +1,11 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { serviceLandings } from '@/content/serviceLandings'
 import { getReviews } from '@/content/reviews'
+import { blogPosts } from '@/content/blog'
+import { locations } from '@/content/locations'
+import { serviceRelatedContent } from '@/content/relatedContent'
 import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema, ORGANIZATION_ID } from '@/lib/seo'
 import ServiceHero from '@/platform-v2/components/ServiceHero'
 import ServiceBody from '@/platform-v2/components/ServiceBody'
@@ -106,6 +110,15 @@ export default function ServicePage({ params }: Props) {
         }
       : undefined
 
+  const related = serviceRelatedContent[service.slug]
+  const relatedServices = related
+    ? serviceLandings.filter((s) => related.relatedServiceSlugs.includes(s.slug))
+    : []
+  const relatedArticles = related
+    ? blogPosts.filter((p) => related.blogSlugs.includes(p.slug))
+    : []
+  const availableCities = locations.filter((l) => l.popularServices.includes(service.slug))
+
   const serviceSchema = generateServiceSchema(service, { name: 'Минск' }, aggregateRating)
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by' },
@@ -199,6 +212,58 @@ export default function ServicePage({ params }: Props) {
       <Reveal>
         <Testimonials testimonials={serviceTestimonials.length > 0 ? serviceTestimonials : undefined} />
       </Reveal>
+      {(relatedServices.length > 0 || relatedArticles.length > 0 || availableCities.length > 0) && (
+        <Reveal>
+          <section className="v2-svc-cases v2-section">
+            <div className="v2-container">
+              <div className="v2-svc-includes__layout" style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+                {relatedServices.length > 0 && (
+                  <div>
+                    <p className="v2-eyebrow">Похожие услуги</p>
+                    <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0' }}>
+                      {relatedServices.map((s) => (
+                        <li key={s.slug} style={{ marginBottom: 10 }}>
+                          <Link href={`/services/${s.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline' }}>
+                            {s.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {relatedArticles.length > 0 && (
+                  <div>
+                    <p className="v2-eyebrow">Статьи по теме</p>
+                    <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0' }}>
+                      {relatedArticles.map((p) => (
+                        <li key={p.slug} style={{ marginBottom: 10 }}>
+                          <Link href={`/blog/${p.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline' }}>
+                            {p.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {availableCities.length > 0 && (
+                  <div>
+                    <p className="v2-eyebrow">Работаем в вашем городе</p>
+                    <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0' }}>
+                      {availableCities.map((l) => (
+                        <li key={l.slug} style={{ marginBottom: 10 }}>
+                          <Link href={`/locations/${l.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline' }}>
+                            {service.title} в {l.name_prepositional}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        </Reveal>
+      )}
       <Reveal>
         <ServiceFaqSection faq={service.faq} />
       </Reveal>

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { locations, getLocationBySlug, getAllLocationSlugs, type Location } from '@/content/locations'
 import { serviceLandings } from '@/content/serviceLandings'
+import { blogPosts } from '@/content/blog'
 import { getReviews } from '@/content/reviews'
 import { generateBreadcrumbSchema, generateFAQSchema, generateOrganizationSchema } from '@/lib/seo'
 import Link from 'next/link'
@@ -94,6 +95,14 @@ export default function LocationPage({ params }: Props) {
   const nearbyLocations = locations
     .filter((l) => l.slug !== location.slug)
     .slice(0, 5)
+
+  const cityArticles = (
+    location.slug === 'minsk'
+      ? blogPosts.filter((p) =>
+          ['kak-vybrat-kliningovuyu-kompaniyu-v-minske', 'generalnaya-uborka-kvartiry-minsk', 'uborka-posle-remonta-minsk-2026'].includes(p.slug)
+        )
+      : blogPosts.filter((p) => p.category === 'Регионы' || p.content.includes(location.name))
+  ).slice(0, 3)
 
   return (
     <>
@@ -237,6 +246,33 @@ export default function LocationPage({ params }: Props) {
           </div>
         </section>
       </Reveal>
+
+      {cityArticles.length > 0 && (
+        <Reveal>
+          <section className="v2-section">
+            <div className="v2-container">
+              <header className="v2-svc-faq__head">
+                <p className="v2-eyebrow">Полезное</p>
+                <h2 className="v2-h2">Статьи о клининге в {location.name_prepositional}</h2>
+              </header>
+              <div className="v2-svc-pricing__table">
+                {cityArticles.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/blog/${p.slug}`}
+                    className="v2-svc-pricing__row"
+                    style={{ textDecoration: 'none', color: 'inherit' }}
+                  >
+                    <p className="v2-svc-pricing__name">{p.title}</p>
+                    <span className="v2-svc-pricing__unit">{p.readTime}</span>
+                    <span className="v2-svc-pricing__price">→</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        </Reveal>
+      )}
 
       {nearbyLocations.length > 0 && (
         <Reveal>

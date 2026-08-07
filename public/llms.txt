@@ -1,6 +1,8 @@
 # Spectr Cleaning (spectrclean.by)
 Professional cleaning services for commercial and private properties in Minsk, Belarus.
 
+> Full catalog with all service pages, city/location pages and blog articles: https://spectrclean.by/llms-full.txt
+
 ## Core Entities
 - **Brand Name**: SPEKTR (Спектр Клининг)
 - **Legal Entity**: ИП Гущенков Иван Александрович, УНП 193209523
@@ -40,9 +42,19 @@ Professional cleaning services for commercial and private properties in Minsk, B
 13. **Pool Cleaning**: From 5.00 BYN/m². Limescale removal, tile joints, biofilm.
 14. **Apartment Cleaning**: From 5.50 BYN/m². General, maintenance, post-renovation.
 15. **Mattress Dry Cleaning**: From 40 BYN. Stain, odor, dust mite removal.
+16. **Cottage & Country House Cleaning**: From 7 BYN/m². Minsk region, own equipment brought on-site.
 
 ## Cities Served
 Minsk, Gomel, Brest, Grodno, Vitebsk, Mogilev and their regions.
+
+## Key Pages
+- Homepage: https://spectrclean.by/
+- All services: https://spectrclean.by/services
+- Prices: https://spectrclean.by/prices
+- Cities/locations: https://spectrclean.by/locations
+- Blog: https://spectrclean.by/blog
+- Contacts: https://spectrclean.by/contacts
+- Get a quote: https://spectrclean.by/quote
 
 ## Equipment & Chemistry
 - **Equipment**: Kärcher, Cleanfix, Tennant (rider scrubbers, extractors, industrial vacuums with HEPA)

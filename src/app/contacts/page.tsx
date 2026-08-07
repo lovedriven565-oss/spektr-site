@@ -48,7 +48,7 @@ export default function ContactsPage() {
         addressRegion: 'Минская область',
         addressCountry: 'BY',
       },
-      openingHours: 'Mo-Fr 09:00-18:00',
+      openingHours: 'Mo-Sa 09:00-21:00',
     },
   }
 

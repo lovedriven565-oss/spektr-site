@@ -57,7 +57,8 @@ export default function ForkHero() {
                   src={w.cover}
                   alt={w.title}
                   fill
-                  priority
+                  priority={i === 0}
+                  loading={i === 0 ? undefined : 'lazy'}
                   sizes="(max-width: 900px) 100vw, 50vw"
                   className="v2-fork__img"
                 />
