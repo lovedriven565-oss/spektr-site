@@ -86,7 +86,7 @@ export default function RootLayout({
         />
         {/* Google tag — single gtag.js load for Ads + GA */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18247472491"
+          src="https://www.googletagmanager.com/gtag/js?id=GT-NBXPNWXV"
           strategy="lazyOnload"
         />
         <Script id="google-tag-config" strategy="lazyOnload">
@@ -94,8 +94,13 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'AW-18247472491');
-            ${process.env.NEXT_PUBLIC_GA_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');` : ''}
+            gtag('config', 'GT-NBXPNWXV', {
+              'transport_url': 'https://spectrclean.by'
+            });
+            gtag('config', 'AW-18247472491', {
+              'transport_url': 'https://spectrclean.by'
+            });
+            ${process.env.NEXT_PUBLIC_GA_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', { 'transport_url': 'https://spectrclean.by' });` : ''}
 
             window.gtag_report_conversion = function(url) {
               var callback = function () {
