@@ -114,7 +114,7 @@ export function calculatePrice(params: PricingParams): PricingBreakdown {
 
   const subtotal = params.area * service.price
   const totalRaw = subtotal * beta * alpha * gamma * delta
-  const total = Math.max(Math.ceil(totalRaw), params.area > 0 ? MIN_ORDER_BYN : 0)
+  const total = params.area > 0 ? Math.ceil(totalRaw) : 0
 
   const explanation: string[] = []
   explanation.push(`Базовая ставка: ${service.price.toFixed(2)} BYN/${service.unit}`)
@@ -123,7 +123,7 @@ export function calculatePrice(params: PricingParams): PricingBreakdown {
   if (delta !== 1) explanation.push(`Региональный коэфф. (δ): ${delta.toFixed(2)} (${location.name})`)
   if (alpha !== 1) explanation.push(`Коэфф. срочности (α): ${alpha.toFixed(2)} (${urgency.label})`)
   if (gamma !== 1) explanation.push(`Скидка периодичности (γ): ${gamma.toFixed(2)} (${recurring.label})`)
-  explanation.push(`Итого: от ${total.toLocaleString('ru-RU')} BYN`)
+  explanation.push(`Итого: ${total.toLocaleString('ru-RU')} BYN`)
 
   return {
     basePrice: service.price,

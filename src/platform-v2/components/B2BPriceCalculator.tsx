@@ -152,7 +152,7 @@ export default function B2BPriceCalculator({ defaultService }: B2BProps) {
   }
 
   const unit = breakdown?.unit.split('/')[0] ?? 'м²'
-  const showMinOrderRow = breakdown != null && total === breakdown.minOrder && safeArea > 0
+  const showMinOrderRow = breakdown != null && total < breakdown.minOrder && safeArea > 0
 
   return (
     <section className="v2-calc v2-section" id="b2b-calculator">
@@ -323,7 +323,7 @@ export default function B2BPriceCalculator({ defaultService }: B2BProps) {
 
               <p className="v2-calc__res-cap">Ориентировочная стоимость</p>
               <div className="v2-calc__res-price">
-                <span className="v2-calc__res-from">от</span>
+                <span className="v2-calc__res-from">{''}</span>
                 <span className="v2-calc__res-num">{animTotal.toLocaleString('ru')}</span>
                 <span className="v2-calc__res-cur">BYN</span>
               </div>

@@ -149,7 +149,7 @@ export default function PriceCalculator({ defaultService }: Props) {
 
   const totalRaw = isWin ? (base + extrasTotal) * (extras.has('two_sides') ? 1.5 : 1) : base + extrasTotal
   const minOrder = isWin ? MIN_ORDER_WINDOWS : MIN_ORDER_B2C
-  const total    = (isFur || isCar || isWin) && totalRaw > 0 ? Math.max(totalRaw, minOrder) : totalRaw
+  const total    = Math.round(totalRaw)
   const hitMin   = (isFur || isCar || isWin) && totalRaw > 0 && totalRaw < minOrder
 
   const animTotal = useCountUp(total)
@@ -221,7 +221,7 @@ export default function PriceCalculator({ defaultService }: Props) {
           <span className="v2-calc__mob-bar-label">Стоимость</span>
         </div>
         <div className="v2-calc__mob-bar-price">
-          <span className="v2-calc__mob-bar-from">{hasInteracted ? 'от' : ''}</span>
+          <span className="v2-calc__mob-bar-from">{''}</span>
           <span className="v2-calc__mob-bar-num">{hasInteracted ? animTotal.toLocaleString('ru') : '—'}</span>
           <span className="v2-calc__mob-bar-cur">BYN</span>
         </div>
@@ -376,7 +376,7 @@ export default function PriceCalculator({ defaultService }: Props) {
               <div className="v2-calc__mob-form-price">
                 <span className="v2-calc__mob-form-cap">Итого</span>
                 <div className="v2-calc__mob-form-total">
-                  <span className="v2-calc__mob-form-from">{hasInteracted ? 'от' : ''}</span>
+                  <span className="v2-calc__mob-form-from">{''}</span>
                   <span className="v2-calc__mob-form-num">{hasInteracted ? animTotal.toLocaleString('ru') : '—'}</span>
                   <span className="v2-calc__mob-form-cur">BYN</span>
                 </div>
@@ -416,7 +416,7 @@ export default function PriceCalculator({ defaultService }: Props) {
             <div className="v2-calc__res-inner">
               <p className="v2-calc__res-cap">Ориентировочная стоимость</p>
               <div className="v2-calc__res-price" aria-live="polite">
-                <span className="v2-calc__res-from">{hasInteracted ? 'от' : ''}</span>
+                <span className="v2-calc__res-from">{''}</span>
                 <span className="v2-calc__res-num">{hasInteracted ? animTotal.toLocaleString('ru') : '—'}</span>
                 <span className="v2-calc__res-cur">BYN</span>
               </div>
