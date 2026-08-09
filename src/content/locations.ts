@@ -118,7 +118,7 @@ export const locations: Location[] = [
     type: 'city',
     shortDescription: 'Профессиональный клининг для бизнеса и дома в Гродно. Обслуживаем исторический центр и новые микрорайоны.',
     fullDescription: 'SPEKTR предлагает современные клининговые услуги в Гродно. Мы специализируемся на обслуживании отелей, ресторанов и офисов в историческом центре, а также предоставляем услуги по уборке квартир и домов в новых микрорайонах.',
-    popularServices: ['uborka-ofisov-na-kontrakte', 'moyka-magazinov', 'generalnaya-uborka', 'himchistka-mebeli-i-kovrov'],
+    popularServices: ['uborka-ofisov-na-kontrakte', 'moyka-magazinov', 'generalnaya-uborka', 'himchistka-mebeli'],
     objects: ['Офисы', 'Рестораны', 'Отели', 'Магазины', 'Квартиры'],
     schemaAddress: { country: 'BY', city: 'Гродно' },
     faq: [
