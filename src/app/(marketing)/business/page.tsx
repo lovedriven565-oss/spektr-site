@@ -50,8 +50,9 @@ export default function V2BusinessPage() {
   const businessRatingSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': 'https://spectrclean.by/business#service',
     serviceType: 'Клининг для бизнеса в Минске',
-    provider: { '@id': ORGANIZATION_ID },
+    provider: { '@type': 'LocalBusiness', '@id': ORGANIZATION_ID },
     areaServed: { '@type': 'City', name: 'Минск' },
     aggregateRating: {
       '@type': 'AggregateRating',

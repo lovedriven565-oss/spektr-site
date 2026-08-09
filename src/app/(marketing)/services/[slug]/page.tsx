@@ -6,7 +6,7 @@ import { getReviews } from '@/content/reviews'
 import { blogPosts } from '@/content/blog'
 import { locations } from '@/content/locations'
 import { serviceRelatedContent } from '@/content/relatedContent'
-import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema, ORGANIZATION_ID } from '@/lib/seo'
+import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo'
 import ServiceHero from '@/platform-v2/components/ServiceHero'
 import ServiceBody from '@/platform-v2/components/ServiceBody'
 import ServiceFaqSection from '@/platform-v2/components/ServiceFaqSection'
@@ -98,6 +98,7 @@ export default function ServicePage({ params }: Props) {
       role: roleParts.length > 0 ? roleParts.join(',').trim() : r.location,
       text: r.reviewBody,
       rating: r.ratingValue,
+      date: r.datePublished,
     }
   })
   const aggregateRating =
@@ -119,32 +120,23 @@ export default function ServicePage({ params }: Props) {
     : []
   const availableCities = locations.filter((l) => l.popularServices.includes(service.slug))
 
-  const serviceSchema = generateServiceSchema(service, { name: 'Минск' }, aggregateRating)
+  const serviceSchema = generateServiceSchema(
+    service,
+    { name: 'Минск' },
+    aggregateRating,
+    serviceReviews.map((r) => ({
+      author: r.author,
+      datePublished: r.datePublished,
+      ratingValue: r.ratingValue,
+      reviewBody: r.reviewBody,
+    })),
+  )
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by' },
     { name: 'Услуги', url: 'https://spectrclean.by/#services' },
     { name: service.title, url: `https://spectrclean.by/services/${service.slug}` },
   ])
   const faqSchema = generateFAQSchema(service.faq)
-
-  const reviewSchema = serviceReviews.length > 0 ? {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.title,
-    provider: { '@id': ORGANIZATION_ID },
-    review: serviceReviews.map((r) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: r.author },
-      datePublished: r.datePublished,
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: String(r.ratingValue),
-        bestRating: '5',
-        worstRating: '1',
-      },
-      reviewBody: r.reviewBody,
-    })),
-  } : null
 
   return (
     <>
@@ -160,12 +152,6 @@ export default function ServicePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      {reviewSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
-        />
-      )}
 
       <ServiceStickyBar title={service.title} priceFrom={service.priceFrom} />
       <ServiceHero service={service} />

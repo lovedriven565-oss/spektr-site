@@ -9,6 +9,7 @@ import Link from 'next/link'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
+import Testimonials from '@/platform-v2/components/Testimonials'
 
 interface Props {
   params: { slug: string }
@@ -48,8 +49,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function buildLocalBusinessSchema(location: Location) {
   const org = generateOrganizationSchema()
+  // Remove inherited aggregateRating and review from the org schema —
+  // the global org schema in layout.tsx already provides them. Duplicating
+  // them here causes Google to see multiple aggregate ratings for the same reviews.
+  const { aggregateRating: _agg, review: _rev, ...orgWithoutRatings } = org
   return {
-    ...org,
+    ...orgWithoutRatings,
     '@type': 'LocalBusiness',
     '@id': `https://spectrclean.by/locations/${location.slug}#business`,
     address: {
@@ -79,6 +84,17 @@ export default function LocationPage({ params }: Props) {
           reviewCount: locationReviews.length,
         }
       : undefined
+
+  const locationTestimonials = locationReviews.map((r) => {
+    const [name, ...roleParts] = r.author.split(',')
+    return {
+      name: name.trim(),
+      role: roleParts.length > 0 ? roleParts.join(',').trim() : r.location,
+      text: r.reviewBody,
+      rating: r.ratingValue,
+      date: r.datePublished,
+    }
+  })
 
   const localBusinessSchema = buildLocalBusinessSchema(location)
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -117,8 +133,12 @@ export default function LocationPage({ params }: Props) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Service',
+              '@id': `https://spectrclean.by/locations/${location.slug}#service`,
               serviceType: `Клининговые услуги в ${location.name}`,
-              provider: { '@id': `https://spectrclean.by/locations/${location.slug}#business` },
+              provider: {
+                '@type': 'LocalBusiness',
+                '@id': `https://spectrclean.by/locations/${location.slug}#business`,
+              },
               aggregateRating: {
                 '@type': 'AggregateRating',
                 ratingValue: aggregateRating.ratingValue,
@@ -126,6 +146,20 @@ export default function LocationPage({ params }: Props) {
                 bestRating: '5',
                 worstRating: '1',
               },
+              ...(locationReviews.length > 0 && {
+                review: locationReviews.map((r) => ({
+                  '@type': 'Review',
+                  author: { '@type': 'Person', name: r.author },
+                  datePublished: r.datePublished,
+                  reviewRating: {
+                    '@type': 'Rating',
+                    ratingValue: String(r.ratingValue),
+                    bestRating: '5',
+                    worstRating: '1',
+                  },
+                  reviewBody: r.reviewBody,
+                })),
+              }),
             }),
           }}
         />
@@ -300,6 +334,10 @@ export default function LocationPage({ params }: Props) {
           </section>
         </Reveal>
       )}
+
+      <Reveal>
+        <Testimonials testimonials={locationTestimonials.length > 0 ? locationTestimonials : undefined} />
+      </Reveal>
 
       <section id="cta">
         <Reveal>

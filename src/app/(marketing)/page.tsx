@@ -11,8 +11,7 @@ import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
 import AIScannerTeaser from '@/platform-v2/components/AIScannerTeaser'
-import { generateBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/seo'
-import { testimonials } from '@/content/site'
+import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Клининг в Минске — Спектр Клининг | Уборка от 3.80 BYN/м², договор, гарантия',
@@ -26,29 +25,11 @@ export default function HomePage() {
     { name: 'Главная', url: 'https://spectrclean.by' },
   ])
 
-  const avgRating = (testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length).toFixed(1)
-  const reviewSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'AggregateRating',
-    ratingValue: avgRating,
-    reviewCount: testimonials.length,
-    bestRating: '5',
-    worstRating: '1',
-    itemReviewed: {
-      '@type': 'LocalBusiness',
-      '@id': ORGANIZATION_ID,
-    },
-  }
-
   return (
     <div className="v2-root-home">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
       />
 
       <ForkHero />

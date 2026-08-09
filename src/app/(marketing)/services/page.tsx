@@ -51,8 +51,9 @@ export default function ServicesPage() {
   const servicesAggregateRating = {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': 'https://spectrclean.by/services#service',
     serviceType: 'Клининговые услуги',
-    provider: { '@id': ORGANIZATION_ID },
+    provider: { '@type': 'LocalBusiness', '@id': ORGANIZATION_ID },
     areaServed: { '@type': 'City', name: 'Минск' },
     aggregateRating: {
       '@type': 'AggregateRating',

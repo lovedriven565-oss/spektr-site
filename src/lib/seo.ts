@@ -128,10 +128,12 @@ export function generateServiceSchema(
     bestRating?: string
     worstRating?: string
   },
+  reviews?: { author: string; datePublished: string; ratingValue: number; reviewBody: string }[],
 ) {
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': `https://spectrclean.by/services/${service.slug}#service`,
     name: service.title,
     description: service.metaDescription,
     url: `https://spectrclean.by/services/${service.slug}`,
@@ -155,6 +157,21 @@ export function generateServiceSchema(
       bestRating: aggregateRating.bestRating ?? '5',
       worstRating: aggregateRating.worstRating ?? '1',
     }
+  }
+
+  if (reviews && reviews.length > 0) {
+    schema.review = reviews.map((r) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: r.author },
+      datePublished: r.datePublished,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: String(r.ratingValue),
+        bestRating: '5',
+        worstRating: '1',
+      },
+      reviewBody: r.reviewBody,
+    }))
   }
 
   if (service.prices && service.prices.length > 0) {
