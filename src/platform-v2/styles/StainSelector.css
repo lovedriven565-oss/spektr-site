@@ -27,6 +27,7 @@
     linear-gradient(160deg, #eef0f2 0%, #e3e6e9 100%);
 }
 .v2-stain__base { position: absolute; inset: 0; }
+.v2-stain__photo { object-fit: cover !important; }
 .v2-stain__dirty {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   animation: v2-stain-clean 3.1s ease forwards;

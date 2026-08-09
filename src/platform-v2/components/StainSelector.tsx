@@ -2,6 +2,7 @@
 
 import '../styles/StainSelector.css'
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { Wrench, Sparkles } from 'lucide-react'
 
 interface StainType {
@@ -111,7 +112,16 @@ export default function StainSelector() {
 
           <div className="v2-stain__demo">
             <div className="v2-stain__stage" key={playKey} aria-label={`Пятно: ${active.label} — до и после`}>
-              <div className="v2-stain__base" aria-hidden="true" />
+              <div className="v2-stain__base" aria-hidden="true">
+                <Image
+                  fill
+                  src="/images/kovrolin.webp"
+                  alt="Пример чистого ковролина после химчистки"
+                  sizes="(max-width: 860px) 100vw, 55vw"
+                  priority
+                  className="v2-stain__photo"
+                />
+              </div>
               <div
                 className="v2-stain__dirty"
                 aria-hidden="true"
