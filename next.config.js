@@ -40,6 +40,37 @@ const nextConfig = {
     ]
   },
 
+  // 301-редиректы для устаревших URL, которые отдают 404 в Google Search Console.
+  // Важно: при @cloudflare/next-on-pages файл _redirects НЕ работает —
+  // все запросы перехватывает Next.js Worker, поэтому редиректы должны быть здесь.
+  async redirects() {
+    return [
+      // v2 → текущая версия
+      { source: '/v2/services/:slug', destination: '/services/:slug', permanent: true },
+      // старые английские / комбинированные slug услуг
+      { source: '/services/furniture', destination: '/services/himchistka-mebeli', permanent: true },
+      { source: '/services/windows', destination: '/services/myte-okon-i-vitrin', permanent: true },
+      { source: '/services/contract', destination: '/services/uborka-ofisov-na-kontrakte', permanent: true },
+      { source: '/services/floors', destination: '/services/mehanizirovannaya-uborka-polov', permanent: true },
+      { source: '/services/general', destination: '/services/generalnaya-uborka', permanent: true },
+      { source: '/services/himchistka-mebeli-i-kovrov', destination: '/services/himchistka-mebeli', permanent: true },
+      // удалённые услуги → ближайшая действующая
+      { source: '/services/vysotnyj-klining', destination: '/services/promyshlennyj-klining', permanent: true },
+      { source: '/services/klining-pischevogo-proizvodstva', destination: '/business', permanent: true },
+      // старые URL вида /[город]/[услуга] → /services/[услуга]
+      { source: '/minsk/uborka-parkingov', destination: '/services/uborka-parkingov', permanent: true },
+      { source: '/minsk/uborka-ofisov-na-kontrakte', destination: '/services/uborka-ofisov-na-kontrakte', permanent: true },
+      { source: '/minsk/myte-okon-i-vitrin', destination: '/services/myte-okon-i-vitrin', permanent: true },
+      { source: '/minsk/mehanizirovannaya-uborka-polov', destination: '/services/mehanizirovannaya-uborka-polov', permanent: true },
+      // старый городской лендинг
+      { source: '/minsk', destination: '/locations/minsk', permanent: true },
+      // старый путь /location/ (единственное число) и удалённые районы → /locations/minsk
+      { source: '/location/:slug*', destination: '/locations/minsk', permanent: true },
+      // поиск (Sitelinks Searchbox и т.п.)
+      { source: '/search', destination: '/', permanent: true },
+    ]
+  },
+
   // ──────────────────────────────────────────────────────────────────────────
   // ABSOLUTE LAW: the backend must never sink the frontend build.
   //
