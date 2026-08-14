@@ -14,6 +14,21 @@ interface TestimonialsProps {
   testimonials?: Testimonial[];
 }
 
+const RU_MONTHS = [
+  'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+  'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
+];
+
+function formatReviewDate(dateStr: string): string {
+  const [year, monthStr, dayStr] = dateStr.split('-');
+  const month = parseInt(monthStr, 10) - 1;
+  const day = parseInt(dayStr, 10);
+  if (month >= 0 && month < 12 && !isNaN(day)) {
+    return `${day} ${RU_MONTHS[month]} ${year} г.`;
+  }
+  return dateStr;
+}
+
 export default function Testimonials({ testimonials = siteTestimonials }: TestimonialsProps) {
   return (
     <section className="v2-reviews v2-section">
@@ -38,11 +53,7 @@ export default function Testimonials({ testimonials = siteTestimonials }: Testim
                 <span className="v2-reviews__role">{t.role}</span>
                 {t.date && (
                   <time className="v2-reviews__date" dateTime={t.date}>
-                    {new Date(t.date).toLocaleDateString('ru-BY', {
-                      day: 'numeric',
-                      month: 'long',
-                      year: 'numeric',
-                    })}
+                    {formatReviewDate(t.date)}
                   </time>
                 )}
               </figcaption>
