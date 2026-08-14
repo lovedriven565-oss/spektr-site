@@ -55,7 +55,7 @@ export default function WorldHero({ world, showSlots = true }: { world: WorldDef
             </li>
           ))}
         </ul>
-        <Link href="/#cta" className="v2-btn v2-btn--accent v2-world-hero__cta">
+        <Link href="#cta" className="v2-btn v2-btn--accent v2-world-hero__cta">
           {world.cta}
           <ArrowUpRight size={18} />
         </Link>

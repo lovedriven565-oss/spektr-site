@@ -42,11 +42,20 @@ export default function LeadCTA({ source, defaultSegment, prefillService }: Lead
   const [apiChannels, setApiChannels] = useState<{ telegram?: boolean; email?: boolean }>({})
   const [nameTouched, setNameTouched] = useState(false)
   const [phoneTouched, setPhoneTouched] = useState(false)
+  const [formStarted, setFormStarted] = useState(false)
 
   const nameValid = name.trim().length >= 2
   const phoneValid = phone.replace(/\D/g, '').length >= 9
   const valid = nameValid && phoneValid
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
+
+  const trackFormStart = () => {
+    if (formStarted) return
+    setFormStarted(true)
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      ;(window as any).gtag('event', 'lead_form_start', { source: source ?? window.location.pathname })
+    }
+  }
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -85,11 +94,15 @@ export default function LeadCTA({ source, defaultSegment, prefillService }: Lead
           value: 1.0,
           currency: 'USD',
         })
+        ;(window as any).gtag('event', 'lead_form_submit_success', { source: pageSource, segment: objectType })
       }
 
       setStatus('success')
     } catch {
       setStatus('error')
+      if (typeof window !== 'undefined' && (window as any).gtag) {
+        ;(window as any).gtag('event', 'lead_form_submit_error', { source: pageSource, segment: objectType })
+      }
     }
   }
 
@@ -103,6 +116,9 @@ export default function LeadCTA({ source, defaultSegment, prefillService }: Lead
       service: prefillService,
       comment: `Заявка с ${baseSource} (Vision 2026)`,
     })
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      ;(window as any).gtag('event', 'lead_form_telegram_fallback', { source: baseSource })
+    }
     window.open(`${telegramBotUrl}?text=${text}`, '_blank', 'noopener,noreferrer')
   }
 
@@ -188,6 +204,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService }: Lead
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
+                  onFocus={trackFormStart}
                   onBlur={() => setNameTouched(true)}
                   placeholder="Иван"
                   autoComplete="name"
@@ -204,6 +221,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService }: Lead
                   inputMode="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  onFocus={trackFormStart}
                   onBlur={() => setPhoneTouched(true)}
                   placeholder="+375 29 ..."
                   autoComplete="tel"

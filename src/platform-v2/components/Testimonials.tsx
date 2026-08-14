@@ -7,6 +7,7 @@ interface Testimonial {
   role: string;
   text: string;
   rating: number;
+  date?: string;
 }
 
 interface TestimonialsProps {
@@ -24,7 +25,7 @@ export default function Testimonials({ testimonials = siteTestimonials }: Testim
 
         <div className="v2-reviews__grid">
           {testimonials.map((t) => (
-            <figure key={t.name + t.role} className="v2-reviews__card v2-card">
+            <figure key={t.name + t.role + (t.date ?? '')} className="v2-reviews__card v2-card">
               <Quote className="v2-reviews__mark" size={26} />
               <div className="v2-reviews__stars" aria-label={`Оценка ${t.rating} из 5`}>
                 {Array.from({ length: t.rating }).map((_, i) => (
@@ -35,6 +36,15 @@ export default function Testimonials({ testimonials = siteTestimonials }: Testim
               <figcaption className="v2-reviews__author">
                 <span className="v2-reviews__name">{t.name}</span>
                 <span className="v2-reviews__role">{t.role}</span>
+                {t.date && (
+                  <time className="v2-reviews__date" dateTime={t.date}>
+                    {new Date(t.date).toLocaleDateString('ru-BY', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </time>
+                )}
               </figcaption>
             </figure>
           ))}

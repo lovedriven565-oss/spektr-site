@@ -154,7 +154,7 @@ export default function ServicePage({ params }: Props) {
       />
 
       <ServiceStickyBar title={service.title} priceFrom={service.priceFrom} />
-      <ServiceHero service={service} />
+      <ServiceHero service={service} rating={aggregateRating} />
       <ServiceBody service={service} />
       {SLUG_CALC[params.slug]?.type === 'b2c' &&
         ['furniture', 'carpet'].includes((SLUG_CALC[params.slug] as { type: 'b2c'; svc: B2CSvc }).svc) && (
@@ -255,7 +255,11 @@ export default function ServicePage({ params }: Props) {
       </Reveal>
       <section id="cta">
         <Reveal>
-          <LeadCTA source={`/services/${service.slug}`} prefillService={service.title} />
+          <LeadCTA
+            source={`/services/${service.slug}`}
+            prefillService={service.title}
+            defaultSegment={service.audienceSegment === 'b2b' ? 'business' : 'home'}
+          />
         </Reveal>
       </section>
       <V2Footer />

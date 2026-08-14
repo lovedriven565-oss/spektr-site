@@ -103,7 +103,7 @@ export default function V2BusinessPage() {
       </Reveal>
       <section id="cta">
         <Reveal>
-          <LeadCTA />
+          <LeadCTA defaultSegment="business" />
         </Reveal>
       </section>
       <V2Footer />

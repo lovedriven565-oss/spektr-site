@@ -10,6 +10,7 @@
 .v2-reviews__name { font-weight: 600; }
 .v2-reviews__role { color: var(--v2-muted); }
 .v2-reviews__role::before { content: ' / '; }
+.v2-reviews__date { display: block; color: var(--v2-muted); font-size: 13px; margin-top: 4px; }
 
 @media (max-width: 1024px) { .v2-reviews__grid { column-count: 2; } }
 @media (max-width: 640px) { .v2-reviews__grid { column-count: 1; } }

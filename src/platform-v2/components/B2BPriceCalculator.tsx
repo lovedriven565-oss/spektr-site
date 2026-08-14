@@ -146,6 +146,9 @@ export default function B2BPriceCalculator({ defaultService }: B2BProps) {
       })
     } catch { /* silent */ }
     setSent(true)
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      ;(window as any).gtag('event', 'calculator_lead_submit', { service: svcLabel, value: total, currency: 'BYN' })
+    }
     const el = document.getElementById('cta')
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     else window.location.hash = 'cta'

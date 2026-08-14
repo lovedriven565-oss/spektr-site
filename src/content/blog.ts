@@ -2015,7 +2015,7 @@ export const blogPosts: BlogPost[] = [
       <div class="mt-10 bg-indigo-600 rounded-2xl p-8 text-white">
         <p class="text-xl font-bold mb-2">Продаёте или сдаёте квартиру? Мы подготовим её за 24 часа</p>
         <p class="text-indigo-100 mb-4">Генеральная уборка, химчистка, мойка окон и озонирование в Минске. Гарантия результата.</p>
-        <a href="/#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Получить оценку бесплатно</a>
+        <a href="#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Получить оценку бесплатно</a>
       </div>
     `
   },
@@ -2127,7 +2127,7 @@ export const blogPosts: BlogPost[] = [
       <div class="mt-10 bg-indigo-600 rounded-2xl p-8 text-white">
         <p class="text-xl font-bold mb-2">Переезжаете? Мы уберём квартиру и вернём залог</p>
         <p class="text-indigo-100 mb-4">Генеральная уборка, мойка окон, химчистка и озонирование в Минске. Выезд в день заказа.</p>
-        <a href="/#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Рассчитать стоимость бесплатно</a>
+        <a href="#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Рассчитать стоимость бесплатно</a>
       </div>
     `
   },
@@ -2242,7 +2242,7 @@ export const blogPosts: BlogPost[] = [
       <div class="mt-10 bg-indigo-600 rounded-2xl p-8 text-white">
         <p class="text-xl font-bold mb-2">Матрас нуждается в чистке? Пришлите фото — рассчитаем стоимость за 15 минут</p>
         <p class="text-indigo-100 mb-4">Химчистка, удаление запахов и пылевых клещей в Минске. Выезд на дом.</p>
-        <a href="/#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Рассчитать стоимость</a>
+        <a href="#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Рассчитать стоимость</a>
       </div>
     `
   },

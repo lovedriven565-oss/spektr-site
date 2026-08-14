@@ -61,7 +61,7 @@ export const regionalBlogPosts = [
       <div class="mt-10 bg-indigo-600 rounded-2xl p-8 text-white">
         <p class="text-xl font-bold mb-2">Затирка засохла? Пришлите фото — ответим за 15 минут</p>
         <p class="text-indigo-100 mb-4">Бесплатная оценка. Выезд в Минск, Брест, Гомель, Гродно.</p>
-        <a href="/#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Получить оценку бесплатно</a>
+        <a href="#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Получить оценку бесплатно</a>
       </div>
     `,
   },
@@ -165,7 +165,7 @@ export const regionalBlogPosts = [
       <div class="mt-10 bg-indigo-600 rounded-2xl p-8 text-white">
         <p class="text-xl font-bold mb-2">Не угадывайте цену — узнайте точную за 15 минут</p>
         <p class="text-indigo-100 mb-4">Бесплатный выезд или расчёт по фото. Работаем по всей Беларуси.</p>
-        <a href="/#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Рассчитать стоимость</a>
+        <a href="#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Рассчитать стоимость</a>
       </div>
     `,
   },
@@ -281,7 +281,7 @@ export const regionalBlogPosts = [
       <div class="mt-10 bg-indigo-600 rounded-2xl p-8 text-white">
         <p class="text-xl font-bold mb-2">Выберите клининг по стандартам, а не по обещаниям</p>
         <p class="text-indigo-100 mb-4">Бесплатный аудит и расчёт. Работаем по всей Беларуси.</p>
-        <a href="/#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Проверить свой объект</a>
+        <a href="#cta" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Проверить свой объект</a>
       </div>
     `,
   },
