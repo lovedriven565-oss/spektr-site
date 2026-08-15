@@ -27,7 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/prices`,    lastModified: SERVICE_BATCH_DATE, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/how`,       lastModified: LEGAL_DATE,        changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/contacts`,  lastModified: SITE_REFRESH_DATE, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/b2b`,       lastModified: SITE_REFRESH_DATE, changeFrequency: 'monthly', priority: 0.8 },
+    // Note: /b2b and /private are pure 301/308 redirects (to /business and /home)
+    // and are intentionally excluded — sitemaps should only list final canonical URLs.
   ]
 
   const serviceRoutes = serviceLandings.map((service) => ({

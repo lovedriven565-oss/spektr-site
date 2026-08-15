@@ -1,12 +1,13 @@
 import { siteConfig } from '@/content/site'
 import { testimonials } from '@/content/site'
+import { getGlobalReviewStats } from '@/content/reviews'
 import type { ServiceLanding, ServiceFAQ } from '@/content/serviceLandings'
 
 export const ORGANIZATION_ID = 'https://spectrclean.by/#organization'
 export const WEBSITE_ID = 'https://spectrclean.by/#website'
 
 export function generateOrganizationSchema() {
-  const avgRating = (testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length).toFixed(1)
+  const { ratingValue: avgRating, reviewCount } = getGlobalReviewStats()
 
   return {
     '@context': 'https://schema.org',
@@ -43,9 +44,18 @@ export function generateOrganizationSchema() {
       { '@type': 'City', name: 'Могилев' },
     ],
     priceRange: '$$',
-    openingHours: 'Mo-Su 00:00-24:00',
+    // Matches the hours published on /contacts — keep these in sync.
+    openingHours: 'Mo-Sa 09:00-21:00',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '09:00',
+        closes: '21:00',
+      },
+    ],
     image: 'https://spectrclean.by/images/covers/hero-main.webp',
-    logo: 'https://spectrclean.by/images/covers/hero-main.webp',
+    logo: 'https://spectrclean.by/logo',
     geo: {
       '@type': 'GeoCoordinates',
       latitude: '53.9006',
@@ -71,7 +81,7 @@ export function generateOrganizationSchema() {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: avgRating,
-      reviewCount: testimonials.length,
+      reviewCount,
       bestRating: '5',
       worstRating: '1',
     },

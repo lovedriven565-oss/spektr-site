@@ -614,6 +614,18 @@ export function getReviews(filters: { locationSlug?: string; serviceSlug?: strin
 }
 
 /**
+ * Single source of truth for the sitewide rating/review-count claim.
+ * Computed from the real review dataset above so the number shown in the
+ * hero trust badge, llms.txt and the LocalBusiness schema can never drift
+ * apart or overstate what's actually documented on the site.
+ */
+export function getGlobalReviewStats(): { ratingValue: string; reviewCount: number } {
+  const reviewCount = reviews.length
+  const ratingValue = (reviews.reduce((sum, r) => sum + r.ratingValue, 0) / reviewCount).toFixed(1)
+  return { ratingValue, reviewCount }
+}
+
+/**
  * Gets all reviews for a specific location, falling back to service-generic reviews if none exist.
  * This ensures that even new locations have some relevant reviews to show.
  */

@@ -3,9 +3,15 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight, Check, Star, Clock, ShieldCheck, FileCheck } from 'lucide-react'
 import { worlds, stats } from '../data/home'
+import { getGlobalReviewStats } from '@/content/reviews'
+
+// Rating badge is computed from the real review dataset (src/content/reviews.ts)
+// instead of a hardcoded claim, so it can never drift out of sync with the
+// LocalBusiness schema (src/lib/seo.ts) or overstate what's documented on the site.
+const { ratingValue, reviewCount } = getGlobalReviewStats()
 
 const trustItems = [
-  { icon: Star, label: '4.9 · 120+ отзывов' },
+  { icon: Star, label: `${ratingValue} · ${reviewCount} отзывов` },
   { icon: Clock, label: 'Перезвоним за 15 мин' },
   { icon: ShieldCheck, label: 'Бесплатный выезд' },
   { icon: FileCheck, label: 'Цена в договоре' },
