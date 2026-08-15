@@ -29,11 +29,13 @@ interface LeadCTAProps {
   source?: string
   defaultSegment?: string
   prefillService?: string
+  prefillPromo?: string
 }
 
-export default function LeadCTA({ source, defaultSegment, prefillService }: LeadCTAProps) {
+export default function LeadCTA({ source, defaultSegment, prefillService, prefillPromo }: LeadCTAProps) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [promoCode, setPromoCode] = useState(prefillPromo ?? '')
   const [segment, setSegment] = useState(
     defaultSegment === 'home' ? 'home' : 'business'
   )
@@ -72,7 +74,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService }: Lead
       const res = await fetch('/api/v2-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, segment: objectType, source: pageSource }),
+        body: JSON.stringify({ name, phone, segment: objectType, source: pageSource, promoCode }),
       })
 
       const data = await res.json().catch(() => ({ ok: false, error: 'Invalid response' }))
@@ -109,12 +111,16 @@ export default function LeadCTA({ source, defaultSegment, prefillService }: Lead
   const openTelegram = () => {
     const objectType = segments.find((s) => s.id === segment)?.label ?? ''
     const baseSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
+    const comment = [
+      `Заявка с ${baseSource} (Vision 2026)`,
+      promoCode ? `Промокод: ${promoCode}` : '',
+    ].filter(Boolean).join(' · ')
     const text = generateTelegramMessage({
       name,
       phone,
       objectType,
       service: prefillService,
-      comment: `Заявка с ${baseSource} (Vision 2026)`,
+      comment,
     })
     if (typeof window !== 'undefined' && (window as any).gtag) {
       ;(window as any).gtag('event', 'lead_form_telegram_fallback', { source: baseSource })
@@ -227,6 +233,20 @@ export default function LeadCTA({ source, defaultSegment, prefillService }: Lead
                   autoComplete="tel"
                 />
               </label>
+
+              {prefillPromo !== undefined && (
+                <label className="v2-lead__field">
+                  <span>Промокод</span>
+                  <input
+                    type="text"
+                    value={promoCode}
+                    onChange={(e) => setPromoCode(e.target.value)}
+                    onFocus={trackFormStart}
+                    placeholder="A1SPEKTR"
+                    autoComplete="off"
+                  />
+                </label>
+              )}
 
               {status === 'error' && (
                 <>

@@ -9,6 +9,7 @@ interface LeadBody {
   phone: string
   segment: string
   source?: string
+  promoCode?: string
 }
 
 function isValid(body: unknown): body is LeadBody {
@@ -19,7 +20,8 @@ function isValid(body: unknown): body is LeadBody {
     typeof b?.phone === 'string' &&
     b.phone.replace(/\D/g, '').length >= 9 &&
     typeof b?.segment === 'string' &&
-    b.segment.trim().length > 0
+    b.segment.trim().length > 0 &&
+    (b?.promoCode === undefined || typeof b.promoCode === 'string')
   )
 }
 
@@ -52,7 +54,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const { name, phone, segment, source = 'spectrclean.by' } = body
+    const { name, phone, segment, source = 'spectrclean.by', promoCode } = body
     const token = process.env.TELEGRAM_BOT_TOKEN?.trim()
     const chatId = process.env.TELEGRAM_CHAT_ID?.trim()
     let gasUrl = process.env.GAS_WEB_APP_URL?.trim()
@@ -61,7 +63,7 @@ export async function POST(request: Request) {
       gasUrl = gasUrl.replace('GAS_WEB_APP_URL=', '').trim()
     }
 
-    console.log('[v2-lead] Request:', { name, phone, segment, source, hasToken: !!token, hasChatId: !!chatId, hasGasUrl: !!gasUrl })
+    console.log('[v2-lead] Request:', { name, phone, segment, source, promoCode, hasToken: !!token, hasChatId: !!chatId, hasGasUrl: !!gasUrl })
 
     if (!token && !gasUrl) {
       console.error('[v2-lead] No notification channels configured (TELEGRAM_BOT_TOKEN and GAS_WEB_APP_URL missing)')
@@ -84,9 +86,10 @@ export async function POST(request: Request) {
         `📞 <b>Телефон:</b> ${phone}`,
         `🏢 <b>Тип объекта:</b> ${segment}`,
         `🌍 <b>Источник:</b> ${source}`,
+        promoCode ? `🎫 <b>Промокод:</b> ${promoCode}` : '',
         '',
         '<i>Заявка получена через сайт.</i>',
-      ].join('\n')
+      ].filter(Boolean).join('\n')
 
       try {
         const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -119,6 +122,7 @@ export async function POST(request: Request) {
             phone,
             segment,
             source,
+            ...(promoCode ? { promoCode } : {}),
             ...(V2_TOKEN ? { token: V2_TOKEN } : {}),
             timestamp: new Date().toISOString(),
           }),
@@ -136,6 +140,7 @@ export async function POST(request: Request) {
           timestamp: new Date().toISOString(),
         }
         if (V2_TOKEN) formPayload.token = V2_TOKEN
+        if (promoCode) formPayload.promoCode = promoCode
 
         const formRes = await fetch(gasUrl, {
           method: 'POST',
