@@ -44,8 +44,8 @@ export const promotions: Promotion[] = [
     terms: 'Действует при первом заказе. Не суммируется с другими акциями.',
     ctaLabel: 'Получить скидку',
     serviceSlug: 'generalnaya-uborka',
-    imageUrl: '/images/covers/private-header.webp',
-    imageAlt: 'Генеральная уборка квартиры — чистая комната после уборки',
+    imageUrl: '/images/Heder-uborka-generalnaya.webp',
+    imageAlt: 'Генеральная уборка квартиры — команда SPEKTR убирает квартиру',
   },
   {
     id: 'renovation-cleanup',

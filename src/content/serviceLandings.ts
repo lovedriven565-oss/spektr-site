@@ -122,6 +122,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Уборка 7/0, утренний график', unit: 'м²/мес', price: 'от 4.50' },
       { service: 'Разовая подмена сотрудника', unit: 'выезд', price: 'бесплатно', note: 'В рамках договора' },
     ],
+    heroPoster: '/images/covers/b2b-header.webp',
   },
 
   {
@@ -206,7 +207,7 @@ export const serviceLandings: ServiceLanding[] = [
         alt: 'Уборка после ремонта — квартира: строительная пыль и финальная чистка',
       },
     ],
-    heroPoster: '/images/Poslestroy.webp',
+    heroPoster: '/images/komnata-posle-remonta.webp',
     processMap: {
       image: '/images/Interaktivnaya_karta_poslestroy.webp',
       title: 'Этапы уборки после ремонта',
@@ -413,11 +414,6 @@ export const serviceLandings: ServiceLanding[] = [
         alt: 'Мойка окон в квартире — до и после чистки',
       },
       {
-        before: '/images/window-dirty-do15.webp',
-        after: '/images/window-post-construction-after15.webp',
-        alt: 'Мойка окон после стройки — снятие строительной пыли и грязи',
-      },
-      {
         before: '/images/window-cleaning-do15.webp',
         after: '/images/window-cleaning-after15.webp',
         alt: 'Мойка панорамных окон — до и после мойки',
@@ -487,6 +483,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Кристаллизация мрамора / гранита', unit: 'м²', price: 'от 12.00' },
       { service: 'Шлифовка бетонного пола', unit: 'м²', price: 'от 5.00' },
     ],
+    heroPoster: '/images/Uborka-generalnaya-before.webp',
   },
 
   {
@@ -630,6 +627,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Комплексная уборка склада', unit: 'м²', price: 'от 2.00', note: 'Пол + стеллажи + бытовые' },
       { service: 'Уборка в выходные', unit: '', price: 'без доплат' },
     ],
+    heroPoster: '/images/moika-skladov-after.webp',
   },
 
   {
@@ -693,6 +691,19 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Машинная мойка пола', unit: 'м²', price: 'от 2.00' },
       { service: 'Ночная уборка', unit: '', price: 'коэф. ×1.5' },
     ],
+    beforeAfter: [
+      {
+        before: '/images/Uborka-magazina-before.webp',
+        after: '/images/Uborka-magazina-after.webp',
+        alt: 'Мойка магазина — витрина до и после',
+      },
+      {
+        before: '/images/bank-facade-do.webp',
+        after: '/images/bank-facade-after.webp',
+        alt: 'Мойка фасада магазина — грязная и чистая витрина',
+      },
+    ],
+    heroPoster: '/images/Uborka-magazina-after.webp',
   },
 
   {
@@ -755,6 +766,14 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Коммерческий бассейн / фитнес-клуб', unit: 'м²', price: 'от 4.50', segment: 'b2b', note: 'Обработка чаши и перелива' },
       { service: 'Обслуживание сауны и душевых', unit: 'м²', price: 'от 5.00', segment: 'b2b' },
     ],
+    beforeAfter: [
+      {
+        before: '/images/Chistka-basseina-before.webp',
+        after: '/images/Chistka-basseina-after.webp',
+        alt: 'Чистка бассейна — чаша до и после',
+      },
+    ],
+    heroPoster: '/images/Chistka-basseina-after.webp',
   },
 
   {
@@ -825,6 +844,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Матрас двуспальный', unit: 'шт.', price: 'от 60' },
       { service: 'B2B партия (от 10 ед.)', unit: 'шт.', price: 'от 15', note: 'Договор без НДС' },
     ],
+    heroPoster: '/images/covers/blog-sofa.webp',
   },
 
   {
@@ -892,6 +912,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Ковролин B2B (от 100 м²)', unit: 'м²', price: 'от 4.50', segment: 'b2b', note: 'Договор без НДС' },
       { service: 'Ковролин B2B (от 300 м²)', unit: 'м²', price: 'от 3.50', segment: 'b2b', note: 'Контракт, закрывающие документы' },
     ],
+    heroPoster: '/images/kovrolin.webp',
   },
 
   {
@@ -958,9 +979,9 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     beforeAfter: [
       {
-        before: '/images/Uborka-generalnaya-before.webp',
-        after: '/images/Uborka-generalnaya-after.webp',
-        alt: 'Уборка квартиры в Минске — до и после',
+        before: '/images/sanuzel-do.webp',
+        after: '/images/sanuzel-posle.webp',
+        alt: 'Уборка квартиры в Минске — санузел до и после',
       },
     ],
     heroPoster: '/images/Heder-uborka-generalnaya.webp',
@@ -1030,14 +1051,8 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Кресло / пуф', unit: 'шт.', price: 'от 25' },
       { service: 'Антибактериальная обработка', unit: 'опция', price: '+20%', note: 'К стоимости' },
     ],
-    beforeAfter: [
-      {
-        before: '/images/Uborka-generalnaya-before.webp',
-        after: '/images/Uborka-generalnaya-after.webp',
-        alt: 'Химчистка дивана — до и после',
-      },
-    ],
-    heroPoster: '/images/Uborka-generalnaya-after.webp',
+    beforeAfter: undefined,
+    heroPoster: '/images/covers/blog-sofa.webp',
   },
 
   {
@@ -1103,14 +1118,8 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Антибактериальная обработка', unit: 'опция', price: '+20%', note: 'К базовой цене' },
       { service: 'Обработка с двух сторон', unit: 'опция', price: '+40%', note: 'К базовой цене' },
     ],
-    beforeAfter: [
-      {
-        before: '/images/Uborka-generalnaya-before.webp',
-        after: '/images/Uborka-generalnaya-after.webp',
-        alt: 'Химчистка матраса — до и после',
-      },
-    ],
-    heroPoster: '/images/Uborka-generalnaya-after.webp',
+    beforeAfter: undefined,
+    heroPoster: undefined,
   },
 
   {
@@ -1252,12 +1261,12 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     beforeAfter: [
       {
-        before: '/images/Uborka-generalnaya-before.webp',
-        after: '/images/Uborka-generalnaya-after.webp',
-        alt: 'Уборка коттеджа в Минске — до и после',
+        before: '/images/sanuzel-do.webp',
+        after: '/images/sanuzel-posle.webp',
+        alt: 'Уборка коттеджа в Минске — санузел до и после',
       },
     ],
-    heroPoster: '/images/Uborka-generalnaya-after.webp',
+    heroPoster: '/images/Heder-uborka-generalnaya.webp',
   },
 ]
 
