@@ -99,7 +99,7 @@ export default function PromoPopup() {
 
           <h3 className="v2-promo-sheet__title">Скидка новым клиентам</h3>
           <p className="v2-promo-sheet__subtitle">
-            На первый заказ этим летом
+            На первый заказ уборки
           </p>
 
           <a href={tel} className="v2-promo-sheet__cta">

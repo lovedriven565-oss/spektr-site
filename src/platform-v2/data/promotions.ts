@@ -23,29 +23,25 @@ export interface Promotion {
   /** Promotional cover image — should be a WebP from /public/images */
   imageUrl: string
   imageAlt: string
+  /** Flag to easily toggle promotion visibility without deleting data */
+  active?: boolean
 }
 
-export const promoTags: { id: 'all' | PromoTag; label: string }[] = [
-  { id: 'all', label: 'Все' },
-  { id: 'apartments', label: 'Для квартир' },
-  { id: 'renovation', label: 'После ремонта' },
-  { id: 'addons', label: 'Доп. услуги' },
-]
-
-export const promotions: Promotion[] = [
+export const allPromotions: Promotion[] = [
   {
     id: 'first-order',
     tag: 'apartments',
     icon: Home,
-    title: 'Скидка на первую уборку',
+    title: 'Скидка на первый заказ',
     discount: '−10%',
     description:
-      'Для новых клиентов — на первый заказ генеральной или регулярной уборки квартиры.',
+      'Для новых клиентов — на первый заказ генеральной или регулярной уборки квартиры или дома.',
     terms: 'Действует при первом заказе. Не суммируется с другими акциями.',
     ctaLabel: 'Получить скидку',
     serviceSlug: 'generalnaya-uborka',
     imageUrl: '/images/Heder-uborka-generalnaya.webp',
     imageAlt: 'Генеральная уборка квартиры — команда SPEKTR убирает квартиру',
+    active: true,
   },
   {
     id: 'renovation-cleanup',
@@ -60,6 +56,7 @@ export const promotions: Promotion[] = [
     serviceSlug: 'uborka-posle-stroitelstva',
     imageUrl: '/images/posle-stroyki-after.webp',
     imageAlt: 'Уборка после ремонта — чистая квартира после строительной пыли',
+    active: false,
   },
   {
     id: 'sofa-chemcleaning',
@@ -74,6 +71,7 @@ export const promotions: Promotion[] = [
     serviceSlug: 'himchistka-divanov',
     imageUrl: '/images/covers/blog-sofa.webp',
     imageAlt: 'Химчистка дивана — чистый мягкий диван в интерьере',
+    active: false,
   },
   {
     id: 'windows-addon',
@@ -88,31 +86,41 @@ export const promotions: Promotion[] = [
     serviceSlug: 'myte-okon-i-vitrin',
     imageUrl: '/images/moika-okon-posle.webp',
     imageAlt: 'Мойка окон — чистые окна после профессиональной мойки',
+    active: false,
   },
 ]
+
+export const promotions: Promotion[] = allPromotions.filter((p) => p.active !== false)
+
+export const promoTags: { id: 'all' | PromoTag; label: string }[] = [
+  { id: 'all', label: 'Все' },
+  { id: 'apartments', label: 'Для квартир' },
+  { id: 'renovation', label: 'После ремонта' },
+  { id: 'addons', label: 'Доп. услуги' },
+].filter((t) => t.id === 'all' || promotions.some((p) => p.tag === t.id))
 
 /** Quiz steps — deterministic recommendation, no randomness */
 export const quizOptions: { tag: PromoTag; label: string; hint: string }[] = [
   { tag: 'apartments', label: 'Обычная уборка квартиры', hint: 'Генеральная или регулярная уборка' },
   { tag: 'renovation', label: 'Только после ремонта', hint: 'Строительная пыль, цемент, плёнки' },
   { tag: 'addons', label: 'Доп. услуга', hint: 'Химчистка мебели, окна и другое' },
-]
+].filter((q) => promotions.some((p) => p.tag === q.tag))
 
 export const promotionsFaq = [
   {
-    q: 'Можно ли объединить несколько акций?',
-    a: 'Как правило, акции не суммируются — действует одна скидка на заказ, наиболее выгодная для вас. Уточните у менеджера при оформлении заявки.',
+    q: 'Как получить скидку 10% на первый заказ?',
+    a: 'Достаточно оставить заявку на этой странице или упомянуть скидку по телефону — мы применим её при расчёте стоимости.',
   },
   {
-    q: 'Как получить скидку — нужен промокод?',
-    a: 'Промокод не нужен. Достаточно оставить заявку с этой страницы или упомянуть название акции по телефону — скидку применит менеджер при расчёте.',
+    q: 'На какие услуги действует скидка на первый заказ?',
+    a: 'Скидка действует для новых клиентов на генеральную или регулярную уборку квартиры и дома.',
   },
   {
-    q: 'На какой срок действуют акции?',
-    a: 'Условия могут меняться, актуальные предложения всегда опубликованы на этой странице. Мы предупредим, если конкретная акция скоро закончится.',
+    q: 'Нужен ли промокод для получения скидки?',
+    a: 'Промокод не требуется. Скидку зафиксирует менеджер при подтверждении заказа.',
   },
   {
     q: 'Акции действуют для юридических лиц и офисов?',
-    a: 'Эта страница посвящена предложениям для частных клиентов. Условия для бизнеса и контрактного клининга офисов рассчитываются индивидуально — оставьте заявку на странице «Для бизнеса».',
+    a: 'Скидка на первый заказ ориентирована на частных клиентов. Условия для бизнеса и контрактного клининга рассчитываются индивидуально — оставьте заявку на странице «Для бизнеса».',
   },
 ]

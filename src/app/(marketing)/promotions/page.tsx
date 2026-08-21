@@ -8,14 +8,14 @@ import { promotions, promotionsFaq } from '@/platform-v2/data/promotions'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Акции и спецпредложения на клининг в Минске | Спектр Клининг',
+  title: 'Скидка на первый заказ на клининг в Минске | Спектр Клининг',
   description:
-    'Актуальные скидки на уборку квартир, уборку после ремонта и химчистку мебели в Минске. Подберите акцию под свой запрос и оставьте заявку.',
+    'Скидка 10% на первую уборку для новых клиентов в Минске. Генеральная и регулярная уборка квартир и домов со скидкой. Оставьте заявку и получите расчёт.',
   alternates: { canonical: 'https://spectrclean.by/promotions' },
   openGraph: {
-    title: 'Акции и спецпредложения на клининг в Минске | Спектр Клининг',
+    title: 'Скидка на первый заказ | Спектр Клининг',
     description:
-      'Актуальные скидки на уборку квартир, уборку после ремонта и химчистку мебели в Минске.',
+      'Скидка 10% на первую уборку квартир и домов в Минске для новых клиентов.',
     type: 'website',
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Акции и спецпредложения на клининг в Минске | Спектр Клининг',
-    description: 'Актуальные скидки на уборку квартир, после ремонта и химчистку мебели.',
+    title: 'Скидка на первый заказ | Спектр Клининг',
+    description: 'Скидка 10% на первую уборку квартир и домов в Минске.',
     images: ['https://spectrclean.by/images/covers/hero-main.webp'],
   },
 }
@@ -76,10 +76,10 @@ export default function PromotionsPage() {
 
       <section className="v2-section" style={{ paddingTop: 'calc(76px + clamp(40px, 5vw, 80px))', paddingBottom: 'clamp(32px, 5vw, 56px)' }}>
         <div className="v2-container">
-          <p className="v2-eyebrow">Акции</p>
-          <h1 className="v2-display">Акции и спецпредложения</h1>
+          <p className="v2-eyebrow">Спецпредложение</p>
+          <h1 className="v2-display">Скидки и спецпредложения</h1>
           <p className="v2-lede" style={{ maxWidth: 640, marginTop: 16 }}>
-            Выберите, что вам нужно — подберём подходящую акцию и посчитаем стоимость с учётом скидки.
+            Скидка 10% на первый заказ для новых клиентов. Оставьте заявку, и мы рассчитаем точную стоимость со скидкой.
           </p>
         </div>
       </section>

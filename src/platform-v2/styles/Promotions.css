@@ -49,6 +49,13 @@
 .v2-promo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 @media (max-width: 1080px) { .v2-promo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .v2-promo-grid { grid-template-columns: 1fr; } }
+@media (min-width: 640px) {
+  .v2-promo-grid:has(> :only-child) {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
 .v2-promo-card {
   display: flex; flex-direction: column; overflow: hidden;
   scroll-margin-top: 100px;

@@ -61,13 +61,15 @@ export default function PromoBanner() {
             <span className="v2-pbanner__badge">{featured.discount}</span>
             {featured.title}
             <span className="v2-pbanner__sep">·</span>
-            <span className="v2-pbanner__deadline">и другие акции на сайте</span>
+            <span className="v2-pbanner__deadline">
+              {promotions.length > 1 ? 'и другие акции на сайте' : 'для новых клиентов'}
+            </span>
           </span>
         </div>
 
         <div className="v2-pbanner__right">
           <a href="/promotions" className="v2-pbanner__cta" onClick={handleCta}>
-            Смотреть акции
+            {promotions.length > 1 ? 'Смотреть акции' : 'Получить скидку'}
             <ArrowUpRight size={13} aria-hidden="true" />
           </a>
           <button

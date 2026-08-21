@@ -73,17 +73,23 @@ export default function PromotionsSection() {
     if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
   }, [])
 
+  const defaultPrefill = promotions[0] ? `${promotions[0].title} (${promotions[0].discount})` : undefined
+
   return (
     <>
-      <section className="v2-promo-quiz-section v2-section" aria-label="Подбор акции">
-        <div className="v2-container">
-          <PromoQuiz onResult={handleQuizResult} />
-        </div>
-      </section>
+      {promotions.length > 1 && (
+        <section className="v2-promo-quiz-section v2-section" aria-label="Подбор акции">
+          <div className="v2-container">
+            <PromoQuiz onResult={handleQuizResult} />
+          </div>
+        </section>
+      )}
 
       <section className="v2-promo-grid-section v2-section" aria-label="Список акций">
         <div className="v2-container">
-          <PromotionsFilter active={activeTag} onChange={changeTag} />
+          {promotions.length > 1 && promoTags.length > 2 && (
+            <PromotionsFilter active={activeTag} onChange={changeTag} />
+          )}
 
           <div className="v2-promo-grid">
             {filtered.map((p) => (
@@ -105,7 +111,7 @@ export default function PromotionsSection() {
       <section id="cta">
         <LeadCTA
           source="promotions"
-          prefillService={prefill ? `${prefill.title} (${prefill.discount})` : undefined}
+          prefillService={prefill ? `${prefill.title} (${prefill.discount})` : defaultPrefill}
         />
       </section>
     </>

@@ -14,6 +14,8 @@ import Reveal from './Reveal'
 import BeforeAfter from './BeforeAfter'
 import InteractiveProcessMap from './InteractiveProcessMap'
 import PriceTable from './PriceTable'
+import ServiceGuarantees from './ServiceGuarantees'
+import PhotoQuoteCTA from './PhotoQuoteCTA'
 
 const benefitIcons: LucideIcon[] = [
   CheckCircle,
@@ -52,6 +54,11 @@ export default function ServiceBody({ service }: { service: ServiceLanding }) {
             </div>
           </div>
         </section>
+      </Reveal>
+
+      {/* Guarantees */}
+      <Reveal>
+        <ServiceGuarantees audienceSegment={service.audienceSegment} />
       </Reveal>
 
       {/* Includes */}
@@ -126,6 +133,11 @@ export default function ServiceBody({ service }: { service: ServiceLanding }) {
           </section>
         </Reveal>
       )}
+
+      {/* Photo Quote Express CTA */}
+      <Reveal>
+        <PhotoQuoteCTA serviceTitle={service.title} />
+      </Reveal>
 
       {/* Cases */}
       {service.cases && service.cases.length > 0 && (
