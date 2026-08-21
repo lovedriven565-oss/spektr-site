@@ -7,7 +7,7 @@ import PromoQuiz from './PromoQuiz'
 import PromotionsFilter from './PromotionsFilter'
 import PromoCard from './PromoCard'
 import LeadCTA from './LeadCTA'
-import { promotions, type PromoTag, type Promotion } from '../data/promotions'
+import { promotions, promoTags, type PromoTag, type Promotion } from '../data/promotions'
 
 function isPromoTag(value: string | null): value is PromoTag {
   return value === 'apartments' || value === 'renovation' || value === 'addons'

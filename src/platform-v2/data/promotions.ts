@@ -92,19 +92,25 @@ export const allPromotions: Promotion[] = [
 
 export const promotions: Promotion[] = allPromotions.filter((p) => p.active !== false)
 
-export const promoTags: { id: 'all' | PromoTag; label: string }[] = [
+const allPromoTags: { id: 'all' | PromoTag; label: string }[] = [
   { id: 'all', label: 'Все' },
   { id: 'apartments', label: 'Для квартир' },
   { id: 'renovation', label: 'После ремонта' },
   { id: 'addons', label: 'Доп. услуги' },
-].filter((t) => t.id === 'all' || promotions.some((p) => p.tag === t.id))
+]
+export const promoTags = allPromoTags.filter(
+  (t) => t.id === 'all' || promotions.some((p) => p.tag === t.id)
+)
 
 /** Quiz steps — deterministic recommendation, no randomness */
-export const quizOptions: { tag: PromoTag; label: string; hint: string }[] = [
+const allQuizOptions: { tag: PromoTag; label: string; hint: string }[] = [
   { tag: 'apartments', label: 'Обычная уборка квартиры', hint: 'Генеральная или регулярная уборка' },
   { tag: 'renovation', label: 'Только после ремонта', hint: 'Строительная пыль, цемент, плёнки' },
   { tag: 'addons', label: 'Доп. услуга', hint: 'Химчистка мебели, окна и другое' },
-].filter((q) => promotions.some((p) => p.tag === q.tag))
+]
+export const quizOptions = allQuizOptions.filter(
+  (q) => promotions.some((p) => p.tag === q.tag)
+)
 
 export const promotionsFaq = [
   {
