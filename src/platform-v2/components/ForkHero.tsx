@@ -25,9 +25,11 @@ export default function ForkHero() {
           Vision 2026 · Клининг в Минске
         </p>
         <h1 className="v2-display v2-fork__lead">
-          Чистота, спроектированная
+          Клининговая компания в Минске
           <br />
-          под ваш мир
+          <span style={{ fontSize: '0.52em', display: 'block', marginTop: '0.4em', opacity: 0.9 }}>
+            профессиональная уборка для бизнеса и дома
+          </span>
         </h1>
         <p className="v2-lede v2-fork__leadsub">
           Один бренд — два сценария. Выберите контекст: строгий контроль и

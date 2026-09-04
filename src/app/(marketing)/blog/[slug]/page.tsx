@@ -194,7 +194,6 @@ export default function V2BlogPostPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Cover image — [ФОТО: обложка статьи] */}
         <div className="v2-container">
           <div className="v2-art-hero__cover">
             <Image
@@ -222,13 +221,11 @@ export default function V2BlogPostPage({ params }: Props) {
             {/* Sidebar */}
             <aside className="v2-art-sidebar">
 
-              {/* Author card — [ФОТО АВТОРА — рекомендуется добавить] */}
               <div className="v2-art-author v2-card">
                 <div className="v2-art-author__photo">
                   <span className="v2-art-author__photoplh">
                     <User size={26} />
                   </span>
-                  {/* TODO: заменить на реальное фото автора */}
                 </div>
                 <div className="v2-art-author__info">
                   <p className="v2-eyebrow" style={{ marginBottom: 6 }}>Автор статьи</p>

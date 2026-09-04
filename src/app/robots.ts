@@ -31,5 +31,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: 'https://spectrclean.by/sitemap.xml',
+    host: 'https://spectrclean.by',
   }
 }

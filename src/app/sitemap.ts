@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/promotions`, lastModified: SITE_REFRESH_DATE, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/blog`,      lastModified: SITE_REFRESH_DATE, changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${baseUrl}/ai-scan`,   lastModified: SITE_REFRESH_DATE, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/a1`,         lastModified: SITE_REFRESH_DATE, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/privacy`,   lastModified: LEGAL_DATE,        changeFrequency: 'yearly',  priority: 0.3 },
     { url: `${baseUrl}/terms`,     lastModified: LEGAL_DATE,        changeFrequency: 'yearly',  priority: 0.3 },
     { url: `${baseUrl}/specialization`, lastModified: SERVICE_BATCH_DATE, changeFrequency: 'monthly', priority: 0.7 },

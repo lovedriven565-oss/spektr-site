@@ -133,7 +133,7 @@ export default function ServicePage({ params }: Props) {
   )
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Главная', url: 'https://spectrclean.by' },
-    { name: 'Услуги', url: 'https://spectrclean.by/#services' },
+    { name: 'Услуги', url: 'https://spectrclean.by/services' },
     { name: service.title, url: `https://spectrclean.by/services/${service.slug}` },
   ])
   const faqSchema = generateFAQSchema(service.faq)

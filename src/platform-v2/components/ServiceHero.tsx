@@ -105,7 +105,7 @@ export default function ServiceHero({ service, rating }: { service: ServiceLandi
         <nav className="v2-svc-hero__breadcrumb" aria-label="Навигация">
           <Link href="/">Главная</Link>
           <span className="v2-svc-hero__sep" aria-hidden="true">/</span>
-          <Link href="/#services">Услуги</Link>
+          <Link href="/services">Услуги</Link>
           <span className="v2-svc-hero__sep" aria-hidden="true">/</span>
           <span aria-current="page">{service.title}</span>
         </nav>

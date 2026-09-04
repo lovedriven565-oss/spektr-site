@@ -61,7 +61,7 @@ export const homeBlocks = {
     title: 'Для вашего дома',
     description: 'Премиальный сервис для частных квартир и домов. Выезд только проверенных бригад.',
     icon: 'Home',
-    path: '/private',
+    path: '/home',
   },
 }
 
