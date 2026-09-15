@@ -42,5 +42,4 @@
 .v2-root :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--v2-accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }

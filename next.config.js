@@ -82,6 +82,10 @@ const nextConfig = {
       { source: '/location/:slug*', destination: '/locations/minsk', permanent: true },
       // поиск (Sitelinks Searchbox и т.п.)
       { source: '/search', destination: '/', permanent: true },
+      // удалённый раздел сканера → главная
+      { source: '/ai-scan', destination: '/', permanent: true },
+      // старый URL запущенных квартир → услуга уборки квартир
+      { source: '/uborka-zapushchennyh-kvartir', destination: '/services/uborka-kvartir', permanent: true },
     ]
   },
 

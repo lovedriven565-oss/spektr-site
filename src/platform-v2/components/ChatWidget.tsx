@@ -19,9 +19,13 @@ const ChatWidget = () => {
     scrollToBottom();
   }, [messages]);
 
-  // Auto-open disabled: chat opens only when the user clicks the FAB.
-  // Previous 30-second auto-open was likely suppressing conversions on
-  // service pages by covering the main CTA.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
 
   const handleSendMessage = async () => {
     if (input.trim() === '' || isLoading) return;
@@ -68,9 +72,12 @@ const ChatWidget = () => {
 
   return (
     <div>
-      <div
-        className={`v2-chat-fab fixed bottom-[90px] right-4 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center cursor-pointer z-50`}
+      <button
+        type="button"
+        className="v2-chat-fab fixed bottom-[90px] right-4 w-12 h-12 bg-[#245a8d] hover:bg-[#14181d] text-white rounded-full flex items-center justify-center shadow-lg transition-all z-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#245a8d]"
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? 'Закрыть онлайн-чат' : 'Открыть онлайн-чат'}
+        aria-expanded={isOpen}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -78,6 +85,7 @@ const ChatWidget = () => {
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
@@ -86,42 +94,81 @@ const ChatWidget = () => {
             d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.745A9.863 9.863 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
           />
         </svg>
-      </div>
+      </button>
+
       {isOpen && (
-        <div className="fixed bottom-[90px] right-4 w-80 h-96 bg-white rounded-lg shadow-lg flex flex-col z-50">
-          <div className="p-4 border-b flex justify-between items-center">
-            <span className="font-semibold">Чат-бот</span>
-            <button onClick={() => setIsOpen(false)} className="text-gray-500 hover:text-gray-800 focus:outline-none">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        <div
+          className="fixed bottom-[90px] right-4 w-80 max-w-[calc(100vw-32px)] h-96 bg-white rounded-2xl shadow-2xl border border-slate-200/80 flex flex-col z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+          role="dialog"
+          aria-label="Онлайн-консультант Спектр Клининг"
+        >
+          <div className="p-3.5 bg-slate-900 text-white flex justify-between items-center">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+              <div>
+                <p className="font-semibold text-sm leading-none">Консультант Спектр</p>
+                <p className="text-[11px] text-slate-300 mt-0.5">Отвечаем за пару секунд</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="text-slate-300 hover:text-white p-1 rounded-md transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white"
+              aria-label="Закрыть чат"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
             </button>
           </div>
-          <div className="flex-1 p-4 overflow-y-auto">
+
+          <div className="flex-1 p-3.5 overflow-y-auto text-sm space-y-2">
+            {messages.length === 0 && (
+              <div className="text-center py-6 text-slate-500 text-xs">
+                <p className="font-medium text-slate-700 text-sm mb-1">Здравствуйте!</p>
+                <p>Задайте любой вопрос по услугам, стоимости или срокам уборки.</p>
+              </div>
+            )}
             {messages.map((msg, index) => (
               <div
                 key={index}
-                className={`mb-2 p-2 rounded-lg ${
-                  msg.role === 'user' ? 'bg-blue-100 self-end' : 'bg-gray-100 self-start'
+                className={`p-2.5 rounded-xl text-sm leading-relaxed max-w-[85%] ${
+                  msg.role === 'user'
+                    ? 'bg-[#245a8d] text-white self-end ml-auto'
+                    : 'bg-slate-100 text-slate-800 self-start mr-auto'
                 }`}
               >
                 {msg.content}
               </div>
             ))}
-            {isLoading && <div className="p-2">Печатает...</div>}
+            {isLoading && (
+              <div className="p-2.5 rounded-xl bg-slate-100 text-slate-500 text-xs self-start mr-auto flex items-center gap-2">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" />
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.2s]" />
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.4s]" />
+                <span>Печатает...</span>
+              </div>
+            )}
             <div ref={messagesEndRef} />
           </div>
-          <div className="p-4 border-t flex">
+
+          <div className="p-3 border-t border-slate-100 bg-slate-50/60 flex items-center gap-2">
             <input
               type="text"
-              className="flex-1 border rounded-lg px-2"
+              className="flex-1 border border-slate-200 bg-white rounded-lg px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#245a8d] focus:ring-1 focus:ring-[#245a8d]"
               value={input}
+              placeholder="Напишите вопрос..."
+              aria-label="Ваше сообщение"
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
               disabled={isLoading}
             />
             <button
-              className="ml-2 px-4 py-2 bg-blue-600 text-white rounded-lg disabled:bg-blue-300"
+              type="button"
+              className="px-3.5 py-2 bg-[#245a8d] hover:bg-slate-900 text-white font-medium text-sm rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
               onClick={handleSendMessage}
-              disabled={isLoading}
+              disabled={isLoading || !input.trim()}
+              aria-label="Отправить сообщение"
             >
               Отправить
             </button>

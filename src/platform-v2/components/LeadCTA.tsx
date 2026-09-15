@@ -246,8 +246,17 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
                   inputMode="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  onFocus={trackFormStart}
-                  onBlur={() => setPhoneTouched(true)}
+                  onFocus={() => {
+                    trackFormStart()
+                    if (!phone.trim()) setPhone('+375 ')
+                  }}
+                  onBlur={() => {
+                    if (phone.trim() === '+375' || phone.trim() === '+') {
+                      setPhone('')
+                    } else {
+                      setPhoneTouched(true)
+                    }
+                  }}
                   placeholder="+375 29 ..."
                   autoComplete="tel"
                 />

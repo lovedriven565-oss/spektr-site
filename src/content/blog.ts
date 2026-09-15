@@ -696,12 +696,12 @@ export const blogPosts: BlogPost[] = [
         <li>в квартире лежат неопознанные химикаты, лекарства, батарейки, старую технику;</li>
         <li>вы не знаете, с чего начать, и боитесь что-то выбросить напрасно.</li>
       </ul>
-      <p>Команда SPEKTR специализируется на <a href="/uborka-zapushchennyh-kvartir" style="color: #4f46e5; text-decoration: underline;">уборке запущенных квартир в Минске</a>. Мы выезжаем на объект, фиксируем состояние, делаем смету и работаем по договору с материальной ответственностью. Вашей задачей будет только одобрить план — всё остальное берём на себя.</p>
+      <p>Команда SPEKTR специализируется на <a href="/services/uborka-kvartir" style="color: #4f46e5; text-decoration: underline;">уборке запущенных квартир в Минске</a>. Мы выезжаем на объект, фиксируем состояние, делаем смету и работаем по договору с материальной ответственностью. Вашей задачей будет только одобрить план — всё остальное берём на себя.</p>
 
       <div class="mt-10 bg-indigo-600 rounded-2xl p-8 text-white">
         <p class="text-xl font-bold mb-2">Не делайте это в одиночку — мы поможем без осуждения</p>
         <p class="text-indigo-100 mb-4">Бесплатный выезд технолога, фото-отчёт и расчёт сметы за 24 часа. Работаем деликатно и конфиденциально.</p>
-        <a href="/uborka-zapushchennyh-kvartir" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Подробнее об услуге</a>
+        <a href="/services/uborka-kvartir" class="inline-block bg-white text-indigo-700 font-semibold py-3 px-8 rounded-xl hover:bg-indigo-50 transition-colors">Подробнее об услуге</a>
       </div>
 
       <div itemscope itemtype="https://schema.org/FAQPage" class="mt-12 bg-white rounded-xl shadow-sm border border-slate-200 p-8">

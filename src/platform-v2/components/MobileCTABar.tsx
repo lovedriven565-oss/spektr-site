@@ -12,7 +12,7 @@ export default function MobileCTABar() {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } else {
-      window.location.hash = 'cta'
+      window.location.href = '/quote'
     }
   }
 
