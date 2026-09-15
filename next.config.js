@@ -36,6 +36,19 @@ const nextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // s-maxage lets a CDN cache HTML at the edge (respect-origin TTL)
+          // while browsers always revalidate. All dynamic blocks on the site
+          // (PromoBanner, SlotsCounter, ChatWidget, lead forms) are client-side,
+          // so cached HTML is safe.
+          { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400' },
+        ],
+      },
+      {
+        // API routes must never be cached — lead posts, bot webhooks, chat.
+        // Placed last so no-store wins over the s-maxage above.
+        source: '/api/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store' },
         ],
       },
     ]

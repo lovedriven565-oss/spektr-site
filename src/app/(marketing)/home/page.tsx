@@ -19,9 +19,10 @@ import LeadCTA from '@/platform-v2/components/LeadCTA'
 import PriceCalculator from '@/platform-v2/components/PriceCalculator'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
-import AIScannerTeaser from '@/platform-v2/components/AIScannerTeaser'
+
 import { worlds, faq as faqData, testimonials as homeTestimonials } from '@/platform-v2/data/home'
-import { generateBreadcrumbSchema } from '@/lib/seo'
+import { generateBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/seo'
+import { getGlobalReviewStats } from '@/content/reviews'
 import '@/platform-v2/styles/HomePricingGrid.css'
 
 export const metadata: Metadata = {
@@ -246,11 +247,32 @@ export default function V2HomePage() {
     { name: 'Для дома', url: 'https://spectrclean.by/home' },
   ])
 
+  const { ratingValue, reviewCount } = getGlobalReviewStats()
+  const homeServiceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://spectrclean.by/home#service',
+    serviceType: 'Клининг для дома в Минске',
+    provider: { '@type': 'LocalBusiness', '@id': ORGANIZATION_ID },
+    areaServed: { '@type': 'City', name: 'Минск' },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue,
+      reviewCount,
+      bestRating: '5',
+      worstRating: '1',
+    },
+  }
+
   return (
     <div className="v2-home">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeServiceSchema) }}
       />
 
       <WorldHero world={world} />
@@ -269,7 +291,6 @@ export default function V2HomePage() {
       <Reveal>
         <BeforeAfter />
       </Reveal>
-      <AIScannerTeaser />
       <Reveal>
         <Testimonials testimonials={homeTestimonials} />
       </Reveal>

@@ -29,3 +29,18 @@
 .v2-card { background: var(--v2-surface); border: 1px solid var(--v2-hairline); border-radius: var(--v2-radius-lg); transition: border-color 0.4s var(--v2-ease), transform 0.4s var(--v2-ease); }
 .v2-card:hover { border-color: var(--v2-accent-line); }
 .v2-root section[id] { scroll-margin-top: calc(92px + var(--v2-banner-h, 0px)); }
+
+/* Plain <img> replacement for next/image fill (srcset via image-variants manifest) */
+.v2-fill-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* DeferredVideo fades in over the hero poster once playable — keeps LCP on the poster */
+.v2-deferred-video { opacity: 0; transition: opacity 0.9s ease; }
+.v2-deferred-video[data-ready] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .v2-deferred-video { display: none; } }
+
+/* Keyboard focus visibility */
+.v2-root :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--v2-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}

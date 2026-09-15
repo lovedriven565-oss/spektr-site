@@ -11,9 +11,9 @@ import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
-import AIScannerTeaser from '@/platform-v2/components/AIScannerTeaser'
+
 import { worlds, faq as faqData, businessTestimonials } from '@/platform-v2/data/home'
-import { generateBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/seo'
+import { generateBreadcrumbSchema, generateVideoSchema, ORGANIZATION_ID } from '@/lib/seo'
 import { testimonials } from '@/content/site'
 
 export const metadata: Metadata = {
@@ -63,6 +63,15 @@ export default function V2BusinessPage() {
     },
   }
 
+  const videoSchema = world.heroVideoMp4
+    ? generateVideoSchema({
+        name: 'Клининг для бизнеса — Спектр Клининг в работе',
+        description: 'Профессиональная уборка коммерческой недвижимости: бригада Спектр Клининг на объекте.',
+        contentUrl: world.heroVideoMp4,
+        thumbnailUrl: `https://spectrclean.by${world.heroPoster ?? world.cover}`,
+      })
+    : null
+
   return (
     <div className="v2-business">
       <script
@@ -73,6 +82,12 @@ export default function V2BusinessPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(businessRatingSchema) }}
       />
+      {videoSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
+        />
+      )}
       <WorldHero world={world} showSlots={false} />
       <Reveal>
         <ProofBar />
@@ -94,7 +109,6 @@ export default function V2BusinessPage() {
       <Reveal>
         <BeforeAfter />
       </Reveal>
-      <AIScannerTeaser />
       <Reveal>
         <Testimonials testimonials={businessTestimonials} />
       </Reveal>

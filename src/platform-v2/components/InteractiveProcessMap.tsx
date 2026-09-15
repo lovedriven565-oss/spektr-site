@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import Image from 'next/image'
 import '../styles/ProcessMap.css'
+import { responsiveSrcSet } from '@/lib/responsive'
 
 export interface ProcessMapData {
   image: string
@@ -60,12 +60,14 @@ export default function InteractiveProcessMap({ data }: { data: ProcessMapData }
 
         <div className="v2-svc-map__inner">
           <div className="v2-svc-map__figure">
-            <Image
+            <img
               src={data.image}
+              srcSet={responsiveSrcSet(data.image)}
               alt={data.alt}
-              fill
+              loading="lazy"
+              decoding="async"
               sizes="(max-width: 768px) 100vw, 1200px"
-              className="v2-svc-map__img"
+              className="v2-svc-map__img v2-fill-img"
               style={{ objectFit: 'cover' }}
             />
             {data.hotspots.map((spot, i) => {

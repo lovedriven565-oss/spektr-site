@@ -11,6 +11,8 @@ import dynamic from 'next/dynamic'
 
 const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidgetWrapper'), { ssr: false })
 const PromoBanner = dynamic(() => import('@/platform-v2/components/PromoBanner'), { ssr: false })
+const WebVitals = dynamic(() => import('@/platform-v2/components/WebVitals'), { ssr: false })
+const UtmCapture = dynamic(() => import('@/platform-v2/components/UtmCapture'), { ssr: false })
 import { siteConfig } from '@/content/site'
 import { generateOrganizationSchema, generateWebsiteSchema } from '@/lib/seo'
 
@@ -120,6 +122,8 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
+        <WebVitals />
+        <UtmCapture />
         <div className="v2-root">
           <PromoBanner />
           <V2Header />

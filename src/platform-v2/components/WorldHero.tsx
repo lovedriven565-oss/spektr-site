@@ -1,9 +1,10 @@
 import '../styles/WorldHero.css'
-import Image from 'next/image'
 import Link from 'next/link'
 import { Check, ArrowUpRight } from 'lucide-react'
 import type { WorldDef } from '../data/home'
 import SlotsCounter from './SlotsCounter'
+import DeferredVideo from './DeferredVideo'
+import { responsiveSrcSet } from '@/lib/responsive'
 
 export default function WorldHero({ world, showSlots = true }: { world: WorldDef; showSlots?: boolean }) {
   return (
@@ -11,34 +12,29 @@ export default function WorldHero({ world, showSlots = true }: { world: WorldDef
       <div className="v2-world-hero__media">
         {world.heroVideoMp4 ? (
           <>
-            <Image
+            <img
               src={world.heroPoster ?? world.cover}
+              srcSet={responsiveSrcSet(world.heroPoster ?? world.cover)}
               alt=""
-              fill
-              priority
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
               sizes="100vw"
-              className="v2-world-hero__img"
+              className="v2-world-hero__img v2-fill-img"
               aria-hidden="true"
             />
-            <video
-              className="v2-world-hero__bg-video"
+            <DeferredVideo
+              className="v2-world-hero__bg-video v2-deferred-video"
               src={world.heroVideoMp4}
               poster={world.heroPoster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              aria-hidden="true"
             />
           </>
         ) : (
-          <Image
+          <img
             src={world.cover}
+            srcSet={responsiveSrcSet(world.cover)}
             alt={world.title}
-            fill
-            priority
+            {...({ fetchpriority: 'high' } as Record<string, string>)}
             sizes="100vw"
-            className="v2-world-hero__img"
+            className="v2-world-hero__img v2-fill-img"
           />
         )}
         <span className="v2-world-hero__veil" />

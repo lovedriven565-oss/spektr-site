@@ -566,7 +566,7 @@ export const portfolio = [
     title: 'Уборка помещения после ремонта',
     category: 'post-construction',
     tags: ['Послестроительная', 'Помещение'],
-    before: '/images/posle-stroyki-do.webp',
+    before: '/images/Posle_stroyki_do.jpg',
     after: '/images/Posle_stroiki.webp',
     description: 'Полная уборка помещения после отделочных работ',
   },

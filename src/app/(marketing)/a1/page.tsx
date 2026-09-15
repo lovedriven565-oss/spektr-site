@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: 'Эксклюзивная скидка −15% для абонентов А1 | Спектр Клининг',
   description:
     'Специальное предложение для абонентов A1: скидка −15% на генеральную уборку квартир и химчистку мягкой мебели по промокоду A1SPEKTR.',
+  // Hidden partner landing: reachable only via the direct link from A1 campaigns.
+  robots: { index: false, follow: false },
   alternates: { canonical: 'https://spectrclean.by/a1' },
   openGraph: {
     title: 'Эксклюзивная скидка −15% для абонентов А1',

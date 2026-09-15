@@ -10,7 +10,6 @@ import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
-import AIScannerTeaser from '@/platform-v2/components/AIScannerTeaser'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -48,7 +47,6 @@ export default function HomePage() {
       <Reveal>
         <BeforeAfter />
       </Reveal>
-      <AIScannerTeaser />
       <Reveal>
         <Testimonials />
       </Reveal>

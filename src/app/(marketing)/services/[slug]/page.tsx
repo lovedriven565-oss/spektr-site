@@ -6,7 +6,7 @@ import { getReviews } from '@/content/reviews'
 import { blogPosts } from '@/content/blog'
 import { locations } from '@/content/locations'
 import { serviceRelatedContent } from '@/content/relatedContent'
-import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo'
+import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema, generateVideoSchema } from '@/lib/seo'
 import ServiceHero from '@/platform-v2/components/ServiceHero'
 import ServiceBody from '@/platform-v2/components/ServiceBody'
 import ServiceFaqSection from '@/platform-v2/components/ServiceFaqSection'
@@ -137,6 +137,14 @@ export default function ServicePage({ params }: Props) {
     { name: service.title, url: `https://spectrclean.by/services/${service.slug}` },
   ])
   const faqSchema = generateFAQSchema(service.faq)
+  const videoSchema = service.heroVideoMp4
+    ? generateVideoSchema({
+        name: `${service.title} — Спектр Клининг`,
+        description: service.metaDescription,
+        contentUrl: service.heroVideoMp4,
+        thumbnailUrl: `https://spectrclean.by${service.heroPoster ?? '/images/covers/hero-main.webp'}`,
+      })
+    : null
 
   return (
     <>
@@ -152,6 +160,12 @@ export default function ServicePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      {videoSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
+        />
+      )}
 
       <ServiceStickyBar title={service.title} priceFrom={service.priceFrom} />
       <ServiceHero service={service} rating={aggregateRating} />
@@ -170,31 +184,7 @@ export default function ServicePage({ params }: Props) {
           }
         </Reveal>
       )}
-      {false && (
-        <Reveal>
-          <section className="v2-svc-video v2-section">
-            <div className="v2-container">
-              <div className="v2-svc-video__inner">
-                <div className="v2-svc-video__copy">
-                  <p className="v2-eyebrow">Смотрите в деле</p>
-                  <h2 className="v2-h2">Генеральная уборка — как это выглядит</h2>
-                  <p>Профессиональная бригада с оборудованием справляется с любым объектом — от квартиры до бизнес-центра. Убедитесь сами.</p>
-                </div>
-                <div className="v2-svc-video__player">
-                  <video
-                    src="https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/hero-general1.mp4"
-                    poster="/images/Generalnaya-glavnaya.webp"
-                    controls
-                    muted
-                    loop
-                    playsInline
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-        </Reveal>
-      )}
+
       <Reveal>
         <Testimonials testimonials={serviceTestimonials.length > 0 ? serviceTestimonials : undefined} />
       </Reveal>

@@ -46,3 +46,11 @@
 @keyframes v2-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 @media (max-width: 900px) { .v2-lead__inner { grid-template-columns: 1fr; } }
+
+/* Honeypot field — pushed far off-screen, never display:none (bots detect that) */
+.v2-lead__hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.v2-lead__form { position: relative; }
+
+.v2-lead__rating { display: inline-flex; align-items: center; gap: 7px; margin-top: 20px; font-size: 14px; font-weight: 500; color: var(--v2-ink-soft); }
+.v2-lead__rating svg { color: #eab308; flex-shrink: 0; }
+.v2-lead__rating strong { color: var(--v2-ink); font-weight: 700; }

@@ -1,9 +1,9 @@
 import '../styles/ForkHero.css'
 import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowUpRight, Check, Star, Clock, ShieldCheck, FileCheck } from 'lucide-react'
-import { worlds, stats } from '../data/home'
+import { ArrowUpRight, Check, Star, Clock, ShieldCheck, FileCheck, Phone } from 'lucide-react'
+import { worlds, stats, contact } from '../data/home'
 import { getGlobalReviewStats } from '@/content/reviews'
+import { responsiveSrcSet } from '@/lib/responsive'
 
 // Rating badge is computed from the real review dataset (src/content/reviews.ts)
 // instead of a hardcoded claim, so it can never drift out of sync with the
@@ -45,9 +45,20 @@ export default function ForkHero() {
           ))}
         </div>
 
+        <div className="v2-fork__direct">
+          <a href="#cta" className="v2-btn v2-btn--accent v2-fork__directbtn">
+            Рассчитать за 15 минут
+            <ArrowUpRight size={18} />
+          </a>
+          <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`} className="v2-fork__directtel">
+            <Phone size={16} />
+            {contact.phone}
+          </a>
+        </div>
+
         <div className="v2-fork__cue">
           <span className="v2-fork__cueline" />
-          Выберите ваш мир
+          Или выберите ваш мир
         </div>
       </div>
 
@@ -61,14 +72,17 @@ export default function ForkHero() {
           >
             <div className="v2-fork__panel-inner">
               <div className="v2-fork__media">
-                <Image
+                {/* plain <img>: next/image srcset is disabled (unoptimized) — the
+                    -828w variant comes from the image-variants manifest */}
+                <img
                   src={w.cover}
+                  srcSet={responsiveSrcSet(w.cover)}
                   alt={w.title}
-                  fill
-                  priority={i === 0}
+                  {...(i === 0 ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
                   loading={i === 0 ? undefined : 'lazy'}
+                  decoding={i === 0 ? 'sync' : 'async'}
                   sizes="(max-width: 900px) 100vw, 50vw"
-                  className="v2-fork__img"
+                  className="v2-fork__img v2-fill-img"
                 />
                 <span className="v2-fork__veil" />
               </div>

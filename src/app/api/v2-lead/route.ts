@@ -54,7 +54,30 @@ export async function POST(request: Request) {
       )
     }
 
-    const { name, phone, segment, source = 'spectrclean.by', promoCode } = body
+    const { name, phone, segment, source = 'spectrclean.by', promoCode, website, elapsedSec, utm } = body
+
+    /* ── Anti-bot: honeypot + time-trap ────────────────────────────── */
+    // Bots fill the invisible "website" field or submit faster than a human
+    // possibly can (< 2s). We fake success so they don't retry smarter.
+    if (typeof website === 'string' && website.trim() !== '') {
+      console.log('[v2-lead] Dropped: honeypot filled')
+      return NextResponse.json({ ok: true, channels: { telegram: true, email: true } })
+    }
+    if (typeof elapsedSec === 'number' && elapsedSec > 0 && elapsedSec < 2) {
+      console.log('[v2-lead] Dropped: submitted too fast', elapsedSec)
+      return NextResponse.json({ ok: true, channels: { telegram: true, email: true } })
+    }
+
+    const utmLine = (() => {
+      if (!utm || typeof utm !== 'object') return ''
+      const parts = [utm.source, utm.medium, utm.campaign].filter((v) => typeof v === 'string' && v)
+      if (parts.length === 0 && typeof utm.referrer === 'string' && utm.referrer) {
+        try {
+          parts.push(new URL(utm.referrer).hostname)
+        } catch {}
+      }
+      return parts.join(' / ')
+    })()
     const token = process.env.TELEGRAM_BOT_TOKEN?.trim()
     const chatId = process.env.TELEGRAM_CHAT_ID?.trim()
     let gasUrl = process.env.GAS_WEB_APP_URL?.trim()
@@ -86,6 +109,7 @@ export async function POST(request: Request) {
         `📞 <b>Телефон:</b> ${phone}`,
         `🏢 <b>Тип объекта:</b> ${segment}`,
         `🌍 <b>Источник:</b> ${source}`,
+        utmLine ? `📊 <b>UTM:</b> ${utmLine}` : '',
         promoCode ? `🎫 <b>Промокод:</b> ${promoCode}` : '',
         '',
         '<i>Заявка получена через сайт.</i>',
@@ -122,6 +146,7 @@ export async function POST(request: Request) {
             phone,
             segment,
             source,
+            ...(utmLine ? { utm: utmLine } : {}),
             ...(promoCode ? { promoCode } : {}),
             ...(V2_TOKEN ? { token: V2_TOKEN } : {}),
             timestamp: new Date().toISOString(),
@@ -141,6 +166,7 @@ export async function POST(request: Request) {
         }
         if (V2_TOKEN) formPayload.token = V2_TOKEN
         if (promoCode) formPayload.promoCode = promoCode
+        if (utmLine) formPayload.utm = utmLine
 
         const formRes = await fetch(gasUrl, {
           method: 'POST',

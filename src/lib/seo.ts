@@ -216,6 +216,26 @@ export function generateFAQSchema(faq: ServiceFAQ[]) {
   }
 }
 
+export function generateVideoSchema(video: {
+  name: string
+  description: string
+  contentUrl: string
+  thumbnailUrl: string
+  uploadDate?: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: video.name,
+    description: video.description,
+    contentUrl: video.contentUrl,
+    thumbnailUrl: video.thumbnailUrl,
+    uploadDate: video.uploadDate ?? '2026-07-01',
+    inLanguage: 'ru-BY',
+    publisher: { '@id': ORGANIZATION_ID },
+  }
+}
+
 export function generateBreadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     '@context': 'https://schema.org',

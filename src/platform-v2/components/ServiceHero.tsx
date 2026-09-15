@@ -1,12 +1,13 @@
 'use client'
 
 import '../styles/ServicePage.css'
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle, Clock, ShieldCheck, FileCheck, Phone, Star, Camera, Shield } from 'lucide-react'
 import type { ServiceLanding } from '@/content/serviceLandings'
 import { contact, telegramBotUrl, viberUrl } from '../data/home'
 import SlotsCounter from './SlotsCounter'
+import DeferredVideo from './DeferredVideo'
+import { responsiveSrcSet } from '@/lib/responsive'
 
 const heroTrust = [
   { icon: ShieldCheck, text: 'Оплата 100% после приёмки' },
@@ -64,38 +65,33 @@ export default function ServiceHero({ service, rating }: { service: ServiceLandi
       {hasVideo && (
         <>
           {service.heroPoster && (
-            <Image
+            <img
               src={service.heroPoster}
+              srcSet={responsiveSrcSet(service.heroPoster)}
               alt=""
-              fill
-              priority
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
               sizes="100vw"
-              className="v2-svc-hero__bg-poster"
+              className="v2-svc-hero__bg-poster v2-fill-img"
               aria-hidden="true"
             />
           )}
-          <video
-            className="v2-svc-hero__bg-video"
-            src={service.heroVideoMp4}
+          <DeferredVideo
+            className="v2-svc-hero__bg-video v2-deferred-video"
+            src={service.heroVideoMp4!}
             poster={service.heroPoster}
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
           />
           <div className="v2-svc-hero__bg-overlay" aria-hidden="true" />
         </>
       )}
       {hasPosterOnly && (
         <>
-          <Image
+          <img
             src={service.heroPoster!}
+            srcSet={responsiveSrcSet(service.heroPoster!)}
             alt=""
-            fill
-            priority
+            {...({ fetchpriority: 'high' } as Record<string, string>)}
             sizes="100vw"
-            className="v2-svc-hero__bg-poster"
+            className="v2-svc-hero__bg-poster v2-fill-img"
             aria-hidden="true"
           />
           <div className="v2-svc-hero__bg-overlay" aria-hidden="true" />

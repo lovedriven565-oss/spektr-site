@@ -1,8 +1,8 @@
 'use client'
 
-import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import type { Promotion } from '../data/promotions'
+import { responsiveSrcSet } from '@/lib/responsive'
 
 interface PromoCardProps {
   promotion: Promotion
@@ -20,12 +20,14 @@ export default function PromoCard({ promotion, highlighted, onCta }: PromoCardPr
       data-highlighted={highlighted || undefined}
     >
       <div className="v2-promo-card__media">
-        <Image
+        <img
           src={promotion.imageUrl}
+          srcSet={responsiveSrcSet(promotion.imageUrl)}
           alt={promotion.imageAlt}
-          fill
+          loading="lazy"
+          decoding="async"
           sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-          className="v2-promo-card__img"
+          className="v2-promo-card__img v2-fill-img"
         />
         <span className="v2-promo-card__discount" aria-label={`Скидка: ${promotion.discount}`}>
           {promotion.discount}

@@ -2,8 +2,8 @@
 
 import '../styles/BeforeAfter.css'
 import { useState, useRef, useCallback, useEffect } from 'react'
-import Image from 'next/image'
 import type { BeforeAfterPair } from '@/content/serviceLandings'
+import { responsiveSrcSet } from '@/lib/responsive'
 
 function SliderCard({ pair }: { pair: BeforeAfterPair }) {
   const [pos, setPos] = useState(50)
@@ -40,16 +40,31 @@ function SliderCard({ pair }: { pair: BeforeAfterPair }) {
       <div
         ref={containerRef}
         className="v2-cases__media v2-cases__slider"
+        role="slider"
+        tabIndex={0}
+        aria-label={`${pair.alt}: сравнение до и после`}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(pos)}
+        onKeyDown={(e) => {
+          const step = e.shiftKey ? 20 : 5
+          if (e.key === 'ArrowLeft') { setPos((p) => Math.max(0, p - step)); e.preventDefault() }
+          if (e.key === 'ArrowRight') { setPos((p) => Math.min(100, p + step)); e.preventDefault() }
+          if (e.key === 'Home') { setPos(0); e.preventDefault() }
+          if (e.key === 'End') { setPos(100); e.preventDefault() }
+        }}
         onMouseDown={(e) => { dragging.current = true; updatePos(e.clientX); e.preventDefault() }}
         onTouchStart={(e) => { dragging.current = true; if (e.touches[0]) updatePos(e.touches[0].clientX) }}
       >
         {/* After — base layer (always visible) */}
-        <Image
+        <img
           src={pair.after}
+          srcSet={responsiveSrcSet(pair.after)}
           alt={`${pair.alt} — после`}
-          fill
+          loading="lazy"
+          decoding="async"
           sizes="(max-width: 760px) 100vw, 50vw"
-          className="v2-cases__img"
+          className="v2-cases__img v2-fill-img"
           draggable={false}
         />
         {/* Before — clipped to left portion */}
@@ -57,12 +72,14 @@ function SliderCard({ pair }: { pair: BeforeAfterPair }) {
           className="v2-cases__before-layer"
           style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
         >
-          <Image
+          <img
             src={pair.before}
+            srcSet={responsiveSrcSet(pair.before)}
             alt={`${pair.alt} — до`}
-            fill
+            loading="lazy"
+            decoding="async"
             sizes="(max-width: 760px) 100vw, 50vw"
-            className="v2-cases__img"
+            className="v2-cases__img v2-fill-img"
             draggable={false}
           />
         </div>

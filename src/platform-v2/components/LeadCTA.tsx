@@ -1,11 +1,13 @@
 'use client'
 
 import '../styles/LeadCTA.css'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import Link from 'next/link'
-import { Send, Phone, Clock, ShieldCheck, FileCheck, CheckCircle, Loader2, AlertTriangle, Check } from 'lucide-react'
+import { Send, Phone, Clock, ShieldCheck, FileCheck, CheckCircle, Loader2, AlertTriangle, Check, Star } from 'lucide-react'
 import { generateTelegramMessage } from '@/lib/quote-formatters'
 import { contact, telegramBotUrl } from '../data/home'
+import { getUtm, utmSummary } from '@/lib/utm'
+import { getGlobalReviewStats } from '@/content/reviews'
 
 const segments = [
   { id: 'business', label: 'Для бизнеса' },
@@ -45,6 +47,9 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
   const [nameTouched, setNameTouched] = useState(false)
   const [phoneTouched, setPhoneTouched] = useState(false)
   const [formStarted, setFormStarted] = useState(false)
+  const [website, setWebsite] = useState('') // honeypot — invisible to humans
+  const formStartedAt = useRef(0)
+  const stats = getGlobalReviewStats()
 
   const nameValid = name.trim().length >= 2
   const phoneValid = phone.replace(/\D/g, '').length >= 9
@@ -54,6 +59,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
   const trackFormStart = () => {
     if (formStarted) return
     setFormStarted(true)
+    formStartedAt.current = Date.now()
     if (typeof window !== 'undefined' && (window as any).gtag) {
       ;(window as any).gtag('event', 'lead_form_start', { source: source ?? window.location.pathname })
     }
@@ -74,7 +80,16 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
       const res = await fetch('/api/v2-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, segment: objectType, source: pageSource, promoCode }),
+        body: JSON.stringify({
+          name,
+          phone,
+          segment: objectType,
+          source: pageSource,
+          promoCode,
+          website,
+          elapsedSec: formStartedAt.current ? Math.round((Date.now() - formStartedAt.current) / 1000) : 0,
+          utm: getUtm(),
+        }),
       })
 
       const data = await res.json().catch(() => ({ ok: false, error: 'Invalid response' }))
@@ -150,6 +165,10 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
                 </li>
               ))}
             </ul>
+            <p className="v2-lead__rating">
+              <Star size={15} fill="currentColor" strokeWidth={0} />
+              <strong>{stats.ratingValue}</strong> из 5 — {stats.reviewCount} отзывов от клиентов в Минске
+            </p>
             <a href={telegramBotUrl} className="v2-lead__consult" target="_blank" rel="noopener noreferrer">
               <span className="v2-lead__consult-dot" />
               Онлайн-консультант — ответим за пару минут
@@ -247,6 +266,21 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
                   />
                 </label>
               )}
+
+              {/* honeypot — invisible to humans, bots fill it */}
+              <div className="v2-lead__hp" aria-hidden="true">
+                <label>
+                  Website
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </label>
+              </div>
 
               {status === 'error' && (
                 <>

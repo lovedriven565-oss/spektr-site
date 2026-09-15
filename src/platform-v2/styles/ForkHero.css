@@ -73,3 +73,12 @@
   .v2-fork__kicker, .v2-fork__leadsub, .v2-fork__cue, .v2-fork__trust-item { animation: none; }
   .v2-fork__reveal { transition: none !important; }
 }
+
+/* Direct CTA row — universal action before the business/home fork */
+.v2-fork__direct { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 40px; animation: v2-fork-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.18s both; }
+.v2-fork__directbtn { text-decoration: none; }
+.v2-fork__directtel { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--v2-ink); text-decoration: none; padding: 8px 4px; }
+.v2-fork__directtel svg { color: var(--v2-accent); }
+.v2-fork__directtel:hover { color: var(--v2-accent); }
+@media (prefers-reduced-motion: reduce) { .v2-fork__direct { animation: none; } }
+@media (max-width: 900px) { .v2-fork__direct { margin-bottom: 28px; } }

@@ -2,9 +2,9 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { ArrowRight, Calendar, Clock } from 'lucide-react'
 import type { BlogPost } from '@/content/blog'
+import { responsiveSrcSet } from '@/lib/responsive'
 
 interface Props {
   posts: BlogPost[]
@@ -53,12 +53,14 @@ export default function BlogFilter({ posts, categories }: Props) {
               className="v2-blog-card v2-card"
             >
               <div className="v2-blog-card__media">
-                <Image
+                <img
                   src={post.imageUrl}
+                  srcSet={responsiveSrcSet(post.imageUrl)}
                   alt={post.title}
-                  fill
+                  loading="lazy"
+                  decoding="async"
                   sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                  className="v2-blog-card__img"
+                  className="v2-blog-card__img v2-fill-img"
                 />
                 <span className="v2-blog-card__cat">{post.category}</span>
               </div>

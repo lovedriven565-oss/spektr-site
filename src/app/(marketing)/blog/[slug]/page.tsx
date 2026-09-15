@@ -3,8 +3,8 @@ import '@/platform-v2/styles/Article.css'
 import '@/platform-v2/styles/Blog.css'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import Image from 'next/image'
 import { Calendar, Clock, User, Phone, ArrowRight, MapPin, Sparkles } from 'lucide-react'
+import { responsiveSrcSet } from '@/lib/responsive'
 import { blogPosts } from '@/content/blog'
 import { serviceLandings } from '@/content/serviceLandings'
 import { locations } from '@/content/locations'
@@ -196,13 +196,13 @@ export default function V2BlogPostPage({ params }: Props) {
 
         <div className="v2-container">
           <div className="v2-art-hero__cover">
-            <Image
+            <img
               src={post.imageUrl}
+              srcSet={responsiveSrcSet(post.imageUrl)}
               alt={post.title}
-              fill
-              priority
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
               sizes="(max-width: 1240px) 100vw, 1240px"
-              className="v2-art-hero__coverimg"
+              className="v2-art-hero__coverimg v2-fill-img"
             />
           </div>
         </div>
@@ -336,12 +336,14 @@ export default function V2BlogPostPage({ params }: Props) {
                     className="v2-art-related__card v2-card"
                   >
                     <div className="v2-art-related__media">
-                      <Image
+                      <img
                         src={p.imageUrl}
+                        srcSet={responsiveSrcSet(p.imageUrl)}
                         alt={p.title}
-                        fill
+                        loading="lazy"
+                        decoding="async"
                         sizes="(max-width: 700px) 100vw, 400px"
-                        className="v2-art-related__img"
+                        className="v2-art-related__img v2-fill-img"
                       />
                     </div>
                     <div className="v2-art-related__body">
