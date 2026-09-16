@@ -30,6 +30,11 @@ export const metadata: Metadata = {
   // a template would append "| Спектр Клининг" a second time in SERPs.
   title: 'Спектр — клининг коммерческой недвижимости в Минске | Договор • Проекты • Специализации',
   description: siteConfig.description,
+  // Static PNGs in /public — served as free static assets, no Pages Function invocation.
+  icons: {
+    icon: '/icon.png',
+    apple: '/apple-icon.png',
+  },
 
   robots: { index: true, follow: true },
   openGraph: {

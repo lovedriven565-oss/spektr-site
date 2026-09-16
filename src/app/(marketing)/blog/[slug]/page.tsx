@@ -144,7 +144,7 @@ export default function V2BlogPostPage({ params }: Props) {
       '@type': 'Organization',
       name: 'Спектр Клининг',
       url: 'https://spectrclean.by',
-      logo: { '@type': 'ImageObject', url: 'https://spectrclean.by/icon' },
+      logo: { '@type': 'ImageObject', url: 'https://spectrclean.by/logo.png' },
       legalName: 'ИП Гущенков Иван Александрович',
       taxID: '193209523',
       foundingDate: '2019',

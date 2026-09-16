@@ -55,7 +55,7 @@ export function generateOrganizationSchema() {
       },
     ],
     image: 'https://spectrclean.by/images/covers/hero-main.webp',
-    logo: 'https://spectrclean.by/logo',
+    logo: 'https://spectrclean.by/logo.png',
     geo: {
       '@type': 'GeoCoordinates',
       latitude: '53.9006',
