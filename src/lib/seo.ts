@@ -221,7 +221,7 @@ export function generateVideoSchema(video: {
   description: string
   contentUrl: string
   thumbnailUrl: string
-  uploadDate?: string
+  uploadDate: string
 }) {
   return {
     '@context': 'https://schema.org',
@@ -230,7 +230,7 @@ export function generateVideoSchema(video: {
     description: video.description,
     contentUrl: video.contentUrl,
     thumbnailUrl: video.thumbnailUrl,
-    uploadDate: video.uploadDate ?? '2026-07-01',
+    uploadDate: video.uploadDate,
     inLanguage: 'ru-BY',
     publisher: { '@id': ORGANIZATION_ID },
   }

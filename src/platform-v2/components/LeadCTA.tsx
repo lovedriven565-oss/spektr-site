@@ -8,6 +8,7 @@ import { generateTelegramMessage } from '@/lib/quote-formatters'
 import { contact, telegramBotUrl } from '../data/home'
 import { getUtm, utmSummary } from '@/lib/utm'
 import { getGlobalReviewStats } from '@/content/reviews'
+import { serviceLandings } from '@/content/serviceLandings'
 
 const segments = [
   { id: 'business', label: 'Для бизнеса' },
@@ -34,9 +35,23 @@ interface LeadCTAProps {
   prefillPromo?: string
 }
 
+const formatPhone = (value: string) => {
+  let d = value.replace(/\D/g, '')
+  if (d.startsWith('375')) d = d.slice(3)
+  else if (d.startsWith('80')) d = d.slice(2)
+  d = d.slice(0, 9)
+  if (!d) return ''
+  let out = `+375 (${d.slice(0, 2)}`
+  if (d.length >= 2) out += `) ${d.slice(2, 5)}`
+  if (d.length >= 5) out += `-${d.slice(5, 7)}`
+  if (d.length >= 7) out += `-${d.slice(7, 9)}`
+  return out
+}
+
 export default function LeadCTA({ source, defaultSegment, prefillService, prefillPromo }: LeadCTAProps) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [service, setService] = useState(prefillService ?? '')
   const [promoCode, setPromoCode] = useState(prefillPromo ?? '')
   const [segment, setSegment] = useState(
     defaultSegment === 'home' ? 'home' : 'business'
@@ -52,7 +67,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
   const stats = getGlobalReviewStats()
 
   const nameValid = name.trim().length >= 2
-  const phoneValid = phone.replace(/\D/g, '').length >= 9
+  const phoneValid = phone.replace(/\D/g, '').length >= 12
   const valid = nameValid && phoneValid
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
 
@@ -74,7 +89,8 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
     setApiChannels({})
     const objectType = segments.find((s) => s.id === segment)?.label ?? ''
     const baseSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
-    const pageSource = prefillService ? `${baseSource} — услуга: ${prefillService}` : baseSource
+    const chosenService = service || prefillService
+    const pageSource = chosenService ? `${baseSource} — услуга: ${chosenService}` : baseSource
 
     try {
       const res = await fetch('/api/v2-lead', {
@@ -84,6 +100,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
           name,
           phone,
           segment: objectType,
+          service: chosenService || undefined,
           source: pageSource,
           promoCode,
           website,
@@ -127,14 +144,14 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
     const objectType = segments.find((s) => s.id === segment)?.label ?? ''
     const baseSource = source ?? (typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by')
     const comment = [
-      `Заявка с ${baseSource} (Vision 2026)`,
+      `Заявка с ${baseSource}`,
       promoCode ? `Промокод: ${promoCode}` : '',
     ].filter(Boolean).join(' · ')
     const text = generateTelegramMessage({
       name,
       phone,
       objectType,
-      service: prefillService,
+      service: service || prefillService,
       comment,
     })
     if (typeof window !== 'undefined' && (window as any).gtag) {
@@ -198,7 +215,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
               </a>
               <button
                 className="v2-lead__success-reset"
-                onClick={() => { setName(''); setPhone(''); setStatus('idle'); setApiDetails(null); setApiChannels({}); setNameTouched(false); setPhoneTouched(false) }}
+                onClick={() => { setName(''); setPhone(''); setService(prefillService ?? ''); setStatus('idle'); setApiDetails(null); setApiChannels({}); setNameTouched(false); setPhoneTouched(false) }}
               >
                 Отправить ещё одну заявку
               </button>
@@ -245,21 +262,39 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
                   type="tel"
                   inputMode="tel"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => setPhone(formatPhone(e.target.value))}
                   onFocus={() => {
                     trackFormStart()
-                    if (!phone.trim()) setPhone('+375 ')
+                    if (!phone.trim()) setPhone('+375 (')
                   }}
                   onBlur={() => {
-                    if (phone.trim() === '+375' || phone.trim() === '+') {
+                    if (phone.replace(/\D/g, '').length <= 3) {
                       setPhone('')
                     } else {
                       setPhoneTouched(true)
                     }
                   }}
-                  placeholder="+375 29 ..."
+                  placeholder="+375 (29) ..."
                   autoComplete="tel"
                 />
+              </label>
+
+              <label className="v2-lead__field">
+                <span>Какая услуга? <em style={{ fontStyle: 'normal', color: 'var(--v2-faint)', fontWeight: 400 }}>(необязательно)</em></span>
+                <select
+                  value={service}
+                  onChange={(e) => setService(e.target.value)}
+                  onFocus={trackFormStart}
+                  className="v2-lead__select"
+                >
+                  <option value="">Нужна консультация</option>
+                  {serviceLandings.map((s) => (
+                    <option key={s.slug} value={s.title}>{s.title}</option>
+                  ))}
+                  {prefillService && !serviceLandings.some((s) => s.title === prefillService) && (
+                    <option value={prefillService}>{prefillService}</option>
+                  )}
+                </select>
               </label>
 
               {prefillPromo !== undefined && (

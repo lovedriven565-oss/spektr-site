@@ -43,3 +43,21 @@
   outline: 2px solid var(--v2-accent);
   outline-offset: 3px;
 }
+
+/* Shared text-link style — brand accent instead of ad-hoc indigo */
+.v2-link { color: var(--v2-accent); text-decoration: underline; text-underline-offset: 2px; }
+.v2-link:hover { color: var(--v2-ink); }
+
+/* Skip-to-content — visible only on keyboard focus */
+.v2-skiplink { position: fixed; top: 12px; left: 16px; z-index: 300; transform: translateY(-200%); background: var(--v2-ink); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; transition: transform 0.2s var(--v2-ease); }
+.v2-skiplink:focus-visible { transform: none; outline: 2px solid var(--v2-accent); }
+
+/* Reduced motion — suppress decorative transitions/animations */
+@media (prefers-reduced-motion: reduce) {
+  .v2-root *, .v2-root *::before, .v2-root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

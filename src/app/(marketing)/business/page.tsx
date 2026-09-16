@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   title: 'Клининг для бизнеса в Минске — от 3.80 BYN/м² | Спектр Клининг',
   description:
     'Контрактный клининг для офисов, складов, торговых залов в Минске. Уборка от 3.80 BYN/м². Договор, фиксированная цена, фото-отчёты, закрывающие документы без НДС.',
-  keywords: ['клининг для бизнеса Минск', 'уборка офисов по договору', 'клининг складов', 'мойка магазинов', 'контрактный клининг', 'уборка офисов Минск цена', 'B2B клининг'],
   alternates: { canonical: 'https://spectrclean.by/business' },
   openGraph: {
     title: 'Клининг для бизнеса в Минске | Спектр Клининг',
@@ -69,6 +68,7 @@ export default function V2BusinessPage() {
         description: 'Профессиональная уборка коммерческой недвижимости: бригада Спектр Клининг на объекте.',
         contentUrl: world.heroVideoMp4,
         thumbnailUrl: `https://spectrclean.by${world.heroPoster ?? world.cover}`,
+        uploadDate: world.heroVideoUploadDate ?? '2026-07-01',
       })
     : null
 

@@ -38,46 +38,58 @@ function linkifyArticle(html: string): string {
   const replacements: { from: RegExp; to: string }[] = [
     {
       from: /<strong>уборка квартир цена<\/strong>/g,
-      to: '<strong><a href="/services/uborka-kvartir" style="color:#4f46e5;text-decoration:underline;">уборка квартир цена</a></strong>',
+      to: '<strong><a href="/services/uborka-kvartir" class="v2-link">уборка квартир цена</a></strong>',
     },
     {
       from: /<strong>клининг в Минске<\/strong>/g,
-      to: '<strong><a href="/locations/minsk" style="color:#4f46e5;text-decoration:underline;">клининг в Минске</a></strong>',
+      to: '<strong><a href="/locations/minsk" class="v2-link">клининг в Минске</a></strong>',
     },
     {
       from: /<strong>химчистка дивана<\/strong>/g,
-      to: '<strong><a href="/services/himchistka-divanov" style="color:#4f46e5;text-decoration:underline;">химчистка дивана</a></strong>',
+      to: '<strong><a href="/services/himchistka-divanov" class="v2-link">химчистка дивана</a></strong>',
     },
     {
       from: /<strong>химчистка ковров<\/strong>/g,
-      to: '<strong><a href="/services/himchistka-kovrov" style="color:#4f46e5;text-decoration:underline;">химчистка ковров</a></strong>',
+      to: '<strong><a href="/services/himchistka-kovrov" class="v2-link">химчистка ковров</a></strong>',
     },
     {
       from: /<strong>химчистка мебели<\/strong>/g,
-      to: '<strong><a href="/services/himchistka-mebeli" style="color:#4f46e5;text-decoration:underline;">химчистка мебели</a></strong>',
+      to: '<strong><a href="/services/himchistka-mebeli" class="v2-link">химчистка мебели</a></strong>',
     },
     {
       from: /<strong>уборка после ремонта<\/strong>/g,
-      to: '<strong><a href="/services/uborka-posle-stroitelstva" style="color:#4f46e5;text-decoration:underline;">уборка после ремонта</a></strong>',
+      to: '<strong><a href="/services/uborka-posle-stroitelstva" class="v2-link">уборка после ремонта</a></strong>',
     },
     {
       from: /<strong>генеральная уборка<\/strong>/g,
-      to: '<strong><a href="/services/generalnaya-uborka" style="color:#4f46e5;text-decoration:underline;">генеральная уборка</a></strong>',
+      to: '<strong><a href="/services/generalnaya-uborka" class="v2-link">генеральная уборка</a></strong>',
     },
     {
       from: /<strong>мойка окон<\/strong>/g,
-      to: '<strong><a href="/services/myte-okon-i-vitrin" style="color:#4f46e5;text-decoration:underline;">мойка окон</a></strong>',
+      to: '<strong><a href="/services/myte-okon-i-vitrin" class="v2-link">мойка окон</a></strong>',
     },
     {
       from: /<strong>уборка офисов по договору<\/strong>/g,
-      to: '<strong><a href="/services/uborka-ofisov-na-kontrakte" style="color:#4f46e5;text-decoration:underline;">уборка офисов по договору</a></strong>',
+      to: '<strong><a href="/services/uborka-ofisov-na-kontrakte" class="v2-link">уборка офисов по договору</a></strong>',
     },
     {
       from: /<strong>уборка склада<\/strong>/g,
-      to: '<strong><a href="/services/uborka-skladov" style="color:#4f46e5;text-decoration:underline;">уборка склада</a></strong>',
+      to: '<strong><a href="/services/uborka-skladov" class="v2-link">уборка склада</a></strong>',
     },
   ]
   return replacements.reduce((acc, { from, to }) => acc.replace(from, to), html)
+}
+
+// Adds anchor ids to <h2> headings and returns a table-of-contents list.
+function buildToc(html: string) {
+  const toc: { id: string; text: string }[] = []
+  const processed = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_m, attrs: string, inner: string) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim()
+    const id = `sec-${toc.length + 1}`
+    toc.push({ id, text })
+    return `<h2${attrs} id="${id}">${inner}</h2>`
+  })
+  return { processed, toc }
 }
 
 export async function generateStaticParams() {
@@ -88,7 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = blogPosts.find((p) => p.slug === params.slug)
   if (!post) return {}
   return {
-    title: post.metaTitle + ' | Спектр Клининг',
+    title: post.metaTitle,
     description: post.metaDescription,
     alternates: { canonical: `https://spectrclean.by/blog/${post.slug}` },
     openGraph: {
@@ -125,13 +137,14 @@ export default function V2BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
     image: `https://spectrclean.by${post.imageUrl}`,
+    dateModified: post.updatedAt ?? post.date,
     author: { '@type': 'Person', name: post.author },
     publisher: {
       '@type': 'Organization',
       name: 'Спектр Клининг',
       url: 'https://spectrclean.by',
+      logo: { '@type': 'ImageObject', url: 'https://spectrclean.by/icon' },
       legalName: 'ИП Гущенков Иван Александрович',
       taxID: '193209523',
       foundingDate: '2019',
@@ -151,6 +164,8 @@ export default function V2BlogPostPage({ params }: Props) {
   const mentionedCities = locations.filter(
     (l) => l.slug !== 'minsk' && post.content.includes(l.name)
   )
+
+  const { processed: articleHtml, toc } = buildToc(post.content)
 
   return (
     <>
@@ -191,6 +206,11 @@ export default function V2BlogPostPage({ params }: Props) {
               <Clock size={14} />
               {post.readTime} чтения
             </span>
+            {post.updatedAt && (
+              <span className="v2-art-hero__metaitem v2-art-hero__metaitem--updated">
+                Обновлено: {formatDate(post.updatedAt)}
+              </span>
+            )}
           </div>
         </div>
 
@@ -215,11 +235,24 @@ export default function V2BlogPostPage({ params }: Props) {
 
             {/* Main article */}
             <article className="v2-art-body">
-              <div dangerouslySetInnerHTML={{ __html: linkifyArticle(post.content) }} />
+              <div dangerouslySetInnerHTML={{ __html: linkifyArticle(articleHtml) }} />
             </article>
 
             {/* Sidebar */}
             <aside className="v2-art-sidebar">
+
+              {toc.length >= 3 && (
+                <nav className="v2-art-catcard v2-card v2-art-toc" aria-label="Содержание статьи">
+                  <p className="v2-eyebrow" style={{ marginBottom: 14 }}>Содержание</p>
+                  <ol className="v2-art-toc__list">
+                    {toc.map((item) => (
+                      <li key={item.id}>
+                        <a href={`#${item.id}`} className="v2-art-toc__link">{item.text}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
 
               <div className="v2-art-author v2-card">
                 <div className="v2-art-author__photo">
@@ -267,7 +300,7 @@ export default function V2BlogPostPage({ params }: Props) {
                     .slice(0, 6)
                     .map((service) => (
                       <li key={service.slug} style={{ marginBottom: 10 }}>
-                        <Link href={`/services/${service.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline', display: 'inline-flex', alignItems: 'center' }}>
+                        <Link href={`/services/${service.slug}`} className="v2-link" style={{ display: 'inline-flex', alignItems: 'center' }}>
                           {service.title} <ArrowRight size={12} style={{ marginLeft: 4 }} />
                         </Link>
                       </li>
@@ -290,7 +323,7 @@ export default function V2BlogPostPage({ params }: Props) {
                   <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                     {mentionedCities.map((l) => (
                       <li key={l.slug} style={{ marginBottom: 10 }}>
-                        <Link href={`/locations/${l.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline', display: 'inline-flex', alignItems: 'center' }}>
+                        <Link href={`/locations/${l.slug}`} className="v2-link" style={{ display: 'inline-flex', alignItems: 'center' }}>
                           Клининг в {l.name} <ArrowRight size={12} style={{ marginLeft: 4 }} />
                         </Link>
                       </li>

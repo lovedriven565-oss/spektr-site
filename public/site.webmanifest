@@ -4,8 +4,8 @@
   "description": "Профессиональный клининг в Минске для бизнеса и дома",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0f1e",
-  "theme_color": "#0a0f1e",
+  "background_color": "#fafafb",
+  "theme_color": "#fafafb",
   "lang": "ru",
   "icons": [
     {

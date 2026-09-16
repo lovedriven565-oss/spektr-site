@@ -74,7 +74,7 @@ const ChatWidget = () => {
     <div>
       <button
         type="button"
-        className="v2-chat-fab fixed bottom-[90px] right-4 w-12 h-12 bg-[#245a8d] hover:bg-[#14181d] text-white rounded-full flex items-center justify-center shadow-lg transition-all z-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#245a8d]"
+        className="v2-chat-fab fixed bottom-[90px] right-4 w-12 h-12 bg-[var(--v2-accent)] hover:bg-[var(--v2-ink)] text-white rounded-full flex items-center justify-center shadow-lg transition-all z-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--v2-accent)]"
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? 'Закрыть онлайн-чат' : 'Открыть онлайн-чат'}
         aria-expanded={isOpen}
@@ -102,7 +102,7 @@ const ChatWidget = () => {
           role="dialog"
           aria-label="Онлайн-консультант Спектр Клининг"
         >
-          <div className="p-3.5 bg-slate-900 text-white flex justify-between items-center">
+          <div className="p-3.5 bg-[var(--v2-ink)] text-white flex justify-between items-center">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
               <div>
@@ -127,6 +127,28 @@ const ChatWidget = () => {
               <div className="text-center py-6 text-slate-500 text-xs">
                 <p className="font-medium text-slate-700 text-sm mb-1">Здравствуйте!</p>
                 <p>Задайте любой вопрос по услугам, стоимости или срокам уборки.</p>
+                <div className="flex flex-wrap justify-center gap-2 mt-4">
+                  <a
+                    href="/quote"
+                    className="px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium hover:border-[var(--v2-accent)] hover:text-[var(--v2-accent)] transition-colors"
+                  >
+                    Получить расчёт
+                  </a>
+                  <a
+                    href="/prices"
+                    className="px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium hover:border-[var(--v2-accent)] hover:text-[var(--v2-accent)] transition-colors"
+                  >
+                    Цены
+                  </a>
+                  <a
+                    href="https://t.me/Spectr_Cleaning_Bot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium hover:border-[var(--v2-accent)] hover:text-[var(--v2-accent)] transition-colors"
+                  >
+                    Telegram
+                  </a>
+                </div>
               </div>
             )}
             {messages.map((msg, index) => (
@@ -134,7 +156,7 @@ const ChatWidget = () => {
                 key={index}
                 className={`p-2.5 rounded-xl text-sm leading-relaxed max-w-[85%] ${
                   msg.role === 'user'
-                    ? 'bg-[#245a8d] text-white self-end ml-auto'
+                    ? 'bg-[var(--v2-accent)] text-white self-end ml-auto'
                     : 'bg-slate-100 text-slate-800 self-start mr-auto'
                 }`}
               >
@@ -155,7 +177,7 @@ const ChatWidget = () => {
           <div className="p-3 border-t border-slate-100 bg-slate-50/60 flex items-center gap-2">
             <input
               type="text"
-              className="flex-1 border border-slate-200 bg-white rounded-lg px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#245a8d] focus:ring-1 focus:ring-[#245a8d]"
+              className="flex-1 border border-slate-200 bg-white rounded-lg px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[var(--v2-accent)] focus:ring-1 focus:ring-[var(--v2-accent)]"
               value={input}
               placeholder="Напишите вопрос..."
               aria-label="Ваше сообщение"
@@ -165,7 +187,7 @@ const ChatWidget = () => {
             />
             <button
               type="button"
-              className="px-3.5 py-2 bg-[#245a8d] hover:bg-slate-900 text-white font-medium text-sm rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+              className="px-3.5 py-2 bg-[var(--v2-accent)] hover:bg-[var(--v2-ink)] text-white font-medium text-sm rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
               onClick={handleSendMessage}
               disabled={isLoading || !input.trim()}
               aria-label="Отправить сообщение"

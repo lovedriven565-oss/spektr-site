@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import V2Footer from '@/platform-v2/components/V2Footer'
+import LeadCTA from '@/platform-v2/components/LeadCTA'
 import { specializations } from '@/content/site'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 
@@ -39,7 +40,6 @@ const specDetails: Record<string, { price: string; features: string[]; relatedSl
 export const metadata: Metadata = {
   title: 'Специализации клининга — пищевое производство, серверные, промышленность | Спектр Клининг',
   description: 'Специализированный клининг в Минске: уборка пищевых производств по HACCP, обеспыливание серверных с антистатикой, промышленный клининг складов и заводов. Договор, фото-отчёты.',
-  keywords: ['клининг пищевого производства', 'уборка серверных', 'промышленный клининг Минск', 'специализированный клининг', 'уборка по HACCP'],
   alternates: { canonical: 'https://spectrclean.by/specialization' },
   openGraph: {
     title: 'Специализации клининга — пищевое производство, серверные, промышленность | Спектр Клининг',
@@ -113,6 +113,7 @@ export default function SpecializationPage() {
           </p>
         </div>
       </main>
+      <LeadCTA source="specialization-page" defaultSegment="business" />
       <V2Footer />
     </div>
   )

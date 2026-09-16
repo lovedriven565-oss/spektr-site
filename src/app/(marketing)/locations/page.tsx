@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { locations, getAllLocationSlugs } from '@/content/locations'
 import Link from 'next/link'
 import V2Footer from '@/platform-v2/components/V2Footer'
+import LeadCTA from '@/platform-v2/components/LeadCTA'
 import Reveal from '@/platform-v2/components/Reveal'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 
@@ -114,6 +115,9 @@ export default function LocationsIndex() {
         </Reveal>
       )}
 
+      <Reveal>
+        <LeadCTA source="locations-index" />
+      </Reveal>
       <V2Footer />
     </>
   )

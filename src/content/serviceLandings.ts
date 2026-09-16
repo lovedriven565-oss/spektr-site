@@ -49,6 +49,7 @@ export interface ServiceLanding {
   beforeAfter?: BeforeAfterPair[]
   gallery?: GalleryImage[]
   heroVideoMp4?: string
+  heroVideoUploadDate?: string
   heroPoster?: string
   processMap?: {
     image: string
@@ -420,6 +421,7 @@ export const serviceLandings: ServiceLanding[] = [
       },
     ],
     heroVideoMp4: 'https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/Dynamic_macro_close_up_shot_fr.mp4',
+    heroVideoUploadDate: '2026-07-01',
     heroPoster: '/images/Moika-okon-glavnaya.webp',
   },
 

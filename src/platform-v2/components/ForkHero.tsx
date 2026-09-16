@@ -22,7 +22,7 @@ export default function ForkHero() {
     <section className="v2-fork" aria-label="Выбор направления: бизнес или дом">
       <div className="v2-fork__intro v2-container">
         <p className="v2-eyebrow v2-fork__kicker">
-          Vision 2026 · Клининг в Минске
+          Клининговая компания · Минск и область
         </p>
         <h1 className="v2-display v2-fork__lead">
           Клининговая компания в Минске

@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import V2Footer from '@/platform-v2/components/V2Footer'
+import LeadCTA from '@/platform-v2/components/LeadCTA'
 import { workProcess } from '@/content/site'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Как мы работаем — процесс клининга | Спектр Клининг',
   description: 'Прозрачный процесс работы: заявка, бесплатный осмотр, уборка со своей техникой и химией, приёмка по чек-листу с фото-отчётом. Фиксируем цену в договоре.',
-  keywords: ['как работает клининг', 'процесс уборки', 'договор на клининг', 'чек-лист уборки', 'фото-отчёт клининг'],
   alternates: { canonical: 'https://spectrclean.by/how' },
   openGraph: {
     title: 'Как мы работаем — процесс клининга | Спектр Клининг',
@@ -80,6 +80,7 @@ export default function HowPage() {
           <p>Нужны примеры? Посмотрите <Link href="/portfolio">портфолио наших работ</Link> — реальные фото до и после.</p>
         </div>
       </main>
+      <LeadCTA source="how-page" />
       <V2Footer />
     </div>
   )

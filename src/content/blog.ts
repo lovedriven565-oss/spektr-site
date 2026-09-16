@@ -8,6 +8,7 @@ export interface BlogPost {
   metaDescription: string;
   description: string;
   date: string;
+  updatedAt?: string;
   author: string;
   category: string;
   imageUrl: string;

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import V2Footer from '@/platform-v2/components/V2Footer'
+import LeadCTA from '@/platform-v2/components/LeadCTA'
 import { prices, contacts } from '@/content/site'
 import PriceCalcTabs from '@/platform-v2/components/PriceCalcTabs'
 import { generateBreadcrumbSchema } from '@/lib/seo'
@@ -9,7 +10,6 @@ import '@/platform-v2/styles/PricesPage.css'
 export const metadata: Metadata = {
   title: 'Цены на клининг в Минске — прайс-лист | Спектр Клининг',
   description: 'Актуальные цены на клининговые услуги в Минске: контрактный клининг от 3.80 BYN/м², генеральная уборка от 6 BYN/м², мойка окон от 3 BYN/м². Фиксируем стоимость в договоре.',
-  keywords: ['цены клининг Минск', 'прайс клининг', 'стоимость уборки', 'цена генеральной уборки', 'цена мойки окон', 'клининг цены Беларусь'],
   alternates: { canonical: 'https://spectrclean.by/prices' },
   openGraph: {
     title: 'Цены на клининг в Минске — прайс-лист | Спектр Клининг',
@@ -99,6 +99,7 @@ export default function PricesPage() {
       </main>
 
       <PriceCalcTabs />
+      <LeadCTA source="prices-page" />
       <V2Footer />
     </div>
   )

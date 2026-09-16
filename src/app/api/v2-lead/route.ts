@@ -8,6 +8,7 @@ interface LeadBody {
   name: string
   phone: string
   segment: string
+  service?: string
   source?: string
   promoCode?: string
 }
@@ -21,6 +22,7 @@ function isValid(body: unknown): body is LeadBody {
     b.phone.replace(/\D/g, '').length >= 9 &&
     typeof b?.segment === 'string' &&
     b.segment.trim().length > 0 &&
+    (b?.service === undefined || typeof b.service === 'string') &&
     (b?.promoCode === undefined || typeof b.promoCode === 'string')
   )
 }
@@ -54,7 +56,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const { name, phone, segment, source = 'spectrclean.by', promoCode, website, elapsedSec, utm } = body
+    const { name, phone, segment, service, source = 'spectrclean.by', promoCode, website, elapsedSec, utm } = body
 
     /* ── Anti-bot: honeypot + time-trap ────────────────────────────── */
     // Bots fill the invisible "website" field or submit faster than a human
@@ -103,11 +105,12 @@ export async function POST(request: Request) {
         return { ok: false, detail: 'Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID' }
       }
       const msg = [
-        '<b>📋 Новая заявка — Vision 2026</b>',
+        '<b>📋 Новая заявка — spectrclean.by</b>',
         '',
         `👤 <b>Имя:</b> ${name}`,
         `📞 <b>Телефон:</b> ${phone}`,
         `🏢 <b>Тип объекта:</b> ${segment}`,
+        service ? `🧹 <b>Услуга:</b> ${service}` : '',
         `🌍 <b>Источник:</b> ${source}`,
         utmLine ? `📊 <b>UTM:</b> ${utmLine}` : '',
         promoCode ? `🎫 <b>Промокод:</b> ${promoCode}` : '',
@@ -146,6 +149,7 @@ export async function POST(request: Request) {
             phone,
             segment,
             source,
+            ...(service ? { service } : {}),
             ...(utmLine ? { utm: utmLine } : {}),
             ...(promoCode ? { promoCode } : {}),
             ...(V2_TOKEN ? { token: V2_TOKEN } : {}),
@@ -164,6 +168,7 @@ export async function POST(request: Request) {
           source,
           timestamp: new Date().toISOString(),
         }
+        if (service) formPayload.service = service
         if (V2_TOKEN) formPayload.token = V2_TOKEN
         if (promoCode) formPayload.promoCode = promoCode
         if (utmLine) formPayload.utm = utmLine

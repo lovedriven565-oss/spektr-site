@@ -425,3 +425,8 @@
     width: 100%;
   }
 }
+
+/* Related services / articles / cities block */
+.v2-svc-related__grid { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.v2-svc-related__list { list-style: none; padding: 0; margin: 12px 0 0; }
+.v2-svc-related__item { margin-bottom: 10px; }

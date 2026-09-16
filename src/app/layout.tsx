@@ -26,12 +26,10 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://spectrclean.by'),
-  title: {
-    default: 'Спектр — клининг коммерческой недвижимости в Минске | Договор • Проекты • Специализации',
-    template: '%s | Спектр Клининг',
-  },
+  // No template: every page already carries the brand in its title —
+  // a template would append "| Спектр Клининг" a second time in SERPs.
+  title: 'Спектр — клининг коммерческой недвижимости в Минске | Договор • Проекты • Специализации',
   description: siteConfig.description,
-  keywords: ['клининг Минск', 'уборка офисов', 'генеральная уборка Минск', 'уборка после ремонта', 'мойка окон', 'химчистка мебели', 'клининг для бизнеса', 'контрактный клининг', 'профессиональная уборка'],
 
   robots: { index: true, follow: true },
   openGraph: {
@@ -72,6 +70,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://mc.yandex.ru" />
+        <meta name="theme-color" content="#fafafb" />
         <meta name="geo.region" content="BY-MI" />
         <meta name="geo.placename" content="Минск" />
         <meta name="geo.position" content="53.9006;27.5590" />
@@ -125,9 +124,10 @@ export default function RootLayout({
         <WebVitals />
         <UtmCapture />
         <div className="v2-root">
+          <a href="#v2-content" className="v2-skiplink">Перейти к содержимому</a>
           <PromoBanner />
           <V2Header />
-          {children}
+          <div id="v2-content">{children}</div>
           <MobileNavBar />
           <ChatWidget />
         </div>

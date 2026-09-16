@@ -143,6 +143,7 @@ export default function ServicePage({ params }: Props) {
         description: service.metaDescription,
         contentUrl: service.heroVideoMp4,
         thumbnailUrl: `https://spectrclean.by${service.heroPoster ?? '/images/covers/hero-main.webp'}`,
+        uploadDate: service.heroVideoUploadDate ?? '2026-07-01',
       })
     : null
 
@@ -192,14 +193,14 @@ export default function ServicePage({ params }: Props) {
         <Reveal>
           <section className="v2-svc-cases v2-section">
             <div className="v2-container">
-              <div className="v2-svc-includes__layout" style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+              <div className="v2-svc-related__grid">
                 {relatedServices.length > 0 && (
                   <div>
                     <p className="v2-eyebrow">Похожие услуги</p>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0' }}>
+                    <ul className="v2-svc-related__list">
                       {relatedServices.map((s) => (
-                        <li key={s.slug} style={{ marginBottom: 10 }}>
-                          <Link href={`/services/${s.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline' }}>
+                        <li key={s.slug} className="v2-svc-related__item">
+                          <Link href={`/services/${s.slug}`} className="v2-link">
                             {s.title}
                           </Link>
                         </li>
@@ -210,10 +211,10 @@ export default function ServicePage({ params }: Props) {
                 {relatedArticles.length > 0 && (
                   <div>
                     <p className="v2-eyebrow">Статьи по теме</p>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0' }}>
+                    <ul className="v2-svc-related__list">
                       {relatedArticles.map((p) => (
-                        <li key={p.slug} style={{ marginBottom: 10 }}>
-                          <Link href={`/blog/${p.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline' }}>
+                        <li key={p.slug} className="v2-svc-related__item">
+                          <Link href={`/blog/${p.slug}`} className="v2-link">
                             {p.title}
                           </Link>
                         </li>
@@ -224,10 +225,10 @@ export default function ServicePage({ params }: Props) {
                 {availableCities.length > 0 && (
                   <div>
                     <p className="v2-eyebrow">Работаем в вашем городе</p>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0' }}>
+                    <ul className="v2-svc-related__list">
                       {availableCities.map((l) => (
-                        <li key={l.slug} style={{ marginBottom: 10 }}>
-                          <Link href={`/locations/${l.slug}`} style={{ color: '#4f46e5', textDecoration: 'underline' }}>
+                        <li key={l.slug} className="v2-svc-related__item">
+                          <Link href={`/locations/${l.slug}`} className="v2-link">
                             {service.title} в {l.name_prepositional}
                           </Link>
                         </li>

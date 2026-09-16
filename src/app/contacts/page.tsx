@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import '@/platform-v2/styles/ContactsPage.css'
 import V2Footer from '@/platform-v2/components/V2Footer'
+import LeadCTA from '@/platform-v2/components/LeadCTA'
 import { contacts } from '@/content/site'
 import { generateBreadcrumbSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Контакты — Спектр Клининг | Минск',
   description: 'Свяжитесь со Спектр Клининг в Минске: телефон +375 29 186-98-88, email info@spectrclean.by, Telegram, Viber. Работаем с 2019 года, ИП Гущенков И.А., УНП 193209523.',
-  keywords: ['контакты клининг Минск', 'телефон клининговой компании', 'Спектр Клининг контакты', 'заказать уборку Минск', 'Viber Спектр Клининг'],
   alternates: { canonical: 'https://spectrclean.by/contacts' },
   openGraph: {
     title: 'Контакты — Спектр Клининг | Минск',
@@ -153,6 +153,7 @@ export default function ContactsPage() {
           </div>
         </div>
       </main>
+      <LeadCTA source="contacts-page" />
       <V2Footer />
     </>
   )
