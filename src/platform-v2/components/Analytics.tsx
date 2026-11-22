@@ -33,20 +33,25 @@ export default function Analytics() {
     if (typeof window === 'undefined') return
     const handler = (e: MouseEvent) => {
       const target = (e.target as HTMLElement)?.closest('a[href^="tel:"]') as HTMLAnchorElement | null
-      if (target && typeof (window as any).gtag_report_conversion === 'function') {
-        ;(window as any).gtag_report_conversion()
+      if (target) {
+        if (typeof (window as any).gtag_report_conversion === 'function') {
+          ;(window as any).gtag_report_conversion()
+        }
+        if (ymId && typeof (window as any).ym === 'function') {
+          ;(window as any).ym(parseInt(ymId, 10), 'reachGoal', 'phone_click', { href: target.getAttribute('href') })
+        }
       }
     }
     document.addEventListener('click', handler)
     return () => document.removeEventListener('click', handler)
-  }, [])
+  }, [ymId])
 
   return (
     <>
       {/* Yandex Metrika */}
       {ymId && (
         <>
-          <Script id="yandex-metrika" strategy="lazyOnload">
+          <Script id="yandex-metrika" strategy="afterInteractive">
             {`
               (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
               m[i].l=1*new Date();

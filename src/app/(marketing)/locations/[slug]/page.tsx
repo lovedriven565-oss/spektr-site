@@ -47,14 +47,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+function formatDeltaPrice(priceFrom: string, delta: number): string {
+  if (delta === 1) return priceFrom
+  const match = /(\d+\.?\d*)/.exec(priceFrom)
+  if (!match) return priceFrom
+  const value = Math.round(parseFloat(match[1]) * delta * 100) / 100
+  return priceFrom.replace(match[1], value.toFixed(2))
+}
+
 function buildLocalBusinessSchema(location: Location) {
   const org = generateOrganizationSchema()
-  // Remove inherited aggregateRating and review from the org schema —
-  // the global org schema in layout.tsx already provides them. Duplicating
-  // them here causes Google to see multiple aggregate ratings for the same reviews.
-  const { aggregateRating: _agg, review: _rev, ...orgWithoutRatings } = org
   return {
-    ...orgWithoutRatings,
+    ...org,
     '@type': 'LocalBusiness',
     '@id': `https://spectrclean.by/locations/${location.slug}#business`,
     address: {
@@ -197,7 +201,7 @@ export default function LocationPage({ params }: Props) {
             <div className="v2-svc-includes__layout">
               <header className="v2-svc-includes__head">
                 <p className="v2-eyebrow">О компании в {location.name_prepositional}</p>
-                <h2 className="v2-h2">Клининговые услуги SPEKTR в {location.name_prepositional}</h2>
+                <h2 className="v2-h2">Клининговые услуги Спектр Клининг в {location.name_prepositional}</h2>
                 <p className="v2-svc-includes__desc">{location.fullDescription}</p>
               </header>
               <div className="v2-svc-includes__grid">
@@ -220,6 +224,11 @@ export default function LocationPage({ params }: Props) {
                 <p className="v2-eyebrow">Популярные услуги</p>
                 <h2 className="v2-h2">Что заказывают в {location.name_prepositional}</h2>
               </div>
+              {location.delta !== 1 && (
+                <p className="v2-svc-pricing__note">
+                  Цены пересчитаны для {location.name_prepositional} с учётом регионального коэффициента. Точную стоимость фиксируем после бесплатного выезда.
+                </p>
+              )}
             </header>
             <div className="v2-svc-pricing__table">
               {popularServices.map((service) => (
@@ -231,7 +240,7 @@ export default function LocationPage({ params }: Props) {
                 >
                   <div>
                     <p className="v2-svc-pricing__name">{service.title}</p>
-                    <p className="v2-svc-pricing__rownote">{service.priceFrom}</p>
+                    <p className="v2-svc-pricing__rownote">{formatDeltaPrice(service.priceFrom, location.delta)}</p>
                   </div>
                   <span className="v2-svc-pricing__unit">Подробнее</span>
                   <span className="v2-svc-pricing__price">→</span>

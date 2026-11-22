@@ -3,6 +3,7 @@
 import '../styles/PromoBanner.css'
 import { X, Sparkles, ArrowUpRight } from 'lucide-react'
 import { promotions, promoBannerStorageKey } from '../data/promotions'
+import { trackEvent } from '@/lib/track'
 
 // v4: banner content now comes from promotions.ts (single source of truth for
 // /promotions) instead of a hardcoded expiry date, so it can never silently
@@ -26,9 +27,7 @@ export default function PromoBanner() {
 
   const handleCta = () => {
     dismiss()
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      ;(window as any).gtag('event', 'promo_banner_cta_click', { promo_id: featured.id })
-    }
+    trackEvent('promo_banner_cta_click', { promo_id: featured.id })
   }
 
   if (!featured) return null

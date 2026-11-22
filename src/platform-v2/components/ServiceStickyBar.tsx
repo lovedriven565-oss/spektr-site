@@ -4,6 +4,7 @@ import '../styles/ServiceStickyBar.css'
 import { useEffect, useState } from 'react'
 import { Phone, Camera } from 'lucide-react'
 import { contact, telegramBotUrl } from '../data/home'
+import { trackEvent } from '@/lib/track'
 
 interface Props {
   title: string
@@ -42,12 +43,10 @@ export default function ServiceStickyBar({ title, priceFrom }: Props) {
   }
 
   const trackMessengerClick = (channel: string) => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      ;(window as any).gtag('event', 'messenger_click', {
-        channel,
-        source: 'sticky_bar',
-      })
-    }
+    trackEvent('messenger_click', {
+      channel,
+      source: 'sticky_bar',
+    })
   }
 
   if (!visible) return null

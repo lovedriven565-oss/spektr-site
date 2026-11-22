@@ -4,7 +4,7 @@ import '@/platform-v2/styles/ContactsPage.css'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import { contacts } from '@/content/site'
-import { generateBreadcrumbSchema } from '@/lib/seo'
+import { generateBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Контакты — Спектр Клининг | Минск',
@@ -17,11 +17,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/contacts',
+    images: [{ url: 'https://spectrclean.by/images/covers/hero-main.webp', width: 1200, height: 630, alt: 'Спектр Клининг — контакты в Минске' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Контакты — Спектр Клининг | Минск',
     description: 'Свяжитесь со Спектр Клининг в Минске: телефон, email, Telegram, Viber.',
+    images: ['https://spectrclean.by/images/covers/hero-main.webp'],
   },
 }
 
@@ -38,16 +40,11 @@ export default function ContactsPage() {
     description: 'Контактная информация клининговой компании Спектр в Минске',
     mainEntity: {
       '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
       name: 'Спектр Клининг',
       telephone: '+375291869888',
       email: 'info@spectrclean.by',
       url: 'https://spectrclean.by',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Минск',
-        addressRegion: 'Минская область',
-        addressCountry: 'BY',
-      },
       openingHours: 'Mo-Sa 09:00-21:00',
     },
   }

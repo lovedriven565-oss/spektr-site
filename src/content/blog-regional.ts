@@ -3,11 +3,11 @@ export const regionalBlogPosts = [
     id: '10',
     slug: 'udalenie-zatirki-i-tsementa-s-plitki',
     title: 'Плитка и затирка: не убейте ремонт, пытаясь её отмыть',
-    metaTitle: 'Как убрать затирку и цемент с плитки: инструкция без потерь | SPEKTR',
+    metaTitle: 'Как убрать затирку и цемент с плитки: инструкция без потерь | Спектр Клининг',
     metaDescription: 'Эпоксидная затирка засохла на плитке? Цемент въелся в керамогранит? Разбираем химию, типичные ошибки и момент, когда надо звонить профи. Брест, Гомель, Гродно.',
     description: 'Эпоксидная затирка засохла на плитке? Цемент въелся в керамогранит? Разбираем химию, типичные ошибки и момент, когда надо звонить профи. Брест, Гомель, Гродно.',
     date: '2025-06-18',
-    author: 'Игорь, Технолог-аудитор SPEKTR',
+    author: 'Игорь, Технолог-аудитор Спектр Клининг',
     category: 'Послестроек',
     imageUrl: '/images/covers/blog-post-construction.webp',
     readTime: '9 мин',
@@ -40,7 +40,7 @@ export const regionalBlogPosts = [
         <li>Площадь больше 5 м² — объём требует оборудования.</li>
         <li>После попытки убрать затирку появились царапины — немедленно прекратите.</li>
       </ul>
-      <p>SPEKTR выезжает на послестрой в Минск, <strong>Брест, Гомель, Гродно</strong> и другие города Беларуси. Технолог оценивает объект бесплатно.</p>
+      <p>Спектр Клининг выезжает на послестрой в Минск, <strong>Брест, Гомель, Гродно</strong> и другие города Беларуси. Технолог оценивает объект бесплатно.</p>
 
       <div itemscope itemtype="https://schema.org/FAQPage" class="mt-12 bg-white rounded-xl shadow-sm border border-slate-200 p-8">
         <h2 class="text-2xl font-bold mb-6">FAQ: Затирка и цемент на плитке</h2>
@@ -51,7 +51,7 @@ export const regionalBlogPosts = [
           </div>
         </div>
         <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="mb-6 pb-6 border-b border-slate-100 last:border-0 last:pb-0 last:mb-0">
-          <h3 itemprop="name" class="text-lg font-semibold text-slate-800 mb-2">SPEKTR выезжает на послестрой в Брест, Гомель, Гродно?</h3>
+          <h3 itemprop="name" class="text-lg font-semibold text-slate-800 mb-2">Спектр Клининг выезжает на послестрой в Брест, Гомель, Гродно?</h3>
           <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
             <div itemprop="text" class="text-slate-600"><p>Да. Работаем во всех областных центрах Беларуси. Для заказов от 500 BYN выезд из Минска бесплатный.</p></div>
           </div>
@@ -69,11 +69,11 @@ export const regionalBlogPosts = [
     id: '11',
     slug: 'tsena-klininga-minsk-vs-regiony',
     title: 'Из чего реально складывается цена клининга в Беларуси',
-    metaTitle: 'Стоимость клининга в Минске и регионах Беларуси: разбор мифов | SPEKTR',
+    metaTitle: 'Стоимость клининга в Минске и регионах Беларуси: разбор мифов | Спектр Клининг',
     metaDescription: 'Минск, Брест, Гомель, Гродно: реальные цены на уборку и химчистку, сравнительная таблица тарифов и разрушение мифа об аренде пылесоса.',
     description: 'Минск, Брест, Гомель, Гродно: реальные цены на уборку и химчистку. Таблица тарифов и разрушение мифа об аренде пылесоса «на выходные».',
     date: '2025-06-19',
-    author: 'Евгений, Руководитель проектов SPEKTR',
+    author: 'Евгений, Руководитель проектов Спектр Клининг',
     category: 'Регионы',
     imageUrl: '/images/covers/blog-general-cleaning.webp',
     readTime: '8 мин',
@@ -149,7 +149,7 @@ export const regionalBlogPosts = [
       <div itemscope itemtype="https://schema.org/FAQPage" class="mt-12 bg-white rounded-xl shadow-sm border border-slate-200 p-8">
         <h2 class="text-2xl font-bold mb-6">FAQ: Стоимость клининга в Беларуси</h2>
         <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="mb-6 pb-6 border-b border-slate-100 last:border-0 last:pb-0 last:mb-0">
-          <h3 itemprop="name" class="text-lg font-semibold text-slate-800 mb-2">Почему у SPEKTR минимальный чек 150 BYN?</h3>
+          <h3 itemprop="name" class="text-lg font-semibold text-slate-800 mb-2">Почему у Спектр Клининг минимальный чек 150 BYN?</h3>
           <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
             <div itemprop="text" class="text-slate-600"><p>Любой выезд — минимум 2 человека, транспорт, 15–20 кг профессиональной химии. Себестоимость превышает 80 BYN. Если ваш заказ меньше — предложим добавить матрас, кресла или мытьё окон. Так выгоднее обоим.</p></div>
           </div>
@@ -173,11 +173,11 @@ export const regionalBlogPosts = [
     id: '12',
     slug: 'kak-vybrat-klining-v-regionakh-belarusi',
     title: 'Как выбрать клининг в регионах Беларуси и не нанять «бабушку с ведром»',
-    metaTitle: 'Как выбрать клининг в Бресте, Гродно, Гомеле: чек-лист от SPEKTR',
+    metaTitle: 'Как выбрать клининг в Бресте, Гродно, Гомеле: чек-лист от Спектр Клининг',
     metaDescription: 'Ищете клининг в Бресте, Гродно или Гомеле? Чек-лист выбора профессионалов: договор, техника Kärcher/Cleanfix, материальная ответственность и 25 пунктов приёмки.',
     description: 'Ищете клининг в Бресте, Гродно или Гомеле? Чек-лист выбора профессионалов: договор, техника Kärcher/Cleanfix, материальная ответственность и 25 пунктов приёмки.',
     date: '2025-06-20',
-    author: 'Иван, Основатель SPEKTR',
+    author: 'Иван, Основатель Спектр Клининг',
     category: 'Регионы',
     imageUrl: '/images/covers/blog-office-cleaning.webp',
     readTime: '10 мин',
@@ -209,7 +209,7 @@ export const regionalBlogPosts = [
         </div>
       </div>
 
-      <h2>Стандарт SPEKTR: одинаково в Минске и в Бресте</h2>
+      <h2>Стандарт Спектр Клининг: одинаково в Минске и в Бресте</h2>
       <p>У нас нет двойных стандартов. Заказ в Минске, Бресте, Гродно, Гомеле или Могилёве проходит через одну технологическую карту:</p>
       <ul>
         <li><strong>Единый договор</strong> с материальной ответственностью за сохранность имущества.</li>
@@ -271,7 +271,7 @@ export const regionalBlogPosts = [
           </div>
         </div>
         <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="mb-6 pb-6 border-b border-slate-100 last:border-0 last:pb-0 last:mb-0">
-          <h3 itemprop="name" class="text-lg font-semibold text-slate-800 mb-2">Какие города Беларуси обслуживает SPEKTR?</h3>
+          <h3 itemprop="name" class="text-lg font-semibold text-slate-800 mb-2">Какие города Беларуси обслуживает Спектр Клининг?</h3>
           <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
             <div itemprop="text" class="text-slate-600"><p>Все областные центры: Минск, Брест, Гродно, Гомель, Могилёв, Витебск и ближайшие районы. Для крупных заказов выезд бесплатный.</p></div>
           </div>

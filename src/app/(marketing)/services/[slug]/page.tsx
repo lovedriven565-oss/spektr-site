@@ -62,14 +62,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const canonicalUrl = `https://spectrclean.by/services/${service.slug}`
 
+  // Some titles already contain the city («Уборка квартир в Минске») —
+  // appending «в Минске» again produced «...в Минске в Минске» in SERPs.
+  const geoSuffix = service.title.includes('Минск') ? '' : ' в Минске'
+  const pageTitle = `${service.metaTitle ?? `${service.title}${geoSuffix}`} — ${service.priceFrom} | Спектр Клининг`
+
   return {
-    title: `${service.title} в Минске — ${service.priceFrom} | Спектр Клининг`,
+    title: pageTitle,
     description: service.metaDescription,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${service.title} в Минске — ${service.priceFrom} | Спектр Клининг`,
+      title: pageTitle,
       description: service.metaDescription,
       type: 'website',
       locale: 'ru_BY',
@@ -79,7 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${service.title} в Минске — ${service.priceFrom} | Спектр Клининг`,
+      title: pageTitle,
       description: service.metaDescription,
       images: images.map((img) => img.url),
     },

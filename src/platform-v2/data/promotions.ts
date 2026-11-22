@@ -41,7 +41,7 @@ export const allPromotions: Promotion[] = [
     ctaLabel: 'Получить скидку',
     serviceSlug: 'generalnaya-uborka',
     imageUrl: '/images/Heder-uborka-generalnaya.webp',
-    imageAlt: 'Генеральная уборка квартиры — команда SPEKTR убирает квартиру',
+    imageAlt: 'Генеральная уборка квартиры — команда Спектр Клининг убирает квартиру',
     active: true,
   },
   {

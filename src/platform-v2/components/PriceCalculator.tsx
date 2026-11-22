@@ -3,6 +3,7 @@
 import '../styles/PriceCalculator.css'
 import { useState, useEffect, useRef } from 'react'
 import { Sparkles, Hammer, AppWindow, Minus, Plus, ChevronRight, Sofa, Layers, Calculator } from 'lucide-react'
+import { trackEvent } from '@/lib/track'
 
 type ServiceId = 'general' | 'renovation' | 'windows' | 'furniture' | 'carpet'
 
@@ -122,9 +123,7 @@ export default function PriceCalculator({ defaultService }: Props) {
   const interact = () => {
     if (!hasInteracted) {
       setHasInteracted(true)
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        ;(window as any).gtag('event', 'calculator_start', { service: svc })
-      }
+      trackEvent('calculator_start', { service: svc })
     }
   }
   const showBar  = hasInteracted && !headerVisible
@@ -211,9 +210,7 @@ export default function PriceCalculator({ defaultService }: Props) {
       const data = await res.json().catch(() => ({ ok: false }))
       if (!res.ok || !data.ok) throw new Error(data.error ?? 'request failed')
       setStatus('success')
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        ;(window as any).gtag('event', 'calculator_lead_submit', { service: serviceLabel, value: total, currency: 'BYN' })
-      }
+      trackEvent('calculator_lead_submit', { service: serviceLabel, value: total, currency: 'BYN' })
     } catch {
       setStatus('error')
     }

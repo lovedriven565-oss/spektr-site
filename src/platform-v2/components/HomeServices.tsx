@@ -8,6 +8,9 @@ import {
   Home,
   Warehouse,
   LayoutGrid,
+  Brush,
+  SprayCan,
+  Trees,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { serviceLandings } from '@/content/serviceLandings'
@@ -18,16 +21,22 @@ const icons: Record<string, LucideIcon> = {
   'uborka-posle-stroitelstva': Hammer,
   'myte-okon-i-vitrin': AppWindow,
   'uborka-kvartir': Home,
+  'himchistka-mebeli': Brush,
+  'himchistka-kovrov': SprayCan,
+  'uborka-kottedzhev': Trees,
   'uborka-skladov': Warehouse,
 }
 
-// Six priority directions for the homepage bento — full catalog stays on /services.
+// Priority directions for the homepage bento — full catalog stays on /services.
 const slugs = [
   'generalnaya-uborka',
   'uborka-ofisov-na-kontrakte',
   'uborka-posle-stroitelstva',
   'myte-okon-i-vitrin',
   'uborka-kvartir',
+  'himchistka-mebeli',
+  'himchistka-kovrov',
+  'uborka-kottedzhev',
   'uborka-skladov',
 ]
 

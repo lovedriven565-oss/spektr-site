@@ -7,6 +7,9 @@ import {
   AppWindow,
   Brush,
   Check,
+  Home,
+  Armchair,
+  Trees,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import WorldIntro from '@/platform-v2/components/WorldIntro'
@@ -36,11 +39,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/home',
+    images: [{ url: 'https://spectrclean.by/images/covers/hero-main.webp', width: 1200, height: 630, alt: 'Клининг для дома в Минске — Спектр Клининг' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Клининг для дома в Минске | Спектр Клининг',
     description: 'Генеральная уборка квартир и домов в Минске. Проверенные бригады, безопасная химия.',
+    images: ['https://spectrclean.by/images/covers/hero-main.webp'],
   },
 }
 
@@ -61,6 +66,26 @@ const homePageData = {
       slug: 'myte-okon-i-vitrin',
       title: 'Мойка окон и балконов',
       priceFrom: 'от 10 BYN/створка',
+    },
+    {
+      slug: 'uborka-kvartir',
+      title: 'Уборка квартир',
+      priceFrom: 'от 5.50 BYN/м²',
+    },
+    {
+      slug: 'himchistka-divanov',
+      title: 'Химчистка диванов',
+      priceFrom: 'от 50 BYN',
+    },
+    {
+      slug: 'himchistka-kovrov',
+      title: 'Химчистка ковров',
+      priceFrom: 'от 6 BYN/м²',
+    },
+    {
+      slug: 'uborka-kottedzhev',
+      title: 'Уборка коттеджей',
+      priceFrom: 'от 7 BYN/м²',
     },
   ],
   priceGrid: {
@@ -134,6 +159,10 @@ const serviceIcons: Record<string, LucideIcon> = {
   'generalnaya-uborka': Sparkles,
   'uborka-posle-stroitelstva': Hammer,
   'myte-okon-i-vitrin': AppWindow,
+  'uborka-kvartir': Home,
+  'himchistka-divanov': Armchair,
+  'himchistka-kovrov': Brush,
+  'uborka-kottedzhev': Trees,
 }
 
 function NewHomeServices() {

@@ -9,6 +9,7 @@ import { contact, telegramBotUrl } from '../data/home'
 import { getUtm, utmSummary } from '@/lib/utm'
 import { getGlobalReviewStats } from '@/content/reviews'
 import { serviceLandings } from '@/content/serviceLandings'
+import { trackEvent } from '@/lib/track'
 
 const segments = [
   { id: 'business', label: 'Для бизнеса' },
@@ -77,9 +78,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
     if (formStarted) return
     setFormStarted(true)
     formStartedAt.current = Date.now()
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      ;(window as any).gtag('event', 'lead_form_start', { source: source ?? window.location.pathname, segment_id: segment, device: deviceClass() })
-    }
+    trackEvent('lead_form_start', { source: source ?? window.location.pathname, segment_id: segment, device: deviceClass() })
   }
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -130,15 +129,13 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
           value: 1.0,
           currency: 'USD',
         })
-        ;(window as any).gtag('event', 'lead_form_submit_success', { source: pageSource, segment: objectType, segment_id: segment, device: deviceClass() })
       }
+      trackEvent('lead_form_submit_success', { source: pageSource, segment: objectType, segment_id: segment, device: deviceClass() })
 
       setStatus('success')
     } catch {
       setStatus('error')
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        ;(window as any).gtag('event', 'lead_form_submit_error', { source: pageSource, segment: objectType, segment_id: segment, device: deviceClass() })
-      }
+      trackEvent('lead_form_submit_error', { source: pageSource, segment: objectType, segment_id: segment, device: deviceClass() })
     }
   }
 
@@ -156,9 +153,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
       service: service || prefillService,
       comment,
     })
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      ;(window as any).gtag('event', 'lead_form_telegram_fallback', { source: baseSource })
-    }
+    trackEvent('lead_form_telegram_fallback', { source: baseSource })
     window.open(`${telegramBotUrl}?text=${text}`, '_blank', 'noopener,noreferrer')
   }
 

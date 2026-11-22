@@ -36,7 +36,7 @@ export default function ServiceBody({ service }: { service: ServiceLanding }) {
         <section className="v2-svc-benefits v2-section">
           <div className="v2-container">
             <header className="v2-svc-benefits__head">
-              <p className="v2-eyebrow">Почему SPEKTR</p>
+              <p className="v2-eyebrow">Почему Спектр Клининг</p>
               <h2 className="v2-h2">Гарантии и преимущества</h2>
             </header>
             <div className="v2-svc-benefits__grid">

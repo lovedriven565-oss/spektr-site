@@ -35,6 +35,8 @@
 
 .v2-prices-row__info { display: flex; flex-direction: column; gap: 4px; }
 .v2-prices-row__name { font-size: 16px; font-weight: 600; color: var(--v2-ink); }
+a.v2-prices-row__name { text-decoration: none; transition: color 0.2s var(--v2-ease); }
+a.v2-prices-row__name:hover { color: var(--v2-accent); }
 .v2-prices-row__note { font-size: 13px; font-weight: 500; color: var(--v2-muted); line-height: 1.5; }
 
 .v2-prices-row__unit { text-align: center; font-size: 14px; font-weight: 500; color: var(--v2-ink-soft); background: var(--v2-canvas); border-radius: 6px; padding: 4px 10px; white-space: nowrap; }

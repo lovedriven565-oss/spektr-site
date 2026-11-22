@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, CheckCircle, Clock, ShieldCheck, FileCheck, Phone, Star, Camera, Shield } from 'lucide-react'
 import type { ServiceLanding } from '@/content/serviceLandings'
 import { contact, telegramBotUrl, viberUrl } from '../data/home'
+import { trackEvent } from '@/lib/track'
 import DeferredVideo from './DeferredVideo'
 import { responsiveSrcSet } from '@/lib/responsive'
 
@@ -50,12 +51,10 @@ export default function ServiceHero({ service, rating }: { service: ServiceLandi
   }
 
   const trackMessengerClick = (channel: 'telegram' | 'viber') => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      ;(window as any).gtag('event', 'messenger_click', {
-        channel,
-        source: `hero_${service.slug}`,
-      })
-    }
+    trackEvent('messenger_click', {
+      channel,
+      source: `hero_${service.slug}`,
+    })
   }
 
   return (

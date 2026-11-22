@@ -96,7 +96,9 @@ export default function PricesView() {
               {items.map((item, i) => (
                 <div className="v2-prices-row" key={i}>
                   <div className="v2-prices-row__info">
-                    <span className="v2-prices-row__name">{item.service}</span>
+                    <Link href={item.serviceSlug} className="v2-prices-row__name">
+                      {item.service}
+                    </Link>
                     {item.note && <span className="v2-prices-row__note">{item.note}</span>}
                     {MIN_ORDER_BY_CATEGORY[category] ? (
                       <span className="v2-prices-row__minorder">Мин. выезд: от {MIN_ORDER_BY_CATEGORY[category]} BYN</span>

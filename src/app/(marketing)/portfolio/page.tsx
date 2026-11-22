@@ -17,11 +17,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/portfolio',
+    images: [{ url: 'https://spectrclean.by/images/covers/hero-main.webp', width: 1200, height: 630, alt: 'Портфолио работ — Спектр Клининг' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Портфолио работ — примеры клининга до и после | Спектр Клининг',
     description: 'Реальные кейсы клининговых работ в Минске: уборка после ремонта, мойка окон, чистка бассейнов.',
+    images: ['https://spectrclean.by/images/covers/hero-main.webp'],
   },
 }
 

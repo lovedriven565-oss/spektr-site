@@ -187,6 +187,7 @@ export const prices = {
     {
       category: 'B2B Контракт',
       service: 'Ежедневная уборка офисов',
+      serviceSlug: '/services/uborka-ofisov-na-kontrakte',
       unit: 'м²/мес',
       price: 'от 3.80',
       note: 'Все включено: персонал, инвентарь, химия, контроль качества',
@@ -194,6 +195,7 @@ export const prices = {
     {
       category: 'B2B Контракт',
       service: 'Поддерживающая уборка',
+      serviceSlug: '/services/uborka-ofisov-na-kontrakte',
       unit: 'м²',
       price: 'от 1.00',
       note: 'Регулярное поддержание чистоты по графику',
@@ -201,6 +203,7 @@ export const prices = {
     {
       category: 'B2B Контракт',
       service: 'Уборка торговых и складских помещений',
+      serviceSlug: '/services/uborka-skladov',
       unit: 'м²/мес',
       price: 'от 2.50',
       note: 'Индивидуальный график под режим работы объекта',
@@ -208,6 +211,7 @@ export const prices = {
     {
       category: 'Разовые работы',
       service: 'Генеральная уборка',
+      serviceSlug: '/services/generalnaya-uborka',
       unit: 'м²',
       price: 'от 6.00',
       note: 'Глубокая чистка всех поверхностей, санузлов и зон кухни',
@@ -215,6 +219,7 @@ export const prices = {
     {
       category: 'Разовые работы',
       service: 'Уборка после ремонта',
+      serviceSlug: '/services/uborka-posle-stroitelstva',
       unit: 'м²',
       price: 'от 7.00',
       note: 'Удаление строительной пыли, краски и следов отделки',
@@ -222,6 +227,7 @@ export const prices = {
     {
       category: 'Разовые работы',
       service: 'Уборка квартиры перед заселением',
+      serviceSlug: '/services/uborka-kvartir',
       unit: 'м²',
       price: 'от 5.50',
       note: 'Комплексная подготовка жилого помещения',
@@ -229,6 +235,7 @@ export const prices = {
     {
       category: 'Специализация',
       service: 'Уборка серверных и ИТ-объектов',
+      serviceSlug: '/specialization',
       unit: 'выезд',
       price: 'от 250.00',
       note: 'Антистатическое обеспыливание, HEPA-фильтрация, отчёт',
@@ -236,6 +243,7 @@ export const prices = {
     {
       category: 'Специализация',
       service: 'Пищевые производства',
+      serviceSlug: '/specialization',
       unit: 'м²',
       price: 'от 4.50',
       note: 'Работаем по стандартам HACCP, используем разрешенную химию',
@@ -243,6 +251,7 @@ export const prices = {
     {
       category: 'Специализация',
       service: 'Склады, заводы и логистические центры',
+      serviceSlug: '/services/uborka-skladov',
       unit: 'м²',
       price: 'от 1.10',
       note: 'Подбираем технику и состав бригады под площадь',
@@ -250,6 +259,7 @@ export const prices = {
     {
       category: 'Специализация',
       service: 'Медицинские и фармацевтические объекты',
+      serviceSlug: '/specialization',
       unit: 'м²',
       price: 'от 5.00',
       note: 'Дезинфекция и санитарная обработка по протоколам',
@@ -257,6 +267,7 @@ export const prices = {
     {
       category: 'Окна и фасады',
       service: 'Мойка стандартных створок (с двух сторон)',
+      serviceSlug: '/services/myte-okon-i-vitrin',
       unit: 'створка',
       price: 'от 10.50',
       note: 'Одна створка стандартного окна. Рамы, подоконники и откосы включены',
@@ -264,6 +275,7 @@ export const prices = {
     {
       category: 'Окна и фасады',
       service: 'Мойка нестандартных, панорамных и витринных окон',
+      serviceSlug: '/services/myte-okon-i-vitrin',
       unit: 'м²',
       price: 'от 3.00',
       note: 'Арочные, фигурные, панорамные, витрины большой площади и сложной конфигурации',
@@ -271,6 +283,7 @@ export const prices = {
     {
       category: 'Окна и фасады',
       service: 'Мойка фасадов и витрин магазинов',
+      serviceSlug: '/services/moyka-magazinov',
       unit: 'м²',
       price: 'от 4.00',
       note: 'Работаем на высоте с промышленных альпинистов',
@@ -278,6 +291,7 @@ export const prices = {
     {
       category: 'Полы и мебель',
       service: 'Химчистка офисных кресел',
+      serviceSlug: '/services/himchistka-mebeli',
       unit: 'шт.',
       price: 'от 8.00',
       note: 'Выведение пятен и запахов, минимальный выезд — от 150 BYN',
@@ -285,6 +299,7 @@ export const prices = {
     {
       category: 'Полы и мебель',
       service: 'Химчистка диванов и кресел',
+      serviceSlug: '/services/himchistka-divanov',
       unit: 'посадочное место',
       price: 'от 25.00',
       note: 'Сухая пена, сушка 2–4 часа, минимальный выезд — от 150 BYN',
@@ -292,6 +307,7 @@ export const prices = {
     {
       category: 'Полы и мебель',
       service: 'Чистка ковров и ковролина',
+      serviceSlug: '/services/himchistka-kovrov',
       unit: 'м²',
       price: 'от 4.00',
       note: 'Экстракционная мойка, удаление загрязнений и запахов',
@@ -299,6 +315,7 @@ export const prices = {
     {
       category: 'Полы и мебель',
       service: 'Мойка и полировка твердых полов',
+      serviceSlug: '/services/mehanizirovannaya-uborka-polov',
       unit: 'м²',
       price: 'от 3.50',
       note: 'Ламинат, паркет, плитка, мрамор, наливные полы',
@@ -306,6 +323,7 @@ export const prices = {
     {
       category: 'Дополнительные услуги',
       service: 'Мойка вытяжки внутри',
+      serviceSlug: '/services/generalnaya-uborka',
       unit: 'шт.',
       price: 'от 25.00',
       note: 'Полная разборка и очистка внутренних элементов от жира и нагара',

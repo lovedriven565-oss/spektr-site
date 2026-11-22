@@ -48,11 +48,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/specialization',
+    images: [{ url: 'https://spectrclean.by/images/covers/b2b-header.webp', width: 1200, height: 630, alt: 'Специализации клининга — Спектр Клининг' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Специализации клининга | Спектр Клининг',
     description: 'Специализированный клининг: пищевые производства, серверные, промышленные объекты.',
+    images: ['https://spectrclean.by/images/covers/b2b-header.webp'],
   },
 }
 

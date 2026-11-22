@@ -28,11 +28,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/business',
+    images: [{ url: 'https://spectrclean.by/images/covers/b2b-header.webp', width: 1200, height: 630, alt: 'Клининг для бизнеса в Минске — Спектр Клининг' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Клининг для бизнеса в Минске | Спектр Клининг',
     description: 'Контрактный клининг для офисов, складов, торговых залов. Договор, фото-отчёты.',
+    images: ['https://spectrclean.by/images/covers/b2b-header.webp'],
   },
 }
 

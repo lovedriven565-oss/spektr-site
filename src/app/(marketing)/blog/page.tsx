@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/blog',
+    images: [{ url: 'https://spectrclean.by/images/covers/hero-main.webp', width: 1200, height: 630, alt: 'Блог о клининге — Спектр Клининг' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Блог о клининге | Спектр Клининг',
     description: 'Профессиональные статьи о технологиях клининга. Экспертные статьи с 2019 года.',
+    images: ['https://spectrclean.by/images/covers/hero-main.webp'],
   },
 }
 

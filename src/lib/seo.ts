@@ -1,14 +1,10 @@
 import { siteConfig } from '@/content/site'
-import { testimonials } from '@/content/site'
-import { getGlobalReviewStats } from '@/content/reviews'
 import type { ServiceLanding, ServiceFAQ } from '@/content/serviceLandings'
 
 export const ORGANIZATION_ID = 'https://spectrclean.by/#organization'
 export const WEBSITE_ID = 'https://spectrclean.by/#website'
 
 export function generateOrganizationSchema() {
-  const { ratingValue: avgRating, reviewCount } = getGlobalReviewStats()
-
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -78,24 +74,6 @@ export function generateOrganizationSchema() {
       'Промышленный клининг',
       'Уборка складов и логистических центров',
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: avgRating,
-      reviewCount,
-      bestRating: '5',
-      worstRating: '1',
-    },
-    review: testimonials.slice(0, 5).map((t) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: t.name },
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: String(t.rating),
-        bestRating: '5',
-        worstRating: '1',
-      },
-      reviewBody: t.text,
-    })),
     serviceType: [
       'Регулярная уборка по договору',
       'Генеральная уборка',

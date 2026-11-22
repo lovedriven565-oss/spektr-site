@@ -16,11 +16,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/how',
+    images: [{ url: 'https://spectrclean.by/images/covers/hero-main.webp', width: 1200, height: 630, alt: 'Как мы работаем — Спектр Клининг' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Как мы работаем — процесс клининга | Спектр Клининг',
     description: 'Прозрачный процесс: заявка, осмотр, уборка, приёмка по чек-листу.',
+    images: ['https://spectrclean.by/images/covers/hero-main.webp'],
   },
 }
 

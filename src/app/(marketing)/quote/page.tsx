@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/quote',
+    images: [{ url: 'https://spectrclean.by/images/covers/hero-main.webp', width: 1200, height: 630, alt: 'Рассчитать стоимость клининга — Спектр Клининг' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Рассчитать стоимость клининга — Спектр Клининг',
     description: 'Бесплатный расчёт стоимости клининга в Минске. Перезвоним за 15 минут.',
+    images: ['https://spectrclean.by/images/covers/hero-main.webp'],
   },
 }
 

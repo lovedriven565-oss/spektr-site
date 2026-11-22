@@ -34,50 +34,76 @@ const categoryToServices: Record<string, string[]> = {
 
 const defaultServices = ['generalnaya-uborka', 'uborka-kvartir', 'himchistka-mebeli']
 
+// Морфологически-устойчивые правила перелинковки: линкуем первое
+// незащищённое вхождение каждой фразы на статью (анкоры ведут на услуги,
+// прайс и сегменты). [а-яё] вместо \w — JS \w не покрывает кириллицу.
+const LINK_RULES: { href: string; re: RegExp }[] = [
+  { href: '/services/uborka-kvartir', re: /уборк[а-яё]*\s+квартир[а-яё]*/i },
+  { href: '/services/uborka-kottedzhev', re: /уборк[а-яё]*\s+коттедж[а-яё]*/i },
+  { href: '/services/uborka-posle-stroitelstva', re: /(?:уборк[а-яё]*\s+)?(?:посл[её]стро[а-яё]*|после\s+(?:ремонт|стро)[а-яё]*)/i },
+  { href: '/services/generalnaya-uborka', re: /генеральн[а-яё]*\s+уборк[а-яё]*/i },
+  { href: '/services/himchistka-mebeli', re: /химчистк[а-яё]*\s+мебел[а-яё]*/i },
+  { href: '/services/himchistka-kovrov', re: /(?:химчистк|чистк)[а-яё]*\s+ковр[а-яё]*/i },
+  { href: '/services/himchistka-divanov', re: /химчистк[а-яё]*\s+диван[а-яё]*/i },
+  { href: '/services/himchistka-matrasov', re: /химчистк[а-яё]*\s+матрас[а-яё]*/i },
+  { href: '/services/myte-okon-i-vitrin', re: /(?:мойк|мыть[её]?)[а-яё]*\s+(?:окон|витоин|балкон|остеклен)[а-яё]*/i },
+  { href: '/services/moyka-magazinov', re: /мойк[а-яё]*\s+магазин[а-яё]*/i },
+  { href: '/services/uborka-ofisov-na-kontrakte', re: /(?:уборк|клининг)[а-яё]*\s+офис[а-яё]*/i },
+  { href: '/services/uborka-skladov', re: /уборк[а-яё]*\s+склад[а-яё]*/i },
+  { href: '/services/mehanizirovannaya-uborka-polov', re: /(?:механизированн|поломоечн|мойк)[а-яё]*\s+пол[а-яё]*/i },
+  { href: '/services/chistka-basseinov', re: /(?:чистк|мойк)[а-яё]*\s+бассейн[а-яё]*/i },
+  { href: '/prices', re: /(?:цен[а-яё]*|стоимост[а-яё]*)\s+на\s+клининг|прайс[а-яё]*/i },
+  { href: '/home', re: /клининг[а-яё]*\s+для\s+дома|уборк[а-яё]*\s+для\s+дома/i },
+  { href: '/business', re: /клининг[а-яё]*\s+для\s+бизнес[а-яё]*|уборк[а-яё]*\s+для\s+бизнес[а-яё]*/i },
+]
+
+// Обходит HTML-токены: линкует только «голый» текст — пропускает содержимое
+// существующих <a>, заголовков <h1>-<h4> и <script>/<style>. На каждое правило
+// — максимум одна ссылка на статью; пересекающиеся совпадения отбрасываются.
 function linkifyArticle(html: string): string {
-  const replacements: { from: RegExp; to: string }[] = [
-    {
-      from: /<strong>уборка квартир цена<\/strong>/g,
-      to: '<strong><a href="/services/uborka-kvartir" class="v2-link">уборка квартир цена</a></strong>',
-    },
-    {
-      from: /<strong>клининг в Минске<\/strong>/g,
-      to: '<strong><a href="/locations/minsk" class="v2-link">клининг в Минске</a></strong>',
-    },
-    {
-      from: /<strong>химчистка дивана<\/strong>/g,
-      to: '<strong><a href="/services/himchistka-divanov" class="v2-link">химчистка дивана</a></strong>',
-    },
-    {
-      from: /<strong>химчистка ковров<\/strong>/g,
-      to: '<strong><a href="/services/himchistka-kovrov" class="v2-link">химчистка ковров</a></strong>',
-    },
-    {
-      from: /<strong>химчистка мебели<\/strong>/g,
-      to: '<strong><a href="/services/himchistka-mebeli" class="v2-link">химчистка мебели</a></strong>',
-    },
-    {
-      from: /<strong>уборка после ремонта<\/strong>/g,
-      to: '<strong><a href="/services/uborka-posle-stroitelstva" class="v2-link">уборка после ремонта</a></strong>',
-    },
-    {
-      from: /<strong>генеральная уборка<\/strong>/g,
-      to: '<strong><a href="/services/generalnaya-uborka" class="v2-link">генеральная уборка</a></strong>',
-    },
-    {
-      from: /<strong>мойка окон<\/strong>/g,
-      to: '<strong><a href="/services/myte-okon-i-vitrin" class="v2-link">мойка окон</a></strong>',
-    },
-    {
-      from: /<strong>уборка офисов по договору<\/strong>/g,
-      to: '<strong><a href="/services/uborka-ofisov-na-kontrakte" class="v2-link">уборка офисов по договору</a></strong>',
-    },
-    {
-      from: /<strong>уборка склада<\/strong>/g,
-      to: '<strong><a href="/services/uborka-skladov" class="v2-link">уборка склада</a></strong>',
-    },
-  ]
-  return replacements.reduce((acc, { from, to }) => acc.replace(from, to), html)
+  const used = new Set<number>()
+  const tokens = html.split(/(<[^>]+>)/g)
+  let inAnchor = false
+  let protectedDepth = 0
+
+  return tokens.map((token) => {
+    if (!token.startsWith('<')) {
+      if (inAnchor || protectedDepth > 0) return token
+      const candidates: { s: number; e: number; href: string; idx: number }[] = []
+      LINK_RULES.forEach((rule, idx) => {
+        if (used.has(idx)) return
+        const m = rule.re.exec(token)
+        if (m) candidates.push({ s: m.index, e: m.index + m[0].length, href: rule.href, idx })
+      })
+      if (!candidates.length) return token
+      candidates.sort((a, b) => a.s - b.s || b.e - a.e)
+      const accepted: typeof candidates = []
+      let lastEnd = -1
+      for (const c of candidates) {
+        if (c.s >= lastEnd) {
+          accepted.push(c)
+          lastEnd = c.e
+          used.add(c.idx)
+        }
+      }
+      let out = ''
+      let pos = 0
+      for (const c of accepted) {
+        out += token.slice(pos, c.s) + `<a href="${c.href}" class="v2-link">${token.slice(c.s, c.e)}</a>`
+        pos = c.e
+      }
+      return out + token.slice(pos)
+    }
+
+    const tag = /^<\/?\s*([a-zA-Z0-9]+)/.exec(token)?.[1]?.toLowerCase()
+    const closing = token.startsWith('</')
+    if (tag === 'a') {
+      inAnchor = !closing
+    } else if (tag && ['h1', 'h2', 'h3', 'h4', 'script', 'style'].includes(tag)) {
+      protectedDepth = closing ? Math.max(0, protectedDepth - 1) : protectedDepth + 1
+    }
+    return token
+  }).join('')
 }
 
 // Adds anchor ids to <h2> headings and returns a table-of-contents list.

@@ -64,11 +64,11 @@ export default function ServiceGuarantees({ audienceSegment = 'b2c' }: ServiceGu
   const items = isB2B ? b2bGuarantees : b2cGuarantees
 
   return (
-    <section className="v2-guarantees v2-section" aria-label="Гарантии SPEKTR">
+    <section className="v2-guarantees v2-section" aria-label="Гарантии Спектр Клининг">
       <div className="v2-container">
         <header className="v2-guarantees__head">
           <p className="v2-eyebrow">Защита клиента</p>
-          <h2 className="v2-h2">Железобетонные гарантии SPEKTR</h2>
+          <h2 className="v2-h2">Железобетонные гарантии Спектр Клининг</h2>
           <p className="v2-lede v2-guarantees__lede">
             Мы устранили все поводы для беспокойства: вы платите только за безупречный результат и защищены официальным договором.
           </p>

@@ -8,6 +8,7 @@ import PromotionsFilter from './PromotionsFilter'
 import PromoCard from './PromoCard'
 import LeadCTA from './LeadCTA'
 import { promotions, promoTags, type PromoTag, type Promotion } from '../data/promotions'
+import { trackEvent } from '@/lib/track'
 
 function isPromoTag(value: string | null): value is PromoTag {
   return value === 'apartments' || value === 'renovation' || value === 'addons'
@@ -38,9 +39,7 @@ export default function PromotionsSection() {
       const qs = params.toString()
       router.replace(qs ? `/promotions?${qs}` : '/promotions', { scroll: false })
 
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        ;(window as any).gtag('event', 'promo_filter_click', { tag })
-      }
+      trackEvent('promo_filter_click', { tag })
     },
     [router, searchParams],
   )
@@ -66,9 +65,7 @@ export default function PromotionsSection() {
 
   const handleCardCta = useCallback((promotion: Promotion) => {
     setPrefill(promotion)
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      ;(window as any).gtag('event', 'promo_card_cta_click', { promo_id: promotion.id })
-    }
+    trackEvent('promo_card_cta_click', { promo_id: promotion.id })
     const el = document.getElementById('cta')
     if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
   }, [])

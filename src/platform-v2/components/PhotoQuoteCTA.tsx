@@ -2,6 +2,7 @@
 
 import { Camera, Send, MessageSquare, Clock, ShieldCheck, ArrowRight } from 'lucide-react'
 import { telegramBotUrl, viberUrl } from '../data/home'
+import { trackEvent } from '@/lib/track'
 
 interface PhotoQuoteCTAProps {
   serviceTitle: string
@@ -13,12 +14,10 @@ export default function PhotoQuoteCTA({ serviceTitle }: PhotoQuoteCTAProps) {
   const viberLink = `${viberUrl}?text=${encodeURIComponent(defaultText)}`
 
   const trackClick = (channel: 'telegram' | 'viber') => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      ;(window as any).gtag('event', 'photo_quote_click', {
-        service: serviceTitle,
-        channel,
-      })
-    }
+    trackEvent('photo_quote_click', {
+      service: serviceTitle,
+      channel,
+    })
   }
 
   return (
@@ -34,7 +33,7 @@ export default function PhotoQuoteCTA({ serviceTitle }: PhotoQuoteCTAProps) {
               Оцените стоимость по фото — без звонков и ожидания
             </h2>
             <p className="v2-photo-cta__desc">
-              Не уверены в точной площади или сложности загрязнения? Сделайте 1–2 фото и отправьте нам в мессенджер. Технолог SPEKTR рассчитает фиксированную цену до копейки за 5 минут.
+              Не уверены в точной площади или сложности загрязнения? Сделайте 1–2 фото и отправьте нам в мессенджер. Технолог Спектр Клининг рассчитает фиксированную цену до копейки за 5 минут.
             </p>
 
             <div className="v2-photo-cta__steps">

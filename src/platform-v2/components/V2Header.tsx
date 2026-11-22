@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Phone, ArrowUpRight, Menu, X } from 'lucide-react'
 import { contact, site, viberUrl, telegramBotUrl } from '../data/home'
+import { trackEvent } from '@/lib/track'
 
 export default function V2Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -43,9 +44,7 @@ export default function V2Header() {
   const close = () => setMenuOpen(false)
 
   const trackMessengerClick = (channel: 'telegram' | 'viber') => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      ;(window as any).gtag('event', 'messenger_click', { channel, source: 'header' })
-    }
+    trackEvent('messenger_click', { channel, source: 'header' })
   }
 
   return (
