@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   z-index: 110;
-  background: rgba(10, 14, 26, 0.92);
+  background: rgba(28, 31, 35, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -60,9 +60,9 @@
   gap: 0.4rem;
   padding: 0.5rem 0.9rem;
   border-radius: 0.5rem;
-  background: rgba(36, 161, 222, 0.16);
-  border: 1px solid rgba(36, 161, 222, 0.35);
-  color: #38bdf8;
+  background: rgba(169, 237, 199, 0.14);
+  border: 1px solid rgba(169, 237, 199, 0.32);
+  color: #a9edc7;
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
@@ -71,9 +71,9 @@
 }
 
 .v2-svc-sticky__tg:hover {
-  background: rgba(36, 161, 222, 0.28);
-  border-color: #38bdf8;
-  color: #fff;
+  background: #a9edc7;
+  border-color: #a9edc7;
+  color: #1c1f23;
   transform: translateY(-1px);
 }
 
@@ -97,8 +97,8 @@
   align-items: center;
   padding: 0.5rem 1.1rem;
   border-radius: 0.5rem;
-  background: var(--v2-accent, #3b82f6);
-  color: #fff;
+  background: #a9edc7;
+  color: var(--v2-graphite);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -107,7 +107,7 @@
 }
 
 .v2-svc-sticky__cta:hover {
-  background: var(--v2-accent-hover, #2563eb);
+  background: #c8f5dc;
   transform: translateY(-1px);
 }
 

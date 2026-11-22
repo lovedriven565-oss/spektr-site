@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { ArrowRight, CheckCircle, Clock, ShieldCheck, FileCheck, Phone, Star, Camera, Shield } from 'lucide-react'
 import type { ServiceLanding } from '@/content/serviceLandings'
 import { contact, telegramBotUrl, viberUrl } from '../data/home'
-import SlotsCounter from './SlotsCounter'
 import DeferredVideo from './DeferredVideo'
 import { responsiveSrcSet } from '@/lib/responsive'
 
@@ -36,7 +35,6 @@ export default function ServiceHero({ service, rating }: { service: ServiceLandi
 
   const hasVideo = !!service.heroVideoMp4
   const hasPosterOnly = !hasVideo && !!service.heroPoster
-  const isDarkHero = hasVideo || hasPosterOnly
 
   const scrollToCalculatorOrCta = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -129,10 +127,6 @@ export default function ServiceHero({ service, rating }: { service: ServiceLandi
                 </li>
               ))}
             </ul>
-
-            <div className="v2-svc-hero__slots">
-              <SlotsCounter variant={isDarkHero ? 'light' : 'dark'} />
-            </div>
 
             <div className="v2-svc-hero__ctas">
               <a href="#calculator" onClick={scrollToCalculatorOrCta} className="v2-btn v2-btn--solid">

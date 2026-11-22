@@ -13,7 +13,7 @@
   aspect-ratio: 57 / 26;
   border-radius: var(--v2-radius-lg);
   overflow: hidden;
-  background: #0a0f1e;
+  background: var(--v2-graphite);
 }
 
 .v2-svc-map__img { border-radius: var(--v2-radius-lg); }

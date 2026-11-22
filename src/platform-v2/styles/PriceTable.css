@@ -160,7 +160,7 @@
 }
 
 .v2-pricetable-row__cta:hover {
-  background: #1d4e7c;
+  background: var(--v2-ink);
   transform: translateY(-1px);
 }
 
