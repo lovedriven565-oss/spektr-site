@@ -2,7 +2,7 @@
 .v2-cases { overflow-x: hidden; }
 .v2-cases__head { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; align-items: flex-end; margin-bottom: 64px; }
 .v2-cases__head .v2-eyebrow { margin-bottom: 12px; }
-.v2-cases__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; }
+.v2-cases__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 48px; }
 .v2-cases__card { display: grid; gap: 20px; min-width: 0; }
 .v2-cases__media { position: relative; border-radius: var(--v2-radius-lg); overflow: hidden; aspect-ratio: 16 / 10; cursor: col-resize; user-select: none; }
 .v2-cases__img { object-fit: cover; pointer-events: none; }

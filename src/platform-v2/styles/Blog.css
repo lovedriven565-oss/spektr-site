@@ -11,7 +11,7 @@
 .v2-blog-filter__btn { border: 1px solid transparent; background: var(--v2-canvas); height: 44px; padding-inline: 22px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--v2-ink-soft); cursor: pointer; transition: all 0.3s var(--v2-ease); }
 .v2-blog-filter__btn[data-active='true'] { background: var(--v2-accent); color: var(--v2-accent-ink); }
 .v2-blog-filter__btn:not([data-active='true']):hover { border-color: var(--v2-hairline-strong); color: var(--v2-ink); }
-.v2-blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; }
+.v2-blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px; }
 .v2-blog-card { display: flex; flex-direction: column; text-decoration: none; overflow: hidden; }
 .v2-blog-card:hover { transform: translateY(-4px); }
 .v2-blog-card__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }

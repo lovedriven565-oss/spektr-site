@@ -13,7 +13,7 @@ interface SliderItem {
   description?: string
 }
 
-function SliderCard({ c }: { c: SliderItem }) {
+function SliderCard({ c, compact }: { c: SliderItem; compact: boolean }) {
   const [pos, setPos] = useState(50)
   const containerRef = useRef<HTMLDivElement>(null)
   const dragging = useRef(false)
@@ -106,23 +106,25 @@ function SliderCard({ c }: { c: SliderItem }) {
       <figcaption className="v2-cases__caption">
         <span className="v2-cases__title">{c.title}</span>
         <span className="v2-cases__desc">{c.description}</span>
-        <div className="v2-cases__actions">
-          <button
-            className="v2-cases__cta"
-            onClick={() => {
-              const el = document.getElementById('cta')
-              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-            }}
-          >
-            Хочу такой же результат →
-          </button>
-        </div>
+        {!compact && (
+          <div className="v2-cases__actions">
+            <button
+              className="v2-cases__cta"
+              onClick={() => {
+                const el = document.getElementById('cta')
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }}
+            >
+              Хочу такой же результат →
+            </button>
+          </div>
+        )}
       </figcaption>
     </figure>
   )
 }
 
-export default function BeforeAfter({ items }: { items?: SliderItem[] }) {
+export default function BeforeAfter({ items, compact = false }: { items?: SliderItem[]; compact?: boolean }) {
   const sliderItems = items && items.length > 0 ? items : homeCases
 
   return (
@@ -131,16 +133,18 @@ export default function BeforeAfter({ items }: { items?: SliderItem[] }) {
         <header className="v2-cases__head">
           <div>
             <p className="v2-eyebrow">Результат</p>
-            <h2 className="v2-h2">До и после — потяните ползунок</h2>
+            <h2 className="v2-h2">{compact ? 'До и после' : 'До и после — потяните ползунок'}</h2>
           </div>
-          <p className="v2-lede v2-cases__lede">
-            Реальные объекты наших клиентов. Каждую работу сдаём с фото-отчётом.
-          </p>
+          {!compact && (
+            <p className="v2-lede v2-cases__lede">
+              Реальные объекты наших клиентов. Каждую работу сдаём с фото-отчётом.
+            </p>
+          )}
         </header>
 
         <div className="v2-cases__grid">
           {sliderItems.map((c, i) => (
-            <SliderCard key={c.id ?? i} c={c} />
+            <SliderCard key={c.id ?? i} c={c} compact={compact} />
           ))}
         </div>
       </div>

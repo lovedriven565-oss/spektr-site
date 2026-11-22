@@ -1,16 +1,18 @@
 import type { Metadata } from 'next'
-import ForkHero from '@/platform-v2/components/ForkHero'
+import Link from 'next/link'
+import { ArrowUpRight, Check } from 'lucide-react'
+import HomeIntro from '@/platform-v2/components/HomeIntro'
 import ProofBar from '@/platform-v2/components/ProofBar'
-import Principles from '@/platform-v2/components/Principles'
 import Process from '@/platform-v2/components/Process'
-import SeoServiceHub from '@/platform-v2/components/SeoServiceHub'
+import HomeServices from '@/platform-v2/components/HomeServices'
 import BeforeAfter from '@/platform-v2/components/BeforeAfter'
 import Testimonials from '@/platform-v2/components/Testimonials'
 import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
 import V2Footer from '@/platform-v2/components/V2Footer'
-import Reveal from '@/platform-v2/components/Reveal'
+import { cases, principles } from '@/platform-v2/data/home'
 import { generateBreadcrumbSchema } from '@/lib/seo'
+import '@/platform-v2/styles/HomeBento.css'
 
 export const metadata: Metadata = {
   title: 'Клининг в Минске — Спектр Клининг | Уборка от 3.80 BYN/м², договор, гарантия',
@@ -50,33 +52,32 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <ForkHero />
-      <ProofBar />
-      <Reveal>
-        <Principles />
-      </Reveal>
-      <Reveal>
+      <main>
+        <HomeIntro />
+        <ProofBar />
+        <div className="home-evidence v2-container">
+          <section className="home-evidence__case">
+            <BeforeAfter items={cases.filter(({ id }) => id === 'construction-5')} compact />
+            <Link href="/portfolio" className="home-evidence__link">
+              Смотреть все работы <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </section>
+          <section className="home-evidence__standards">
+            <p className="v2-eyebrow">Стандарт работы</p>
+            <h2>Условия работы</h2>
+            <ul>
+              {principles.map(({ title }) => (
+                <li key={title}><Check size={16} aria-hidden="true" />{title}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+        <HomeServices />
         <Process />
-      </Reveal>
-      <section id="services">
-        <Reveal>
-          <SeoServiceHub />
-        </Reveal>
-      </section>
-      <Reveal>
-        <BeforeAfter />
-      </Reveal>
-      <Reveal>
         <Testimonials />
-      </Reveal>
-      <Reveal>
         <Faq />
-      </Reveal>
-      <section id="cta">
-        <Reveal>
-          <LeadCTA />
-        </Reveal>
-      </section>
+        <LeadCTA />
+      </main>
       <V2Footer />
     </div>
   )

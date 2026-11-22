@@ -35,6 +35,8 @@ interface LeadCTAProps {
   prefillPromo?: string
 }
 
+const deviceClass = () => (typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop')
+
 const formatPhone = (value: string) => {
   let d = value.replace(/\D/g, '')
   if (d.startsWith('375')) d = d.slice(3)
@@ -76,7 +78,7 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
     setFormStarted(true)
     formStartedAt.current = Date.now()
     if (typeof window !== 'undefined' && (window as any).gtag) {
-      ;(window as any).gtag('event', 'lead_form_start', { source: source ?? window.location.pathname })
+      ;(window as any).gtag('event', 'lead_form_start', { source: source ?? window.location.pathname, segment_id: segment, device: deviceClass() })
     }
   }
 
@@ -128,14 +130,14 @@ export default function LeadCTA({ source, defaultSegment, prefillService, prefil
           value: 1.0,
           currency: 'USD',
         })
-        ;(window as any).gtag('event', 'lead_form_submit_success', { source: pageSource, segment: objectType })
+        ;(window as any).gtag('event', 'lead_form_submit_success', { source: pageSource, segment: objectType, segment_id: segment, device: deviceClass() })
       }
 
       setStatus('success')
     } catch {
       setStatus('error')
       if (typeof window !== 'undefined' && (window as any).gtag) {
-        ;(window as any).gtag('event', 'lead_form_submit_error', { source: pageSource, segment: objectType })
+        ;(window as any).gtag('event', 'lead_form_submit_error', { source: pageSource, segment: objectType, segment_id: segment, device: deviceClass() })
       }
     }
   }

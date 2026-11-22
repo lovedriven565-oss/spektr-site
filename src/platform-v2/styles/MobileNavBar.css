@@ -10,7 +10,7 @@
   -webkit-backdrop-filter: saturate(160%) blur(20px);
   backdrop-filter: saturate(160%) blur(20px);
   border-top: 1px solid var(--v2-hairline-strong);
-  box-shadow: 0 -2px 24px rgba(20, 24, 29, 0.08);
+  box-shadow: 0 -2px 24px rgba(28, 31, 35, 0.08);
   /* safe area for notch phones */
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -79,13 +79,13 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 1px;
-  box-shadow: 0 4px 16px rgba(36, 90, 141, 0.35);
+  box-shadow: 0 4px 16px rgba(20, 99, 70, 0.35);
   transition: transform 0.2s var(--v2-ease), box-shadow 0.2s var(--v2-ease);
 }
 
 .v2-mnav__item--call:active .v2-mnav__icon {
   transform: scale(0.88);
-  box-shadow: 0 2px 8px rgba(36, 90, 141, 0.22);
+  box-shadow: 0 2px 8px rgba(20, 99, 70, 0.22);
 }
 
 .v2-mnav__icon {
@@ -119,8 +119,8 @@
 
 @media (max-width: 820px) {
   .v2-mnav { display: flex; }
-  /* push page content above the tab bar (~64px bar + safe area) */
-  .v2-root { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  /* push page content above the tab bar (~75px bar + safe area) */
+  .v2-root { --v2-mnav-h: calc(75px + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--v2-mnav-h); }
 }
 
 @media (prefers-reduced-motion: reduce) {

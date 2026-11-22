@@ -63,7 +63,7 @@
 /* Service Body — Benefits */
 .v2-svc-benefits__head { text-align: center; margin-bottom: 64px; }
 .v2-svc-benefits__head .v2-eyebrow { margin-bottom: 12px; }
-.v2-svc-benefits__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.v2-svc-benefits__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
 .v2-svc-benefits__item { display: flex; align-items: flex-start; gap: 16px; background: var(--v2-canvas); padding: 24px; border-radius: var(--v2-radius-lg); }
 .v2-svc-benefits__icon { color: var(--v2-accent); }
 .v2-svc-benefits__text { font-size: 16px; font-weight: 500; line-height: 1.6; }
@@ -110,9 +110,9 @@
 .v2-svc-cases__result-text { font-size: 17px; line-height: 1.6; font-weight: 500; color: var(--v2-ink-soft); }
 
 @media (max-width: 900px) {
-  .v2-svc-hero__layout { grid-template-columns: 1fr; }
+  .v2-svc-hero__layout { grid-template-columns: minmax(0, 1fr); }
   .v2-svc-hero__card { position: static; }
-  .v2-svc-includes__layout { grid-template-columns: 1fr; }
+  .v2-svc-includes__layout { grid-template-columns: minmax(0, 1fr); }
   .v2-svc-cases__grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
@@ -121,6 +121,11 @@
   .v2-svc-pricing__name, .v2-svc-pricing__price { font-size: 15px; }
   .v2-svc-hero--photo { padding-top: calc(72px + 24px); padding-bottom: 40px; }
   .v2-svc-hero__bg-poster { object-position: top center !important; }
+  .v2-svc-hero__slots .v2-slots__text { white-space: normal; }
+}
+
+@media (max-width: 420px) {
+  .v2-svc-includes__grid { column-count: 1; }
 }
 
 /* Inline video section (below hero, slug-specific) */
@@ -222,7 +227,7 @@
 }
 .v2-guarantees__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 24px;
 }
 .v2-guarantees__card {
@@ -427,6 +432,6 @@
 }
 
 /* Related services / articles / cities block */
-.v2-svc-related__grid { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.v2-svc-related__grid { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .v2-svc-related__list { list-style: none; padding: 0; margin: 12px 0 0; }
 .v2-svc-related__item { margin-bottom: 10px; }

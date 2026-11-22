@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import WorldHero from '@/platform-v2/components/WorldHero'
+import WorldIntro from '@/platform-v2/components/WorldIntro'
 import ProofBar from '@/platform-v2/components/ProofBar'
 import Principles from '@/platform-v2/components/Principles'
 import Process from '@/platform-v2/components/Process'
@@ -88,7 +88,7 @@ export default function V2BusinessPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
         />
       )}
-      <WorldHero world={world} showSlots={false} />
+      <WorldIntro world={world} calcHref="#b2b-calculator" />
       <Reveal>
         <ProofBar />
       </Reveal>

@@ -8,6 +8,7 @@ import { Home, Hammer, Sparkles, AppWindow } from 'lucide-react'
  */
 
 export type PromoTag = 'apartments' | 'renovation' | 'addons'
+export const promoBannerStorageKey = 'promo_banner_v4'
 
 export interface Promotion {
   id: string

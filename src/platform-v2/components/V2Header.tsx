@@ -1,14 +1,18 @@
 'use client'
 
 import '../styles/V2Header.css'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Phone, ArrowUpRight, Menu, X } from 'lucide-react'
 import { contact, site, viberUrl, telegramBotUrl } from '../data/home'
 
 export default function V2Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const pathname = usePathname()
+  const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32)
@@ -18,10 +22,22 @@ export default function V2Header() {
   }, [])
 
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth > 820) setMenuOpen(false) }
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
+    const desktop = window.matchMedia('(min-width: 1161px)')
+    const onResize = () => { if (desktop.matches) setMenuOpen(false) }
+    desktop.addEventListener('change', onResize)
+    return () => desktop.removeEventListener('change', onResize)
   }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButton.current?.focus()
+    }
+    document.addEventListener('keydown', onEscape)
+    return () => document.removeEventListener('keydown', onEscape)
+  }, [menuOpen])
 
   const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`
   const close = () => setMenuOpen(false)
@@ -38,18 +54,20 @@ export default function V2Header() {
         <Link href="/" className="v2-head__brand" onClick={close}>
           {site.name}
         </Link>
+        <div className="v2-head__seg" role="group" aria-label="Выбор направления">
+          <Link href="/home" aria-current={current('/home')}>Для дома</Link>
+          <Link href="/business" aria-current={current('/business')}>Для бизнеса</Link>
+        </div>
         <nav className="v2-head__nav" aria-label="Основная навигация">
-          <Link href="/business">Для бизнеса</Link>
-          <Link href="/home">Для дома</Link>
-          <Link href="/services">Услуги</Link>
-          <Link href="/prices">Цены</Link>
-          <Link href="/promotions">Акции</Link>
-          <Link href="/blog">Блог</Link>
-          <Link href="/contacts">Контакты</Link>
+          <Link href="/services" aria-current={current('/services')}>Услуги</Link>
+          <Link href="/prices" aria-current={current('/prices')}>Цены</Link>
+          <Link href="/promotions" aria-current={current('/promotions')}>Акции</Link>
+          <Link href="/blog" aria-current={current('/blog')}>Блог</Link>
+          <Link href="/contacts" aria-current={current('/contacts')}>Контакты</Link>
         </nav>
 
         <div className="v2-head__actions">
-          <a href={tel} className="v2-head__phone">
+          <a href={tel} className="v2-head__phone" aria-label={`Позвонить: ${contact.phone}`}>
             <Phone size={15} strokeWidth={2.2} />
             <span>{contact.phone}</span>
           </a>
@@ -64,9 +82,11 @@ export default function V2Header() {
             <ArrowUpRight size={16} />
           </Link>
           <button
+            ref={menuButton}
             className="v2-head__mbtn"
             aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
             aria-expanded={menuOpen}
+            aria-controls="v2-mobile-menu"
             onClick={() => setMenuOpen(o => !o)}
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -74,7 +94,7 @@ export default function V2Header() {
         </div>
       </div>
 
-      <nav className="v2-head__mnav" aria-label="Мобильная навигация">
+      <nav className="v2-head__mnav" id="v2-mobile-menu" aria-label="Мобильная навигация">
         <Link href="/business" className="v2-head__mlink" onClick={close}>
           <span>Для бизнеса</span>
           <ArrowUpRight size={16} />

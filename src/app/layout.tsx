@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Manrope } from 'next/font/google'
+import { Onest, Unbounded } from 'next/font/google'
 import { Suspense } from 'react'
 import Script from 'next/script'
 import './globals.css'
@@ -7,21 +7,30 @@ import '@/platform-v2/styles/base.css'
 import Analytics from '@/platform-v2/components/Analytics'
 import V2Header from '@/platform-v2/components/V2Header'
 import MobileNavBar from '@/platform-v2/components/MobileNavBar'
+import PromoBanner from '@/platform-v2/components/PromoBanner'
+import { promotions, promoBannerStorageKey } from '@/platform-v2/data/promotions'
 import dynamic from 'next/dynamic'
 
 const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidgetWrapper'), { ssr: false })
-const PromoBanner = dynamic(() => import('@/platform-v2/components/PromoBanner'), { ssr: false })
 const WebVitals = dynamic(() => import('@/platform-v2/components/WebVitals'), { ssr: false })
 const UtmCapture = dynamic(() => import('@/platform-v2/components/UtmCapture'), { ssr: false })
 import { siteConfig } from '@/content/site'
 import { generateOrganizationSchema, generateWebsiteSchema } from '@/lib/seo'
 
-const manrope = Manrope({
+const onest = Onest({
   subsets: ['latin', 'cyrillic'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--v2-font',
   preload: true,
+})
+
+const unbounded = Unbounded({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['500', '600'],
+  display: 'swap',
+  variable: '--v2-display',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -67,15 +76,18 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ru" className={manrope.variable}>
+    <html lang="ru" className={`${onest.variable} ${unbounded.variable}`} suppressHydrationWarning>
       <head>
+        {promotions.length > 0 && (
+          <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem(${JSON.stringify(promoBannerStorageKey)})){document.documentElement.dataset.promoDismissed='true'}}catch{}` }} />
+        )}
         <link rel="manifest" href="/site.webmanifest" />
-        {/* next/font/google self-hosts Manrope at build time — no runtime requests to
+        {/* next/font/google self-hosts Onest and Unbounded at build time — no runtime requests to
             fonts.googleapis.com/fonts.gstatic.com, so we don't waste an early connection on them. */}
         <link rel="preconnect" href="https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://mc.yandex.ru" />
-        <meta name="theme-color" content="#fafafb" />
+        <meta name="theme-color" content="#f7f6f2" />
         <meta name="geo.region" content="BY-MI" />
         <meta name="geo.placename" content="Минск" />
         <meta name="geo.position" content="53.9006;27.5590" />
@@ -128,7 +140,7 @@ export default function RootLayout({
         </Suspense>
         <WebVitals />
         <UtmCapture />
-        <div className="v2-root">
+        <div className="v2-root" data-promo-available={promotions.length > 0}>
           <a href="#v2-content" className="v2-skiplink">Перейти к содержимому</a>
           <PromoBanner />
           <V2Header />
@@ -140,5 +152,4 @@ export default function RootLayout({
     </html>
   )
 }
-
 

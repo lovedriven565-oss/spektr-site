@@ -9,7 +9,7 @@ import {
   Check,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import WorldHero from '@/platform-v2/components/WorldHero'
+import WorldIntro from '@/platform-v2/components/WorldIntro'
 import Principles from '@/platform-v2/components/Principles'
 import Process from '@/platform-v2/components/Process'
 import BeforeAfter from '@/platform-v2/components/BeforeAfter'
@@ -26,8 +26,8 @@ import { getGlobalReviewStats } from '@/content/reviews'
 import '@/platform-v2/styles/HomePricingGrid.css'
 
 export const metadata: Metadata = {
-  title: 'Клининг для дома в Минске — от 5.50 BYN/м² | Спектр Клининг',
-  description: 'Генеральная уборка квартир и домов в Минске от 5.50 BYN/м². Химчистка мебели от 20 BYN, мойка окон, уборка после ремонта. Проверенные бригады, безопасная химия, гарантия результата.',
+  title: 'Клининг для дома в Минске — от 6.00 BYN/м² | Спектр Клининг',
+  description: 'Генеральная уборка квартир и домов в Минске от 6.00 BYN/м². Химчистка мебели от 20 BYN, мойка окон, уборка после ремонта. Проверенные бригады, безопасная химия, гарантия результата.',
   alternates: { canonical: 'https://spectrclean.by/home' },
   openGraph: {
     title: 'Клининг для дома в Минске | Спектр Клининг',
@@ -177,7 +177,7 @@ function NewHomeServices() {
         {/* Price Grid */}
         <header
           className="v2-hub__head"
-          style={{ marginTop: 'var(--v2-spacing-12)' }}
+          style={{ marginTop: 'clamp(48px, 6vw, 80px)' }}
         >
           <div>
             <p className="v2-eyebrow">Цены</p>
@@ -217,7 +217,7 @@ function NewHomeServices() {
         {/* Add-on Services */}
         <header
           className="v2-hub__head"
-          style={{ marginTop: 'var(--v2-spacing-12)' }}
+          style={{ marginTop: 'clamp(48px, 6vw, 80px)' }}
         >
           <div>
             <h2 className="v2-h2">{homePageData.addons.title}</h2>
@@ -274,8 +274,7 @@ export default function V2HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeServiceSchema) }}
       />
 
-      <WorldHero world={world} />
-      {/* ProofBar is removed */}
+      <WorldIntro world={world} calcHref="#calculator" />
       <Reveal>
         <Principles />
       </Reveal>

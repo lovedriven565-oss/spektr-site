@@ -58,7 +58,7 @@
 .v2-art-related { background: var(--v2-canvas); border-top: 1px solid var(--v2-hairline); }
 .v2-art-related__head { text-align: center; margin-bottom: 64px; }
 .v2-art-related__head .v2-eyebrow { margin-bottom: 12px; }
-.v2-art-related__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.v2-art-related__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
 .v2-art-related__card { display: block; text-decoration: none; }
 .v2-art-related__card:hover { transform: translateY(-4px); }
 .v2-art-related__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--v2-radius); }

@@ -1,16 +1,12 @@
 'use client'
 
 import '../styles/PromoBanner.css'
-import { useState, useEffect, useCallback } from 'react'
 import { X, Sparkles, ArrowUpRight } from 'lucide-react'
-import { promotions } from '../data/promotions'
+import { promotions, promoBannerStorageKey } from '../data/promotions'
 
 // v4: banner content now comes from promotions.ts (single source of truth for
 // /promotions) instead of a hardcoded expiry date, so it can never silently
 // stop rendering again once a fixed deadline passes.
-const STORAGE_KEY = 'promo_banner_v4'
-const BANNER_H = 44
-
 function discountValue(discount: string): number {
   const n = parseInt(discount.replace(/\D/g, ''), 10)
   return Number.isNaN(n) ? 0 : n
@@ -22,25 +18,11 @@ const featured = promotions.reduce(
   promotions[0],
 )
 
-function setBannerHeight(px: number) {
-  document.documentElement.style.setProperty('--v2-banner-h', `${px}px`)
-}
-
 export default function PromoBanner() {
-  const [visible, setVisible] = useState(false)
-
-  const dismiss = useCallback(() => {
-    setVisible(false)
-    setBannerHeight(0)
-    try { localStorage.setItem(STORAGE_KEY, '1') } catch {}
-  }, [])
-
-  useEffect(() => {
-    if (!featured) return
-    try { if (localStorage.getItem(STORAGE_KEY)) return } catch {}
-    setVisible(true)
-    setBannerHeight(BANNER_H)
-  }, [])
+  const dismiss = () => {
+    document.documentElement.dataset.promoDismissed = 'true'
+    try { localStorage.setItem(promoBannerStorageKey, '1') } catch {}
+  }
 
   const handleCta = () => {
     dismiss()
@@ -49,7 +31,7 @@ export default function PromoBanner() {
     }
   }
 
-  if (!visible || !featured) return null
+  if (!featured) return null
 
   return (
     <div className="v2-pbanner" role="banner" aria-label="Акции и спецпредложения">
