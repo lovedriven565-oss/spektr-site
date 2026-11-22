@@ -77,7 +77,7 @@ export default function PortfolioPage() {
         </div>
       </section>
       <BeforeAfter items={portfolioItems} />
-      <section id="cta">
+      <section>
         <Reveal>
           <LeadCTA />
         </Reveal>

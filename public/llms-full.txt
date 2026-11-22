@@ -11,7 +11,7 @@ Short summary version: https://spectrclean.by/llms.txt
 - Legal entity: ИП Гущенков Иван Александрович, УНП 193209523
 - Founded: 2019 (7+ years of operation)
 - Phone: +375 29 186-98-88 | Email: info@spectrclean.by
-- Telegram: https://t.me/Spectr_Cleaning_Bot | Viber: https://viber.me/375291869888
+- Telegram: https://t.me/Spectr_Support | Viber: https://viber.me/375291869888
 - Service area: Minsk (primary), Gomel, Brest, Grodno, Vitebsk, Mogilev and surrounding regions
 - Segments: B2B (contract/SLA cleaning of offices, warehouses, retail, industrial, food
   production, server rooms) and B2C (apartments, cottages, furniture/carpet/mattress dry

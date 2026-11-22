@@ -141,7 +141,7 @@ const ChatWidget = () => {
                     Цены
                   </a>
                   <a
-                    href="https://t.me/Spectr_Cleaning_Bot"
+                    href="https://t.me/Spectr_Support"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium hover:border-[var(--v2-accent)] hover:text-[var(--v2-accent)] transition-colors"

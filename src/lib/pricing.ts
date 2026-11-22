@@ -107,7 +107,8 @@ export function calculatePrice(params: PricingParams): PricingBreakdown {
   const alpha = urgency.alpha
 
   const recurring = recurringDiscounts[params.periodicityId || 'once'] || recurringDiscounts.once
-  const gamma = recurring.gamma
+  // Разовые услуги не получают скидок за периодичность — контрактной скидки на уборку после ремонта не существует
+  const gamma = params.serviceId === 'post-construction' ? 1 : recurring.gamma
 
   const location = locations.find(l => l.slug === params.locationId) || locations.find(l => l.slug === 'minsk')!
   const delta = location.delta

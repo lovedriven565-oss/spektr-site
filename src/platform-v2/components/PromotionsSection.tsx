@@ -105,7 +105,7 @@ export default function PromotionsSection() {
         </div>
       </section>
 
-      <section id="cta">
+      <section>
         <LeadCTA
           source="promotions"
           prefillService={prefill ? `${prefill.title} (${prefill.discount})` : defaultPrefill}

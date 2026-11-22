@@ -103,7 +103,7 @@ export const contact = contacts
 export const site = siteConfig
 
 /** Telegram bot URL for direct client messages (deeplink with ?text=) */
-export const telegramBotUrl = 'https://t.me/Spectr_Cleaning_Bot'
+export const telegramBotUrl = 'https://t.me/Spectr_Support'
 
 /** Viber direct chat URL */
 export const viberUrl = 'https://viber.me/375291869888'

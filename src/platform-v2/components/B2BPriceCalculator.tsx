@@ -4,7 +4,8 @@ import '../styles/B2BPriceCalculator.css'
 import { useState, useEffect, useRef } from 'react'
 import {
   Building2, Hammer, AppWindow, Warehouse, Store,
-  Sparkles, Utensils, Package, ChevronRight, Info, Sofa, Layers, ParkingSquare,
+  Sparkles, Utensils, Package, ChevronRight, Info, Layers, ParkingSquare,
+  Brush, Droplets,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { calculatePrice } from '@/lib/pricing'
@@ -25,8 +26,9 @@ const B2B_SERVICES: B2BSvc[] = [
   { id: 'shops',             Icon: Store,         title: 'Мойка магазинов',      sub: 'Торговые залы · от 1.50 BYN/м²' },
   { id: 'parking',           Icon: ParkingSquare, title: 'Уборка паркингов',     sub: 'Паркинги · от 0.80 BYN/м²' },
   { id: 'food',              Icon: Utensils,      title: 'Пищ. производство',    sub: 'HACCP · от 4.50 BYN/м²' },
-  { id: 'furniture',         Icon: Sofa,       title: 'Химчистка мебели',     sub: 'B2B · от 8.00 BYN/шт.' },
   { id: 'carpets',           Icon: Layers,     title: 'Химчистка ковров',     sub: 'Ковролин · от 4.00 BYN/м²' },
+  { id: 'floors',            Icon: Brush,      title: 'Размывка полов',       sub: 'Механизированная · от 3.50 BYN/м²' },
+  { id: 'pool',              Icon: Droplets,   title: 'Чистка бассейнов',     sub: 'Вода и чаша · от 5.00 BYN/м²' },
 ]
 
 const OBJECT_TYPES = [
@@ -127,6 +129,7 @@ export default function B2BPriceCalculator({ defaultService }: B2BProps) {
   }
 
   const total    = breakdown?.total ?? 0
+  const payable  = breakdown ? Math.max(total, breakdown.minOrder) : 0
   const animTotal = useCountUp(total)
 
   const handleAreaInput = (v: string) => {
@@ -143,7 +146,7 @@ export default function B2BPriceCalculator({ defaultService }: B2BProps) {
       await fetch('/api/notify/telegram', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ service: svcLabel, area: `${safeArea} м²`, objectType: objLabel, location: cityLabel, price: total, phone: phone || 'не указан' }),
+        body: JSON.stringify({ service: svcLabel, area: `${safeArea} м²`, objectType: objLabel, location: cityLabel, price: `${payable.toLocaleString('ru')} BYN${breakdown?.isContract ? '/мес' : ''}`, phone: phone || 'не указан' }),
       })
     } catch { /* silent */ }
     setSent(true)
@@ -327,7 +330,7 @@ export default function B2BPriceCalculator({ defaultService }: B2BProps) {
               <div className="v2-calc__res-price">
                 <span className="v2-calc__res-from">{''}</span>
                 <span className="v2-calc__res-num">{animTotal.toLocaleString('ru')}</span>
-                <span className="v2-calc__res-cur">BYN</span>
+                <span className="v2-calc__res-cur">BYN{breakdown?.isContract ? '/мес' : ''}</span>
               </div>
 
               {/* Breakdown */}
@@ -335,7 +338,7 @@ export default function B2BPriceCalculator({ defaultService }: B2BProps) {
                 <div className="v2-calc__res-rows">
                   <div className="v2-calc__res-row">
                     <span>Базовая ставка</span>
-                    <span>{breakdown.basePrice.toFixed(2)} BYN/{unit}</span>
+                    <span>{breakdown.basePrice.toFixed(2)} BYN/{breakdown.unit}</span>
                   </div>
                   <div className="v2-calc__res-row">
                     <span>Площадь</span>

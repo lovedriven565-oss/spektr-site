@@ -34,10 +34,10 @@ const SLUG_CALC: Record<string, { type: 'b2c'; svc: B2CSvc } | { type: 'b2b'; sv
   'uborka-ofisov-na-kontrakte':  { type: 'b2b', svc: 'contract' },
   'uborka-skladov':              { type: 'b2b', svc: 'warehouse' },
   'moyka-magazinov':             { type: 'b2b', svc: 'shops' },
-  'uborka-parkingov':            { type: 'b2b', svc: 'industrial' },
-  'mehanizirovannaya-uborka-polov': { type: 'b2b', svc: 'industrial' },
+  'uborka-parkingov':            { type: 'b2b', svc: 'parking' },
+  'mehanizirovannaya-uborka-polov': { type: 'b2b', svc: 'floors' },
   'promyshlennyj-klining':       { type: 'b2b', svc: 'industrial' },
-  'chistka-basseinov':           { type: 'b2b', svc: 'general' },
+  'chistka-basseinov':           { type: 'b2b', svc: 'pool' },
 }
 
 interface Props {
@@ -249,7 +249,7 @@ export default function ServicePage({ params }: Props) {
       <Reveal>
         <ServiceFaqSection faq={service.faq} />
       </Reveal>
-      <section id="cta">
+      <section>
         <Reveal>
           <LeadCTA
             source={`/services/${service.slug}`}

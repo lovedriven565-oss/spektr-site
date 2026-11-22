@@ -153,7 +153,7 @@ export default function PriceCalculator({ defaultService }: Props) {
   else if (isHouseMode) base = Math.round(houseArea * HOUSE_RATE[svc as 'general'|'renovation'])
   else                 base = ROOMS[roomIdx].base[svc as 'general'|'renovation']
 
-  const totalRaw = isWin ? (base + extrasTotal) * (extras.has('two_sides') ? 1.5 : 1) : base + extrasTotal
+  const totalRaw = isWin ? base * (extras.has('two_sides') ? 1.5 : 1) + extrasTotal : base + extrasTotal
   const minOrder = isWin ? MIN_ORDER_WINDOWS : MIN_ORDER_B2C
   const total    = Math.round(totalRaw)
   const hitMin   = (isFur || isCar || isWin) && totalRaw > 0 && totalRaw < minOrder
@@ -194,6 +194,7 @@ export default function PriceCalculator({ defaultService }: Props) {
 
     const source = typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by'
     const segment = 'Для дома'
+    const payable = (isFur || isCar || isWin) ? Math.max(total, minOrder) : total
 
     setStatus('loading')
     try {
@@ -204,7 +205,7 @@ export default function PriceCalculator({ defaultService }: Props) {
           name,
           phone,
           segment,
-          source: `${source} (калькулятор: ${serviceLabel} — ${details}, ~${total} BYN)`,
+          source: `${source} (калькулятор: ${serviceLabel} — ${details}, ~${payable} BYN)`,
         }),
       })
       const data = await res.json().catch(() => ({ ok: false }))

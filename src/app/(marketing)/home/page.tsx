@@ -324,7 +324,7 @@ export default function V2HomePage() {
       <Reveal>
         <Faq />
       </Reveal>
-      <section id="cta">
+      <section>
         <Reveal>
           <LeadCTA defaultSegment="home" />
         </Reveal>

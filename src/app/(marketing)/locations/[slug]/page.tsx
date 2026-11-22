@@ -348,7 +348,7 @@ export default function LocationPage({ params }: Props) {
         <Testimonials testimonials={locationTestimonials.length > 0 ? locationTestimonials : undefined} />
       </Reveal>
 
-      <section id="cta">
+      <section>
         <Reveal>
           <LeadCTA />
         </Reveal>

@@ -89,7 +89,7 @@ export default function ServicesPage() {
         </div>
       </section>
       <SeoServiceHub />
-      <section id="cta">
+      <section>
         <Reveal>
           <LeadCTA />
         </Reveal>

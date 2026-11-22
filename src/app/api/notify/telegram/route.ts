@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 *Тип объекта:* ${calculationData.objectType || 'Не указан'}
 *Город:* ${calculationData.location || 'Не указан'}
 ${phoneStr}-----------------------------------
-*💰 Ориентировочная стоимость:* *${calculationData.price || 'Не рассчитана'} BYN*
+*💰 Ориентировочная стоимость:* *${calculationData.price || 'Не рассчитана'}*
 -----------------------------------
     `;
 
