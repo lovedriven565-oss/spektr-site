@@ -193,8 +193,8 @@ export default function LocationServicePage({ params }: Props) {
       {SLUG_CALC[base.slug] && (
         <Reveal>
           {SLUG_CALC[base.slug].type === 'b2c'
-            ? <PriceCalculator defaultService={(SLUG_CALC[base.slug] as { type: 'b2c'; svc: B2CSvc }).svc} />
-            : <B2BPriceCalculator defaultService={(SLUG_CALC[base.slug] as { type: 'b2b'; svc: string }).svc} />
+            ? <PriceCalculator defaultService={(SLUG_CALC[base.slug] as { type: 'b2c'; svc: B2CSvc }).svc} priceMultiplier={location.delta} />
+            : <B2BPriceCalculator defaultService={(SLUG_CALC[base.slug] as { type: 'b2b'; svc: string }).svc} defaultLocation={location.slug} />
           }
         </Reveal>
       )}
