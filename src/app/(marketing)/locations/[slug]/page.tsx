@@ -11,6 +11,7 @@ import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
 import Testimonials from '@/platform-v2/components/Testimonials'
 
+import { MATRIX_B2C_SLUGS } from '@/lib/localizeService'
 interface Props {
   params: { slug: string }
 }
@@ -253,6 +254,7 @@ export default function LocationPage({ params }: Props) {
                 <ul className="v2-svc-related__list" style={{ columns: 2 }}>
                   {serviceLandings
                     .filter((s) => !location.popularServices.includes(s.slug))
+                    .filter((s) => location.type !== 'district' || MATRIX_B2C_SLUGS.includes(s.slug))
                     .map((service) => (
                       <li key={service.slug} className="v2-svc-related__item">
                         <Link href={`/locations/${location.slug}/${service.slug}`} className="v2-link">

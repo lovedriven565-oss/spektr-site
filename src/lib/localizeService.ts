@@ -21,14 +21,21 @@ const CITY_GENITIVE: Record<string, string> = {
   mogilev: 'Могилёва',
 }
 
+export function geoPhrase(location: Location): string {
+  // Для точечных локаций (ЖК «Минск-Мир») имя самодостаточно —
+  // «в ЖК «Минск-Мир» Минска» читалось бы коряво.
+  return `в ${location.name_prepositional}`
+}
+
 export function localizeText(text: string, location: Location): string {
   const region = REGION_PREPOSITIONAL[location.slug] ?? 'области'
   const genitive = CITY_GENITIVE[location.slug] ?? location.name
+  const geo = geoPhrase(location)
   return text
-    .replace(/в Минске и Минской области/g, `в ${location.name_prepositional} и ${region}`)
+    .replace(/в Минске и Минской области/g, `${geo} и ${region}`)
     .replace(/Минске и области/g, `${location.name_prepositional} и области`)
     .replace(/Минской области/g, region)
-    .replace(/в Минске/g, `в ${location.name_prepositional}`)
+    .replace(/в Минске/g, geo)
     .replace(/Минска/g, genitive)
     .replace(/Минск/g, location.name)
 }
@@ -37,9 +44,9 @@ export function localizeH1(service: ServiceLanding, location: Location): string 
   const localized = localizeText(service.h1, location)
   if (localized !== service.h1) return localized
   if (service.h1.includes(':')) {
-    return service.h1.replace(':', ` в ${location.name_prepositional}:`)
+    return service.h1.replace(':', ` ${geoPhrase(location)}:`)
   }
-  return `${service.h1} в ${location.name_prepositional}`
+  return `${service.h1} ${geoPhrase(location)}`
 }
 
 export function localizePriceString(price: string, delta: number): string {
@@ -52,10 +59,15 @@ export function localizePriceString(price: string, delta: number): string {
 
 export function localizeService(service: ServiceLanding, location: Location): ServiceLanding {
   const h1 = localizeH1(service, location)
-  const cityFaq = {
-    q: `Вы точно работаете в ${location.name_prepositional}, а не только в Минске?`,
-    a: `Да, у нас есть бригады и оборудование для объектов в ${location.name_prepositional} и области. Выезд менеджера на оценку в пределах города бесплатный, условия для удалённых объектов обсуждаются индивидуально.`,
-  }
+  const cityFaq = location.type === 'district'
+    ? {
+        q: `Работаете ли вы именно в ${location.name_prepositional}?`,
+        a: 'Да, это наш домашний город: бригады выезжают в любую точку Минска без доплаты за расстояние. Выезд менеджера на оценку в пределах МКАД бесплатный.',
+      }
+    : {
+        q: `Вы точно работаете в ${location.name_prepositional}, а не только в Минске?`,
+        a: `Да, у нас есть бригады и оборудование для объектов в ${location.name_prepositional} и области. Выезд менеджера на оценку в пределах города бесплатный, условия для удалённых объектов обсуждаются индивидуально.`,
+      }
   const priceNote = {
     q: `Цены в ${location.name_prepositional} отличаются от минских?`,
     a: location.delta === 1
@@ -85,4 +97,22 @@ export function localizeService(service: ServiceLanding, location: Location): Se
 
 export function matrixCities(locations: Location[]): Location[] {
   return locations.filter((l) => l.slug !== 'minsk' && l.type === 'city')
+}
+
+// B2C-услуги — единственные, для которых есть гиперлокальный спрос по районам
+// («химчистка дивана малиновка»). B2B-запросы районно не привязаны.
+export const MATRIX_B2C_SLUGS = [
+  'uborka-kvartir',
+  'generalnaya-uborka',
+  'uborka-posle-stroitelstva',
+  'myte-okon-i-vitrin',
+  'himchistka-mebeli',
+  'himchistka-kovrov',
+  'himchistka-divanov',
+  'himchistka-matrasov',
+  'uborka-kottedzhej',
+]
+
+export function matrixDistricts(locations: Location[]): Location[] {
+  return locations.filter((l) => l.type === 'district')
 }
