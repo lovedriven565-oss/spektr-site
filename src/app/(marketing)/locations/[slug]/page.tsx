@@ -234,7 +234,7 @@ export default function LocationPage({ params }: Props) {
               {popularServices.map((service) => (
                 <Link
                   key={service.slug}
-                  href={`/services/${service.slug}`}
+                  href={location.slug === 'minsk' ? `/services/${service.slug}` : `/locations/${location.slug}/${service.slug}`}
                   className="v2-svc-pricing__row"
                   style={{ textDecoration: 'none', color: 'inherit' }}
                 >
@@ -247,6 +247,22 @@ export default function LocationPage({ params }: Props) {
                 </Link>
               ))}
             </div>
+            {location.slug !== 'minsk' && (
+              <div style={{ marginTop: '24px' }}>
+                <p className="v2-eyebrow">Все услуги в {location.name_prepositional}</p>
+                <ul className="v2-svc-related__list" style={{ columns: 2 }}>
+                  {serviceLandings
+                    .filter((s) => !location.popularServices.includes(s.slug))
+                    .map((service) => (
+                      <li key={service.slug} className="v2-svc-related__item">
+                        <Link href={`/locations/${location.slug}/${service.slug}`} className="v2-link">
+                          {service.title} в {location.name_prepositional}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
       </Reveal>

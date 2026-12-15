@@ -42,6 +42,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: location.slug === 'minsk' ? 0.9 : 0.7,
   }))
 
+  // Regional service×city matrix (Minsk excluded — /services/* already owns it)
+  const matrixCities = locations.filter((l) => l.slug !== 'minsk' && l.type === 'city')
+  const matrixRoutes = matrixCities.flatMap((location) =>
+    serviceLandings.map((service) => ({
+      url: `${baseUrl}/locations/${location.slug}/${service.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+  )
+
   const blogRoutes = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(post.date),
@@ -49,6 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  return [...staticRoutes, ...serviceRoutes, ...locationRoutes, ...blogRoutes]
+  return [...staticRoutes, ...serviceRoutes, ...locationRoutes, ...matrixRoutes, ...blogRoutes]
 }
 

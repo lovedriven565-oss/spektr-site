@@ -123,7 +123,9 @@ export default function ServicePage({ params }: Props) {
   const relatedArticles = related
     ? blogPosts.filter((p) => related.blogSlugs.includes(p.slug))
     : []
-  const availableCities = locations.filter((l) => l.popularServices.includes(service.slug))
+  // Regional matrix pages exist for every non-Minsk city; Minsk keeps its generic
+  // location page link because /services/* already owns Minsk service queries.
+  const availableCities = locations.filter((l) => l.type === 'city')
 
   const serviceSchema = generateServiceSchema(
     service,
@@ -233,7 +235,7 @@ export default function ServicePage({ params }: Props) {
                     <ul className="v2-svc-related__list">
                       {availableCities.map((l) => (
                         <li key={l.slug} className="v2-svc-related__item">
-                          <Link href={`/locations/${l.slug}`} className="v2-link">
+                          <Link href={l.slug === 'minsk' ? `/locations/${l.slug}` : `/locations/${l.slug}/${service.slug}`} className="v2-link">
                             {service.title} в {l.name_prepositional}
                           </Link>
                         </li>
