@@ -31,13 +31,31 @@ export function localizeText(text: string, location: Location): string {
   const region = REGION_PREPOSITIONAL[location.slug] ?? 'области'
   const genitive = CITY_GENITIVE[location.slug] ?? location.name
   const geo = geoPhrase(location)
+  // Замена через сентинелы в один проход: цепочные replace ломались на
+  // «Минск-Мир» — вставленный geo-текст сам содержит «Минск» и матчился
+  // следующим правилом, давая «Минск-Мир-Мир».
+  if (location.type === 'district') {
+    // Точечная локация внутри Минска: общегородские упоминания остаются
+    // корректными («выезд по Минску»), локализуем только якорные фразы.
+    return text
+      .replace(/в Минске и Минской области/g, '\u0001')
+      .replace(/в Минске/g, '\u0004')
+      .replace(/\u0001/g, geo)
+      .replace(/\u0004/g, geo)
+  }
   return text
-    .replace(/в Минске и Минской области/g, `${geo} и ${region}`)
-    .replace(/Минске и области/g, `${location.name_prepositional} и области`)
-    .replace(/Минской области/g, region)
-    .replace(/в Минске/g, geo)
-    .replace(/Минска/g, genitive)
-    .replace(/Минск/g, location.name)
+    .replace(/в Минске и Минской области/g, '\u0001')
+    .replace(/Минске и области/g, '\u0002')
+    .replace(/Минской области/g, '\u0003')
+    .replace(/в Минске/g, '\u0004')
+    .replace(/Минска/g, '\u0005')
+    .replace(/Минск/g, '\u0006')
+    .replace(/\u0001/g, `${geo} и ${region}`)
+    .replace(/\u0002/g, `${location.name_prepositional} и области`)
+    .replace(/\u0003/g, region)
+    .replace(/\u0004/g, geo)
+    .replace(/\u0005/g, genitive)
+    .replace(/\u0006/g, location.name)
 }
 
 export function localizeH1(service: ServiceLanding, location: Location): string {
