@@ -62,7 +62,8 @@ export default function Analytics() {
               ym(${ymId}, "init", {
                 clickmap:true,
                 trackLinks:true,
-                accurateTrackBounce:true
+                accurateTrackBounce:true,
+                webvisor:true
               });
             `}
           </Script>
