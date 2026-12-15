@@ -9,6 +9,7 @@ import BeforeAfter from '@/platform-v2/components/BeforeAfter'
 import Testimonials from '@/platform-v2/components/Testimonials'
 import Faq from '@/platform-v2/components/Faq'
 import LeadCTA from '@/platform-v2/components/LeadCTA'
+import HomeSeoText from '@/platform-v2/components/HomeSeoText'
 import V2Footer from '@/platform-v2/components/V2Footer'
 import { cases, principles } from '@/platform-v2/data/home'
 import { generateBreadcrumbSchema } from '@/lib/seo'
@@ -76,6 +77,7 @@ export default function HomePage() {
         <Process />
         <Testimonials />
         <Faq />
+        <HomeSeoText />
         <LeadCTA />
       </main>
       <V2Footer />

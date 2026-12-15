@@ -44,13 +44,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Regional service×city matrix (Minsk excluded — /services/* already owns it)
   const matrixCities = locations.filter((l) => l.slug !== 'minsk' && l.type === 'city')
-  const matrixRoutes = matrixCities.flatMap((location) =>
+  const cityMatrixRoutes = matrixCities.flatMap((location) =>
     serviceLandings.map((service) => ({
       url: `${baseUrl}/locations/${location.slug}/${service.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
   )
+  // Точечные локации (ЖК «Минск-Мир») — матрица только по B2C-услугам
+  const matrixB2c = [
+    'uborka-kvartir','generalnaya-uborka','uborka-posle-stroitelstva','myte-okon-i-vitrin',
+    'himchistka-mebeli','himchistka-kovrov','himchistka-divanov','himchistka-matrasov','uborka-kottedzhej',
+  ]
+  const districtMatrixRoutes = locations
+    .filter((l) => l.type === 'district')
+    .flatMap((location) =>
+      serviceLandings.filter((service) => matrixB2c.includes(service.slug)).map((service) => ({
+        url: `${baseUrl}/locations/${location.slug}/${service.slug}`,
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+      })),
+    )
+  const matrixRoutes = [...cityMatrixRoutes, ...districtMatrixRoutes]
 
   const blogRoutes = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,

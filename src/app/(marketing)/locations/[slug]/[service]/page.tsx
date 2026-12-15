@@ -6,7 +6,7 @@ import { getReviews } from '@/content/reviews'
 import { locations, getLocationBySlug } from '@/content/locations'
 import { serviceRelatedContent } from '@/content/relatedContent'
 import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo'
-import { localizeService, matrixCities } from '@/lib/localizeService'
+import { localizeService, matrixCities, matrixDistricts, MATRIX_B2C_SLUGS } from '@/lib/localizeService'
 import ServiceHero from '@/platform-v2/components/ServiceHero'
 import ServiceBody from '@/platform-v2/components/ServiceBody'
 import ServiceFaqSection from '@/platform-v2/components/ServiceFaqSection'
@@ -44,18 +44,30 @@ interface Props {
 }
 
 const cities = matrixCities(locations)
+const districts = matrixDistricts(locations)
 
+// Матрица: региональные города × все услуги + районы Минска × только B2C
+// (гиперлокальный спрос районный только у B2C, B2B-запросы к району не привязаны)
 export function generateStaticParams() {
-  return cities.flatMap((location) =>
+  const cityParams = cities.flatMap((location) =>
     serviceLandings.map((s) => ({ slug: location.slug, service: s.slug })),
   )
+  const districtParams = districts.flatMap((location) =>
+    serviceLandings
+      .filter((s) => MATRIX_B2C_SLUGS.includes(s.slug))
+      .map((s) => ({ slug: location.slug, service: s.slug })),
+  )
+  return [...cityParams, ...districtParams]
 }
 
 function getMatrixEntry(params: Props['params']) {
   const location = getLocationBySlug(params.slug)
   const base = serviceLandings.find((s) => s.slug === params.service)
   if (!location || !base) return null
-  if (!cities.some((c) => c.slug === location.slug)) return null
+  const isCityMatrix = cities.some((c) => c.slug === location.slug)
+  const isDistrictMatrix =
+    districts.some((d) => d.slug === location.slug) && MATRIX_B2C_SLUGS.includes(base.slug)
+  if (!isCityMatrix && !isDistrictMatrix) return null
   return { location, service: localizeService(base, location), base }
 }
 
@@ -150,10 +162,14 @@ export default function LocationServicePage({ params }: Props) {
   const faqSchema = generateFAQSchema(service.faq)
 
   const related = serviceRelatedContent[base.slug]
-  const relatedServices = related
+  const relatedServicesAll = related
     ? serviceLandings.filter((s) => related.relatedServiceSlugs.includes(s.slug))
     : []
-  const otherCities = cities.filter((c) => c.slug !== location.slug)
+  // On district matrix pages only B2C siblings exist — filter out B2B links
+  const relatedServices = location.type === 'district'
+    ? relatedServicesAll.filter((s) => MATRIX_B2C_SLUGS.includes(s.slug))
+    : relatedServicesAll
+  const siblings = (location.type === 'district' ? districts : cities).filter((c) => c.slug !== location.slug)
 
   return (
     <>
@@ -222,14 +238,16 @@ export default function LocationServicePage({ params }: Props) {
                 </div>
               )}
               <div>
-                <p className="v2-eyebrow">{service.title} в других городах</p>
+                <p className="v2-eyebrow">{service.title} {location.type === 'district' ? 'в других районах' : 'в других городах'}</p>
                 <ul className="v2-svc-related__list">
-                  <li className="v2-svc-related__item">
-                    <Link href={`/services/${base.slug}`} className="v2-link">
-                      {service.title} в Минске
-                    </Link>
-                  </li>
-                  {otherCities.map((c) => (
+                  {location.type !== 'district' && (
+                    <li className="v2-svc-related__item">
+                      <Link href={`/services/${base.slug}`} className="v2-link">
+                        {service.title} в Минске
+                      </Link>
+                    </li>
+                  )}
+                  {siblings.map((c) => (
                     <li key={c.slug} className="v2-svc-related__item">
                       <Link href={`/locations/${c.slug}/${base.slug}`} className="v2-link">
                         {service.title} в {c.name_prepositional}

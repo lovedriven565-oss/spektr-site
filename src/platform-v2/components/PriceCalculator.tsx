@@ -106,6 +106,21 @@ export default function PriceCalculator({ defaultService, priceMultiplier }: Pro
   const [extras,       setExtras]      = useState<Set<string>>(new Set())
   const [name,         setName]        = useState('')
   const [phone,        setPhone]       = useState('')
+  // Онлайн-бронирование: необязательные дата и временной слот.
+  // Закрывает разрыв с конкурентами (kitt.by, getclean.by) — заказ без звонка.
+  const [bookingDate,  setBookingDate] = useState('')
+  const [bookingSlot,  setBookingSlot] = useState('')
+  // Локальная дата пользователя, не UTC: в Минске (UTC+3) toISOString до 03:00
+  // ночи отдаёт «вчера», и min пропускал прошедшую дату.
+  const localToday = () => {
+    const d = new Date()
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+  }
+  const SLOT_END_HOURS: Record<string, number> = { morning: 12, day: 16, evening: 20 }
+  const isSlotElapsed = (slot: string) => {
+    if (!bookingDate || bookingDate !== localToday()) return false
+    return new Date().getHours() >= (SLOT_END_HOURS[slot] ?? 24)
+  }
   const [status,       setStatus]      = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [hasInteracted, setHasInteracted] = useState(false)
   const [headerVisible, setHeaderVisible] = useState(true)
@@ -200,6 +215,13 @@ export default function PriceCalculator({ defaultService, priceMultiplier }: Pro
     const segment = 'Для дома'
     const payable = (isFur || isCar || isWin) ? Math.max(total, minOrder) : total
 
+    const SLOT_LABELS: Record<string, string> = { morning: '09:00–12:00', day: '12:00–16:00', evening: '16:00–20:00' }
+    const validDate = bookingDate && bookingDate >= localToday() ? bookingDate : ''
+    const validSlot = bookingSlot && !isSlotElapsed(bookingSlot) ? bookingSlot : ''
+    const booking = validDate
+      ? ` | БРОНИРОВАНИЕ: ${validDate}${validSlot ? `, ${SLOT_LABELS[validSlot] ?? validSlot}` : ''}`
+      : ''
+
     setStatus('loading')
     try {
       const res = await fetch('/api/v2-lead', {
@@ -209,7 +231,7 @@ export default function PriceCalculator({ defaultService, priceMultiplier }: Pro
           name,
           phone,
           segment,
-          source: `${source} (калькулятор: ${serviceLabel} — ${details}, ~${payable} BYN)`,
+          source: `${source} (калькулятор: ${serviceLabel} — ${details}, ~${payable} BYN${booking})`,
         }),
       })
       const data = await res.json().catch(() => ({ ok: false }))
@@ -408,13 +430,31 @@ export default function PriceCalculator({ defaultService, priceMultiplier }: Pro
                   placeholder="+375 (__)  ___-__-__" value={phone}
                   onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" />
               </div>
+              <div className="v2-calc__phone-row v2-calc__phone-row--light">
+                <label className="v2-calc__phone-label v2-calc__phone-label--dark" htmlFor="calc-date-m">Дата уборки <span style={{ opacity: 0.6, fontWeight: 400 }}>(необязательно)</span></label>
+                <input id="calc-date-m" type="date" className="v2-calc__phone-input v2-calc__phone-input--light"
+                  value={bookingDate} min={localToday()}
+                  onChange={e => setBookingDate(e.target.value)} />
+              </div>
+              {bookingDate && (
+                <div className="v2-calc__phone-row v2-calc__phone-row--light">
+                  <label className="v2-calc__phone-label v2-calc__phone-label--dark" htmlFor="calc-slot-m">Удобное время</label>
+                  <select id="calc-slot-m" className="v2-calc__phone-input v2-calc__phone-input--light" value={bookingSlot}
+                    onChange={e => setBookingSlot(e.target.value)}>
+                    <option value="">Любое время</option>
+                    <option value="morning" disabled={isSlotElapsed('morning')}>Утро, 09:00–12:00{isSlotElapsed('morning') ? ' (уже прошло)' : ''}</option>
+                    <option value="day" disabled={isSlotElapsed('day')}>День, 12:00–16:00{isSlotElapsed('day') ? ' (уже прошло)' : ''}</option>
+                    <option value="evening" disabled={isSlotElapsed('evening')}>Вечер, 16:00–20:00{isSlotElapsed('evening') ? ' (уже прошло)' : ''}</option>
+                  </select>
+                </div>
+              )}
               {status === 'error' && (
                 <p style={{ fontSize: '13px', color: 'var(--v2-error, #c53030)', marginBottom: '8px' }}>
                   Не удалось отправить. Попробуйте ещё раз или позвоните нам.
                 </p>
               )}
               <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta v2-calc__res-cta--light" disabled={!canSubmit || status === 'loading' || status === 'success'}>
-                {status === 'loading' ? 'Отправляем…' : status === 'success' ? 'Заявка отправлена ✓' : 'Получить точный расчёт'}
+                {status === 'loading' ? 'Отправляем…' : status === 'success' ? (bookingDate ? 'Принято! Подтвердим время по телефону ✓' : 'Заявка отправлена ✓') : bookingDate ? 'Забронировать уборку' : 'Получить точный расчёт'}
                 {status === 'idle' && <ChevronRight size={16} strokeWidth={2.5} />}
               </button>
               <p style={{ fontSize: '12px', color: 'var(--v2-muted)', marginTop: '10px', lineHeight: '1.5' }}>
@@ -474,6 +514,24 @@ export default function PriceCalculator({ defaultService, priceMultiplier }: Pro
                   placeholder="+375 (__)  ___-__-__" value={phone}
                   onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" />
               </div>
+              <div className="v2-calc__phone-row">
+                <label className="v2-calc__phone-label" htmlFor="calc-date">Дата уборки <span style={{ opacity: 0.6, fontWeight: 400 }}>(необязательно)</span></label>
+                <input id="calc-date" type="date" className="v2-calc__phone-input"
+                  value={bookingDate} min={localToday()}
+                  onChange={e => setBookingDate(e.target.value)} />
+              </div>
+              {bookingDate && (
+                <div className="v2-calc__phone-row">
+                  <label className="v2-calc__phone-label" htmlFor="calc-slot">Удобное время</label>
+                  <select id="calc-slot" className="v2-calc__phone-input" value={bookingSlot}
+                    onChange={e => setBookingSlot(e.target.value)}>
+                    <option value="">Любое время</option>
+                    <option value="morning" disabled={isSlotElapsed('morning')}>Утро, 09:00–12:00{isSlotElapsed('morning') ? ' (уже прошло)' : ''}</option>
+                    <option value="day" disabled={isSlotElapsed('day')}>День, 12:00–16:00{isSlotElapsed('day') ? ' (уже прошло)' : ''}</option>
+                    <option value="evening" disabled={isSlotElapsed('evening')}>Вечер, 16:00–20:00{isSlotElapsed('evening') ? ' (уже прошло)' : ''}</option>
+                  </select>
+                </div>
+              )}
 
               {status === 'error' && (
                 <p className="v2-calc__res-note" style={{ color: 'var(--v2-error, #c53030)' }}>
@@ -482,7 +540,7 @@ export default function PriceCalculator({ defaultService, priceMultiplier }: Pro
               )}
 
               <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta" disabled={!canSubmit || status === 'loading' || status === 'success'}>
-                {status === 'loading' ? 'Отправляем…' : status === 'success' ? 'Заявка отправлена ✓' : 'Получить точный расчёт'}
+                {status === 'loading' ? 'Отправляем…' : status === 'success' ? (bookingDate ? 'Принято! Подтвердим время по телефону ✓' : 'Заявка отправлена ✓') : bookingDate ? 'Забронировать уборку' : 'Получить точный расчёт'}
                 {status === 'idle' && <ChevronRight size={16} strokeWidth={2.5} />}
               </button>
 
