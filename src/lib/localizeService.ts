@@ -1,0 +1,88 @@
+import type { ServiceLanding } from '@/content/serviceLandings'
+import type { Location } from '@/content/locations'
+
+// Regional service×city matrix: adapts a Minsk-centric ServiceLanding into a
+// localized variant for a regional city. Minsk itself is excluded — the canonical
+// /services/* pages already own Minsk queries, matrix pages there would cannibalize.
+
+const REGION_PREPOSITIONAL: Record<string, string> = {
+  gomel: 'Гомельской области',
+  brest: 'Брестской области',
+  grodno: 'Гродненской области',
+  vitebsk: 'Витебской области',
+  mogilev: 'Могилёвской области',
+}
+
+const CITY_GENITIVE: Record<string, string> = {
+  gomel: 'Гомеля',
+  brest: 'Бреста',
+  grodno: 'Гродно',
+  vitebsk: 'Витебска',
+  mogilev: 'Могилёва',
+}
+
+export function localizeText(text: string, location: Location): string {
+  const region = REGION_PREPOSITIONAL[location.slug] ?? 'области'
+  const genitive = CITY_GENITIVE[location.slug] ?? location.name
+  return text
+    .replace(/в Минске и Минской области/g, `в ${location.name_prepositional} и ${region}`)
+    .replace(/Минске и области/g, `${location.name_prepositional} и области`)
+    .replace(/Минской области/g, region)
+    .replace(/в Минске/g, `в ${location.name_prepositional}`)
+    .replace(/Минска/g, genitive)
+    .replace(/Минск/g, location.name)
+}
+
+export function localizeH1(service: ServiceLanding, location: Location): string {
+  const localized = localizeText(service.h1, location)
+  if (localized !== service.h1) return localized
+  if (service.h1.includes(':')) {
+    return service.h1.replace(':', ` в ${location.name_prepositional}:`)
+  }
+  return `${service.h1} в ${location.name_prepositional}`
+}
+
+export function localizePriceString(price: string, delta: number): string {
+  if (delta === 1) return price
+  const match = /(\d+\.?\d*)/.exec(price)
+  if (!match) return price
+  const value = Math.round(parseFloat(match[1]) * delta * 100) / 100
+  return price.replace(match[1], value.toFixed(2))
+}
+
+export function localizeService(service: ServiceLanding, location: Location): ServiceLanding {
+  const h1 = localizeH1(service, location)
+  const cityFaq = {
+    q: `Вы точно работаете в ${location.name_prepositional}, а не только в Минске?`,
+    a: `Да, у нас есть бригады и оборудование для объектов в ${location.name_prepositional} и области. Выезд менеджера на оценку в пределах города бесплатный, условия для удалённых объектов обсуждаются индивидуально.`,
+  }
+  const priceNote = {
+    q: `Цены в ${location.name_prepositional} отличаются от минских?`,
+    a: location.delta === 1
+      ? 'Нет, мы держим единый прайс по всей зоне обслуживания.'
+      : `Да, для ${CITY_GENITIVE[location.slug] ?? location.name} действует региональный коэффициент — цены примерно на ${Math.round((1 - location.delta) * 100)}% ниже минских при том же стандарте качества и договоре.`,
+  }
+
+  return {
+    ...service,
+    h1,
+    title: localizeText(service.title, location),
+    metaTitle: undefined,
+    metaDescription: localizeText(service.metaDescription, location),
+    offer: localizeText(service.offer, location),
+    benefits: service.benefits.map((b) => localizeText(b, location)),
+    includes: service.includes,
+    priceFactors: service.priceFactors,
+    cases: service.cases,
+    faq: [cityFaq, priceNote, ...service.faq.map((f) => ({ q: localizeText(f.q, location), a: localizeText(f.a, location) }))],
+    priceFrom: localizePriceString(service.priceFrom, location.delta),
+    prices: service.prices?.map((p) => ({
+      ...p,
+      price: /^\s*от\s*\d/.test(p.price) ? localizePriceString(p.price, location.delta) : p.price,
+    })),
+  }
+}
+
+export function matrixCities(locations: Location[]): Location[] {
+  return locations.filter((l) => l.slug !== 'minsk' && l.type === 'city')
+}
