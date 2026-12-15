@@ -12,6 +12,18 @@ export interface ServiceRelatedContent {
 }
 
 export const serviceRelatedContent: Record<string, ServiceRelatedContent> = {
+  'uborka-posle-pozhara': {
+    relatedServiceSlugs: ['udalenie-zapahov-ozonirovanie', 'uborka-zapushennoj-kvartiry', 'himchistka-mebeli'],
+    blogSlugs: [],
+  },
+  'uborka-zapushennoj-kvartiry': {
+    relatedServiceSlugs: ['generalnaya-uborka', 'udalenie-zapahov-ozonirovanie', 'himchistka-mebeli'],
+    blogSlugs: ['sindrom-plyushkina-uborka-zapushchennoy-kvartiry-minsk'],
+  },
+  'udalenie-zapahov-ozonirovanie': {
+    relatedServiceSlugs: ['uborka-posle-pozhara', 'uborka-zapushennoj-kvartiry', 'himchistka-mebeli'],
+    blogSlugs: ['anatomiya-ozonirovaniya-unichtozhenie-zapahov-tabaka-syrosti'],
+  },
   'uborka-ofisov-na-kontrakte': {
     relatedServiceSlugs: ['generalnaya-uborka', 'mehanizirovannaya-uborka-polov', 'uborka-skladov'],
     blogSlugs: [
