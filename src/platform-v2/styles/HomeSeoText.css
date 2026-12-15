@@ -40,9 +40,12 @@
 .v2-seo__panel-inner {
   overflow: hidden; min-height: 0;
   opacity: 0; transform: translateY(-4px);
-  transition: opacity 0.4s var(--v2-ease) 0.05s, transform 0.5s var(--v2-ease) 0.05s;
+  /* visibility убирает свёрнутые ссылки из tab-order и скринридеров:
+     без неё фокус попадал на невидимые элементы (a11y) */
+  visibility: hidden;
+  transition: opacity 0.4s var(--v2-ease) 0.05s, transform 0.5s var(--v2-ease) 0.05s, visibility 0s linear 0.5s;
 }
-.v2-seo__panel[data-open="true"] .v2-seo__panel-inner { opacity: 1; transform: none; }
+.v2-seo__panel[data-open="true"] .v2-seo__panel-inner { opacity: 1; transform: none; visibility: visible; transition-delay: 0.05s, 0.05s, 0s; }
 
 .v2-seo__panel-inner p {
   font-size: 15.5px; line-height: 1.75; color: var(--v2-ink-soft);
