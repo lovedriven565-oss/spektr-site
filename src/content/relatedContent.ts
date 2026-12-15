@@ -45,6 +45,7 @@ export const serviceRelatedContent: Record<string, ServiceRelatedContent> = {
     relatedServiceSlugs: ['uborka-kvartir', 'himchistka-mebeli', 'myte-okon-i-vitrin'],
     blogSlugs: [
       'generalnaya-uborka-kvartiry-minsk',
+      'prednovogodnyaya-uborka-minsk',
       'chek-list-priemki-uborki',
       'sindrom-plyushkina-uborka-zapushchennoy-kvartiry-minsk',
     ],

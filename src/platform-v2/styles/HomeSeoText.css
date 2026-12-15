@@ -1,0 +1,58 @@
+/* SEO-блок главной — редакционный аккордеон вместо стены текста */
+.v2-seo { max-width: 900px; }
+.v2-seo__head { margin-bottom: 28px; }
+.v2-seo__head .v2-eyebrow { margin-bottom: 10px; }
+.v2-seo__head .v2-h2 { margin-bottom: 14px; }
+.v2-seo__lede { max-width: 720px; }
+
+.v2-seo__list { border-top: 1px solid var(--v2-hairline); }
+.v2-seo__item { border-bottom: 1px solid var(--v2-hairline); }
+
+.v2-seo__item-head { margin: 0; }
+.v2-seo__toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; padding: 20px 4px; border: 0; background: transparent;
+  font: inherit; font-size: clamp(16px, 1.5vw, 19px); font-weight: 600; letter-spacing: -0.01em;
+  color: var(--v2-ink); text-align: left; cursor: pointer;
+  transition: color 0.3s var(--v2-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.v2-seo__toggle:hover { color: var(--v2-accent); }
+
+.v2-seo__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; flex: none; border-radius: 999px;
+  border: 1px solid var(--v2-hairline-strong); color: var(--v2-ink-soft);
+  transition: transform 0.45s var(--v2-ease), background 0.3s var(--v2-ease), color 0.3s var(--v2-ease), border-color 0.3s var(--v2-ease);
+}
+.v2-seo__toggle:hover .v2-seo__icon { border-color: var(--v2-accent); color: var(--v2-accent); }
+.v2-seo__item[data-open="true"] .v2-seo__icon {
+  transform: rotate(45deg);
+  background: var(--v2-accent); border-color: var(--v2-accent); color: var(--v2-accent-ink);
+}
+
+/* Panel: grid-rows trick — smooth height animation without JS measuring */
+.v2-seo__panel {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--v2-ease);
+}
+.v2-seo__panel[data-open="true"] { grid-template-rows: 1fr; }
+.v2-seo__panel-inner {
+  overflow: hidden; min-height: 0;
+  opacity: 0; transform: translateY(-4px);
+  /* visibility убирает свёрнутые ссылки из tab-order и скринридеров:
+     без неё фокус попадал на невидимые элементы (a11y) */
+  visibility: hidden;
+  transition: opacity 0.4s var(--v2-ease) 0.05s, transform 0.5s var(--v2-ease) 0.05s, visibility 0s linear 0.5s;
+}
+.v2-seo__panel[data-open="true"] .v2-seo__panel-inner { opacity: 1; transform: none; visibility: visible; transition-delay: 0.05s, 0.05s, 0s; }
+
+.v2-seo__panel-inner p {
+  font-size: 15.5px; line-height: 1.75; color: var(--v2-ink-soft);
+  max-width: 760px; margin: 0 0 14px;
+}
+.v2-seo__panel-inner p:last-child { margin-bottom: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-seo__panel, .v2-seo__panel-inner, .v2-seo__icon { transition: none; }
+}
