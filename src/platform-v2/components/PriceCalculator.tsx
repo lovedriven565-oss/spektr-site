@@ -90,9 +90,11 @@ function useCountUp(target: number) {
   return val
 }
 
-interface Props { defaultService?: ServiceId }
+interface Props { defaultService?: ServiceId; priceMultiplier?: number }
 
-export default function PriceCalculator({ defaultService }: Props) {
+export default function PriceCalculator({ defaultService, priceMultiplier }: Props) {
+  const pm = priceMultiplier ?? 1
+  const sp = (n: number) => Math.round(n * pm)
   const [svc,          setSvc]         = useState<ServiceId>(defaultService ?? 'general')
   const [roomIdx,      setRoomIdx]     = useState(1)
   const [houseArea,    setHouseArea]   = useState(100)
@@ -153,7 +155,9 @@ export default function PriceCalculator({ defaultService }: Props) {
   else if (isHouseMode) base = Math.round(houseArea * HOUSE_RATE[svc as 'general'|'renovation'])
   else                 base = ROOMS[roomIdx].base[svc as 'general'|'renovation']
 
-  const totalRaw = isWin ? base * (extras.has('two_sides') ? 1.5 : 1) + extrasTotal : base + extrasTotal
+  // Regional pages pass priceMultiplier (location delta): it scales every quote
+  // while the minimum order stays put — it covers logistics, not labour.
+  const totalRaw = (isWin ? base * (extras.has('two_sides') ? 1.5 : 1) + extrasTotal : base + extrasTotal) * pm
   const minOrder = isWin ? MIN_ORDER_WINDOWS : MIN_ORDER_B2C
   const total    = Math.round(totalRaw)
   const hitMin   = (isFur || isCar || isWin) && totalRaw > 0 && totalRaw < minOrder
@@ -294,7 +298,7 @@ export default function PriceCalculator({ defaultService }: Props) {
                     <div key={f.id} className="v2-calc__fur-row">
                       <div className="v2-calc__fur-label">
                         <span>{f.label}</span>
-                        <small>от {f.price} BYN/{f.note}</small>
+                        <small>от {sp(f.price)} BYN/{f.note}</small>
                       </div>
                       <div className="v2-calc__stepper">
                         <button className="v2-calc__stp-btn" type="button" onClick={() => stepFur(f.id,-1)} disabled={(furCounts[f.id]??0)<=0} aria-label="−"><Minus size={14} strokeWidth={2.5}/></button>
@@ -321,7 +325,7 @@ export default function PriceCalculator({ defaultService }: Props) {
                     ))}
                   </div>
                   <p className="v2-calc__carpet-rate">
-                    Ставка: {carpetRate(carpetArea)} BYN/м²
+                    Ставка: {sp(carpetRate(carpetArea))} BYN/м²
                     {carpetArea<10?' (до 10 м²)':carpetArea<30?' (10–30 м²)':' (от 30 м²)'}
                   </p>
                 </div>
@@ -342,7 +346,7 @@ export default function PriceCalculator({ defaultService }: Props) {
                           onChange={e => handleHouseInput(e.target.value)} aria-label="Площадь дома" />
                         <span className="v2-b2bcalc__area-unit">м²</span>
                       </div>
-                      <p className="v2-calc__carpet-rate">Ставка: {HOUSE_RATE[svc as 'general'|'renovation']} BYN/м²</p>
+                      <p className="v2-calc__carpet-rate">Ставка: {sp(HOUSE_RATE[svc as 'general'|'renovation'])} BYN/м²</p>
                     </div>
                   )}
                 </>
@@ -363,7 +367,7 @@ export default function PriceCalculator({ defaultService }: Props) {
                       <span className="v2-calc__extra-cb" />
                       <span className="v2-calc__extra-lbl">{a.label}</span>
                       <span className="v2-calc__extra-prc">
-                        {a.id==='two_sides' ? `×${a.price}` : `+${a.price} BYN`}
+                        {a.id==='two_sides' ? `×${a.price}` : `+${sp(a.price)} BYN`}
                         {a.note && <small style={{display:'block',opacity:.7}}>{a.note}</small>}
                       </span>
                     </button>
@@ -447,7 +451,7 @@ export default function PriceCalculator({ defaultService }: Props) {
                   {FUR_ITEMS.filter(f=>(furCounts[f.id]??0)>0).map(f=>(
                     <div key={f.id} className="v2-calc__res-row v2-calc__res-row--sub">
                       <span>{f.label} ×{furCounts[f.id]}</span>
-                      <span>{(furCounts[f.id]??0)*f.price} BYN</span>
+                      <span>{sp((furCounts[f.id]??0)*f.price)} BYN</span>
                     </div>
                   ))}
                 </div>

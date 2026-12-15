@@ -99,16 +99,16 @@ function useCountUp(target: number) {
 
 /* ── Component ────────────────────────────────────────────────────────────── */
 
-interface B2BProps { defaultService?: string }
+interface B2BProps { defaultService?: string; defaultLocation?: string }
 
-export default function B2BPriceCalculator({ defaultService }: B2BProps) {
+export default function B2BPriceCalculator({ defaultService, defaultLocation }: B2BProps) {
   const [svcId,        setSvcId]        = useState(defaultService ?? 'contract')
   const [area,         setArea]         = useState(300)
   const [areaInput,    setAreaInput]    = useState('300')
   const [objectTypeId, setObjectTypeId] = useState('office')
   const [urgencyId,    setUrgencyId]    = useState('standard')
   const [periodicityId,setPeriodicityId]= useState('once')
-  const [locationId,   setLocationId]   = useState('minsk')
+  const [locationId,   setLocationId]   = useState(defaultLocation ?? 'minsk')
   const [phone,        setPhone]        = useState('')
   const [sent,         setSent]         = useState(false)
 
