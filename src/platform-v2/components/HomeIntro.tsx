@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, Building2, Home } from 'lucide-react'
+import { responsiveSrcSet } from '@/lib/responsive'
 
 const estimates = [
   {
@@ -56,6 +57,19 @@ export default function HomeIntro() {
           Запросить точную стоимость <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </div>
+
+      <figure className="v2-intro__media">
+        <img
+          src="/images/hero-kvartira-process.webp"
+          srcSet={responsiveSrcSet('/images/hero-kvartira-process.webp')}
+          sizes="(max-width: 740px) 100vw, 1180px"
+          alt="Клинеры Спектр Клининг за работой: мойка панорамных окон и уборка квартиры в Минске"
+          width={1344}
+          height={756}
+          loading="eager"
+          fetchPriority="high"
+        />
+      </figure>
     </section>
   )
 }
