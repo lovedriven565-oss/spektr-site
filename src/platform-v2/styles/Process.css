@@ -14,3 +14,27 @@
 .v2-process__standlist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px 40px; font-size: 15px; font-weight: 500; }
 .v2-process__standlist li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.45; }
 .v2-process__standlist svg { color: var(--v2-accent); flex-shrink: 0; margin-top: 3px; }
+
+/* Фото процесса работы рядом со стандартами */
+.v2-process__standards {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+.v2-process__standmedia {
+  margin: 0;
+  border-radius: var(--v2-radius);
+  overflow: hidden;
+}
+.v2-process__standmedia img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1344 / 756;
+  object-fit: cover;
+}
+.v2-process__standlist { grid-template-columns: 1fr; }
+@media (max-width: 860px) {
+  .v2-process__standards { grid-template-columns: 1fr; }
+}

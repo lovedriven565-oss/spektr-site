@@ -1,6 +1,7 @@
 import '../styles/Process.css'
 import { PhoneCall, ClipboardCheck, Sparkles, BadgeCheck, Check } from 'lucide-react'
 import { process } from '../data/home'
+import { responsiveSrcSet } from '@/lib/responsive'
 
 const stepIcons = [PhoneCall, ClipboardCheck, Sparkles, BadgeCheck]
 
@@ -33,17 +34,30 @@ export default function Process() {
           </ol>
 
           <aside className="v2-process__standards">
-            <p className="v2-eyebrow v2-process__standlabel">
-              {process.standards.title}
-            </p>
-            <ul className="v2-process__standlist">
-              {process.standards.lines.map((line) => (
-                <li key={line}>
-                  <Check size={15} strokeWidth={2.6} />
-                  {line}
-                </li>
-              ))}
-            </ul>
+            <figure className="v2-process__standmedia">
+              <img
+                src="/images/process-office-work.webp"
+                srcSet={responsiveSrcSet('/images/process-office-work.webp')}
+                sizes="(max-width: 860px) 100vw, 460px"
+                alt="Клинер Спектр Клининг протирает рабочие столы в офисе, коллега моет стеклянные перегородки"
+                width={1344}
+                height={756}
+                loading="lazy"
+              />
+            </figure>
+            <div className="v2-process__standbody">
+              <p className="v2-eyebrow v2-process__standlabel">
+                {process.standards.title}
+              </p>
+              <ul className="v2-process__standlist">
+                {process.standards.lines.map((line) => (
+                  <li key={line}>
+                    <Check size={15} strokeWidth={2.6} />
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </aside>
         </div>
       </div>

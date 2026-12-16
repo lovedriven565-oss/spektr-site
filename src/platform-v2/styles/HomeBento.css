@@ -215,3 +215,20 @@
   .home-services__grid { grid-template-columns: minmax(0, 1fr); }
   .home-services__item--featured { grid-column: span 1; }
 }
+
+/* Фото бригады вверху главной — во всю ширину под колонками intro */
+.v2-intro__media {
+  grid-column: 1 / -1;
+  margin: 0;
+  border-radius: var(--v2-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--v2-hairline);
+  background: var(--v2-surface);
+}
+.v2-intro__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1344 / 756;
+  object-fit: cover;
+}
