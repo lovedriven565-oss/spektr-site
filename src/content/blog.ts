@@ -362,7 +362,7 @@ export const blogPosts: BlogPost[] = [
     date: '2024-05-10',
     author: 'Виктор, Промышленный альпинист',
     category: 'Мойка окон',
-    imageUrl: '/images/covers/service-windows.webp',
+    imageUrl: '/images/moyka-panoramnyh-okon-process.webp',
     readTime: '9 мин',
     content: `
       <h2>Панорамные окна в новостройках: невероятная красота, требующая колоссальных жертв</h2>
@@ -610,7 +610,7 @@ export const blogPosts: BlogPost[] = [
     date: '2024-09-12',
     author: 'Мария, Маркетолог Спектр Клининг',
     category: 'Ритейл',
-    imageUrl: '/images/covers/service-windows.webp',
+    imageUrl: '/images/moyka-vitrin-magazina-posle.webp',
     readTime: '7 мин',
     content: `
       <h2>Первая впечатление: витрина как лицо вашего бренда</h2>
@@ -2192,7 +2192,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-09-08',
     author: 'Анна, Технолог-аудитор Спектр Клининг',
     category: 'Мойка окон',
-    imageUrl: '/images/covers/service-windows.webp',
+    imageUrl: '/images/moyka-okon-hero.webp',
     readTime: '10 мин',
     content: `
       <h2>Почему осень — критический дедлайн для чистых окон</h2>

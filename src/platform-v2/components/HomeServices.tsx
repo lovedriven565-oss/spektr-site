@@ -23,7 +23,7 @@ const icons: Record<string, LucideIcon> = {
   'uborka-kvartir': Home,
   'himchistka-mebeli': Brush,
   'himchistka-kovrov': SprayCan,
-  'uborka-kottedzhev': Trees,
+  'uborka-kottedzhej': Trees,
   'uborka-skladov': Warehouse,
 }
 
@@ -36,7 +36,7 @@ const slugs = [
   'uborka-kvartir',
   'himchistka-mebeli',
   'himchistka-kovrov',
-  'uborka-kottedzhev',
+  'uborka-kottedzhej',
   'uborka-skladov',
 ]
 

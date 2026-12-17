@@ -83,7 +83,7 @@ const homePageData = {
       priceFrom: 'от 6 BYN/м²',
     },
     {
-      slug: 'uborka-kottedzhev',
+      slug: 'uborka-kottedzhej',
       title: 'Уборка коттеджей',
       priceFrom: 'от 7 BYN/м²',
     },
@@ -162,7 +162,7 @@ const serviceIcons: Record<string, LucideIcon> = {
   'uborka-kvartir': Home,
   'himchistka-divanov': Armchair,
   'himchistka-kovrov': Brush,
-  'uborka-kottedzhev': Trees,
+  'uborka-kottedzhej': Trees,
 }
 
 function NewHomeServices() {

@@ -36,8 +36,8 @@ export default function Process() {
           <aside className="v2-process__standards">
             <figure className="v2-process__standmedia">
               <img
-                src="/images/process-office-work.webp"
-                srcSet={responsiveSrcSet('/images/process-office-work.webp')}
+                src="/images/uborka-ofisa-process.webp"
+                srcSet={responsiveSrcSet('/images/uborka-ofisa-process.webp')}
                 sizes="(max-width: 860px) 100vw, 460px"
                 alt="Клинер Спектр Клининг протирает рабочие столы в офисе, коллега моет стеклянные перегородки"
                 width={1344}

@@ -22,8 +22,8 @@ export default function HomeIntro() {
     <section className="v2-intro" aria-labelledby="home-title">
       <img
         className="v2-intro__bg"
-        src="/images/hero-bg-main.webp"
-        srcSet={responsiveSrcSet('/images/hero-bg-main.webp')}
+        src="/images/uborka-kvartiry-fon.webp"
+        srcSet={responsiveSrcSet('/images/uborka-kvartiry-fon.webp')}
         sizes="(max-width: 1240px) 100vw, 1160px"
         alt=""
         aria-hidden="true"

@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by/a1',
-    images: [{ url: 'https://spectrclean.by/images/Generalnaya-glavnaya.webp', width: 1200, height: 630, alt: 'Скидка −15% для абонентов А1' }],
+    images: [{ url: 'https://spectrclean.by/images/generalnaya-uborka-kuhnya.webp', width: 1200, height: 630, alt: 'Скидка −15% для абонентов А1' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Эксклюзивная скидка −15% для абонентов А1',
     description: 'Скидка −15% на уборку и химчистку по промокоду A1SPEKTR.',
-    images: ['https://spectrclean.by/images/Generalnaya-glavnaya.webp'],
+    images: ['https://spectrclean.by/images/generalnaya-uborka-kuhnya.webp'],
   },
 }
 
