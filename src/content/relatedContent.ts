@@ -48,6 +48,7 @@ export const serviceRelatedContent: Record<string, ServiceRelatedContent> = {
       'prednovogodnyaya-uborka-minsk',
       'chek-list-priemki-uborki',
       'sindrom-plyushkina-uborka-zapushchennoy-kvartiry-minsk',
+      'uborka-kvartiry-pered-prodazhey-ili-sdachey',
     ],
   },
   'myte-okon-i-vitrin': {
