@@ -108,13 +108,9 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'GT-NBXPNWXV', {
-              'transport_url': 'https://spectrclean.by'
-            });
-            gtag('config', 'AW-18247472491', {
-              'transport_url': 'https://spectrclean.by'
-            });
-            ${process.env.NEXT_PUBLIC_GA_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', { 'transport_url': 'https://spectrclean.by' });` : ''}
+            gtag('config', 'GT-NBXPNWXV');
+            gtag('config', 'AW-18247472491');
+            ${process.env.NEXT_PUBLIC_GA_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');` : ''}
 
             window.gtag_report_conversion = function(url) {
               var callback = function () {
