@@ -177,8 +177,8 @@ export default function ServiceBody({ service }: { service: ServiceLanding }) {
         </Reveal>
       )}
 
-      {/* Before / After */}
-      {service.beforeAfter && service.beforeAfter.length >= 2 && (
+      {/* Before / After: use service evidence instead of unrelated portfolio cases */}
+      {service.beforeAfter && service.beforeAfter.length > 0 && (
         <Reveal>
           <BeforeAfter
             items={service.beforeAfter.map((pair, i) => ({
@@ -188,13 +188,6 @@ export default function ServiceBody({ service }: { service: ServiceLanding }) {
               title: pair.alt,
             }))}
           />
-        </Reveal>
-      )}
-
-      {/* Fallback: standard portfolio slider for services with only one pair */}
-      {(!service.beforeAfter || service.beforeAfter.length < 2) && (
-        <Reveal>
-          <BeforeAfter />
         </Reveal>
       )}
     </>

@@ -160,7 +160,7 @@ export const businessTestimonials = [
 ]
 
 /** Before/After — representative subset of the portfolio */
-const featuredCaseIds = ['entrance-1', 'windows-2', 'windows-3', 'bank-1', 'construction-5', 'construction-4']
+const featuredCaseIds = ['entrance-1', 'windows-2', 'windows-3', 'windows-post-renovation-1', 'construction-5', 'construction-3']
 export const cases = featuredCaseIds
   .map((id) => sitePortfolio.find((p) => p.id === id))
   .filter((p): p is (typeof sitePortfolio)[number] => Boolean(p))

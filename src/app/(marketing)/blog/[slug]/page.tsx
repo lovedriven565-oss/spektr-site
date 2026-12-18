@@ -39,7 +39,7 @@ const defaultServices = ['generalnaya-uborka', 'uborka-kvartir', 'himchistka-meb
 // прайс и сегменты). [а-яё] вместо \w — JS \w не покрывает кириллицу.
 const LINK_RULES: { href: string; re: RegExp }[] = [
   { href: '/services/uborka-kvartir', re: /уборк[а-яё]*\s+квартир[а-яё]*/i },
-  { href: '/services/uborka-kottedzhev', re: /уборк[а-яё]*\s+коттедж[а-яё]*/i },
+  { href: '/services/uborka-kottedzhej', re: /уборк[а-яё]*\s+коттедж[а-яё]*/i },
   { href: '/services/uborka-posle-stroitelstva', re: /(?:уборк[а-яё]*\s+)?(?:посл[её]стро[а-яё]*|после\s+(?:ремонт|стро)[а-яё]*)/i },
   { href: '/services/generalnaya-uborka', re: /генеральн[а-яё]*\s+уборк[а-яё]*/i },
   { href: '/services/himchistka-mebeli', re: /химчистк[а-яё]*\s+мебел[а-яё]*/i },

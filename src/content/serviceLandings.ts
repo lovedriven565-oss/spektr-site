@@ -195,33 +195,33 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     beforeAfter: [
       {
-        before: '/images/posle-stroyki-before.webp',
-        after: '/images/posle-stroyki-after.webp',
-        alt: 'Уборка после ремонта — офисное помещение 1 200 м²',
+        before: '/images/uborka-ofisa-posle-stroyki-do.webp',
+        after: '/images/uborka-ofisa-posle-stroyki-posle.webp',
+        alt: 'Послестроительная уборка офиса',
       },
       {
-        before: '/images/moika-okon-do.webp',
-        after: '/images/moika-okon-posle.webp',
-        alt: 'Мойка окон после ремонта — снятие строительных плёнок и очистка стёкол',
+        before: '/images/uborka-ostekleniya-posle-remonta-do.webp',
+        after: '/images/uborka-ostekleniya-posle-remonta-posle.webp',
+        alt: 'Уборка панорамного остекления и лоджии после ремонта',
       },
       {
-        before: '/images/uborka-posle-remonta-before.webp',
-        after: '/images/uborka-posle-remonta-after.webp',
-        alt: 'Уборка после ремонта — квартира: строительная пыль и финальная чистка',
+        before: '/images/uborka-kommercheskogo-pomescheniya-posle-remonta-do.webp',
+        after: '/images/uborka-kommercheskogo-pomescheniya-posle-remonta-posle.webp',
+        alt: 'Уборка коммерческого помещения после ремонта — пыль и финальная чистка',
       },
     ],
-    heroPoster: '/images/komnata-posle-remonta.webp',
+    heroPoster: '/images/uborka-pomescheniya-posle-remonta-posle.webp',
     processMap: {
-      image: '/images/Interaktivnaya_karta_poslestroy.webp',
+      image: '/images/uborka-posle-stroyki-process.webp',
       title: 'Этапы уборки после ремонта',
       alt: 'Этапы уборки после ремонта',
       hotspots: [
-        { x: 14, y: 46, title: 'Мойка окон с двух сторон', description: 'Моем стёкла, рамы и подоконники с внутренней и наружной стороны, удаляем строительную пыль и пятна.' },
-        { x: 20, y: 78, title: 'Очистка радиаторов и решёток вентиляции', description: 'Прочищаем радиаторы, решётки и вентиляционные каналы от пыли и строительного мусора.' },
-        { x: 54, y: 68, title: 'Обеспыливание', description: 'Сухая уборка пылесосом: стены, потолки, пол, щели и труднодоступные места.' },
-        { x: 84, y: 40, title: 'Удаление цемента и штукатурки', description: 'Убираем остатки цемента, штукатурки, затирки и герметика со стен и пола.' },
-        { x: 92, y: 82, title: 'Снятие защитных плёнок и скотча', description: 'Аккуратно снимаем защитные плёнки, малярный скотч и следы клея с окон и поверхностей.' },
-        { x: 48, y: 88, title: 'Финальная влажная уборка', description: 'Влажная протирка всех поверхностей и мойка пола — объект готов к сдаче.' },
+        { x: 16, y: 30, title: 'Окна, рамы и подоконники', description: 'Удаляем строительную пыль и следы ремонта со стёкол, рам и подоконников.' },
+        { x: 38, y: 38, title: 'Обеспыливание пылесосом', description: 'Собираем мелкую строительную пыль промышленным пылесосом до влажной уборки.' },
+        { x: 50, y: 64, title: 'Радиаторы и стены', description: 'Прочищаем радиаторы, стены и труднодоступные зоны за отопительными приборами.' },
+        { x: 28, y: 82, title: 'Остатки цемента и мусора', description: 'Убираем цементные пятна, скотч, обрезки и мелкий строительный мусор с пола.' },
+        { x: 65, y: 78, title: 'Машинная мойка пола', description: 'Роторной машиной снимаем въевшуюся пыль и следы затирки с напольного покрытия.' },
+        { x: 83, y: 48, title: 'Финальный контроль', description: 'Проверяем поверхности по чек-листу и вручную доводим детали перед сдачей объекта.' },
       ],
     },
   },
@@ -298,30 +298,30 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     beforeAfter: [
       {
-        before: '/images/Uborka-generalnaya-before.webp',
-        after: '/images/Uborka-generalnaya-after.webp',
-        alt: 'Генеральная уборка — до и после',
+        before: '/images/uborka-shourooma-a1-do.webp',
+        after: '/images/uborka-shourooma-a1-posle.webp',
+        alt: 'Машинная чистка пола в шоуруме А1',
       },
       {
         before: '/images/vanna-zelyonaya-do.webp',
         after: '/images/vanna-zelyonaya-posle.webp',
-        alt: 'Ванная с зелёной плиткой: сложный налёт и жир — до и после чистки',
+        alt: 'Ванная с зелёной плиткой — удаление налёта',
       },
       {
         before: '/images/dushevaya-kabina-do.webp',
         after: '/images/dushevaya-kabina-posle.webp',
-        alt: 'Стеклянная душевая кабина: очистка от водного камня — до и после',
+        alt: 'Стеклянная душевая кабина — удаление водного камня',
       },
       {
         before: '/images/rakovina-belaya-do.webp',
         after: '/images/rakovina-belaya-posle.webp',
-        alt: 'Белая раковина и зеркало: мойка без разводов — до и после',
+        alt: 'Белая раковина и зеркало — мойка без разводов',
       },
     ],
-    heroPoster: '/images/Heder-uborka-generalnaya.webp',
+    heroPoster: '/images/generalnaya-uborka-hero.webp',
     heroVideoMp4: undefined,
     processMap: {
-      image: '/images/Interaktivnaya-karta-generalnaya.webp',
+      image: '/images/generalnaya-uborka-process.webp',
       title: 'Этапы генеральной уборки',
       alt: 'Этапы генеральной уборки квартиры',
       hotspots: [
@@ -407,24 +407,24 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     beforeAfter: [
       {
-        before: '/images/moika-okon-do.webp',
-        after: '/images/moika-okon-posle.webp',
-        alt: 'Мойка окон — грязное стекло и чистое без разводов',
+        before: '/images/moyka-panoramnyh-okon-chastnogo-doma-do.webp',
+        after: '/images/moyka-panoramnyh-okon-chastnogo-doma-posle.webp',
+        alt: 'Мойка сильно загрязнённого панорамного остекления',
       },
       {
-        before: '/images/moika-okon-before-1.webp',
-        after: '/images/moika-okon-after-1.webp',
-        alt: 'Мойка окон в квартире — до и после чистки',
+        before: '/images/moyka-okon-lodzhii-do.webp',
+        after: '/images/moyka-okon-lodzhii-posle.webp',
+        alt: 'Мойка окон лоджии — удаление потёков и пыли',
       },
       {
-        before: '/images/window-cleaning-do15.webp',
-        after: '/images/window-cleaning-after15.webp',
-        alt: 'Мойка панорамных окон — до и после мойки',
+        before: '/images/moyka-panoramnyh-okon-do.webp',
+        after: '/images/moyka-panoramnyh-okon-posle.webp',
+        alt: 'Мойка панорамных окон в частном доме',
       },
     ],
     heroVideoMp4: 'https://pub-457b609f26e84693b7fa5d6eafe22e8a.r2.dev/Dynamic_macro_close_up_shot_fr.mp4',
     heroVideoUploadDate: '2026-07-01',
-    heroPoster: '/images/Moika-okon-glavnaya.webp',
+    heroPoster: '/images/moyka-okon-hero.webp',
   },
 
   {
@@ -487,7 +487,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Кристаллизация мрамора / гранита', unit: 'м²', price: 'от 12.00' },
       { service: 'Шлифовка бетонного пола', unit: 'м²', price: 'от 5.00' },
     ],
-    heroPoster: '/images/Uborka-generalnaya-before.webp',
+    heroPoster: '/images/uborka-shourooma-a1-do.webp',
   },
 
   {
@@ -554,18 +554,18 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     beforeAfter: [
       {
-        before: '/images/parking-before.webp',
-        after: '/images/parking-after.webp',
-        alt: 'Уборка подземного паркинга ТЦ — Salt Reset',
+        before: '/images/uborka-parkinga-soli-do.webp',
+        after: '/images/uborka-parkinga-soli-posle.webp',
+        alt: 'Уборка подземного паркинга — удаление солей',
       },
       {
-        before: '/images/uborka-parkinga-do.webp',
-        after: '/images/uborka-parkinga-posle.webp',
-        alt: 'Механизированная мойка паркинга бизнес-центра',
+        before: '/images/mehanizirovannaya-moyka-parkinga-do.webp',
+        after: '/images/mehanizirovannaya-moyka-parkinga-posle.webp',
+        alt: 'Механизированная мойка паркинга',
       },
     ],
     gallery: [
-      { src: '/images/uborka-parkinga.webp', alt: 'Райдерная машина для уборки паркинга' },
+      { src: '/images/moyka-parkinga-process.webp', alt: 'Мойка паркинга аппаратом высокого давления' },
     ],
   },
 
@@ -631,7 +631,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Комплексная уборка склада', unit: 'м²', price: 'от 2.00', note: 'Пол + стеллажи + бытовые' },
       { service: 'Уборка в выходные', unit: '', price: 'без доплат' },
     ],
-    heroPoster: '/images/moika-skladov-after.webp',
+    heroPoster: '/images/covers/service-warehouse.webp',
   },
 
   {
@@ -697,17 +697,12 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     beforeAfter: [
       {
-        before: '/images/Uborka-magazina-before.webp',
-        after: '/images/Uborka-magazina-after.webp',
-        alt: 'Мойка магазина — витрина до и после',
-      },
-      {
-        before: '/images/bank-facade-do.webp',
-        after: '/images/bank-facade-after.webp',
-        alt: 'Мойка фасада магазина — грязная и чистая витрина',
+        before: '/images/moyka-vitrin-magazina-do.webp',
+        after: '/images/moyka-vitrin-magazina-posle.webp',
+        alt: 'Мойка витрин и входной группы магазина',
       },
     ],
-    heroPoster: '/images/Uborka-magazina-after.webp',
+    heroPoster: '/images/moyka-vitrin-magazina-posle.webp',
   },
 
   {
@@ -772,12 +767,12 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     beforeAfter: [
       {
-        before: '/images/Chistka-basseina-before.webp',
-        after: '/images/Chistka-basseina-after.webp',
-        alt: 'Чистка бассейна — чаша до и после',
+        before: '/images/chistka-basseina-do.webp',
+        after: '/images/chistka-basseina-posle.webp',
+        alt: 'Чистка чаши и бортиков бассейна',
       },
     ],
-    heroPoster: '/images/Chistka-basseina-after.webp',
+    heroPoster: '/images/chistka-basseina-posle.webp',
   },
 
   {
@@ -916,7 +911,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Ковролин B2B (от 100 м²)', unit: 'м²', price: 'от 4.50', segment: 'b2b', note: 'Договор без НДС' },
       { service: 'Ковролин B2B (от 300 м²)', unit: 'м²', price: 'от 3.50', segment: 'b2b', note: 'Контракт, закрывающие документы' },
     ],
-    heroPoster: '/images/kovrolin.webp',
+    heroPoster: '/images/himchistka-kovrolina.webp',
   },
 
   {
@@ -985,10 +980,10 @@ export const serviceLandings: ServiceLanding[] = [
       {
         before: '/images/sanuzel-do.webp',
         after: '/images/sanuzel-posle.webp',
-        alt: 'Уборка квартиры в Минске — санузел до и после',
+        alt: 'Уборка санузла — чистое стекло и сантехника',
       },
     ],
-    heroPoster: '/images/Heder-uborka-generalnaya.webp',
+    heroPoster: '/images/uborka-kvartiry-process.webp',
   },
 
   {
@@ -1189,14 +1184,7 @@ export const serviceLandings: ServiceLanding[] = [
       { service: 'Ночная смена / выходной день', unit: 'выезд', price: '+30%', note: 'К базовой цене' },
       { service: 'Регулярный контракт B2B', unit: 'м²/мес', price: 'от 0.95', note: 'От 1000 м², без НДС' },
     ],
-    beforeAfter: [
-      {
-        before: '/images/moika-skladov-before.webp',
-        after: '/images/moika-skladov-after.webp',
-        alt: 'Промышленная мойка складского пола — до и после',
-      },
-    ],
-    heroPoster: '/images/moika-skladov-after.webp',
+    heroPoster: '/images/moyka-parkinga-process.webp',
   },
 
   {
@@ -1265,12 +1253,12 @@ export const serviceLandings: ServiceLanding[] = [
     ],
     beforeAfter: [
       {
-        before: '/images/sanuzel-do.webp',
-        after: '/images/sanuzel-posle.webp',
-        alt: 'Уборка коттеджа в Минске — санузел до и после',
+        before: '/images/vanna-zelyonaya-do.webp',
+        after: '/images/vanna-zelyonaya-posle.webp',
+        alt: 'Уборка ванной комнаты — удаление налёта',
       },
     ],
-    heroPoster: '/images/Heder-uborka-generalnaya.webp',
+    heroPoster: '/images/generalnaya-uborka-hero.webp',
   },
 
   {
