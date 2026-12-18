@@ -1,3 +1,4 @@
+import '@/platform-v2/styles/ServicePage.css'
 import type { Metadata } from 'next'
 import { locations, getAllLocationSlugs } from '@/content/locations'
 import Link from 'next/link'

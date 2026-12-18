@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/Promotions.css'
 import { useState } from 'react'
 import { ArrowRight, RotateCcw } from 'lucide-react'
 import { quizOptions, promotions, type Promotion } from '../data/promotions'

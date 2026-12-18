@@ -1,3 +1,4 @@
+import '../styles/HomeBento.css'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, Building2, Home } from 'lucide-react'
 import { responsiveSrcSet } from '@/lib/responsive'

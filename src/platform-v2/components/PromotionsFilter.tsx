@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/Promotions.css'
 import { promoTags, type PromoTag } from '../data/promotions'
 
 interface PromotionsFilterProps {

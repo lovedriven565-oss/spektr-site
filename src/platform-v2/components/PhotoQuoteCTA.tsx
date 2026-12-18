@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/ServicePage.css'
 import { Camera, Send, MessageSquare, Clock, ShieldCheck, ArrowRight } from 'lucide-react'
 import { telegramBotUrl, viberUrl } from '../data/home'
 import { trackEvent } from '@/lib/track'

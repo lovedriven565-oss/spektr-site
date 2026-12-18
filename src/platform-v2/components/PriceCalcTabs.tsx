@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/PriceCalculator.css'
 import { useState } from 'react'
 import PriceCalculator from './PriceCalculator'
 import B2BPriceCalculator from './B2BPriceCalculator'

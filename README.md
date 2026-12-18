@@ -29,8 +29,9 @@
 
 ```bash
 npm install
-npm run dev      # localhost:3000
+npm run dev      # Next.js dev server, localhost:3000
 npm run build    # production сборка
+npm run dev:cf   # сборка и локальный preview в Cloudflare Workers runtime
 ```
 
 ## Архитектура

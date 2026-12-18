@@ -7,6 +7,15 @@ import {
 
 export const runtime = 'edge'
 
+interface CloudflareRequestBody {
+  action?: string
+  zoneId?: string
+  endpoint?: string
+  files?: string[]
+  purgeEverything?: boolean
+  payload?: unknown
+}
+
 export async function GET(request: Request) {
   const token = process.env.CLOUDFLARE_API_TOKEN
 
@@ -64,8 +73,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = await request.json()
-    const { action, zoneId, endpoint, files, purgeEverything } = body || {}
+    const body = await request.json() as CloudflareRequestBody | null
+    const { action, zoneId, endpoint, files, purgeEverything, payload } = body || {}
 
     if (action === 'purge_cache') {
       const result = await purgeCloudflareCache(zoneId, {
@@ -78,7 +87,7 @@ export async function POST(request: Request) {
     if (endpoint) {
       const result = await cloudflareApiFetch(endpoint, {
         method: 'POST',
-        body: JSON.stringify(body.payload || {}),
+        body: JSON.stringify(payload || {}),
       })
       return NextResponse.json(result)
     }

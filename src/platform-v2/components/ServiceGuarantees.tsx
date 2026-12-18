@@ -1,3 +1,4 @@
+import '../styles/ServicePage.css'
 import { ShieldCheck, FileCheck, Clock, Sparkles, Building2, UserCheck, Shield } from 'lucide-react'
 
 interface ServiceGuaranteesProps {
