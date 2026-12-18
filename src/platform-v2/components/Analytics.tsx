@@ -24,7 +24,6 @@ export default function Analytics() {
     const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '')
     ;(window as any).gtag('config', gaId, {
       page_path: url,
-      transport_url: 'https://spectrclean.by',
     })
   }, [pathname, searchParams, gaId])
 
