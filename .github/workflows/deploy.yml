@@ -28,4 +28,4 @@ jobs:
         run: npm run cf-pages:build
 
       - name: Deploy
-        run: npx wrangler@3 pages deploy .vercel/output/static --project-name=spektr-site --branch=master --commit-dirty=true
+        run: npx wrangler pages deploy .vercel/output/static --project-name=spektr-site --branch=master --commit-dirty=true

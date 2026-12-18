@@ -1,3 +1,4 @@
+import '../styles/ServicePage.css'
 import {
   Check,
   CheckCircle,

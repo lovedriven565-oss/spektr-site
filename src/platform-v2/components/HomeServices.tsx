@@ -1,3 +1,4 @@
+import '../styles/HomeBento.css'
 import Link from 'next/link'
 import {
   ArrowUpRight,

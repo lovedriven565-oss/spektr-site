@@ -9,11 +9,7 @@ import V2Header from '@/platform-v2/components/V2Header'
 import MobileNavBar from '@/platform-v2/components/MobileNavBar'
 import PromoBanner from '@/platform-v2/components/PromoBanner'
 import { promotions, promoBannerStorageKey } from '@/platform-v2/data/promotions'
-import dynamic from 'next/dynamic'
-
-const ChatWidget = dynamic(() => import('@/platform-v2/components/ChatWidgetWrapper'), { ssr: false })
-const WebVitals = dynamic(() => import('@/platform-v2/components/WebVitals'), { ssr: false })
-const UtmCapture = dynamic(() => import('@/platform-v2/components/UtmCapture'), { ssr: false })
+import { ClientRuntime, LazyChatWidget } from '@/platform-v2/components/ClientExtras'
 import { siteConfig } from '@/content/site'
 import { generateOrganizationSchema, generateWebsiteSchema } from '@/lib/seo'
 
@@ -138,15 +134,14 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
-        <WebVitals />
-        <UtmCapture />
+        <ClientRuntime />
         <div className="v2-root" data-promo-available={promotions.length > 0}>
           <a href="#v2-content" className="v2-skiplink">Перейти к содержимому</a>
           <PromoBanner />
           <V2Header />
           <div id="v2-content">{children}</div>
           <MobileNavBar />
-          <ChatWidget />
+          <LazyChatWidget />
         </div>
       </body>
     </html>

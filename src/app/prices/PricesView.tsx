@@ -1,5 +1,6 @@
 'use client'
 
+import '@/platform-v2/styles/PricesPage.css'
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { prices } from '@/content/site'

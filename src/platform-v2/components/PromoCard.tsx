@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/Promotions.css'
 import { ArrowRight } from 'lucide-react'
 import type { Promotion } from '../data/promotions'
 import { responsiveSrcSet } from '@/lib/responsive'

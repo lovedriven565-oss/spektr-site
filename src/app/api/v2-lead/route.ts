@@ -4,6 +4,13 @@ export const runtime = 'edge';
 
 const V2_TOKEN = process.env.V2_LEAD_TOKEN // optional secret for GAS/webhook validation
 
+interface LeadUtm {
+  source?: string
+  medium?: string
+  campaign?: string
+  referrer?: string
+}
+
 interface LeadBody {
   name: string
   phone: string
@@ -11,6 +18,9 @@ interface LeadBody {
   service?: string
   source?: string
   promoCode?: string
+  website?: string
+  elapsedSec?: number
+  utm?: LeadUtm
 }
 
 function isValid(body: unknown): body is LeadBody {
@@ -23,7 +33,10 @@ function isValid(body: unknown): body is LeadBody {
     typeof b?.segment === 'string' &&
     b.segment.trim().length > 0 &&
     (b?.service === undefined || typeof b.service === 'string') &&
-    (b?.promoCode === undefined || typeof b.promoCode === 'string')
+    (b?.promoCode === undefined || typeof b.promoCode === 'string') &&
+    (b?.website === undefined || typeof b.website === 'string') &&
+    (b?.elapsedSec === undefined || typeof b.elapsedSec === 'number') &&
+    (b?.utm === undefined || (typeof b.utm === 'object' && b.utm !== null))
   )
 }
 
@@ -124,7 +137,7 @@ export async function POST(request: Request) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ chat_id: chatId, text: msg, parse_mode: 'HTML' }),
         })
-        const body = await res.json().catch(() => ({ ok: false, description: 'Invalid JSON response' }))
+        const body = await res.json().catch(() => ({ ok: false, description: 'Invalid JSON response' })) as { ok?: boolean; description?: string }
         console.log('[v2-lead] Telegram response:', { status: res.status, ok: body?.ok, description: body?.description })
         return { ok: !!body?.ok, detail: body?.description }
       } catch (err) {

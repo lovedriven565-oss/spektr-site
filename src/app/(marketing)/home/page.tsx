@@ -27,6 +27,7 @@ import { worlds, faq as faqData, testimonials as homeTestimonials } from '@/plat
 import { generateBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/seo'
 import { getGlobalReviewStats } from '@/content/reviews'
 import '@/platform-v2/styles/HomePricingGrid.css'
+import '@/platform-v2/styles/SeoServiceHub.css'
 
 export const metadata: Metadata = {
   title: 'Клининг для дома в Минске — от 6.00 BYN/м² | Спектр Клининг',

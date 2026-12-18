@@ -1,5 +1,6 @@
 'use client'
 
+import '../styles/Blog.css'
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Calendar, Clock } from 'lucide-react'
