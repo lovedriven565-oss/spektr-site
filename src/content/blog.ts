@@ -191,7 +191,7 @@ export const blogPosts: BlogPost[] = [
     date: '2024-03-10',
     author: 'Мария, Инженер-технолог',
     category: 'Уборка после ремонта',
-    imageUrl: '/images/covers/blog-post-construction.webp',
+    imageUrl: '/images/covers/blog-stroitelnaya-pyl.webp',
     readTime: '10 мин',
     content: `
       <h2>Почему после ремонта строительная пыль возвращается снова и снова?</h2>
@@ -248,7 +248,7 @@ export const blogPosts: BlogPost[] = [
     date: '2024-04-05',
     author: 'Евгений, Руководитель проектов',
     category: 'Уборка после ремонта',
-    imageUrl: '/images/covers/blog-office-cleaning.webp',
+    imageUrl: '/images/covers/blog-remont-uborka-kvartiry.webp',
     readTime: '15 мин',
     content: `
       <h2>Цена фатальной ошибки: сколько стоит испорченный новый ремонт?</h2>
@@ -419,7 +419,7 @@ export const blogPosts: BlogPost[] = [
     date: '2024-06-15',
     author: 'Евгений, Руководитель проектов Спектр Клининг',
     category: 'B2B',
-    imageUrl: '/images/covers/blog-post-construction.webp',
+    imageUrl: '/images/covers/blog-ofis-plenka-podgotovka.webp',
     readTime: '8 мин',
     content: `
       <h2>Офис после ремонта: хаос, который можно предупредить</h2>
@@ -538,7 +538,7 @@ export const blogPosts: BlogPost[] = [
     date: '2024-08-05',
     author: 'Иван, Основатель Спектр Клининг',
     category: 'B2B',
-    imageUrl: '/images/covers/blog-office-cleaning.webp',
+    imageUrl: '/images/covers/blog-vybor-kliningovoy-kompanii.webp',
     readTime: '12 мин',
     content: `
       <h2>Рынок клининга Минска: океан предложений, но где качество?</h2>
@@ -1282,7 +1282,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-07-04',
     author: 'Анна, Технолог-аудитор Спектр Клининг',
     category: 'Уборка после ремонта',
-    imageUrl: '/images/covers/blog-post-construction.webp',
+    imageUrl: '/images/covers/blog-priyomka-kvartiry-osmotr.webp',
     readTime: '12 мин',
     content: `
       <h2>Ремонт закончен. Почему радости нет?</h2>
@@ -2309,7 +2309,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-09-15',
     author: 'Александр, Эксперт по спецработам',
     category: 'B2B',
-    imageUrl: '/images/covers/blog-office-cleaning.webp',
+    imageUrl: '/images/covers/blog-radiator-otopitelny-sezon.webp',
     readTime: '11 мин',
     content: `
       <h2>Что происходит в офисе в первую неделю отопления</h2>
