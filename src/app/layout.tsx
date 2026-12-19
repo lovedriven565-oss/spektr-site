@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     locale: 'ru_BY',
     siteName: 'Спектр Клининг',
     url: 'https://spectrclean.by',
-    images: [{ url: '/images/covers/hero-main.webp', width: 1200, height: 630, alt: 'Спектр Клининг — профессиональный клининг в Минске' }],
+    images: [{ url: '/images/covers/hero-main.webp', width: 1600, height: 1067, alt: 'Спектр Клининг — профессиональный клининг в Минске' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -98,9 +98,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
-        {/* Google tag — single gtag.js load for Ads + GA */}
+        {/* Google tag — first-party Cloudflare/Google Tag Gateway endpoint for Ads + GA */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=GT-NBXPNWXV"
+          src="https://spectrclean.by/jtny/"
           strategy="lazyOnload"
         />
         <Script id="google-tag-config" strategy="lazyOnload">

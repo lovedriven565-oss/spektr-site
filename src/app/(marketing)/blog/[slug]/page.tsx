@@ -20,7 +20,7 @@ interface Props {
 
 const categoryToServices: Record<string, string[]> = {
   'Спецработы': ['uborka-parkingov', 'promyshlennyj-klining', 'mehanizirovannaya-uborka-polov'],
-  'Послестроек': ['uborka-posle-stroitelstva', 'uborka-kvartir', 'myte-okon-i-vitrin'],
+  'Уборка после ремонта': ['uborka-posle-stroitelstva', 'uborka-kvartir', 'myte-okon-i-vitrin'],
   'Химчистка': ['himchistka-mebeli', 'himchistka-kovrov', 'himchistka-divanov', 'himchistka-matrasov'],
   'Мойка окон': ['myte-okon-i-vitrin', 'moyka-magazinov'],
   'B2B': ['uborka-ofisov-na-kontrakte', 'uborka-skladov', 'promyshlennyj-klining'],
@@ -134,7 +134,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.metaDescription,
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.updatedAt ?? post.date,
       images: [{ url: `https://spectrclean.by${post.imageUrl}` }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.metaTitle,
+      description: post.metaDescription,
+      images: [`https://spectrclean.by${post.imageUrl}`],
     },
   }
 }
@@ -160,11 +167,14 @@ export default function V2BlogPostPage({ params }: Props) {
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `https://spectrclean.by/blog/${post.slug}#article`,
     headline: post.title,
     description: post.description,
     datePublished: post.date,
     image: `https://spectrclean.by${post.imageUrl}`,
     dateModified: post.updatedAt ?? post.date,
+    inLanguage: 'ru-BY',
+    mainEntityOfPage: `https://spectrclean.by/blog/${post.slug}`,
     author: { '@type': 'Person', name: post.author },
     publisher: {
       '@type': 'Organization',
