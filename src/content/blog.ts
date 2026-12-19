@@ -1025,7 +1025,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-06-28',
     author: 'Евгений, Технолог-аудитор Спектр Клининг',
     category: 'Полезное',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-parking-mechanized.webp',
     readTime: '13 мин',
     content: `
       <h2>Первое, что видит клиент вашего БЦ, — это не ресепшн, а паркинг</h2>
