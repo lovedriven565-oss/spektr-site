@@ -27,7 +27,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-12-15',
     author: 'Анна, Технолог-аудитор Спектр Клининг',
     category: 'Уборка квартир',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-prednovogodnyaya-uborka.webp',
     readTime: '11 мин',
     content: `
       <h2>Почему предновогодняя уборка — это всегда аврал</h2>
@@ -134,7 +134,7 @@ export const blogPosts: BlogPost[] = [
     date: '2024-02-15',
     author: 'Александр, Эксперт по спецработам',
     category: 'Спецработы',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-reagenty-parking.webp',
     readTime: '12 мин',
     content: `
       <h2>Боль управляющей компании: почему паркинг умирает весной?</h2>
@@ -304,7 +304,7 @@ export const blogPosts: BlogPost[] = [
     date: '2024-04-20',
     author: 'Игорь, Мастер экстракционной химчистки',
     category: 'Химчистка',
-    imageUrl: '/images/covers/blog-sofa.webp',
+    imageUrl: '/images/covers/blog-himchistka-divana.webp',
     readTime: '11 мин',
     content: `
       <h2>Запах гниющего болота и липкая ткань: последствия дешевой чистки</h2>
@@ -474,7 +474,7 @@ export const blogPosts: BlogPost[] = [
     date: '2024-07-20',
     author: 'Александр, Эксперт по контролю качества',
     category: 'Полезное',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-priemka-cheklist.webp',
     readTime: '10 мин',
     content: `
       <h2>Почему приемка уборки — это не «пробежка глазами»</h2>
@@ -665,7 +665,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-06-28',
     author: 'Иван, Основатель Спектр Клининг',
     category: 'Полезное',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-zahlamlennaya-kvartira.webp',
     readTime: '14 мин',
     content: `
       <h2>«Мама, ну как ты так живёшь…» — почему это не ваша вина и не её позор</h2>
@@ -857,7 +857,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-06-28',
     author: 'Евгений, Технолог-аудитор Спектр Клининг',
     category: 'Полезное',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-ozonirovanie-komnata.webp',
     readTime: '12 мин',
     content: `
       <h2>Почему освежитель воздуха — это ложь, а озонирование — правда</h2>
@@ -1398,7 +1398,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-07-05',
     author: 'Анна, Технолог-аудитор Спектр Клининг',
     category: 'Генеральная уборка',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-generalnaya-uborka-kuhnya.webp',
     readTime: '13 мин',
     content: `
       <h2>Генеральная уборка — это не просто «помыть получше»</h2>
@@ -1510,7 +1510,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-07-05',
     author: 'Игорь, Мастер экстракционной химчистки Спектр Клининг',
     category: 'Химчистка',
-    imageUrl: '/images/covers/blog-sofa.webp',
+    imageUrl: '/images/covers/blog-himchistka-kovra.webp',
     readTime: '10 мин',
     content: `
       <h2>Ковер испачкался. Что может пойти не так?</h2>
@@ -1602,7 +1602,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-07-05',
     author: 'Евгений, Руководитель проектов Спектр Клининг',
     category: 'B2B',
-    imageUrl: '/images/covers/blog-office-cleaning.webp',
+    imageUrl: '/images/covers/blog-office-evening-cleaning.webp',
     readTime: '11 мин',
     content: `
       <h2>Офис в Минске: чисто на первый взгляд</h2>
@@ -1740,7 +1740,7 @@ export const blogPosts: BlogPost[] = [
     updatedAt: '2026-12-18',
     author: 'Александр, Руководитель проектов Спектр Клининг',
     category: 'Уборка квартир',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-prodazha-gostinaya.webp',
     readTime: '12 мин',
     content: `
       <h2>Почему чистая квартира продаётся легче</h2>
@@ -1774,6 +1774,11 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Проветрите квартиру.</strong> За 30–60 минут до показа, если позволяет погода. Не заменяйте проветривание большим количеством освежителя.</li>
       </ol>
 
+      <figure>
+        <img src="/images/covers/blog-prodazha-kuhnya.webp" alt="Чистая кухня после предпродажной уборки квартиры" width="1200" height="800" loading="lazy" />
+        <figcaption>Кухня и санузел — зоны, которые покупатели рассматривают внимательнее всего</figcaption>
+      </figure>
+
       <h2>Что сделать за 7–10 дней до фото и показов</h2>
       <p>Если времени достаточно, не оставляйте всё на последний вечер. За неделю можно спокойно закрыть глубокие задачи:</p>
       <ul>
@@ -1785,6 +1790,11 @@ export const blogPosts: BlogPost[] = [
         <li>проверить лампочки, плафоны, дверные ручки и мелкие бытовые недочёты.</li>
       </ul>
       <p>Именно на этом этапе имеет смысл заказывать <a href="/services/generalnaya-uborka">генеральную уборку</a>, если вы понимаете, что самостоятельно не успеваете. После неё останется только поддерживать чистоту перед каждым показом.</p>
+
+      <figure>
+        <img src="/images/covers/blog-prodazha-sanuzel.webp" alt="Сияющий санузел без налёта и разводов перед показом квартиры" width="1200" height="800" loading="lazy" />
+        <figcaption>Смесители без налёта и чистые швы формируют ощущение ухоженной квартиры</figcaption>
+      </figure>
 
       <h2>Что сделать за день перед показом</h2>
       <p>Финальный день — это не вторая генеральная уборка, а короткая наводка порядка:</p>
@@ -1877,7 +1887,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-07-05',
     author: 'Мария, Инженер-технолог Спектр Клининг',
     category: 'Уборка квартир',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-pereezd-korobki.webp',
     readTime: '9 мин',
     content: `
       <h2>Переезд — стресс, в котором теряют залог</h2>
@@ -1986,7 +1996,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-07-05',
     author: 'Мария, Инженер-технолог Спектр Клининг',
     category: 'Химчистка',
-    imageUrl: '/images/covers/blog-sofa.webp',
+    imageUrl: '/images/covers/blog-himchistka-matresa.webp',
     readTime: '9 мин',
     content: `
       <h2>Матрас — самый грязный предмет в спальне, который вы не моете</h2>

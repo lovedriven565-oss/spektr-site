@@ -9,7 +9,7 @@ export const regionalBlogPosts = [
     date: '2025-06-18',
     author: 'Игорь, Технолог-аудитор Спектр Клининг',
     category: 'Уборка после ремонта',
-    imageUrl: '/images/covers/blog-post-construction.webp',
+    imageUrl: '/images/covers/blog-zatirka-tsement-plitka.webp',
     readTime: '9 мин',
     content: `
       <h2>Суббота вечером. Ремонт готов. Плитка в белой корке.</h2>
@@ -75,7 +75,7 @@ export const regionalBlogPosts = [
     date: '2025-06-19',
     author: 'Евгений, Руководитель проектов Спектр Клининг',
     category: 'Регионы',
-    imageUrl: '/images/covers/blog-general-cleaning.webp',
+    imageUrl: '/images/covers/blog-smeta-tsena-klininga.webp',
     readTime: '8 мин',
     content: `
       <h2>«Возьму пылесос в аренду на выходные» — считаем честно</h2>
