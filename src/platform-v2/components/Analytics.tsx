@@ -52,10 +52,15 @@ export default function Analytics() {
         <>
           <Script id="yandex-metrika" strategy="afterInteractive">
             {`
+              // Метрика тяжёлая (~850мс CPU на мобильном). Шим ym() ставим сразу,
+              // чтобы вызовы (init, hit, reachGoal) ставились в очередь без потерь,
+              // но сам tag.js (~90КБ) грузим только после первого взаимодействия
+              // или через 4с — что придёт раньше.
               (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
               m[i].l=1*new Date();
               for (var j = 0; j < e.length; j++) {if (e[j].src === r) { return; }}
-              k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+              m.__ymTagLoad=function(){if(m.__ymTagLoaded)return;m.__ymTagLoaded=true;
+              k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})
               (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
               ym(${ymId}, "init", {
@@ -64,6 +69,13 @@ export default function Analytics() {
                 accurateTrackBounce:true,
                 webvisor:true
               });
+
+              (function(){
+                var events=['pointerdown','keydown','touchstart','scroll'];
+                var trigger=function(){window.__ymTagLoad()};
+                events.forEach(function(e){window.addEventListener(e,trigger,{once:true,passive:true})});
+                setTimeout(function(){window.__ymTagLoad()}, 4000);
+              })();
             `}
           </Script>
           <noscript>
