@@ -179,7 +179,7 @@ export const regionalBlogPosts = [
     date: '2025-06-20',
     author: 'Иван, Основатель Спектр Клининг',
     category: 'Регионы',
-    imageUrl: '/images/covers/blog-office-cleaning.webp',
+    imageUrl: '/images/covers/blog-klining-regiony.webp',
     readTime: '10 мин',
     content: `
       <h2>«Клининг Гродно» — красивый сайт, но кто приедет?</h2>
