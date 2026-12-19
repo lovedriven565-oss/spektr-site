@@ -75,6 +75,21 @@ export function localizePriceString(price: string, delta: number): string {
   return price.replace(match[1], value.toFixed(2))
 }
 
+function localizePriceMentions(text: string, delta: number): string {
+  if (delta === 1) return text
+  return text.replace(/(\d+(?:[.,]\d+)?)(\s*BYN)/g, (_match, amount: string, unit: string) => {
+    const value = Math.round(parseFloat(amount.replace(',', '.')) * delta * 100) / 100
+    return `${value.toFixed(2)}${unit}`
+  })
+}
+
+function localizeMetaDescription(service: ServiceLanding, location: Location): string {
+  const localized = localizePriceMentions(localizeText(service.metaDescription, location), location.delta).trim()
+  if (localized.includes(location.name) || localized.includes(location.name_prepositional)) return localized
+  const withFinalStop = /[.!?]$/.test(localized) ? localized : `${localized}.`
+  return `${withFinalStop} Работаем ${geoPhrase(location)}.`
+}
+
 export function localizeService(service: ServiceLanding, location: Location): ServiceLanding {
   const h1 = localizeH1(service, location)
   const cityFaq = location.type === 'district'
@@ -98,7 +113,7 @@ export function localizeService(service: ServiceLanding, location: Location): Se
     h1,
     title: localizeText(service.title, location),
     metaTitle: undefined,
-    metaDescription: localizeText(service.metaDescription, location),
+    metaDescription: localizeMetaDescription(service, location),
     offer: localizeText(service.offer, location),
     benefits: service.benefits.map((b) => localizeText(b, location)),
     includes: service.includes,

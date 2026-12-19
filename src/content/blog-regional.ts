@@ -8,7 +8,7 @@ export const regionalBlogPosts = [
     description: 'Эпоксидная затирка засохла на плитке? Цемент въелся в керамогранит? Разбираем химию, типичные ошибки и момент, когда надо звонить профи. Брест, Гомель, Гродно.',
     date: '2025-06-18',
     author: 'Игорь, Технолог-аудитор Спектр Клининг',
-    category: 'Послестроек',
+    category: 'Уборка после ремонта',
     imageUrl: '/images/covers/blog-post-construction.webp',
     readTime: '9 мин',
     content: `
@@ -40,7 +40,7 @@ export const regionalBlogPosts = [
         <li>Площадь больше 5 м² — объём требует оборудования.</li>
         <li>После попытки убрать затирку появились царапины — немедленно прекратите.</li>
       </ul>
-      <p>Спектр Клининг выезжает на послестрой в Минск, <strong>Брест, Гомель, Гродно</strong> и другие города Беларуси. Технолог оценивает объект бесплатно.</p>
+      <p>Спектр Клининг выезжает на уборку после ремонта в Минск, <strong>Брест, Гомель, Гродно</strong> и другие города Беларуси. Технолог оценивает объект бесплатно.</p>
 
       <div itemscope itemtype="https://schema.org/FAQPage" class="mt-12 bg-white rounded-xl shadow-sm border border-slate-200 p-8">
         <h2 class="text-2xl font-bold mb-6">FAQ: Затирка и цемент на плитке</h2>
@@ -51,7 +51,7 @@ export const regionalBlogPosts = [
           </div>
         </div>
         <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="mb-6 pb-6 border-b border-slate-100 last:border-0 last:pb-0 last:mb-0">
-          <h3 itemprop="name" class="text-lg font-semibold text-slate-800 mb-2">Спектр Клининг выезжает на послестрой в Брест, Гомель, Гродно?</h3>
+          <h3 itemprop="name" class="text-lg font-semibold text-slate-800 mb-2">Спектр Клининг выезжает на уборку после ремонта в Брест, Гомель, Гродно?</h3>
           <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
             <div itemprop="text" class="text-slate-600"><p>Да. Работаем во всех областных центрах Беларуси. Для заказов от 500 BYN выезд из Минска бесплатный.</p></div>
           </div>
