@@ -23,6 +23,7 @@ export default function WinterWowLazy() {
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     if (connection?.saveData) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const requestIdle = (window as Window & { requestIdleCallback?: (callback: () => void) => void }).requestIdleCallback
     const schedule = requestIdle ?? ((callback: () => void) => window.setTimeout(callback, 350))
