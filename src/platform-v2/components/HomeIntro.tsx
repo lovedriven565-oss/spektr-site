@@ -1,6 +1,8 @@
 import '../styles/HomeBento.css'
+import '../styles/WinterWow.css'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, Building2, Home } from 'lucide-react'
+import WinterWowLazy from '@/platform-v2/components/WinterWowLazy'
 import { responsiveSrcSet } from '@/lib/responsive'
 
 const estimates = [
@@ -20,7 +22,7 @@ const estimates = [
 
 export default function HomeIntro() {
   return (
-    <section className="v2-intro" aria-labelledby="home-title">
+    <section className="v2-intro v2-intro--winter" aria-labelledby="home-title">
       <img
         className="v2-intro__bg"
         src="/images/uborka-kvartiry-fon.webp"
@@ -34,6 +36,7 @@ export default function HomeIntro() {
         fetchPriority="high"
       />
       <div className="v2-intro__scrim" aria-hidden="true" />
+      <WinterWowLazy />
 
       <div className="v2-intro__inner">
         <div className="v2-intro__copy">
