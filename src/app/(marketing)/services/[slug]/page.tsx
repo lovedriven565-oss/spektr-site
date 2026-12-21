@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Some titles already contain the city («Уборка квартир в Минске») —
   // appending «в Минске» again produced «...в Минске в Минске» in SERPs.
   const geoSuffix = service.title.includes('Минск') ? '' : ' в Минске'
-  const pageTitle = `${service.metaTitle ?? `${service.title}${geoSuffix}`} — ${service.priceFrom} | Спектр Клининг`
+  const pageTitle = service.metaTitle ?? `${service.title}${geoSuffix} — ${service.priceFrom} | Спектр Клининг`
 
   return {
     title: pageTitle,

@@ -88,6 +88,19 @@ export function generateOrganizationSchema() {
   }
 }
 
+function organizationReference() {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: siteConfig.name,
+    url: 'https://spectrclean.by',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://spectrclean.by/logo.png',
+    },
+  }
+}
+
 export function generateWebsiteSchema() {
   return {
     '@context': 'https://schema.org',
@@ -97,7 +110,7 @@ export function generateWebsiteSchema() {
     url: 'https://spectrclean.by',
     description: siteConfig.description,
     inLanguage: 'ru-BY',
-    publisher: { '@id': ORGANIZATION_ID },
+    publisher: organizationReference(),
   }
 }
 
@@ -201,6 +214,8 @@ export function generateVideoSchema(video: {
   thumbnailUrl: string
   uploadDate: string
 }) {
+  const uploadDate = video.uploadDate.includes('T') ? video.uploadDate : `${video.uploadDate}T09:00:00+03:00`
+
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -208,9 +223,9 @@ export function generateVideoSchema(video: {
     description: video.description,
     contentUrl: video.contentUrl,
     thumbnailUrl: video.thumbnailUrl,
-    uploadDate: video.uploadDate,
+    uploadDate,
     inLanguage: 'ru-BY',
-    publisher: { '@id': ORGANIZATION_ID },
+    publisher: organizationReference(),
   }
 }
 

@@ -25,15 +25,12 @@ export default function WinterWowLazy() {
     if (connection?.saveData) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const requestIdle = (window as Window & { requestIdleCallback?: (callback: () => void) => void }).requestIdleCallback
-    const schedule = requestIdle ?? ((callback: () => void) => window.setTimeout(callback, 350))
-    const start = () => schedule(() => setEnabled(true))
+    const requestIdle = (window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => void
+    }).requestIdleCallback
 
-    if (document.readyState === 'complete') start()
-    else {
-      window.addEventListener('load', start, { once: true })
-      return () => window.removeEventListener('load', start)
-    }
+    if (requestIdle) requestIdle(() => setEnabled(true), { timeout: 900 })
+    else window.setTimeout(() => setEnabled(true), 180)
   }, [])
 
   if (!enabled) return <StaticWinterGlow />
