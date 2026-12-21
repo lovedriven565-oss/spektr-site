@@ -46,7 +46,7 @@ void main() {
   float crystal = mix(1.9, 8.8, a_seed.z) * mix(0.68, 2.75, layer);
   gl_PointSize = crystal * u_pixel_ratio;
   float foreground_softness = smoothstep(0.72, 1.0, a_seed.z);
-  v_alpha = mix(0.3, 0.98, layer) * mix(0.7, 1.0, a_seed.z) * (1.0 - foreground_softness * 0.28);
+  v_alpha = mix(0.38, 1.0, layer) * mix(0.76, 1.0, a_seed.z) * (1.0 - foreground_softness * 0.24);
   v_twinkle = 0.78 + 0.22 * sin(u_time * (1.1 + a_motion.w * 2.6) + a_motion.z);
   v_layer = layer;
   v_shape = step(0.78, a_motion.w);
@@ -132,7 +132,7 @@ export default function WinterWow() {
     }
 
     const lowPower = (navigator.hardwareConcurrency || 8) <= 4
-    const particleCount = connection?.saveData ? 90 : coarsePointer || lowPower ? 150 : 320
+    const particleCount = connection?.saveData ? 90 : coarsePointer || lowPower ? 170 : 380
     const seeds = new Float32Array(particleCount * 4)
     const motion = new Float32Array(particleCount * 4)
 
