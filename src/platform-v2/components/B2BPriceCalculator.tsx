@@ -110,10 +110,14 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
   const [urgencyId,    setUrgencyId]    = useState('standard')
   const [periodicityId,setPeriodicityId]= useState('once')
   const [locationId,   setLocationId]   = useState(defaultLocation ?? 'minsk')
+  const [name,         setName]         = useState('')
   const [phone,        setPhone]        = useState('')
   const [sent,         setSent]         = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError,  setSubmitError]  = useState(false)
 
   const safeArea = Math.max(1, area)
+  const oneTimeService = svcId === 'post-construction'
 
   let breakdown = null
   try {
@@ -123,7 +127,7 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
       objectTypeId,
       locationId,
       urgencyId,
-      periodicityId,
+      periodicityId: oneTimeService ? 'once' : periodicityId,
     })
   } catch {
     breakdown = null
@@ -132,6 +136,13 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
   const total    = breakdown?.total ?? 0
   const payable  = breakdown ? Math.max(total, breakdown.minOrder) : 0
   const animTotal = useCountUp(total)
+  const availablePeriodicities = oneTimeService
+    ? PERIODICITIES.filter((p) => p.id === 'once')
+    : PERIODICITIES
+
+  useEffect(() => {
+    if (oneTimeService && periodicityId !== 'once') setPeriodicityId('once')
+  }, [oneTimeService, periodicityId])
 
   const handleAreaInput = (v: string) => {
     setAreaInput(v)
@@ -139,17 +150,41 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
     if (!isNaN(n) && n >= 1 && n <= 999999) setArea(n)
   }
 
+  const nameValid = name.trim().length >= 2
+  const phoneValid = phone.replace(/\D/g, '').length >= 9
+
   const handleGetQuote = async () => {
+    if (sent || isSubmitting) return
+    if (!nameValid || !phoneValid) {
+      setSubmitError(true)
+      return
+    }
     const svcLabel = B2B_SERVICES.find(s => s.id === svcId)?.title ?? svcId
     const objLabel = OBJECT_TYPES.find(o => o.id === objectTypeId)?.label ?? objectTypeId
     const cityLabel = CITIES.find(c => c.slug === locationId)?.name ?? locationId
+    const sourcePath = typeof window !== 'undefined' ? window.location.pathname : 'spectrclean.by'
+    setIsSubmitting(true)
+    setSubmitError(false)
     try {
-      await fetch('/api/notify/telegram', {
+      const res = await fetch('/api/v2-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ service: svcLabel, area: `${safeArea} м²`, objectType: objLabel, location: cityLabel, price: `${payable.toLocaleString('ru')} BYN${breakdown?.isContract ? '/мес' : ''}`, phone: phone || 'не указан' }),
+        body: JSON.stringify({
+          name: name.trim(),
+          phone,
+          segment: 'Для бизнеса',
+          service: svcLabel,
+          source: `${sourcePath} (B2B-калькулятор: ${svcLabel}, ${objLabel}, ${cityLabel}, ${safeArea} м², ~${payable.toLocaleString('ru')} BYN${breakdown?.isContract ? '/мес' : ''})`,
+        }),
       })
-    } catch { /* silent */ }
+      const data = await res.json().catch(() => ({ ok: false }))
+      if (!res.ok || !data.ok) throw new Error('lead delivery failed')
+    } catch {
+      setIsSubmitting(false)
+      setSubmitError(true)
+      return
+    }
+    setIsSubmitting(false)
     setSent(true)
     trackEvent('calculator_lead_submit', { service: svcLabel, value: total, currency: 'BYN' })
     const el = document.getElementById('cta')
@@ -289,10 +324,10 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
               <p className="v2-calc__blk-hd">
                 <span className="v2-calc__blk-n">05</span>
                 Периодичность
-                <span className="v2-calc__blk-opt">Скидка за контракт</span>
+                <span className="v2-calc__blk-opt">{oneTimeService ? 'Разовая услуга' : 'Скидка за контракт'}</span>
               </p>
               <div className="v2-b2bcalc__period-grid">
-                {PERIODICITIES.map((p) => (
+                {availablePeriodicities.map((p) => (
                   <button
                     key={p.id}
                     type="button"
@@ -395,7 +430,13 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
                 </p>
               </div>
 
-              {/* Phone field */}
+              {/* Contact fields */}
+              <div className="v2-calc__phone-row">
+                <label className="v2-calc__phone-label" htmlFor="b2b-calc-name">Ваше имя</label>
+                <input id="b2b-calc-name" type="text" className="v2-calc__phone-input"
+                  placeholder="Как к вам обращаться" value={name}
+                  onChange={e => setName(e.target.value)} />
+              </div>
               <div className="v2-calc__phone-row">
                 <label className="v2-calc__phone-label" htmlFor="b2b-calc-phone">Ваш телефон</label>
                 <input id="b2b-calc-phone" type="tel" className="v2-calc__phone-input"
@@ -403,10 +444,17 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
                   onChange={e => setPhone(e.target.value)} />
               </div>
 
-              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta" disabled={sent}>
-                {sent ? 'Заявка отправлена ✓' : 'Получить точный расчёт'}
-                {!sent && <ChevronRight size={16} strokeWidth={2.5} />}
+              <button type="button" onClick={handleGetQuote} className="v2-calc__res-cta" disabled={sent || isSubmitting}>
+                {sent ? 'Заявка отправлена ✓' : isSubmitting ? 'Отправляем…' : 'Получить точный расчёт'}
+                {!sent && !isSubmitting && <ChevronRight size={16} strokeWidth={2.5} />}
               </button>
+              {submitError && (
+                <p style={{ margin: '8px 0 0', color: '#dc2626', fontSize: '13px' }}>
+                  {!nameValid || !phoneValid
+                    ? 'Укажите имя и телефон — без них мы не сможем связаться.'
+                    : 'Заявка не отправилась. Попробуйте ещё раз или позвоните нам.'}
+                </p>
+              )}
 
               <div className="v2-calc__res-chips">
                 <span>Бесплатный осмотр</span>

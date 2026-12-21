@@ -7,7 +7,7 @@ import { getReviews } from '@/content/reviews'
 import { locations, getLocationBySlug } from '@/content/locations'
 import { serviceRelatedContent } from '@/content/relatedContent'
 import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo'
-import { localizeService, matrixCities, matrixDistricts, MATRIX_B2C_SLUGS } from '@/lib/localizeService'
+import { localizeService, matrixCities, matrixDistricts, MATRIX_B2C_SLUGS, isMatrixCityService } from '@/lib/localizeService'
 import ServiceHero from '@/platform-v2/components/ServiceHero'
 import ServiceBody from '@/platform-v2/components/ServiceBody'
 import ServiceFaqSection from '@/platform-v2/components/ServiceFaqSection'
@@ -20,6 +20,16 @@ import B2BPriceCalculator from '@/platform-v2/components/B2BPriceCalculator'
 import ServiceStickyBar from '@/platform-v2/components/ServiceStickyBar'
 
 type B2CSvc = 'general' | 'renovation' | 'windows' | 'furniture' | 'carpet'
+
+const MATRIX_B2B_CALC: Record<string, string> = {
+  'uborka-ofisov-na-kontrakte': 'contract',
+  'uborka-posle-stroitelstva': 'post-construction',
+  'mehanizirovannaya-uborka-polov': 'floors',
+  'uborka-parkingov': 'parking',
+  'uborka-skladov': 'warehouse',
+  'moyka-magazinov': 'shops',
+  'promyshlennyj-klining': 'industrial',
+}
 
 const SLUG_CALC: Record<string, { type: 'b2c'; svc: B2CSvc } | { type: 'b2b'; svc: string }> = {
   'generalnaya-uborka':          { type: 'b2c', svc: 'general' },
@@ -47,11 +57,14 @@ interface Props {
 const cities = matrixCities(locations)
 const districts = matrixDistricts(locations)
 
-// Матрица: региональные города × все услуги + районы Минска × только B2C
-// (гиперлокальный спрос районный только у B2C, B2B-запросы к району не привязаны)
+// Матрица: региональные города × только крупные B2B-услуги +
+// точечные локации Минска × B2C. Узкие бытовые комбинации не создаём —
+// они почти дублируют базовые лендинги и размывают качество сайта.
 export function generateStaticParams() {
   const cityParams = cities.flatMap((location) =>
-    serviceLandings.map((s) => ({ slug: location.slug, service: s.slug })),
+    serviceLandings
+      .filter((s) => isMatrixCityService(s.slug))
+      .map((s) => ({ slug: location.slug, service: s.slug })),
   )
   const districtParams = districts.flatMap((location) =>
     serviceLandings
@@ -65,7 +78,7 @@ function getMatrixEntry(params: Props['params']) {
   const location = getLocationBySlug(params.slug)
   const base = serviceLandings.find((s) => s.slug === params.service)
   if (!location || !base) return null
-  const isCityMatrix = cities.some((c) => c.slug === location.slug)
+  const isCityMatrix = cities.some((c) => c.slug === location.slug) && isMatrixCityService(base.slug)
   const isDistrictMatrix =
     districts.some((d) => d.slug === location.slug) && MATRIX_B2C_SLUGS.includes(base.slug)
   if (!isCityMatrix && !isDistrictMatrix) return null
@@ -80,7 +93,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `https://spectrclean.by/locations/${location.slug}/${service.slug}`
   const alreadyGeo = service.title.includes(location.name) || service.title.includes(location.name_prepositional)
   const geoSuffix = alreadyGeo ? '' : ` в ${location.name_prepositional}`
-  const pageTitle = `${service.title}${geoSuffix} — ${service.priceFrom} | Спектр Клининг`
+  const businessSuffix = location.type === 'city' ? ' для бизнеса' : ''
+  const pageTitle = `${service.title}${geoSuffix}${businessSuffix} — ${service.priceFrom} | Спектр Клининг`
+  const pageDescription = location.type === 'city'
+    ? `${service.metaDescription} Формат работы в регионе: коммерческие объекты и крупные проекты.`
+    : service.metaDescription
 
   const DEFAULT_OG_IMAGE = 'https://spectrclean.by/images/covers/hero-main.webp'
   const images: { url: string; alt: string }[] =
@@ -92,11 +109,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: pageTitle,
-    description: service.metaDescription,
+    description: pageDescription,
     alternates: { canonical: canonicalUrl },
     openGraph: {
       title: pageTitle,
-      description: service.metaDescription,
+      description: pageDescription,
       type: 'website',
       locale: 'ru_BY',
       siteName: 'Спектр Клининг',
@@ -106,7 +123,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title: pageTitle,
-      description: service.metaDescription,
+      description: pageDescription,
       images: images.map((img) => img.url),
     },
   }
@@ -167,9 +184,9 @@ export default function LocationServicePage({ params }: Props) {
     ? serviceLandings.filter((s) => related.relatedServiceSlugs.includes(s.slug))
     : []
   // On district matrix pages only B2C siblings exist — filter out B2B links
-  const relatedServices = location.type === 'district'
-    ? relatedServicesAll.filter((s) => MATRIX_B2C_SLUGS.includes(s.slug))
-    : relatedServicesAll
+  const relatedServices = relatedServicesAll.filter((s) =>
+    location.type === 'district' ? MATRIX_B2C_SLUGS.includes(s.slug) : isMatrixCityService(s.slug)
+  )
   const siblings = (location.type === 'district' ? districts : cities).filter((c) => c.slug !== location.slug)
 
   return (
@@ -196,10 +213,18 @@ export default function LocationServicePage({ params }: Props) {
           <p style={{ maxWidth: '720px', margin: 0 }}>
             {location.shortDescription} {service.offer}
           </p>
+          {location.type === 'city' && (
+            <p style={{ maxWidth: '720px', marginTop: '12px', fontWeight: 600 }}>
+              В регионах работаем только с коммерческими объектами и крупными B2B-проектами;
+              разовые бытовые уборки вне Минска не выполняем.
+            </p>
+          )}
           {location.objects.length > 0 && (
             <p style={{ maxWidth: '720px', marginTop: '12px' }}>
               Объекты в {location.name_prepositional}: {location.objects.join(', ').toLowerCase()}.
-              Выезд менеджера на бесплатную оценку — в течение 24 часов после заявки.
+              {location.type === 'city'
+                ? 'Выезд технолога и логистику бригады для коммерческого объекта согласуем после заявки.'
+                : 'Выезд менеджера на бесплатную оценку — в течение 24 часов после заявки.'}
             </p>
           )}
         </div>
@@ -207,11 +232,13 @@ export default function LocationServicePage({ params }: Props) {
 
       <ServiceBody service={service} />
 
-      {SLUG_CALC[base.slug] && (
+      {(SLUG_CALC[base.slug] || MATRIX_B2B_CALC[base.slug]) && (
         <Reveal>
-          {SLUG_CALC[base.slug].type === 'b2c'
-            ? <PriceCalculator defaultService={(SLUG_CALC[base.slug] as { type: 'b2c'; svc: B2CSvc }).svc} priceMultiplier={location.delta} />
-            : <B2BPriceCalculator defaultService={(SLUG_CALC[base.slug] as { type: 'b2b'; svc: string }).svc} defaultLocation={location.slug} />
+          {location.type === 'city' && MATRIX_B2B_CALC[base.slug]
+            ? <B2BPriceCalculator defaultService={MATRIX_B2B_CALC[base.slug]} defaultLocation={location.slug} />
+            : SLUG_CALC[base.slug]?.type === 'b2c'
+              ? <PriceCalculator defaultService={(SLUG_CALC[base.slug] as { type: 'b2c'; svc: B2CSvc }).svc} priceMultiplier={location.delta} />
+              : <B2BPriceCalculator defaultService={(SLUG_CALC[base.slug] as { type: 'b2b'; svc: string }).svc} defaultLocation={location.slug} />
           }
         </Reveal>
       )}
@@ -280,7 +307,7 @@ export default function LocationServicePage({ params }: Props) {
           <LeadCTA
             source={`/locations/${location.slug}/${base.slug}`}
             prefillService={service.title}
-            defaultSegment={service.audienceSegment === 'b2b' ? 'business' : 'home'}
+            defaultSegment={location.type === 'city' || service.audienceSegment === 'b2b' ? 'business' : 'home'}
           />
         </Reveal>
       </section>

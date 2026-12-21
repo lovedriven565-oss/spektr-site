@@ -99,7 +99,7 @@ export function localizeService(service: ServiceLanding, location: Location): Se
       }
     : {
         q: `Вы точно работаете в ${location.name_prepositional}, а не только в Минске?`,
-        a: `Да, у нас есть бригады и оборудование для объектов в ${location.name_prepositional} и области. Выезд менеджера на оценку в пределах города бесплатный, условия для удалённых объектов обсуждаются индивидуально.`,
+        a: `Да, но в регионах мы работаем только с коммерческими объектами и крупными B2B-проектами. Логистику бригады и оборудования рассчитываем заранее; разовые бытовые заказы вне Минска не выполняем.`,
       }
   const priceNote = {
     q: `Цены в ${location.name_prepositional} отличаются от минских?`,
@@ -107,6 +107,8 @@ export function localizeService(service: ServiceLanding, location: Location): Se
       ? 'Нет, мы держим единый прайс по всей зоне обслуживания.'
       : `Да, для ${CITY_GENITIVE[location.slug] ?? location.name} действует региональный коэффициент — цены примерно на ${Math.round((1 - location.delta) * 100)}% ниже минских при том же стандарте качества и договоре.`,
   }
+
+  const commercialOnly = location.type === 'city' && location.slug !== 'minsk'
 
   return {
     ...service,
@@ -121,15 +123,36 @@ export function localizeService(service: ServiceLanding, location: Location): Se
     cases: service.cases,
     faq: [cityFaq, priceNote, ...service.faq.map((f) => ({ q: localizeText(f.q, location), a: localizeText(f.a, location) }))],
     priceFrom: localizePriceString(service.priceFrom, location.delta),
-    prices: service.prices?.map((p) => ({
-      ...p,
-      price: /^\s*от\s*\d/.test(p.price) ? localizePriceString(p.price, location.delta) : p.price,
-    })),
+    audienceSegment: commercialOnly ? 'b2b' : service.audienceSegment,
+    prices: service.prices
+      ?.filter((p) => !commercialOnly || p.segment !== 'b2c')
+      .map((p) => ({
+        ...p,
+        price: /^\s*от\s*\d/.test(p.price) ? localizePriceString(p.price, location.delta) : p.price,
+      })),
   }
 }
 
 export function matrixCities(locations: Location[]): Location[] {
   return locations.filter((l) => l.slug !== 'minsk' && l.type === 'city')
+}
+
+// Вне Минска компания берёт только крупные коммерческие проекты. Поэтому
+// региональная матрица ограничена высокочековыми B2B-услугами, где выезд
+// бригады и техники экономически оправдан. Потребительские и нишевые mixed-услуги
+// не размножаем по городам: они создают почти дублирующиеся doorway-страницы.
+export const MATRIX_CITY_SERVICE_SLUGS = [
+  'uborka-ofisov-na-kontrakte',
+  'uborka-posle-stroitelstva',
+  'mehanizirovannaya-uborka-polov',
+  'uborka-parkingov',
+  'uborka-skladov',
+  'moyka-magazinov',
+  'promyshlennyj-klining',
+]
+
+export function isMatrixCityService(serviceSlug: string): boolean {
+  return MATRIX_CITY_SERVICE_SLUGS.includes(serviceSlug)
 }
 
 // B2C-услуги — единственные, для которых есть гиперлокальный спрос по районам
