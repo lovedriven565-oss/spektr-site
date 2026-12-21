@@ -117,6 +117,7 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
   const [submitError,  setSubmitError]  = useState(false)
 
   const safeArea = Math.max(1, area)
+  const oneTimeService = svcId === 'post-construction'
 
   let breakdown = null
   try {
@@ -126,7 +127,7 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
       objectTypeId,
       locationId,
       urgencyId,
-      periodicityId,
+      periodicityId: oneTimeService ? 'once' : periodicityId,
     })
   } catch {
     breakdown = null
@@ -135,6 +136,13 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
   const total    = breakdown?.total ?? 0
   const payable  = breakdown ? Math.max(total, breakdown.minOrder) : 0
   const animTotal = useCountUp(total)
+  const availablePeriodicities = oneTimeService
+    ? PERIODICITIES.filter((p) => p.id === 'once')
+    : PERIODICITIES
+
+  useEffect(() => {
+    if (oneTimeService && periodicityId !== 'once') setPeriodicityId('once')
+  }, [oneTimeService, periodicityId])
 
   const handleAreaInput = (v: string) => {
     setAreaInput(v)
@@ -316,10 +324,10 @@ export default function B2BPriceCalculator({ defaultService, defaultLocation }: 
               <p className="v2-calc__blk-hd">
                 <span className="v2-calc__blk-n">05</span>
                 Периодичность
-                <span className="v2-calc__blk-opt">Скидка за контракт</span>
+                <span className="v2-calc__blk-opt">{oneTimeService ? 'Разовая услуга' : 'Скидка за контракт'}</span>
               </p>
               <div className="v2-b2bcalc__period-grid">
-                {PERIODICITIES.map((p) => (
+                {availablePeriodicities.map((p) => (
                   <button
                     key={p.id}
                     type="button"
