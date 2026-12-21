@@ -108,6 +108,8 @@ export function localizeService(service: ServiceLanding, location: Location): Se
       : `Да, для ${CITY_GENITIVE[location.slug] ?? location.name} действует региональный коэффициент — цены примерно на ${Math.round((1 - location.delta) * 100)}% ниже минских при том же стандарте качества и договоре.`,
   }
 
+  const commercialOnly = location.type === 'city' && location.slug !== 'minsk'
+
   return {
     ...service,
     h1,
@@ -121,10 +123,13 @@ export function localizeService(service: ServiceLanding, location: Location): Se
     cases: service.cases,
     faq: [cityFaq, priceNote, ...service.faq.map((f) => ({ q: localizeText(f.q, location), a: localizeText(f.a, location) }))],
     priceFrom: localizePriceString(service.priceFrom, location.delta),
-    prices: service.prices?.map((p) => ({
-      ...p,
-      price: /^\s*от\s*\d/.test(p.price) ? localizePriceString(p.price, location.delta) : p.price,
-    })),
+    audienceSegment: commercialOnly ? 'b2b' : service.audienceSegment,
+    prices: service.prices
+      ?.filter((p) => !commercialOnly || p.segment !== 'b2c')
+      .map((p) => ({
+        ...p,
+        price: /^\s*от\s*\d/.test(p.price) ? localizePriceString(p.price, location.delta) : p.price,
+      })),
   }
 }
 
