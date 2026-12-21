@@ -16,7 +16,7 @@ import { generateBreadcrumbSchema } from '@/lib/seo'
 import '@/platform-v2/styles/HomeBento.css'
 
 export const metadata: Metadata = {
-  title: 'Клининг в Минске — Спектр Клининг | Уборка от 3.80 BYN/м², договор, гарантия',
+  title: 'Клининг в Минске для дома и бизнеса — от 3.80 BYN/м²',
   description: 'Профессиональный клининг в Минске для бизнеса и дома. Уборка офисов от 3.80 BYN/м², генеральная уборка, химчистка мебели, мойка окон. Договор, фото-отчёты, гарантия результата.',
   alternates: { canonical: 'https://spectrclean.by' },
   openGraph: {

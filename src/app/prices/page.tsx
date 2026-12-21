@@ -8,11 +8,11 @@ import PricesView from './PricesView'
 import '@/platform-v2/styles/PricesPage.css'
 
 export const metadata: Metadata = {
-  title: 'Цены на клининг в Минске — прайс-лист | Спектр Клининг',
+  title: 'Цены на клининг в Минске — уборка от 3.80 BYN/м²',
   description: 'Актуальные цены на клининговые услуги в Минске: контрактный клининг от 3.80 BYN/м², генеральная уборка от 6 BYN/м², мойка окон от 3 BYN/м². Фиксируем стоимость в договоре.',
   alternates: { canonical: 'https://spectrclean.by/prices' },
   openGraph: {
-    title: 'Цены на клининг в Минске — прайс-лист | Спектр Клининг',
+    title: 'Цены на клининг в Минске — уборка от 3.80 BYN/м²',
     description: 'Актуальные цены на клининговые услуги в Минске: контрактный клининг от 3.80 BYN/м², генеральная уборка от 6 BYN/м².',
     type: 'website',
     locale: 'ru_BY',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Цены на клининг в Минске — прайс-лист | Спектр Клининг',
+    title: 'Цены на клининг в Минске — уборка от 3.80 BYN/м²',
     description: 'Актуальные цены на клининговые услуги в Минске. Фиксируем стоимость в договоре.',
     images: ['https://spectrclean.by/images/covers/hero-main.webp'],
   },

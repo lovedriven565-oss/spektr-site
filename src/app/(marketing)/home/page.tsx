@@ -30,7 +30,7 @@ import '@/platform-v2/styles/HomePricingGrid.css'
 import '@/platform-v2/styles/SeoServiceHub.css'
 
 export const metadata: Metadata = {
-  title: 'Клининг для дома в Минске — от 6.00 BYN/м² | Спектр Клининг',
+  title: 'Клининг для дома в Минске — от 6 BYN/м², гарантия 24 ч',
   description: 'Генеральная уборка квартир и домов в Минске от 6.00 BYN/м². Химчистка мебели от 20 BYN, мойка окон, уборка после ремонта. Проверенные бригады, безопасная химия, гарантия результата.',
   alternates: { canonical: 'https://spectrclean.by/home' },
   openGraph: {
