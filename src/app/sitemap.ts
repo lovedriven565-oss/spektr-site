@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { serviceLandings } from '@/content/serviceLandings'
 import { blogPosts } from '@/content/blog'
 import { locations } from '@/content/locations'
+import { MATRIX_CITY_SERVICE_SLUGS } from '@/lib/localizeService'
 
 const baseUrl = 'https://spectrclean.by'
 
@@ -42,14 +43,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: location.slug === 'minsk' ? 0.9 : 0.7,
   }))
 
-  // Regional service×city matrix (Minsk excluded — /services/* already owns it)
+  // Regional service×city matrix (Minsk excluded — /services/* already owns it).
+  // Only high-ticket B2B services are multiplied by regional cities; consumer
+  // combinations are intentionally absent because the company does not serve
+  // small household orders outside Minsk.
   const matrixCities = locations.filter((l) => l.slug !== 'minsk' && l.type === 'city')
   const cityMatrixRoutes = matrixCities.flatMap((location) =>
-    serviceLandings.map((service) => ({
-      url: `${baseUrl}/locations/${location.slug}/${service.slug}`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
+    serviceLandings
+      .filter((service) => MATRIX_CITY_SERVICE_SLUGS.includes(service.slug))
+      .map((service) => ({
+        url: `${baseUrl}/locations/${location.slug}/${service.slug}`,
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+      })),
   )
   // Точечные локации (ЖК «Минск-Мир») — матрица только по B2C-услугам
   const matrixB2c = [

@@ -12,7 +12,7 @@ import V2Footer from '@/platform-v2/components/V2Footer'
 import Reveal from '@/platform-v2/components/Reveal'
 import Testimonials from '@/platform-v2/components/Testimonials'
 
-import { MATRIX_B2C_SLUGS } from '@/lib/localizeService'
+import { MATRIX_B2C_SLUGS, isMatrixCityService } from '@/lib/localizeService'
 interface Props {
   params: { slug: string }
 }
@@ -185,7 +185,9 @@ export default function LocationPage({ params }: Props) {
             <h1 className="v2-svc-hero__h1">{location.h1}</h1>
             <p className="v2-svc-hero__lead">{location.shortDescription}</p>
             <p className="v2-svc-hero__meta">
-              Работаем в {location.name_prepositional} и области. Выезд технолога на оценку — бесплатно.
+              {location.type === 'city' && location.slug !== 'minsk'
+                ? 'Работаем в регионе с коммерческими объектами и крупными B2B-проектами. Разовые бытовые заказы вне Минска не выполняем.'
+                : `Работаем в ${location.name_prepositional} и области. Выезд технолога на оценку — бесплатно.`}
             </p>
             {aggregateRating && (
               <div className="v2-svc-hero__rating">
@@ -228,7 +230,9 @@ export default function LocationPage({ params }: Props) {
               </div>
               {location.delta !== 1 && (
                 <p className="v2-svc-pricing__note">
-                  Цены пересчитаны для {location.name_prepositional} с учётом регионального коэффициента. Точную стоимость фиксируем после бесплатного выезда.
+                  {location.type === 'city' && location.slug !== 'minsk'
+                    ? 'Цены ориентировочные: для регионального B2B-проекта итоговая стоимость зависит от объёма, графика и логистики бригады.'
+                    : `Цены пересчитаны для ${location.name_prepositional} с учётом регионального коэффициента. Точную стоимость фиксируем после бесплатного выезда.`}
                 </p>
               )}
             </header>
@@ -255,7 +259,9 @@ export default function LocationPage({ params }: Props) {
                 <ul className="v2-svc-related__list" style={{ columns: 2 }}>
                   {serviceLandings
                     .filter((s) => !location.popularServices.includes(s.slug))
-                    .filter((s) => location.type !== 'district' || MATRIX_B2C_SLUGS.includes(s.slug))
+                    .filter((s) =>
+                      location.type === 'district' ? MATRIX_B2C_SLUGS.includes(s.slug) : isMatrixCityService(s.slug)
+                    )
                     .map((service) => (
                       <li key={service.slug} className="v2-svc-related__item">
                         <Link href={`/locations/${location.slug}/${service.slug}`} className="v2-link">

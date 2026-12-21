@@ -1,5 +1,21 @@
 /** @type {import('next').NextConfig} */
 
+const regionalCities = ['gomel', 'brest', 'grodno', 'vitebsk', 'mogilev']
+const removedRegionalServices = [
+  'uborka-kvartir',
+  'generalnaya-uborka',
+  'myte-okon-i-vitrin',
+  'himchistka-mebeli',
+  'himchistka-kovrov',
+  'himchistka-divanov',
+  'himchistka-matrasov',
+  'uborka-kottedzhej',
+  'chistka-basseinov',
+  'uborka-posle-pozhara',
+  'uborka-zapushennoj-kvartiry',
+  'udalenie-zapahov-ozonirovanie',
+]
+
 const nextConfig = {
   // Cloudflare Pages compatibility
   experimental: {
@@ -59,6 +75,16 @@ const nextConfig = {
   // все запросы перехватывает Next.js Worker, поэтому редиректы должны быть здесь.
   async redirects() {
     return [
+      // Удалённые региональные B2C/mixed-страницы матрицы → коммерческий hub города.
+      // Эти URL почти не имели индексации, но 301 аккуратно переносит возможные
+      // переходы и не оставляет пользователей на 404.
+      ...regionalCities.flatMap((city) =>
+        removedRegionalServices.map((service) => ({
+          source: `/locations/${city}/${service}`,
+          destination: `/locations/${city}`,
+          permanent: true,
+        })),
+      ),
       // v2 → текущая версия
       { source: '/v2/services/:slug', destination: '/services/:slug', permanent: true },
       // старые английские / комбинированные slug услуг

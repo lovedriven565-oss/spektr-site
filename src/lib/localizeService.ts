@@ -99,7 +99,7 @@ export function localizeService(service: ServiceLanding, location: Location): Se
       }
     : {
         q: `Вы точно работаете в ${location.name_prepositional}, а не только в Минске?`,
-        a: `Да, у нас есть бригады и оборудование для объектов в ${location.name_prepositional} и области. Выезд менеджера на оценку в пределах города бесплатный, условия для удалённых объектов обсуждаются индивидуально.`,
+        a: `Да, но в регионах мы работаем только с коммерческими объектами и крупными B2B-проектами. Логистику бригады и оборудования рассчитываем заранее; разовые бытовые заказы вне Минска не выполняем.`,
       }
   const priceNote = {
     q: `Цены в ${location.name_prepositional} отличаются от минских?`,
@@ -130,6 +130,24 @@ export function localizeService(service: ServiceLanding, location: Location): Se
 
 export function matrixCities(locations: Location[]): Location[] {
   return locations.filter((l) => l.slug !== 'minsk' && l.type === 'city')
+}
+
+// Вне Минска компания берёт только крупные коммерческие проекты. Поэтому
+// региональная матрица ограничена высокочековыми B2B-услугами, где выезд
+// бригады и техники экономически оправдан. Потребительские и нишевые mixed-услуги
+// не размножаем по городам: они создают почти дублирующиеся doorway-страницы.
+export const MATRIX_CITY_SERVICE_SLUGS = [
+  'uborka-ofisov-na-kontrakte',
+  'uborka-posle-stroitelstva',
+  'mehanizirovannaya-uborka-polov',
+  'uborka-parkingov',
+  'uborka-skladov',
+  'moyka-magazinov',
+  'promyshlennyj-klining',
+]
+
+export function isMatrixCityService(serviceSlug: string): boolean {
+  return MATRIX_CITY_SERVICE_SLUGS.includes(serviceSlug)
 }
 
 // B2C-услуги — единственные, для которых есть гиперлокальный спрос по районам

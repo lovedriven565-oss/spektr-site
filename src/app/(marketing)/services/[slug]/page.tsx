@@ -8,6 +8,7 @@ import { blogPosts } from '@/content/blog'
 import { locations } from '@/content/locations'
 import { serviceRelatedContent } from '@/content/relatedContent'
 import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema, generateVideoSchema } from '@/lib/seo'
+import { isMatrixCityService } from '@/lib/localizeService'
 import ServiceHero from '@/platform-v2/components/ServiceHero'
 import ServiceBody from '@/platform-v2/components/ServiceBody'
 import ServiceFaqSection from '@/platform-v2/components/ServiceFaqSection'
@@ -124,9 +125,12 @@ export default function ServicePage({ params }: Props) {
   const relatedArticles = related
     ? blogPosts.filter((p) => related.blogSlugs.includes(p.slug))
     : []
-  // Regional matrix pages exist for every non-Minsk city; Minsk keeps its generic
-  // location page link because /services/* already owns Minsk service queries.
-  const availableCities = locations.filter((l) => l.type === 'city')
+  // Minsk is always available through the city hub. Regional service pages exist
+  // only for approved high-ticket B2B services; consumer services outside Minsk
+  // must not link to removed matrix URLs.
+  const availableCities = locations.filter((l) =>
+    l.type === 'city' && (l.slug === 'minsk' || isMatrixCityService(service.slug))
+  )
 
   const serviceSchema = generateServiceSchema(
     service,
