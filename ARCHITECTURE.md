@@ -11,7 +11,10 @@
 | **Фронтенд сайта** | `src/app/**` (кроме `api`) | Marketing-страницы, v2-прототип, формы | `NEXT_PUBLIC_*` |
 | **Технический Telegram-бот** | `src/app/api/notify/telegram`, `src/app/api/v2-lead` | Системные уведомления, маршрутизация заявок | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GAS_WEB_APP_URL` |
 | **Telegram-бот «cleanscan ИИ»** | `src/app/api/telegram` | Самостоятельный ИИ-агент (анализ фото загрязнений) | `TELEGRAM_AI_BOT_TOKEN`, `SERVICE_ACCOUNT_JSON`, `GOOGLE_CLOUD_PROJECT_ID` |
-| **Website AI consultant** | `src/app/api/chat` | Корпоративный консультант на сайте | `SERVICE_ACCOUNT_JSON`, `GOOGLE_CLOUD_PROJECT_ID` |
+| **Website AI consultant** | `src/app/api/chat` | Корпоративный консультант на сайте | `GEMINI_API_KEY` или `SERVICE_ACCOUNT_JSON`, `GOOGLE_CLOUD_PROJECT_ID` |
+| **Emergency AI consultant** | `workers/ai-consultant` | Резервный `/api/chat` на Workers AI; route перехватывает production endpoint, пока Google-ключи не перевыпущены | Cloudflare `AI`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
+
+Резервный консультант деплоится из `workers/ai-consultant` (`npx wrangler deploy --config workers/ai-consultant/wrangler.jsonc`). Telegram-секреты задаются один раз через `wrangler secret put` или Cloudflare API; в git они не коммитятся. После перевыпуска рабочих Google-ключей Workers routes `spectrclean.by/api/chat*` и `www.spectrclean.by/api/chat*` можно удалить — тогда снова будет отвечать Pages Function `src/app/api/chat`.
 
 ## Как обеспечивается изоляция
 
