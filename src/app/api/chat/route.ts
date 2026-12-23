@@ -57,6 +57,7 @@ function str_to_base64UrlEncode(data: string): string {
 // Parse PEM private key to extract base64
 function parsePemKey(pem: string): string {
   return pem
+    .replace(/\\n/g, '\n')
     .replace('-----BEGIN PRIVATE KEY-----', '')
     .replace('-----END PRIVATE KEY-----', '')
     .replace(/\s/g, '');
@@ -226,6 +227,101 @@ const newSystemPrompt = `Ты — чат-бот «Спектр клининг» 
 - НИКОГДА не проси пользователя прислать фото. У этого чата нет функции приёма изображений.
 - НИКОГДА не называй себя CleanScan, это другой бот. Ты — чат-бот «Спектр клининг».`;
 
+function buildPayload(prompt: string, history: ChatHistoryItem[] = []) {
+  return {
+    systemInstruction: {
+      role: 'system',
+      parts: [{ text: newSystemPrompt }],
+    },
+    contents: [
+      ...(history || []).map((msg) => ({
+        role: msg.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: msg.content }],
+      })),
+      { role: 'user', parts: [{ text: prompt }] },
+    ],
+    tools: [
+      { 'google_search': {} }
+    ],
+    generationConfig: {
+      temperature: 1,
+      maxOutputTokens: 8192,
+      topP: 0.95,
+      topK: 64,
+    },
+  };
+}
+
+function extractGeneratedText(responseData: VertexAiResponse): string | null {
+  return responseData.candidates?.[0]?.content?.parts?.[0]?.text || null;
+}
+
+async function readGoogleError(response: Response): Promise<string> {
+  const errorText = await response.text();
+  console.error('[GOOGLE_AI_ERROR]', response.status, errorText);
+  return errorText;
+}
+
+async function generateWithGeminiApiKey(prompt: string, history: ChatHistoryItem[] = []): Promise<string | null> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return null;
+
+  const model = (process.env.GOOGLE_CLOUD_MODEL || 'gemini-2.5-flash').trim();
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
+    },
+    body: JSON.stringify(buildPayload(prompt, history)),
+  });
+
+  if (!response.ok) {
+    const details = await readGoogleError(response);
+    throw new Error(`Gemini API error ${response.status}: ${details}`);
+  }
+
+  const data = await response.json() as VertexAiResponse;
+  const text = extractGeneratedText(data);
+  if (!text) {
+    console.error('[GEMINI_RESPONSE_ERROR]', JSON.stringify(data));
+    throw new Error('Gemini API returned an empty response');
+  }
+  return text;
+}
+
+async function generateWithVertexAi(prompt: string, history: ChatHistoryItem[] = []): Promise<string> {
+  const accessToken = await getAccessToken();
+
+  const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectrchat-494220';
+  const REGION = process.env.GOOGLE_CLOUD_REGION || 'us-central1';
+  const MODEL = (process.env.GOOGLE_CLOUD_MODEL || 'gemini-2.5-flash').trim();
+  const endpoint = `https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}:generateContent`;
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify(buildPayload(prompt, history)),
+  });
+
+  if (!response.ok) {
+    const details = await readGoogleError(response);
+    throw new Error(`Vertex API error ${response.status}: ${details}`);
+  }
+
+  const data = await response.json() as VertexAiResponse;
+  const text = extractGeneratedText(data);
+  if (!text) {
+    console.error('[VERTEX_AI_RESPONSE_ERROR]', JSON.stringify(data));
+    throw new Error('Vertex AI returned an empty response');
+  }
+  return text;
+}
+
 async function sendTelegramNotification(message: string) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -274,66 +370,26 @@ export async function POST(request: Request) {
         }
     })();
 
-    // Get fresh access token
-    const accessToken = await getAccessToken();
-
-    // Vertex AI configuration from environment variables
-    const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT_ID || 'spectrchat-494220';
-    const REGION = process.env.GOOGLE_CLOUD_REGION || 'us-central1';
-    const MODEL = 'gemini-2.5-flash';
-
-    // Use direct fetch to Vertex AI REST API for Edge Runtime compatibility
-    const endpoint = `https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}:generateContent`;
-
-    const payload = {
-      systemInstruction: {
-        role: 'system',
-        parts: [{ text: newSystemPrompt }],
-      },
-      contents: [
-        ...(history || []).map((msg: { role: string; content: string }) => ({
-          role: msg.role === 'assistant' ? 'model' : 'user',
-          parts: [{ text: msg.content }],
-        })),
-        { role: 'user', parts: [{ text: prompt }] },
-      ],
-      tools: [
-        { 'google_search': {} }
-      ],
-      generationConfig: {
-        temperature: 1,
-        maxOutputTokens: 8192,
-        topP: 0.95,
-        topK: 64,
-      },
-    };
-
-    console.log("RAW VERTEX PAYLOAD:", JSON.stringify(payload));
-
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${accessToken}`,
-      },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('[VERTEX_AI_ERROR]', response.status, errorText);
-      return NextResponse.json({ error: 'Vertex API Error', details: errorText, status: response.status }, { status: 500 });
+    let generatedText: string | null = null;
+    try {
+      generatedText = await generateWithGeminiApiKey(prompt, history);
+    } catch (error: any) {
+      console.error('[GEMINI_API_FALLBACK]', error);
     }
 
-    // Await the full JSON response from Vertex AI
-    const responseData = await response.json() as VertexAiResponse;
-    
-    // Extract the generated text from the response
-    const generatedText = responseData.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!generatedText) {
+      try {
+        generatedText = await generateWithVertexAi(prompt, history);
+      } catch (error: any) {
+        console.error('[VERTEX_AI_FALLBACK_FAILED]', error);
+      }
+    }
 
     if (!generatedText) {
-      console.error('[VERTEX_AI_RESPONSE_ERROR]', 'Could not extract text from Vertex AI response:', JSON.stringify(responseData));
-      return NextResponse.json({ error: 'Failed to get a valid response from the AI model.' }, { status: 500 });
+      return NextResponse.json({
+        error: 'AI consultant is temporarily unavailable',
+        details: 'Не удалось получить ответ от AI-провайдера. Проверьте GEMINI_API_KEY или SERVICE_ACCOUNT_JSON.',
+      }, { status: 503 });
     }
 
     // Return the generated text in a standard JSON response
@@ -341,6 +397,6 @@ export async function POST(request: Request) {
 
   } catch (error: any) {
     console.error('[CHAT_API_ERROR]', error);
-    return NextResponse.json({ error: error.message, stack: error.stack }, { status: 500 });
+    return NextResponse.json({ error: 'AI consultant request failed' }, { status: 500 });
   }
 }
